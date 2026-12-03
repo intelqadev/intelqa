@@ -1,0 +1,1504 @@
+{
+ "course": "BIO 101",
+ "instructions": "Past questions from earlier BIO 101 CA and exam papers. Every answer is explained after you submit.",
+ "notice": "77 questions from BIO 101 past CA and exam papers, with every answer explained.",
+ "topics": [
+  "Cell structure & organelles",
+  "Chromosomes & cell division",
+  "Genetics & inheritance",
+  "Evolution",
+  "Classification & diversity",
+  "Reproduction",
+  "Cells & biomolecules",
+  "Characteristics of living things"
+ ],
+ "questions": [
+  {
+   "ref": "1",
+   "number": 1,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "Which of these is a single-membrane organelle?",
+   "options": [
+    "Cytoplast",
+    "Ribosomes",
+    "Nucleus",
+    "Endoplasmic reticulum"
+   ],
+   "correct": 3,
+   "explanation": "The endoplasmic reticulum is bounded by a single membrane. The nucleus has a double envelope and ribosomes have no membrane at all."
+  },
+  {
+   "ref": "2",
+   "number": 2,
+   "topic": "Genetics & inheritance",
+   "difficulty": "easy",
+   "text": "Who is regarded as the father of genetics?",
+   "options": [
+    "Gregor Mendel",
+    "Charles Darwin",
+    "Watson and Crick",
+    "Robert Hooke"
+   ],
+   "correct": 0,
+   "explanation": "Gregor Mendel's pea-plant experiments established the basic laws of inheritance. Darwin is known for natural selection and Hooke for naming cells."
+  },
+  {
+   "ref": "3",
+   "number": 3,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "Which part of a plant cell is a thin layer made of calcium and magnesium pectate?",
+   "options": [
+    "Middle lamella",
+    "Cell wall",
+    "Plasmodesmata",
+    "Tonoplast"
+   ],
+   "correct": 0,
+   "explanation": "The middle lamella, the layer that cements neighbouring plant cell walls together, is made of calcium and magnesium pectate. One answer key says cell wall, but the wall itself is mainly cellulose."
+  },
+  {
+   "ref": "4",
+   "number": 4,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "What is the function of cilia in a cell?",
+   "options": [
+    "Energy production",
+    "Cell movement and moving fluid over the cell surface",
+    "Protein synthesis",
+    "DNA storage"
+   ],
+   "correct": 1,
+   "explanation": "Cilia beat rhythmically to move the cell itself or to sweep fluid and particles past it, as in the lining of the airways."
+  },
+  {
+   "ref": "5",
+   "number": 5,
+   "topic": "Reproduction",
+   "difficulty": "easy",
+   "text": "The female reproductive part of a flower is the?",
+   "options": [
+    "Stamen",
+    "Pistil",
+    "Sepal",
+    "Ovule"
+   ],
+   "correct": 1,
+   "explanation": "The pistil (carpel), made up of stigma, style and ovary, is the female organ. The stamen is male, and the ovule is only one part inside the ovary."
+  },
+  {
+   "ref": "6",
+   "number": 6,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "The site of ATP synthesis in the mitochondrion is the?",
+   "options": [
+    "Cristae",
+    "Matrix",
+    "Ribosome",
+    "Cytoplasm"
+   ],
+   "correct": 0,
+   "explanation": "Most ATP is made by ATP synthase embedded in the folded inner membrane, the cristae. One key says matrix, but the matrix holds the Krebs cycle enzymes, not the ATP-making machinery."
+  },
+  {
+   "ref": "7",
+   "number": 7,
+   "topic": "Chromosomes & cell division",
+   "difficulty": "easy",
+   "text": "Mitotic cell division occurs in?",
+   "options": [
+    "Somatic (body) cells",
+    "Non-somatic cells",
+    "Gametes",
+    "Sex cells"
+   ],
+   "correct": 0,
+   "explanation": "Mitosis produces identical body (somatic) cells for growth and repair. Gametes are made by meiosis."
+  },
+  {
+   "ref": "8",
+   "number": 8,
+   "topic": "Characteristics of living things",
+   "difficulty": "easy",
+   "text": "The removal of toxic waste products of metabolism from the body of an organism is called?",
+   "options": [
+    "Egestion",
+    "Excretion",
+    "Secretion",
+    "Respiration"
+   ],
+   "correct": 1,
+   "explanation": "Excretion removes metabolic wastes such as urea and carbon dioxide. Egestion only gets rid of undigested food, which never took part in the cells' metabolism."
+  },
+  {
+   "ref": "9",
+   "number": 9,
+   "topic": "Genetics & inheritance",
+   "difficulty": "easy",
+   "text": "What is the basic unit of heredity?",
+   "options": [
+    "Chromosome",
+    "Gene",
+    "DNA",
+    "Allele"
+   ],
+   "correct": 1,
+   "explanation": "A gene, a segment of DNA that codes for a trait, is the unit of heredity. A chromosome carries many genes."
+  },
+  {
+   "ref": "10",
+   "number": 10,
+   "topic": "Reproduction",
+   "difficulty": "medium",
+   "text": "Which part of a flower produces the seeds?",
+   "options": [
+    "Petal",
+    "Ovary",
+    "Stamen",
+    "Sepal"
+   ],
+   "correct": 1,
+   "explanation": "Seeds develop from the ovules, which are held inside the ovary. Petals, sepals and stamens play no part in forming seeds."
+  },
+  {
+   "ref": "11",
+   "number": 11,
+   "topic": "Cells & biomolecules",
+   "difficulty": "medium",
+   "text": "In what year was the cell theory proposed?",
+   "options": [
+    "1839",
+    "1665",
+    "1855",
+    "1824"
+   ],
+   "correct": 0,
+   "explanation": "Schwann published the cell theory in 1839, building on Schleiden's 1838 work on plants. 1665 is when Hooke named cells, and 1855 is when Virchow added that cells come only from cells."
+  },
+  {
+   "ref": "12",
+   "number": 12,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "What is the difference between a chloroplast and a leucoplast?",
+   "options": [
+    "Chloroplast is colourless, leucoplast is green",
+    "Chloroplast contains pigments, leucoplast stores starch",
+    "Chloroplast is found in roots, leucoplast in leaves",
+    "Chloroplast contains DNA, leucoplast does not"
+   ],
+   "correct": 1,
+   "explanation": "Chloroplasts hold chlorophyll for photosynthesis, while colourless leucoplasts store food such as starch. Both kinds of plastid contain their own DNA."
+  },
+  {
+   "ref": "13",
+   "number": 13,
+   "topic": "Reproduction",
+   "difficulty": "easy",
+   "text": "Which group of animals gives birth to live young?",
+   "options": [
+    "Amphibians",
+    "Reptiles",
+    "Mammals",
+    "Birds"
+   ],
+   "correct": 2,
+   "explanation": "Mammals are viviparous: the young develop inside the mother and are born alive. Birds and most amphibians and reptiles lay eggs."
+  },
+  {
+   "ref": "14",
+   "number": 14,
+   "topic": "Reproduction",
+   "difficulty": "easy",
+   "text": "Which of these animals is viviparous?",
+   "options": [
+    "Gorilla",
+    "Snake",
+    "Fish",
+    "Bird"
+   ],
+   "correct": 0,
+   "explanation": "A gorilla is a mammal and gives birth to live young. Most snakes and fish, and all birds, lay eggs."
+  },
+  {
+   "ref": "15",
+   "number": 15,
+   "topic": "Classification & diversity",
+   "difficulty": "medium",
+   "text": "Which type of classification groups organisms according to their natural affinities (relationships)?",
+   "options": [
+    "Binomial nomenclature",
+    "Natural classification",
+    "Artificial classification",
+    "Phylogenetic classification"
+   ],
+   "correct": 1,
+   "explanation": "Natural classification groups organisms by many shared characters that reflect real relationships. Artificial classification uses one or a few convenient features, such as habitat."
+  },
+  {
+   "ref": "16",
+   "number": 16,
+   "topic": "Characteristics of living things",
+   "difficulty": "medium",
+   "text": "In anaerobic respiration in muscle cells, glucose is converted to?",
+   "options": [
+    "Lactic acid",
+    "Polysaccharide",
+    "Citric acid",
+    "Carbon(IV) oxide"
+   ],
+   "correct": 0,
+   "explanation": "Without oxygen, muscle cells convert glucose to lactic acid. Yeast instead makes ethanol and carbon dioxide, and citric acid belongs to the aerobic Krebs cycle."
+  },
+  {
+   "ref": "17",
+   "number": 17,
+   "topic": "Characteristics of living things",
+   "difficulty": "easy",
+   "text": "The process by which energy is released from food substances in living cells is called?",
+   "options": [
+    "Photosynthesis",
+    "Respiration",
+    "Fermentation",
+    "Digestion"
+   ],
+   "correct": 1,
+   "explanation": "Respiration breaks down food such as glucose inside cells to release energy as ATP. Digestion only breaks food into small molecules, and photosynthesis stores energy rather than releasing it."
+  },
+  {
+   "ref": "18",
+   "number": 18,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "Which organelle is known as the powerhouse of the cell?",
+   "options": [
+    "Nucleus",
+    "Ribosome",
+    "Mitochondrion",
+    "Golgi body"
+   ],
+   "correct": 2,
+   "explanation": "Mitochondria carry out aerobic respiration and make most of the cell's ATP."
+  },
+  {
+   "ref": "19",
+   "number": 19,
+   "topic": "Genetics & inheritance",
+   "difficulty": "medium",
+   "text": "Sickle cell anaemia is inherited in which pattern?",
+   "options": [
+    "Autosomal dominant",
+    "X-linked",
+    "Autosomal recessive",
+    "Y-linked"
+   ],
+   "correct": 2,
+   "explanation": "The sickle cell allele (HbS) is on an autosome, and a person needs two copies (HbSS) to have the disease. Carriers (HbAS) have the trait but are usually healthy."
+  },
+  {
+   "ref": "20",
+   "number": 20,
+   "topic": "Evolution",
+   "difficulty": "medium",
+   "text": "According to Darwinism, which of the following is true?",
+   "options": [
+    "Traits acquired by parents are passed on to their offspring",
+    "Every environment has abundant resources for all individuals",
+    "Individuals with favourable adaptations are more likely to survive, reproduce and pass these traits on",
+    "Individuals compete for unlimited space and food"
+   ],
+   "correct": 2,
+   "explanation": "Darwin argued that resources are limited, so individuals with favourable variations survive and reproduce more. Inheritance of acquired traits is Lamarck's idea."
+  },
+  {
+   "ref": "21",
+   "number": 21,
+   "topic": "Cells & biomolecules",
+   "difficulty": "medium",
+   "text": "Which of these is found in both prokaryotic and eukaryotic cells?",
+   "options": [
+    "Chromosomes",
+    "Lysosomes",
+    "Mitochondria",
+    "Golgi apparatus"
+   ],
+   "correct": 0,
+   "explanation": "Both cell types carry their DNA in chromosomes; a prokaryote usually has a single circular one in its nucleoid. Lysosomes, mitochondria and the Golgi are membrane-bound organelles found only in eukaryotes."
+  },
+  {
+   "ref": "22",
+   "number": 22,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "Which of these is non-membranous?",
+   "options": [
+    "Vacuole",
+    "Lysosome",
+    "Cytoskeleton",
+    "Glyoxysome"
+   ],
+   "correct": 2,
+   "explanation": "The cytoskeleton is a network of protein filaments with no membrane. Vacuoles, lysosomes and glyoxysomes are each bounded by a single membrane."
+  },
+  {
+   "ref": "23",
+   "number": 23,
+   "topic": "Cell structure & organelles",
+   "difficulty": "hard",
+   "text": "Which protein is found in the membrane of the endoplasmic reticulum?",
+   "options": [
+    "Actin",
+    "Tubulin",
+    "Ribophorin",
+    "Collagen"
+   ],
+   "correct": 2,
+   "explanation": "Ribophorins are rough ER membrane proteins that help ribosomes attach to the ER. Actin and tubulin are cytoskeleton proteins, and collagen is found outside cells."
+  },
+  {
+   "ref": "24",
+   "number": 24,
+   "topic": "Classification & diversity",
+   "difficulty": "medium",
+   "text": "All the following are at the acellular (single-celled) level of organisation except?",
+   "options": [
+    "Euglena",
+    "Bacteria",
+    "Spirogyra",
+    "Amoeba"
+   ],
+   "correct": 2,
+   "explanation": "Spirogyra is a filamentous alga made of many cells joined end to end. Euglena, amoeba and bacteria each consist of a single cell."
+  },
+  {
+   "ref": "25",
+   "number": 25,
+   "topic": "Classification & diversity",
+   "difficulty": "medium",
+   "text": "The most primitive level of organisation, to which the simplest organisms belong, is the?",
+   "options": [
+    "Eukaryotic level",
+    "Multicellular level",
+    "Acellular level",
+    "Colonial level"
+   ],
+   "correct": 2,
+   "explanation": "The simplest organisms, such as bacteria and protozoa, are at the acellular (single-cell) level. Colonies and multicellular bodies are later, more complex levels."
+  },
+  {
+   "ref": "26",
+   "number": 26,
+   "topic": "Classification & diversity",
+   "difficulty": "medium",
+   "text": "The number of known animal species keeps increasing mainly because?",
+   "options": [
+    "Animals grow rapidly",
+    "New animals are being discovered",
+    "Old species mutate",
+    "Reproduction rates are increasing"
+   ],
+   "correct": 1,
+   "explanation": "New species are still being found and described every year, so the known total keeps rising. One key says old species mutate, but mutation works far too slowly to explain the rising count."
+  },
+  {
+   "ref": "27",
+   "number": 27,
+   "topic": "Classification & diversity",
+   "difficulty": "easy",
+   "text": "Among these, which pair gives the most inclusive and the most exclusive taxonomic ranks?",
+   "options": [
+    "Kingdom and Species",
+    "Class and Phylum",
+    "Order and Genus",
+    "Family and Division"
+   ],
+   "correct": 0,
+   "explanation": "Of these ranks, a kingdom contains the widest range of organisms and a species the narrowest. In the modern system, domain sits above kingdom."
+  },
+  {
+   "ref": "28",
+   "number": 28,
+   "topic": "Classification & diversity",
+   "difficulty": "medium",
+   "text": "The most inclusive level of taxonomy is the?",
+   "options": [
+    "Kingdom",
+    "Phylum",
+    "Domain"
+   ],
+   "correct": 2,
+   "explanation": "Domain (Bacteria, Archaea or Eukarya) is the highest rank, above kingdom. Each domain contains several kingdoms."
+  },
+  {
+   "ref": "29",
+   "number": 29,
+   "topic": "Evolution",
+   "difficulty": "easy",
+   "text": "Lamarck proposed that?",
+   "options": [
+    "Evolution is driven by mutation",
+    "Acquired traits are passed to offspring",
+    "Natural selection is the main force of evolution",
+    "All organisms share a common ancestor"
+   ],
+   "correct": 1,
+   "explanation": "Lamarck held that characteristics an organism develops during its life through use or disuse are inherited by its offspring. Natural selection was Darwin's idea."
+  },
+  {
+   "ref": "30",
+   "number": 30,
+   "topic": "Evolution",
+   "difficulty": "easy",
+   "text": "Use and disuse is one of the principles of?",
+   "options": [
+    "Mendel's laws of inheritance",
+    "Lamarckism",
+    "Darwinism",
+    "The theory of natural selection"
+   ],
+   "correct": 1,
+   "explanation": "Lamarck said organs grow stronger with use and weaken with disuse, and that these changes are inherited."
+  },
+  {
+   "ref": "31",
+   "number": 31,
+   "topic": "Chromosomes & cell division",
+   "difficulty": "medium",
+   "text": "What is the role of crossing over?",
+   "options": [
+    "Mutation repair",
+    "Producing new combinations of genes in offspring",
+    "DNA replication",
+    "Energy production"
+   ],
+   "correct": 1,
+   "explanation": "During meiosis, homologous chromosomes swap segments, creating new allele combinations and so variation among offspring."
+  },
+  {
+   "ref": "32",
+   "number": 32,
+   "topic": "Characteristics of living things",
+   "difficulty": "easy",
+   "text": "What is irritability?",
+   "options": [
+    "The ability to respond to stimuli",
+    "The ability to reproduce",
+    "The ability to absorb nutrients",
+    "The ability to maintain homeostasis"
+   ],
+   "correct": 0,
+   "explanation": "Irritability (sensitivity) is the ability of living things to detect changes in their surroundings or inside the body and respond to them."
+  },
+  {
+   "ref": "33",
+   "number": 33,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "The activities of the cell are controlled by the?",
+   "options": [
+    "Nucleus",
+    "Cytoplasm",
+    "Mitochondria",
+    "Golgi apparatus"
+   ],
+   "correct": 0,
+   "explanation": "The nucleus holds the DNA that directs protein synthesis, so it controls the cell's activities."
+  },
+  {
+   "ref": "34",
+   "number": 34,
+   "topic": "Genetics & inheritance",
+   "difficulty": "hard",
+   "text": "How can a homozygous plant produce offspring in a 1:1 genotypic ratio?",
+   "options": [
+    "By crossing with a heterozygous plant",
+    "By self-pollination",
+    "By crossing with a homozygous recessive plant"
+   ],
+   "correct": 0,
+   "explanation": "AA × Aa gives AA and Aa in equal numbers (1:1). Selfing AA gives only AA, and AA × aa gives only Aa."
+  },
+  {
+   "ref": "35",
+   "number": 35,
+   "topic": "Genetics & inheritance",
+   "difficulty": "medium",
+   "text": "In a dihybrid cross BbRr × BbRr, what fraction of the offspring show the dominant phenotype for both traits?",
+   "options": [
+    "9/16",
+    "3/16",
+    "1/4",
+    "1/16"
+   ],
+   "correct": 0,
+   "explanation": "In the 9:3:3:1 ratio, 9 of 16 offspring carry at least one B and one R and so show both dominant traits. 1/16 is the double recessive (bbrr)."
+  },
+  {
+   "ref": "36",
+   "number": 36,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "What is the main function of the plasma membrane?",
+   "options": [
+    "Providing structural support",
+    "Controlling the movement of substances into and out of the cell",
+    "Synthesising proteins",
+    "Storing nutrients"
+   ],
+   "correct": 1,
+   "explanation": "The plasma membrane is selectively permeable and controls what enters and leaves the cell. Structural support in plants comes from the cell wall."
+  },
+  {
+   "ref": "37",
+   "number": 37,
+   "topic": "Cells & biomolecules",
+   "difficulty": "medium",
+   "text": "Which of these is NOT part of the cell theory?",
+   "options": [
+    "All living organisms are composed of cells",
+    "Cells arise from pre-existing cells",
+    "All cells contain a nucleus",
+    "Cells are the basic unit of life"
+   ],
+   "correct": 2,
+   "explanation": "Bacteria and mature red blood cells have no nucleus, so this is not part of the theory. The other three are its core statements."
+  },
+  {
+   "ref": "38",
+   "number": 38,
+   "topic": "Cells & biomolecules",
+   "difficulty": "medium",
+   "text": "Which of these is NOT part of the modern cell theory?",
+   "options": [
+    "Energy flow occurs within cells",
+    "Hereditary information is passed on from cell to cell",
+    "Cells arise by spontaneous generation",
+    "All cells have the same basic chemical composition"
+   ],
+   "correct": 2,
+   "explanation": "The cell theory states that cells come only from pre-existing cells, which rules out spontaneous generation. The other three are statements of the modern cell theory."
+  },
+  {
+   "ref": "39",
+   "number": 39,
+   "topic": "Cells & biomolecules",
+   "difficulty": "medium",
+   "text": "Which of these did NOT contribute to the cell theory?",
+   "options": [
+    "M. Schleiden",
+    "T. Schwann",
+    "R. Herlan",
+    "R. Virchow"
+   ],
+   "correct": 2,
+   "explanation": "Schleiden (plants, 1838), Schwann (animals, 1839) and Virchow (cells come from cells, 1855) built the cell theory. The remaining name is not linked to it."
+  },
+  {
+   "ref": "40",
+   "number": 40,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "The main component of the plant cell wall is?",
+   "options": [
+    "Chitin",
+    "Phospholipids",
+    "Cellulose",
+    "Proteins"
+   ],
+   "correct": 2,
+   "explanation": "Plant cell walls are made mainly of cellulose. Chitin forms fungal cell walls, and phospholipids make up membranes."
+  },
+  {
+   "ref": "41",
+   "number": 41,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "Which group consists only of membrane-bound organelles?",
+   "options": [
+    "Mitochondria, nucleus, lysosome",
+    "Ribosome, cytoskeleton, centrioles",
+    "Golgi apparatus, peroxisome, cytoplasm",
+    "Chloroplast, nucleolus, vacuole"
+   ],
+   "correct": 0,
+   "explanation": "Mitochondria and the nucleus have double membranes and lysosomes a single one. Ribosomes, centrioles, the cytoskeleton and the nucleolus have no membrane, and the cytoplasm is not an organelle."
+  },
+  {
+   "ref": "42",
+   "number": 42,
+   "topic": "Reproduction",
+   "difficulty": "easy",
+   "text": "Self-pollination occurs when?",
+   "options": [
+    "Pollen from the anther lands on the stigma of a flower on a different plant",
+    "Pollen from the anther lands on the stigma of the same flower",
+    "The filament touches the stigma of the same flower",
+    "Sepals carry pollen to the stigma of the same flower"
+   ],
+   "correct": 1,
+   "explanation": "Self-pollination moves pollen to the stigma of the same flower (or another flower on the same plant). Transfer to a flower on a different plant is cross-pollination."
+  },
+  {
+   "ref": "43",
+   "number": 43,
+   "topic": "Cells & biomolecules",
+   "difficulty": "easy",
+   "text": "How many membranes surround the nucleus of a prokaryotic cell?",
+   "options": [
+    "Two",
+    "None",
+    "One",
+    "Three"
+   ],
+   "correct": 1,
+   "explanation": "Prokaryotes have no nuclear membrane; their DNA lies in an unenclosed region called the nucleoid."
+  },
+  {
+   "ref": "44",
+   "number": 44,
+   "topic": "Genetics & inheritance",
+   "difficulty": "medium",
+   "text": "If all the F1 offspring of a cross are heterozygous, what can be said about the parents?",
+   "options": [
+    "One is homozygous dominant and the other homozygous recessive",
+    "Both are homozygous dominant",
+    "Both are homozygous recessive",
+    "Both are heterozygous"
+   ],
+   "correct": 0,
+   "explanation": "Only AA × aa guarantees that every offspring is Aa. Two heterozygous parents would give AA, Aa and aa in a 1:2:1 ratio."
+  },
+  {
+   "ref": "45",
+   "number": 45,
+   "topic": "Genetics & inheritance",
+   "difficulty": "easy",
+   "text": "The chromosomes that determine sex in humans are also called?",
+   "options": [
+    "Autosomes",
+    "Allosomes",
+    "Chromatids"
+   ],
+   "correct": 1,
+   "explanation": "The sex chromosomes (X and Y) are also called allosomes. The other 22 pairs, which do not determine sex, are autosomes."
+  },
+  {
+   "ref": "46",
+   "number": 46,
+   "topic": "Genetics & inheritance",
+   "difficulty": "easy",
+   "text": "A change in the sequence (spelling) of DNA is called?",
+   "options": [
+    "Speciation",
+    "Variation",
+    "Evolution",
+    "Mutation"
+   ],
+   "correct": 3,
+   "explanation": "A mutation is any change in the DNA base sequence. Variation and evolution can result from mutations but are not the change itself."
+  },
+  {
+   "ref": "47",
+   "number": 47,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "Where are ribosomes found in the cell?",
+   "options": [
+    "Only in the nucleus",
+    "Free in the cytoplasm or attached to the endoplasmic reticulum",
+    "Attached to the vacuole",
+    "On the plasma membrane"
+   ],
+   "correct": 1,
+   "explanation": "Ribosomes float free in the cytoplasm or stud the rough ER. The nucleolus assembles their subunits, but they do their work outside the nucleus."
+  },
+  {
+   "ref": "48",
+   "number": 48,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "Which is a single-membraned, spherical organelle found in the cytoplasm?",
+   "options": [
+    "Microbodies",
+    "Endoplasmic reticulum",
+    "Nucleus",
+    "Mitochondria"
+   ],
+   "correct": 0,
+   "explanation": "Microbodies such as peroxisomes and glyoxysomes are small spherical sacs bounded by one membrane. The nucleus and mitochondria have double membranes, and the ER is a network, not a sphere."
+  },
+  {
+   "ref": "49",
+   "number": 49,
+   "topic": "Reproduction",
+   "difficulty": "medium",
+   "text": "Which term describes a plant species with male and female reproductive organs on separate individuals?",
+   "options": [
+    "Dioecious",
+    "Unisexual",
+    "Bisexual",
+    "Hermaphroditic"
+   ],
+   "correct": 0,
+   "explanation": "Dioecious ('two houses') species have separate male and female plants, as in pawpaw. Unisexual describes a single flower that has only one sex."
+  },
+  {
+   "ref": "50",
+   "number": 50,
+   "topic": "Cell structure & organelles",
+   "difficulty": "hard",
+   "text": "Which organelle contains fine granular material, with occasional crystalloid cores and filamentous deposits?",
+   "options": [
+    "Chloroplast",
+    "Microbodies",
+    "Centrosomes",
+    "Mitochondria"
+   ],
+   "correct": 1,
+   "explanation": "Microbodies have a finely granular matrix, often with a crystalloid core of packed enzymes. Chloroplasts and mitochondria instead have internal membranes."
+  },
+  {
+   "ref": "51",
+   "number": 51,
+   "topic": "Classification & diversity",
+   "difficulty": "hard",
+   "text": "What is the difference between systematics and taxonomy?",
+   "options": [
+    "Systematics groups organisms into taxa by their relationships, while taxonomy is the practice of naming, classifying and describing organisms",
+    "Systematics involves only classification and naming, while taxonomy studies evolutionary relationships",
+    "Systematics groups organisms by size, while taxonomy is concerned with environmental factors",
+    "Systematics deals with physical features, while taxonomy deals with behaviour"
+   ],
+   "correct": 0,
+   "explanation": "Taxonomy is the practice of identifying, naming and classifying organisms, while systematics is the broader study of grouping them by their relationships. The other options swap or invent their roles."
+  },
+  {
+   "ref": "52",
+   "number": 52,
+   "topic": "Reproduction",
+   "difficulty": "easy",
+   "text": "The process in which an organism breaks into parts and each part regenerates into a new organism is called?",
+   "options": [
+    "Binary fission",
+    "Budding",
+    "Fragmentation",
+    "Spore formation"
+   ],
+   "correct": 2,
+   "explanation": "In fragmentation, as in Spirogyra or flatworms, each broken piece grows into a complete organism. Budding forms an outgrowth on an intact parent."
+  },
+  {
+   "ref": "53",
+   "number": 53,
+   "topic": "Reproduction",
+   "difficulty": "easy",
+   "text": "Which of the following is not part of the female reproductive system of a flower?",
+   "options": [
+    "Anther",
+    "Stigma",
+    "Style",
+    "Ovary"
+   ],
+   "correct": 0,
+   "explanation": "The anther is part of the stamen, the male organ. The stigma, style and ovary make up the pistil."
+  },
+  {
+   "ref": "54",
+   "number": 54,
+   "topic": "Reproduction",
+   "difficulty": "medium",
+   "text": "Which of the following is not a type of asexual reproduction?",
+   "options": [
+    "Fragmentation",
+    "Spore formation",
+    "Conjugation",
+    "Budding"
+   ],
+   "correct": 2,
+   "explanation": "Conjugation is a sexual process in which two cells, as in Spirogyra or bacteria, exchange genetic material. The other three produce offspring from a single parent."
+  },
+  {
+   "ref": "55",
+   "number": 55,
+   "topic": "Cells & biomolecules",
+   "difficulty": "easy",
+   "text": "A group of interconnected cells working together is called a(n)?",
+   "options": [
+    "Organ",
+    "Tissue",
+    "System",
+    "Community"
+   ],
+   "correct": 1,
+   "explanation": "A tissue is a group of similar cells that work together. Several tissues form an organ, and organs form a system."
+  },
+  {
+   "ref": "56",
+   "number": 56,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "The largest organelle in an animal cell is the?",
+   "options": [
+    "Cytoplasm",
+    "Ribosome",
+    "Nucleus",
+    "Mitochondrion"
+   ],
+   "correct": 2,
+   "explanation": "The nucleus is usually the largest organelle in an animal cell. The cytoplasm is not an organelle, and in plant cells the central vacuole can be larger still."
+  },
+  {
+   "ref": "57",
+   "number": 57,
+   "topic": "Reproduction",
+   "difficulty": "easy",
+   "text": "Flowers without petals are mostly pollinated by?",
+   "options": [
+    "Insects",
+    "Animals",
+    "Wind",
+    "Birds"
+   ],
+   "correct": 2,
+   "explanation": "Wind-pollinated flowers, like those of grasses and maize, have small or no petals because they need not attract animals."
+  },
+  {
+   "ref": "58",
+   "number": 58,
+   "topic": "Reproduction",
+   "difficulty": "easy",
+   "text": "An advantage of asexual reproduction is that?",
+   "options": [
+    "Individuals with sex-linked traits are produced",
+    "Exact copies of the parent are produced",
+    "The offspring are unique and different from the parent",
+    "It gives rise to gametes"
+   ],
+   "correct": 1,
+   "explanation": "Asexual reproduction yields genetically identical offspring, preserving good traits quickly. Unique offspring and gametes come with sexual reproduction."
+  },
+  {
+   "ref": "59",
+   "number": 59,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "Which of the following is not common to both plant and animal cells?",
+   "options": [
+    "Mitochondria",
+    "Ribosome",
+    "Cell wall",
+    "Vacuole"
+   ],
+   "correct": 2,
+   "explanation": "Only plant cells have a cellulose cell wall. Both have mitochondria and ribosomes, and animal cells have small vacuoles."
+  },
+  {
+   "ref": "60",
+   "number": 60,
+   "topic": "Characteristics of living things",
+   "difficulty": "easy",
+   "text": "A permanent increase in the size and number of cells is?",
+   "options": [
+    "Growth",
+    "Reproduction",
+    "Enlargement",
+    "Multiplication"
+   ],
+   "correct": 0,
+   "explanation": "Growth is an irreversible increase in size and cell number. Swelling from taking up water is temporary and is not true growth."
+  },
+  {
+   "ref": "61",
+   "number": 61,
+   "topic": "Characteristics of living things",
+   "difficulty": "easy",
+   "text": "Which organ eliminates water and most of the excretory products from the body of mammals?",
+   "options": [
+    "Skin",
+    "Liver",
+    "Kidney",
+    "Lungs"
+   ],
+   "correct": 2,
+   "explanation": "The kidneys filter blood and remove urea, excess salts and water as urine. The lungs mainly excrete carbon dioxide, and the skin only a little sweat."
+  },
+  {
+   "ref": "62",
+   "number": 62,
+   "topic": "Evolution",
+   "difficulty": "easy",
+   "text": "Characteristics that enable organisms to survive, live and grow in a particular environment are called?",
+   "options": [
+    "Nutrition",
+    "Speciation",
+    "Adaptation",
+    "Competition"
+   ],
+   "correct": 2,
+   "explanation": "Adaptations are inherited features, such as a cactus's water-storing stem, that suit organisms to their environment."
+  },
+  {
+   "ref": "63",
+   "number": 63,
+   "topic": "Genetics & inheritance",
+   "difficulty": "medium",
+   "text": "Which of the following is NOT a physical trait?",
+   "options": [
+    "Hair colour",
+    "Skin texture",
+    "Immune response",
+    "Height"
+   ],
+   "correct": 2,
+   "explanation": "Immune response is a physiological trait, concerned with how the body works. Hair colour, skin texture and height are visible physical traits."
+  },
+  {
+   "ref": "64",
+   "number": 64,
+   "topic": "Chromosomes & cell division",
+   "difficulty": "hard",
+   "text": "The chromosome number of a horse is?",
+   "options": [
+    "48",
+    "78",
+    "46",
+    "64"
+   ],
+   "correct": 3,
+   "explanation": "Horses have 64 chromosomes (32 pairs). Humans have 46, chimpanzees 48 and dogs 78."
+  },
+  {
+   "ref": "65",
+   "number": 65,
+   "topic": "Reproduction",
+   "difficulty": "easy",
+   "text": "The collection of carpels in a flower is known as the?",
+   "options": [
+    "Androecium",
+    "Corolla",
+    "Sepals",
+    "Gynoecium"
+   ],
+   "correct": 3,
+   "explanation": "The gynoecium is the female whorl made up of all the carpels. The androecium is the male whorl of stamens."
+  },
+  {
+   "ref": "66",
+   "number": 66,
+   "topic": "Classification & diversity",
+   "difficulty": "medium",
+   "text": "Systematic classification of organisms does NOT?",
+   "options": [
+    "Name all organisms",
+    "Classify all organisms",
+    "Show evolutionary relationships among organisms",
+    "Give the total population of organisms"
+   ],
+   "correct": 3,
+   "explanation": "Systematics names, classifies and traces relationships among organisms; counting population sizes belongs to ecology."
+  },
+  {
+   "ref": "67",
+   "number": 67,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "Which of the following is not a type of plastid?",
+   "options": [
+    "Leucoplast",
+    "Chloroplast",
+    "Cytoplast",
+    "Chromoplast"
+   ],
+   "correct": 2,
+   "explanation": "The three plastids are chloroplasts, chromoplasts and leucoplasts. A 'cytoplast' is not a plastid."
+  },
+  {
+   "ref": "68",
+   "number": 68,
+   "topic": "Genetics & inheritance",
+   "difficulty": "easy",
+   "text": "The observable physical characteristics of an organism make up its?",
+   "options": [
+    "Phenotype",
+    "Genotype",
+    "Gene",
+    "Allele"
+   ],
+   "correct": 0,
+   "explanation": "The phenotype is what can be observed, such as height or flower colour. The genotype is the set of alleles that produces it."
+  },
+  {
+   "ref": "69",
+   "number": 69,
+   "topic": "Evolution",
+   "difficulty": "medium",
+   "text": "Which of the following is not evidence of evolution?",
+   "options": [
+    "Fossil records",
+    "Similarities in DNA sequences",
+    "Comparative anatomy",
+    "Modern trend differences"
+   ],
+   "correct": 3,
+   "explanation": "Fossils, comparative anatomy and DNA similarities all point to common descent. 'Modern trend differences' is not a recognised line of evidence."
+  },
+  {
+   "ref": "70",
+   "number": 70,
+   "topic": "Cells & biomolecules",
+   "difficulty": "medium",
+   "text": "The nucleus was first described as a cell organelle by?",
+   "options": [
+    "Robert Hooke",
+    "Rudolf Virchow",
+    "Robert Brown",
+    "Felix Dujardin"
+   ],
+   "correct": 2,
+   "explanation": "Robert Brown described the nucleus in orchid cells in 1831. Hooke named cells, Virchow said cells come from cells, and Dujardin described living cell substance (sarcode)."
+  },
+  {
+   "ref": "71",
+   "number": 71,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "Which structure provides mechanical strength and shape to the cell?",
+   "options": [
+    "Cell membrane",
+    "Cytoskeleton",
+    "Nucleus",
+    "Mitochondria"
+   ],
+   "correct": 1,
+   "explanation": "The cytoskeleton's network of protein fibres runs through the cytoplasm and gives the cell its shape and mechanical support. The membrane is a flexible boundary, not a framework."
+  },
+  {
+   "ref": "72",
+   "number": 72,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "Chloroplasts are found mainly in the ______ cells of the leaves of green plants.",
+   "options": [
+    "Epidermal",
+    "Meristematic",
+    "Mesophyll",
+    "Xylem"
+   ],
+   "correct": 2,
+   "explanation": "The palisade and spongy mesophyll cells are packed with chloroplasts for photosynthesis. Most epidermal cells, apart from guard cells, lack them."
+  },
+  {
+   "ref": "73",
+   "number": 73,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "Which of the following is not part of a mitochondrion?",
+   "options": [
+    "Peroxisome",
+    "Membrane",
+    "Matrix",
+    "Crista"
+   ],
+   "correct": 0,
+   "explanation": "A mitochondrion has outer and inner membranes, cristae and a matrix. A peroxisome is a separate organelle."
+  },
+  {
+   "ref": "74",
+   "number": 74,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "Which of the following is not found in typical (higher) plant cells?",
+   "options": [
+    "Ribosome",
+    "Cytoplasm",
+    "Lysosome",
+    "Centrosome"
+   ],
+   "correct": 3,
+   "explanation": "Higher plant cells lack a centrosome with centrioles; their spindle forms without one. Lysosome-like digestive vacuoles do occur in plants."
+  },
+  {
+   "ref": "75",
+   "number": 75,
+   "topic": "Cell structure & organelles",
+   "difficulty": "easy",
+   "text": "Chloroplasts are ______ coloured plastids.",
+   "options": [
+    "Colourless",
+    "Blue",
+    "Green",
+    "Red"
+   ],
+   "correct": 2,
+   "explanation": "Chlorophyll makes chloroplasts green. Colourless plastids are leucoplasts, and red or yellow ones are chromoplasts."
+  },
+  {
+   "ref": "76",
+   "number": 76,
+   "topic": "Cell structure & organelles",
+   "difficulty": "medium",
+   "text": "The tonoplast is found in?",
+   "options": [
+    "Animal cells only",
+    "Plant cells only",
+    "Both plant and animal cells",
+    "Prokaryotic cells only"
+   ],
+   "correct": 1,
+   "explanation": "The tonoplast is the membrane around the large central vacuole of plant cells. The term is not normally used for the small, temporary vacuoles of animal cells."
+  },
+  {
+   "ref": "77",
+   "number": 77,
+   "topic": "Genetics & inheritance",
+   "difficulty": "easy",
+   "text": "The study of heredity is called?",
+   "options": [
+    "Genecology",
+    "Genetics",
+    "Heredity study",
+    "Ecology"
+   ],
+   "correct": 1,
+   "explanation": "Genetics is the study of heredity and variation. Ecology studies how organisms interact with their environment."
+  }
+ ],
+ "held": [
+  {
+   "ref": "h1",
+   "number": 0,
+   "text": "Which of these is a parasite?",
+   "options": [
+    "Roundworm",
+    "Tapeworm",
+    "Mosquito",
+    "Fluke"
+   ],
+   "reason": "Roundworm, tapeworm and fluke are all parasites (the key picks only tapeworm), so there is no single correct option."
+  },
+  {
+   "ref": "h2",
+   "number": 0,
+   "text": "Who is the father of the cell?",
+   "options": [
+    "Robert Hooke",
+    "Theodor Schwann",
+    "Matthias Schleiden",
+    "Rudolf Virchow"
+   ],
+   "reason": "The title is given to different people (Hooke for naming cells, Schwann or Schleiden for the cell theory); the key's Schwann is not a standard answer."
+  },
+  {
+   "ref": "h3",
+   "number": 0,
+   "text": "Tonoplast is a component of which of the following?",
+   "options": [
+    "Protoplasm",
+    "Plasma membrane",
+    "Cytoplasm",
+    "Nucleolus"
+   ],
+   "reason": "The tonoplast is the vacuole membrane; none of the options fits cleanly and the key's 'Nucleolus' is wrong."
+  },
+  {
+   "ref": "h4",
+   "number": 0,
+   "text": "The ratio in the F1 generation is?",
+   "options": [
+    "3:1",
+    "9:3:3:1",
+    "2:1"
+   ],
+   "reason": "The cross isn't stated; in a monohybrid cross the F1 are all alike (3:1 is the F2), so the key's 3:1 is wrong and no option is correct."
+  },
+  {
+   "ref": "h5",
+   "number": 0,
+   "text": "What refutes Lamarck's theory?",
+   "options": [
+    "Mutation",
+    "Natural selection",
+    "Evolution"
+   ],
+   "reason": "Lamarck's idea was refuted by experiments (e.g. Weismann's) showing acquired traits are not inherited; natural selection is a rival explanation, not a refutation, so no option is clearly right."
+  },
+  {
+   "ref": "h6",
+   "number": 0,
+   "text": "Which Mendelian law supports the crossing of YrYr?",
+   "options": [
+    "Law of codominance",
+    "Law of segregation",
+    "Law of dominance",
+    "Law of independent assortment"
+   ],
+   "reason": "The cross 'YrYr' is garbled, so the law it is meant to illustrate can't be determined."
+  },
+  {
+   "ref": "h7",
+   "number": 0,
+   "text": "Cell organelles are?",
+   "options": [
+    "Compartments with specific functions",
+    "Compartments distinct in structure and function",
+    "Compartments with complex functions",
+    "Compartments exhibiting the same function"
+   ],
+   "reason": "Source keys disagree between the first two options, and both are acceptable descriptions."
+  },
+  {
+   "ref": "h8",
+   "number": 0,
+   "text": "What is the ratio of the dominant gene from crossing the heterozygous dihybrid AaBb?",
+   "options": [
+    "1:1",
+    "3:1",
+    "1:4",
+    "9:3:3:1"
+   ],
+   "reason": "The question is unclear, and the key's 1:4 doesn't match any standard result of AaBb × AaBb."
+  },
+  {
+   "ref": "h9",
+   "number": 0,
+   "text": "Which characteristic of animals is not diverse?",
+   "options": [
+    "Reproduction",
+    "Size",
+    "Habitat",
+    "Behavior"
+   ],
+   "reason": "Animals are highly diverse in all four; the key's 'Size' is wrong and the course answer (mode of nutrition) is not offered."
+  },
+  {
+   "ref": "h10",
+   "number": 0,
+   "text": "The order of systematics was taken in a classroom; which of the following was not among the steps?",
+   "options": [
+    "Distinguishing the animals",
+    "Identifying the animals",
+    "Listing the animals",
+    "Collecting their common features"
+   ],
+   "reason": "Garbled wording; the intended answer can't be verified (a clearer version is already in the CA 2025/26 set)."
+  },
+  {
+   "ref": "h11",
+   "number": 0,
+   "text": "Which of the following is not part of the cell theory?",
+   "options": [
+    "Cells contain hereditary information passed from parent to offspring as DNA",
+    "The system of every organism is made up of cells",
+    "All existing cells give rise to new cells",
+    "Only one series of cells exists throughout a lifetime"
+   ],
+   "reason": "Options are garbled ('only one series of cells'), so the intended answer can't be verified."
+  },
+  {
+   "ref": "h12",
+   "number": 0,
+   "text": "All living organisms?",
+   "options": [
+    "Photosynthesize",
+    "Reproduce",
+    "Move",
+    "Respire"
+   ],
+   "reason": "Both 'reproduce' and 'respire' are true of all living organisms."
+  },
+  {
+   "ref": "h13",
+   "number": 0,
+   "text": "Which of the following best defines cellular respiration?",
+   "options": [
+    "The distribution of gases within the body of a living organism",
+    "The breaking down of nutrients to produce energy",
+    "Complete oxidation of organic compounds to extract energy from chemical bonds",
+    "Production of energy in the form of ATP"
+   ],
+   "reason": "Several options are acceptable definitions; no single best answer."
+  },
+  {
+   "ref": "h14",
+   "number": 0,
+   "text": "Sickle cell anaemia in an individual is what type of heritable character?",
+   "options": [
+    "Psychological trait",
+    "Physical trait",
+    "Behavioral trait",
+    "Disease susceptibility"
+   ],
+   "reason": "The course treats sickle cell as a physiological trait, which isn't offered; none of the options is clearly right."
+  },
+  {
+   "ref": "h15",
+   "number": 0,
+   "text": "Alternate pairs of chromosomes are called?",
+   "options": [
+    "DNA",
+    "Gene",
+    "Chromatids",
+    "Alleles"
+   ],
+   "reason": "Garbled stem (probably meant 'alternative forms of a gene'); as written no option fits."
+  },
+  {
+   "ref": "h16",
+   "number": 0,
+   "text": "______ is a type of cell division that produces two identical diploid daughter cells.",
+   "options": [],
+   "reason": "Fill-in-the-blank with no options (answer: mitosis)."
+  },
+  {
+   "ref": "h17",
+   "number": 0,
+   "text": "Which of the following best describes fertilization?",
+   "options": [
+    "Fusion of male and female gametes to form a zygote",
+    "Combination of the genetic material of two parent organisms",
+    "Formation of a zygote from the coming together of male and female reproductive organs",
+    "Fusion of the male and female nuclei to form a zygote which develops into a new organism"
+   ],
+   "reason": "The first and last options both describe fertilization acceptably; no single best answer."
+  },
+  {
+   "ref": "h18",
+   "number": 0,
+   "text": "Which of the following is not an agent of pollination?",
+   "options": [
+    "Animal",
+    "Nucleus",
+    "Wind",
+    "Water",
+    "Ant"
+   ],
+   "reason": "Option list is garbled (two options lettered A, with a stray 'Nucleus')."
+  },
+  {
+   "ref": "h19",
+   "number": 0,
+   "text": "Cell expansion, growth and replication occur in the?",
+   "options": [
+    "Nucleus",
+    "Cytoplasm",
+    "Centrosome",
+    "Ribosome"
+   ],
+   "reason": "Vague stem; nucleus (replication) and cytoplasm (growth) are both arguable."
+  }
+ ],
+ "quizzes": [
+  {
+   "ref": "q1",
+   "title": "Past Questions · Quiz 1",
+   "timeLimitMin": 12,
+   "negativeMark": 0,
+   "questions": [
+    "10",
+    "36",
+    "19",
+    "73",
+    "54",
+    "53",
+    "42",
+    "40",
+    "59",
+    "27",
+    "58",
+    "64",
+    "62",
+    "3",
+    "32",
+    "2",
+    "33",
+    "9",
+    "71",
+    "52",
+    "23",
+    "34"
+   ]
+  },
+  {
+   "ref": "q2",
+   "title": "Past Questions · Quiz 2",
+   "timeLimitMin": 12,
+   "negativeMark": 0,
+   "questions": [
+    "12",
+    "4",
+    "38",
+    "72",
+    "56",
+    "1",
+    "49",
+    "39",
+    "55",
+    "68",
+    "45",
+    "44",
+    "15",
+    "76",
+    "48",
+    "18",
+    "22",
+    "8",
+    "74",
+    "20",
+    "30",
+    "47"
+   ]
+  },
+  {
+   "ref": "q3",
+   "title": "Past Questions · Quiz 3",
+   "timeLimitMin": 12,
+   "negativeMark": 0,
+   "questions": [
+    "67",
+    "14",
+    "66",
+    "26",
+    "41",
+    "16",
+    "21",
+    "51",
+    "31",
+    "61",
+    "24",
+    "35",
+    "50",
+    "69",
+    "6",
+    "11",
+    "13",
+    "17",
+    "5",
+    "57",
+    "43",
+    "77"
+   ]
+  },
+  {
+   "ref": "q4",
+   "title": "Past Questions · Quiz 4",
+   "timeLimitMin": 6,
+   "negativeMark": 0,
+   "questions": [
+    "63",
+    "37",
+    "29",
+    "28",
+    "65",
+    "7",
+    "60",
+    "46",
+    "70",
+    "25",
+    "75"
+   ]
+  }
+ ]
+}

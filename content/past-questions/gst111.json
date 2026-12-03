@@ -1,0 +1,1059 @@
+{
+ "course": "GST 111",
+ "instructions": "Past questions from earlier GST 111 CBT CA papers. Every answer is explained after you submit.",
+ "notice": "46 questions from GST 111 past CBT CA papers, with every answer explained.",
+ "topics": [
+  "Phonetics & phonology",
+  "Idioms",
+  "Mood & tense",
+  "Lexis & structure",
+  "Listening & communication",
+  "Library & study skills",
+  "Clauses",
+  "Reading skills",
+  "Summary & note-making",
+  "Concord & agreement"
+ ],
+ "questions": [
+  {
+   "ref": "1",
+   "number": 1,
+   "topic": "Phonetics & phonology",
+   "difficulty": "easy",
+   "text": "How many consonant sounds are there in English?",
+   "options": [
+    "20",
+    "24",
+    "26",
+    "44"
+   ],
+   "correct": 1,
+   "explanation": "English has 24 consonant sounds. Together with 20 vowel sounds they make up its 44 speech sounds."
+  },
+  {
+   "ref": "4",
+   "number": 2,
+   "topic": "Phonetics & phonology",
+   "difficulty": "medium",
+   "text": "How many short vowels are there in English?",
+   "options": [
+    "9",
+    "7",
+    "6",
+    "5"
+   ],
+   "correct": 1,
+   "explanation": "English (RP) has seven short vowels: /ɪ/, /e/, /æ/, /ʌ/, /ɒ/, /ʊ/ and /ə/."
+  },
+  {
+   "ref": "5",
+   "number": 3,
+   "topic": "Idioms",
+   "difficulty": "easy",
+   "text": "What does the idiom \"You can't have your cake and eat it\" mean?",
+   "options": [
+    "Enjoy both benefits of a situation",
+    "Sacrifice one thing to gain another",
+    "Share your resources",
+    "Appreciate small wins"
+   ],
+   "correct": 1,
+   "explanation": "The idiom says you cannot keep two things that exclude each other, so getting one means giving up the other."
+  },
+  {
+   "ref": "6",
+   "number": 4,
+   "topic": "Idioms",
+   "difficulty": "easy",
+   "text": "What does the idiom \"two peas in a pod\" mean?",
+   "options": [
+    "Very different people",
+    "Extremely close or similar",
+    "In conflict",
+    "Growing apart"
+   ],
+   "correct": 1,
+   "explanation": "Peas in one pod look alike, so the idiom describes people who are very similar or very close."
+  },
+  {
+   "ref": "7",
+   "number": 5,
+   "topic": "Idioms",
+   "difficulty": "easy",
+   "text": "What does the idiom \"feeling a little under the weather\" mean?",
+   "options": [
+    "Feeling sick",
+    "Feeling happy",
+    "Feeling cold",
+    "Feeling nervous"
+   ],
+   "correct": 0,
+   "explanation": "To be under the weather means to feel slightly ill."
+  },
+  {
+   "ref": "9",
+   "number": 6,
+   "topic": "Idioms",
+   "difficulty": "easy",
+   "text": "A man is \"biting the bullet\" because his wife suspects him of an extramarital affair. What does this mean?",
+   "options": [
+    "Confronting a difficult situation",
+    "Avoiding responsibility",
+    "Escaping punishment",
+    "Accepting blame"
+   ],
+   "correct": 0,
+   "explanation": "To bite the bullet is to face an unpleasant or difficult situation with courage instead of avoiding it."
+  },
+  {
+   "ref": "10",
+   "number": 7,
+   "topic": "Mood & tense",
+   "difficulty": "easy",
+   "text": "What is the mood of the verb \"leave\" in \"Do not leave the hall\"?",
+   "options": [
+    "Indicative",
+    "Imperative",
+    "Subjunctive",
+    "Interrogative"
+   ],
+   "correct": 1,
+   "explanation": "The sentence gives a command or prohibition, which is the imperative mood."
+  },
+  {
+   "ref": "12",
+   "number": 8,
+   "topic": "Phonetics & phonology",
+   "difficulty": "easy",
+   "text": "In which of these words is the sound /æ/ found?",
+   "options": [
+    "Cat",
+    "Call",
+    "Cup",
+    "Lord"
+   ],
+   "correct": 0,
+   "explanation": "\"Cat\" has /æ/. \"Call\" and \"lord\" have /ɔː/ and \"cup\" has /ʌ/."
+  },
+  {
+   "ref": "14",
+   "number": 9,
+   "topic": "Lexis & structure",
+   "difficulty": "easy",
+   "text": "He was charged ___ stealing.",
+   "options": [
+    "with",
+    "of",
+    "for",
+    "by"
+   ],
+   "correct": 0,
+   "explanation": "The verb \"charge\" in the legal sense takes \"with\": you are charged with an offence."
+  },
+  {
+   "ref": "16",
+   "number": 10,
+   "topic": "Listening & communication",
+   "difficulty": "easy",
+   "text": "Which language skill comes first?",
+   "options": [
+    "Speaking",
+    "Listening",
+    "Reading",
+    "Writing"
+   ],
+   "correct": 1,
+   "explanation": "Language skills are acquired in the order listening, speaking, reading, writing, so listening comes first."
+  },
+  {
+   "ref": "17",
+   "number": 11,
+   "topic": "Phonetics & phonology",
+   "difficulty": "medium",
+   "text": "How many monophthongs (pure vowels) are there in English?",
+   "options": [
+    "8",
+    "12",
+    "10",
+    "6"
+   ],
+   "correct": 1,
+   "explanation": "English has 12 monophthongs: 7 short vowels and 5 long vowels."
+  },
+  {
+   "ref": "19",
+   "number": 12,
+   "topic": "Library & study skills",
+   "difficulty": "easy",
+   "text": "Which stage of SQ3R involves noticing graphs, charts and maps?",
+   "options": [
+    "Survey",
+    "Question",
+    "Read",
+    "Review"
+   ],
+   "correct": 0,
+   "explanation": "In the Survey stage you look over the text quickly, noting headings, summaries, graphs, charts and maps, before reading it closely."
+  },
+  {
+   "ref": "22",
+   "number": 13,
+   "topic": "Library & study skills",
+   "difficulty": "easy",
+   "text": "How many steps are there in the SQ3R method?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "correct": 2,
+   "explanation": "SQ3R has five steps: Survey, Question, Read, Recite and Review."
+  },
+  {
+   "ref": "25",
+   "number": 14,
+   "topic": "Lexis & structure",
+   "difficulty": "easy",
+   "text": "Ade was accused ___ stealing.",
+   "options": [
+    "with",
+    "for",
+    "of",
+    "by"
+   ],
+   "correct": 2,
+   "explanation": "The verb \"accuse\" takes \"of\": someone is accused of an offence."
+  },
+  {
+   "ref": "30",
+   "number": 15,
+   "topic": "Phonetics & phonology",
+   "difficulty": "easy",
+   "text": "There are 26 letters in the English alphabet and ___ speech sounds.",
+   "options": [
+    "20",
+    "26",
+    "44",
+    "48"
+   ],
+   "correct": 2,
+   "explanation": "English has 44 speech sounds: 20 vowels and 24 consonants. Letters and sounds do not match one to one."
+  },
+  {
+   "ref": "31",
+   "number": 16,
+   "topic": "Lexis & structure",
+   "difficulty": "easy",
+   "text": "Kayode came from an affluent background. This means that Kayode is ___.",
+   "options": [
+    "respectable",
+    "rich",
+    "influential",
+    "poor"
+   ],
+   "correct": 1,
+   "explanation": "Affluent means wealthy, so Kayode comes from a rich family."
+  },
+  {
+   "ref": "33",
+   "number": 17,
+   "topic": "Clauses",
+   "difficulty": "easy",
+   "text": "A subordinate clause is also called a(n)",
+   "options": [
+    "dependent clause",
+    "independent clause",
+    "main clause",
+    "principal clause"
+   ],
+   "correct": 0,
+   "explanation": "A subordinate clause cannot stand on its own as a sentence; it depends on a main clause, so it is also called a dependent clause."
+  },
+  {
+   "ref": "34",
+   "number": 18,
+   "topic": "Reading skills",
+   "difficulty": "medium",
+   "text": "What are the two main approaches to reading?",
+   "options": [
+    "Intensive and extensive reading",
+    "Speed reading and slow reading",
+    "Comprehensive and quick reading",
+    "Passive and active reading"
+   ],
+   "correct": 0,
+   "explanation": "Reading is commonly divided into intensive reading (close, detailed study of a text) and extensive reading (wide reading of many texts for general understanding)."
+  },
+  {
+   "ref": "35",
+   "number": 19,
+   "topic": "Clauses",
+   "difficulty": "easy",
+   "text": "What are the two main types of clauses?",
+   "options": [
+    "Independent and dependent",
+    "Adjective and adverbial",
+    "Noun and adverbial",
+    "Main and principal"
+   ],
+   "correct": 0,
+   "explanation": "Clauses are either independent (they can stand alone) or dependent (they cannot). Noun, adjective and adverbial clauses are kinds of dependent clause."
+  },
+  {
+   "ref": "39",
+   "number": 20,
+   "topic": "Phonetics & phonology",
+   "difficulty": "medium",
+   "text": "How many diphthongs are there in English?",
+   "options": [
+    "5",
+    "6",
+    "8",
+    "10"
+   ],
+   "correct": 2,
+   "explanation": "English (RP) has eight diphthongs, such as /aɪ/ in \"my\" and /eɪ/ in \"day\"."
+  },
+  {
+   "ref": "40",
+   "number": 21,
+   "topic": "Mood & tense",
+   "difficulty": "easy",
+   "text": "Your friend always washes his hands before eating. Which tense is used here?",
+   "options": [
+    "Present continuous",
+    "Simple present",
+    "Past tense",
+    "Future tense"
+   ],
+   "correct": 1,
+   "explanation": "The simple present (\"washes\") is used for habits and routines, often with adverbs like \"always\"."
+  },
+  {
+   "ref": "42",
+   "number": 22,
+   "topic": "Clauses",
+   "difficulty": "easy",
+   "text": "What is a clause?",
+   "options": [
+    "A group of words with a subject and a predicate",
+    "A group of related words without a subject",
+    "A single word functioning as a sentence",
+    "A punctuation mark in English"
+   ],
+   "correct": 0,
+   "explanation": "A clause is a group of words that contains its own subject and predicate (a finite verb). A group of related words without these is a phrase."
+  },
+  {
+   "ref": "43",
+   "number": 23,
+   "topic": "Lexis & structure",
+   "difficulty": "easy",
+   "text": "A ___ links two or more sentences or clauses together.",
+   "options": [
+    "concord",
+    "conjunction",
+    "interjection",
+    "adverb"
+   ],
+   "correct": 1,
+   "explanation": "Conjunctions such as \"and\", \"but\" and \"because\" join words, phrases and clauses."
+  },
+  {
+   "ref": "47",
+   "number": 24,
+   "topic": "Library & study skills",
+   "difficulty": "easy",
+   "text": "The main purpose of the SQ3R method is to",
+   "options": [
+    "give you a visual memory of what you read",
+    "help improve comprehension",
+    "recall key points"
+   ],
+   "correct": 1,
+   "explanation": "SQ3R is a study-reading method designed to make reading active and so improve understanding of what is read; recall is one part of that."
+  },
+  {
+   "ref": "48",
+   "number": 25,
+   "topic": "Clauses",
+   "difficulty": "easy",
+   "text": "How many types of subordinate clauses are there?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "correct": 2,
+   "explanation": "There are three: noun clauses, adjective (relative) clauses and adverb clauses."
+  },
+  {
+   "ref": "50",
+   "number": 26,
+   "topic": "Library & study skills",
+   "difficulty": "easy",
+   "text": "What does SQ3R stand for?",
+   "options": [
+    "Survey, Question, Read, Recall, Review",
+    "Survey, Question, Read, Recite, Review",
+    "Study, Question, Read, Retell, Review",
+    "Search, Query, Read, Revise, Recall"
+   ],
+   "correct": 1,
+   "explanation": "Francis Robinson's SQ3R stands for Survey, Question, Read, Recite and Review."
+  },
+  {
+   "ref": "54",
+   "number": 27,
+   "topic": "Phonetics & phonology",
+   "difficulty": "easy",
+   "text": "___ are formed when two monophthongs are joined together in one syllable.",
+   "options": [
+    "Diphthongs",
+    "Triphthongs",
+    "Syllables",
+    "Consonants"
+   ],
+   "correct": 0,
+   "explanation": "A diphthong is a glide from one vowel to another within a single syllable, as in \"boy\" /ɔɪ/. A triphthong joins three."
+  },
+  {
+   "ref": "57",
+   "number": 28,
+   "topic": "Lexis & structure",
+   "difficulty": "medium",
+   "text": "The boy was sued ___ stealing.",
+   "options": [
+    "for",
+    "with",
+    "at",
+    "from"
+   ],
+   "correct": 0,
+   "explanation": "\"Sue\" takes \"for\": you sue someone for something."
+  },
+  {
+   "ref": "58",
+   "number": 29,
+   "topic": "Clauses",
+   "difficulty": "easy",
+   "text": "The three types of subordinate clauses are",
+   "options": [
+    "adverbial, adjectival and noun clauses",
+    "verbal, nominal and prepositional clauses",
+    "adverbial, adjectival and prepositional clauses",
+    "nominal, verbal and conditional clauses"
+   ],
+   "correct": 0,
+   "explanation": "A subordinate clause does the job of a noun, an adjective or an adverb, so the three types are noun, adjectival and adverbial clauses."
+  },
+  {
+   "ref": "59",
+   "number": 30,
+   "topic": "Phonetics & phonology",
+   "difficulty": "easy",
+   "text": "The phonological system of English is divided into ___ broad types.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "correct": 1,
+   "explanation": "English phonology is divided into two: segmental (individual vowels and consonants) and suprasegmental (stress, rhythm and intonation)."
+  },
+  {
+   "ref": "60",
+   "number": 31,
+   "topic": "Phonetics & phonology",
+   "difficulty": "easy",
+   "text": "Which branch of phonology deals with stress and intonation?",
+   "options": [
+    "Segmental phonology",
+    "Suprasegmental phonology",
+    "Articulatory phonology",
+    "Acoustic phonology"
+   ],
+   "correct": 1,
+   "explanation": "Stress, rhythm and intonation stretch over more than one sound segment, so they belong to suprasegmental phonology."
+  },
+  {
+   "ref": "61",
+   "number": 32,
+   "topic": "Phonetics & phonology",
+   "difficulty": "easy",
+   "text": "Which type of stress carries the most emphasis in a word?",
+   "options": [
+    "Primary stress",
+    "Secondary stress",
+    "Tertiary stress",
+    "Weak stress"
+   ],
+   "correct": 0,
+   "explanation": "Primary stress is the strongest stress in a word; secondary stress is weaker."
+  },
+  {
+   "ref": "62",
+   "number": 33,
+   "topic": "Listening & communication",
+   "difficulty": "easy",
+   "text": "Which type of listening focuses on understanding the speaker's emotions and intentions?",
+   "options": [
+    "Evaluative listening",
+    "Empathetic listening",
+    "Appreciative listening",
+    "Critical listening"
+   ],
+   "correct": 1,
+   "explanation": "Empathetic listening means trying to understand how the speaker feels and what they mean, not judging the message."
+  },
+  {
+   "ref": "70",
+   "number": 34,
+   "topic": "Listening & communication",
+   "difficulty": "easy",
+   "text": "What are the two broad forms of communication?",
+   "options": [
+    "Verbal and non-verbal",
+    "Written and spoken",
+    "Active and passive",
+    "Formal and informal"
+   ],
+   "correct": 0,
+   "explanation": "Communication is either verbal (using words, spoken or written) or non-verbal (gestures, facial expressions, posture and so on)."
+  },
+  {
+   "ref": "72",
+   "number": 35,
+   "topic": "Phonetics & phonology",
+   "difficulty": "medium",
+   "text": "The process that determines whether a sound is oral or nasal is the",
+   "options": [
+    "phonation process",
+    "oro-nasal process",
+    "airstream process"
+   ],
+   "correct": 1,
+   "explanation": "The oro-nasal process, controlled by raising or lowering the soft palate, decides whether air goes out through the mouth (oral) or the nose (nasal). Phonation concerns the vocal folds."
+  },
+  {
+   "ref": "81",
+   "number": 36,
+   "topic": "Library & study skills",
+   "difficulty": "medium",
+   "text": "How does the Question stage of SQ3R help readers?",
+   "options": [
+    "By reviewing texts",
+    "By turning headings and topic sentences into questions to answer while reading",
+    "By instilling self-doubt"
+   ],
+   "correct": 1,
+   "explanation": "In the Question stage you turn headings and topic sentences into questions, which gives your reading a purpose and keeps you engaged."
+  },
+  {
+   "ref": "82",
+   "number": 37,
+   "topic": "Summary & note-making",
+   "difficulty": "medium",
+   "text": "What is the major difference between a summary and a note?",
+   "options": [
+    "A summary is in continuous prose while a note is in outline form",
+    "A summary is short while a note is detailed and longer",
+    "A summary is done in a rush while a note is done at leisure"
+   ],
+   "correct": 0,
+   "explanation": "A summary is written in connected sentences and paragraphs, while notes are set out in outline form with headings, points and abbreviations."
+  },
+  {
+   "ref": "83",
+   "number": 38,
+   "topic": "Concord & agreement",
+   "difficulty": "easy",
+   "text": "Choose the grammatically correct sentence.",
+   "options": [
+    "My boss and my wife is beautiful.",
+    "My boss and my wife are beautiful.",
+    "My boss, along with my wife, are beautiful.",
+    "My boss with my wife is beautiful."
+   ],
+   "correct": 1,
+   "explanation": "Repeating \"my\" shows two different people, so the compound subject is plural and takes \"are\". With \"along with\" the subject stays singular, so \"are\" is wrong there."
+  },
+  {
+   "ref": "86",
+   "number": 39,
+   "topic": "Lexis & structure",
+   "difficulty": "easy",
+   "text": "How many letters are there in the English alphabet?",
+   "options": [
+    "22",
+    "24",
+    "26",
+    "28"
+   ],
+   "correct": 2,
+   "explanation": "The English alphabet has 26 letters, though the language has 44 sounds."
+  },
+  {
+   "ref": "87",
+   "number": 40,
+   "topic": "Concord & agreement",
+   "difficulty": "easy",
+   "text": "Another name for grammatical agreement is",
+   "options": [
+    "consent",
+    "concord",
+    "alignment",
+    "contract"
+   ],
+   "correct": 1,
+   "explanation": "Concord is the agreement between parts of a sentence, for example between a subject and its verb in number and person."
+  },
+  {
+   "ref": "95",
+   "number": 41,
+   "topic": "Mood & tense",
+   "difficulty": "easy",
+   "text": "\"Bola Ahmed Tinubu assumed office on 29 May 2023.\" What is the mood of the verb?",
+   "options": [
+    "Indicative",
+    "Imperative",
+    "Subjunctive",
+    "Interrogative"
+   ],
+   "correct": 0,
+   "explanation": "The sentence states a fact, which is the indicative mood."
+  },
+  {
+   "ref": "96",
+   "number": 42,
+   "topic": "Lexis & structure",
+   "difficulty": "easy",
+   "text": "What is grammatical function?",
+   "options": [
+    "The role a word or phrase plays in a sentence",
+    "The definition of grammar rules",
+    "A breakdown of sentence patterns",
+    "A guide for language use"
+   ],
+   "correct": 0,
+   "explanation": "Grammatical function is the job a word or group of words does in a sentence, such as subject, object or complement."
+  },
+  {
+   "ref": "97",
+   "number": 43,
+   "topic": "Library & study skills",
+   "difficulty": "medium",
+   "text": "In study reading, surveying a text is the same as",
+   "options": [
+    "scanning",
+    "skimming",
+    "reviewing",
+    "analysing"
+   ],
+   "correct": 1,
+   "explanation": "Surveying means glancing quickly over the whole text for a general overview, which is skimming. Scanning is searching for one specific piece of information."
+  },
+  {
+   "ref": "104",
+   "number": 44,
+   "topic": "Clauses",
+   "difficulty": "easy",
+   "text": "Another name for a main clause is",
+   "options": [
+    "subordinate clause",
+    "independent clause",
+    "dependent clause",
+    "relative clause"
+   ],
+   "correct": 1,
+   "explanation": "A main clause can stand alone as a sentence, so it is also called an independent clause."
+  },
+  {
+   "ref": "106",
+   "number": 45,
+   "topic": "Library & study skills",
+   "difficulty": "easy",
+   "text": "Who introduced the SQ3R method in 1946?",
+   "options": [
+    "Francis Robinson",
+    "David Crystal",
+    "R.H. Waldeyah",
+    "Frank Edward"
+   ],
+   "correct": 0,
+   "explanation": "The American educational psychologist Francis P. Robinson introduced SQ3R in his 1946 book Effective Study."
+  },
+  {
+   "ref": "107",
+   "number": 46,
+   "topic": "Clauses",
+   "difficulty": "easy",
+   "text": "A noun clause can function as the subject of a sentence.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "A noun clause does whatever a noun can do, including acting as subject, as in \"What she said surprised everyone.\""
+  }
+ ],
+ "held": [
+  {
+   "ref": "h2",
+   "number": 2,
+   "text": "What is the major challenge university undergraduates face in reading?",
+   "options": [
+    "Reading a large amount of text without understanding it",
+    "Lack of study materials",
+    "Poor reading habits",
+    "Inability to focus"
+   ],
+   "reason": "Depends on a lecture-note claim; several options are defensible."
+  },
+  {
+   "ref": "h8",
+   "number": 8,
+   "text": "In which of these words is the sound /ɑː/ found?",
+   "options": [
+    "Water",
+    "Bought",
+    "Cup",
+    "Lord"
+   ],
+   "reason": "No option has /ɑː/ (water, bought, lord have /ɔː/; cup has /ʌ/)."
+  },
+  {
+   "ref": "h11",
+   "number": 11,
+   "text": "What are the types of clauses?",
+   "options": [
+    "Adjective clause, adverb clause, noun clause",
+    "Main clause, subordinate clause",
+    "Independent clause, dependent clause",
+    "All of the above"
+   ],
+   "reason": "Ambiguous: B and C are both correct, and 'All of the above' depends on how the question is read."
+  },
+  {
+   "ref": "h13",
+   "number": 13,
+   "text": "\"Where there is a will, there's a way\" is an example of",
+   "options": [
+    "Adverb clause of time",
+    "Adverb clause of purpose",
+    "Adverb clause of place",
+    "Adverb clause of condition"
+   ],
+   "reason": "Place (introduced by 'where') and condition (meaning) are both defensible."
+  },
+  {
+   "ref": "h15",
+   "number": 15,
+   "text": "In which of these words is the /e/ sound found?",
+   "options": [
+    "Heart",
+    "Head",
+    "Car",
+    "Enter"
+   ],
+   "reason": "Two correct options: both 'head' and 'enter' contain /e/."
+  },
+  {
+   "ref": "h18",
+   "number": 18,
+   "text": "Can subordinate clauses be converted to meaningful sentences?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "reason": "Unclear what 'converted' means; answer depends on the lecture's framing."
+  },
+  {
+   "ref": "h23",
+   "number": 23,
+   "text": "\"While I was eating\" is what type of clause?",
+   "options": [
+    "Noun clause",
+    "Adverbial clause",
+    "Independent clause",
+    "Subordinate clause"
+   ],
+   "reason": "Two correct options: it is both an adverbial clause and a subordinate clause."
+  },
+  {
+   "ref": "h24",
+   "number": 24,
+   "text": "In reading skills, which of the following is correct about a summary?",
+   "options": [
+    "It makes reading an active reading skill",
+    "It aids memory retention",
+    "It is a passive skill",
+    "It hinders comprehension"
+   ],
+   "reason": "Both A and B are defensible."
+  },
+  {
+   "ref": "h36",
+   "number": 36,
+   "text": "Can a noun clause be turned into a sentence?",
+   "options": [
+    "Yes",
+    "No",
+    "Not sure",
+    "Sometimes"
+   ],
+   "reason": "Garbled/ambiguous question with no clear answer."
+  },
+  {
+   "ref": "h37",
+   "number": 37,
+   "text": "In the SQ3R method, what does 'Survey' entail?",
+   "options": [
+    "Highlighting important points",
+    "Looking for relevant information in the text",
+    "Reading quickly for meaning",
+    "Creating a summary"
+   ],
+   "reason": "No option cleanly matches surveying (an overview of headings, visuals); B and C both partly fit."
+  },
+  {
+   "ref": "h44",
+   "number": 44,
+   "text": "The function of the clause \"where he was coming\" is",
+   "options": [
+    "Adverbial clause",
+    "Adjectival clause",
+    "Noun clause"
+   ],
+   "reason": "No sentence context; it could be a noun or adverbial clause."
+  },
+  {
+   "ref": "h45",
+   "number": 45,
+   "text": "If my mother sees this new car, \"she'll love it.\" The quoted part is in the",
+   "options": [
+    "Future continuous tense",
+    "Present perfect tense",
+    "Present continuous tense"
+   ],
+   "reason": "No correct option: 'she'll love it' is simple future."
+  },
+  {
+   "ref": "h49",
+   "number": 49,
+   "text": "Which type of reading focuses on researching topics?",
+   "options": [
+    "Intensive reading",
+    "Skimming",
+    "Extensive reading",
+    "Critical reading"
+   ],
+   "reason": "Depends on lecture definition; intensive and extensive both arguable."
+  },
+  {
+   "ref": "h64",
+   "number": 64,
+   "text": "Words in the English language are formed from",
+   "options": [
+    "Sounds",
+    "26 letters of the alphabet"
+   ],
+   "reason": "Depends on lecture framing (spoken vs written words)."
+  },
+  {
+   "ref": "h65",
+   "number": 65,
+   "text": "Choose the word that has the /q/ sound.",
+   "options": [
+    "Bother",
+    "These",
+    "Those",
+    "Theatre"
+   ],
+   "reason": "Phonetic symbol garbled in source (/q/ is not an English phoneme); likely /θ/ or /ð/."
+  },
+  {
+   "ref": "h66",
+   "number": 66,
+   "text": "The principle of effective listening is",
+   "options": [
+    "Noise",
+    "Distraction",
+    "Sympathy"
+   ],
+   "reason": "Garbled; noise and distraction are barriers and 'sympathy' is not a standard principle."
+  },
+  {
+   "ref": "h69",
+   "number": 69,
+   "text": "Noun clause is under which clause?",
+   "options": [
+    "Adverbial clause",
+    "Adjectival clause",
+    "Noun clause",
+    "Main clause"
+   ],
+   "reason": "Garbled: the expected answer (subordinate clause) is not among the options."
+  },
+  {
+   "ref": "h71",
+   "number": 71,
+   "text": "Which sentence has a subject and a predicate?",
+   "options": [
+    "She runs every morning.",
+    "Running is her hobby.",
+    "When I run, I feel good.",
+    "Because she runs, she is fit."
+   ],
+   "reason": "All four sentences have a subject and a predicate."
+  },
+  {
+   "ref": "h73",
+   "number": 73,
+   "text": "SQ3R is an effective mechanism for",
+   "options": [
+    "Reading comprehension",
+    "Study",
+    "Note making"
+   ],
+   "reason": "Reading comprehension and study are both defensible."
+  },
+  {
+   "ref": "h75",
+   "number": 75,
+   "text": "What form of listening is when the listener is interested and actively involved in interactions with the speaker?",
+   "options": [
+    "Appreciative",
+    "Attitudinal",
+    "Analytical"
+   ],
+   "reason": "Options don't match the description (active/participatory listening); likely garbled."
+  },
+  {
+   "ref": "h76",
+   "number": 76,
+   "text": "What must occur in the process of sound production?",
+   "options": [
+    "Two or more articulators must meet",
+    "The mouth must be open",
+    "The nose must be open",
+    "There must be obstruction of air"
+   ],
+   "reason": "No option holds for all sounds (vowels have no obstruction or articulator contact); lecture-specific."
+  },
+  {
+   "ref": "h77",
+   "number": 77,
+   "text": "When sound is being produced, a vibration is usually made in the",
+   "options": [
+    "Lungs",
+    "Larynx",
+    "Vocal cords"
+   ],
+   "reason": "Larynx and vocal cords both defensible."
+  },
+  {
+   "ref": "h78",
+   "number": 78,
+   "text": "The language skills are all learned in what manner?",
+   "options": [
+    "A linear or non-isolated manner",
+    "Step by step",
+    "A non-linear or isolated manner",
+    "Productive language skills first, then receptive"
+   ],
+   "reason": "Lecture-specific claim with contradictory option wording."
+  },
+  {
+   "ref": "h79",
+   "number": 79,
+   "text": "\"They should have finished the assessment by noon.\" This statement indicates",
+   "options": [
+    "An action already done",
+    "An action that will come to an end sometime in the future",
+    "An action still in place",
+    "An action still going on in the future"
+   ],
+   "reason": "Ambiguous: 'should have finished' can express expectation (past or future) or an unfulfilled obligation."
+  },
+  {
+   "ref": "h102",
+   "number": 102,
+   "text": "Noun clause is a type of what clause?",
+   "options": [
+    "Adverbial clause",
+    "Adjective clause",
+    "Nominal clause",
+    "Conditional clause"
+   ],
+   "reason": "Garbled: 'nominal clause' is another name for noun clause; the expected answer (subordinate) is missing."
+  }
+ ],
+ "quizzes": [
+  {
+   "ref": "q1",
+   "title": "Past Questions · Quiz 1",
+   "timeLimitMin": 14,
+   "negativeMark": 0,
+   "questions": [
+    "1",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "12",
+    "14",
+    "16",
+    "17",
+    "19",
+    "22",
+    "25",
+    "30",
+    "31",
+    "33",
+    "34",
+    "35",
+    "39",
+    "40",
+    "42",
+    "43"
+   ]
+  },
+  {
+   "ref": "q2",
+   "title": "Past Questions · Quiz 2",
+   "timeLimitMin": 14,
+   "negativeMark": 0,
+   "questions": [
+    "47",
+    "48",
+    "50",
+    "54",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "70",
+    "72",
+    "81",
+    "82",
+    "83",
+    "86",
+    "87",
+    "95",
+    "96",
+    "97",
+    "104",
+    "106",
+    "107"
+   ]
+  }
+ ]
+}

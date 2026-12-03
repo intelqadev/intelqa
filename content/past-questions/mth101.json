@@ -1,0 +1,3902 @@
+{
+ "course": "MTH 101",
+ "instructions": "Past questions from earlier MTH 101/MAT 111 CA and exam papers. Every answer is explained after you submit.",
+ "notice": "225 questions from MTH 101/MAT 111 past CA and exam papers, with every answer explained.",
+ "topics": [
+  "Sets",
+  "Quadratic equations",
+  "Sequences & series",
+  "Binomial theorem",
+  "Mathematical induction",
+  "Complex numbers",
+  "Trigonometry",
+  "Real numbers & inequalities"
+ ],
+ "questions": [
+  {
+   "ref": "1",
+   "number": 1,
+   "topic": "Mathematical induction",
+   "difficulty": "medium",
+   "text": "By mathematical induction, $2^{2n} - 1$ is divisible by which of these for every positive integer $n$?",
+   "options": [
+    "8",
+    "5",
+    "3",
+    "10"
+   ],
+   "correct": 2,
+   "explanation": "For $n = 1$: $2^2 - 1 = 3$. If $2^{2k} - 1 = 3m$, then $2^{2k+2} - 1 = 4(2^{2k} - 1) + 3 = 12m + 3$, which is divisible by 3."
+  },
+  {
+   "ref": "2",
+   "number": 2,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "A school went to a competition with 11 football players and 8 sprinters. If 3 of the sprinters are also footballers, how many students are either footballers or sprinters?",
+   "options": [
+    "16",
+    "19",
+    "18",
+    "17"
+   ],
+   "correct": 0,
+   "explanation": "$n(F \\cup S) = n(F) + n(S) - n(F \\cap S) = 11 + 8 - 3 = 16$."
+  },
+  {
+   "ref": "3",
+   "number": 3,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Insert five arithmetic means between $x$ and $5x - 4$.",
+   "options": [
+    "$2x-1,\\ 3x-2,\\ 4x-3,\\ 5x-4,\\ 6x-5$",
+    "$\\frac{5x-2}{3},\\ \\frac{7x-4}{3},\\ 3x-2,\\ \\frac{11x-8}{3},\\ \\frac{13x-10}{3}$",
+    "$\\frac{4x-4}{6},\\ \\frac{8x-8}{6},\\ 2x-2,\\ \\frac{16x-16}{6},\\ \\frac{20x-20}{6}$",
+    "$\\frac{5x-2}{3},\\ \\frac{8x-2}{3},\\ \\frac{11x-2}{3},\\ \\frac{14x-2}{3},\\ \\frac{17x-2}{3}$"
+   ],
+   "correct": 1,
+   "explanation": "There are 7 terms, so $x + 6d = 5x - 4$ and $d = \\frac{2(x-1)}{3}$. Adding $d$ repeatedly to $x$ gives $\\frac{5x-2}{3}, \\frac{7x-4}{3}, 3x-2, \\frac{11x-8}{3}, \\frac{13x-10}{3}$."
+  },
+  {
+   "ref": "4",
+   "number": 4,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "The common difference of an arithmetic progression is",
+   "options": [
+    "the difference between consecutive terms",
+    "the ratio of consecutive terms",
+    "the difference between the first and last terms",
+    "the sum of the first two terms"
+   ],
+   "correct": 0,
+   "explanation": "In an A.P. each term minus the term before it is the same number, $d = T_{n} - T_{n-1}$."
+  },
+  {
+   "ref": "5",
+   "number": 5,
+   "topic": "Sets",
+   "difficulty": "medium",
+   "text": "For sets $A$, $B$ and $C$, $A \\cap (B \\cup C)'$ is the same as",
+   "options": [
+    "$A - (B \\cup C)$",
+    "$(A \\cap B)'$",
+    "$A \\cup B$",
+    "$A \\cap B \\cap C$"
+   ],
+   "correct": 0,
+   "explanation": "$X \\cap Y' = X - Y$: the elements of $A$ that are not in $B \\cup C$."
+  },
+  {
+   "ref": "6",
+   "number": 6,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the sum of the first 5 terms of an A.P. with $a = 2$ and $d = 3$.",
+   "options": [
+    "25",
+    "35",
+    "30",
+    "40"
+   ],
+   "correct": 3,
+   "explanation": "$S_5 = \\frac{5}{2}(2 \\times 2 + 4 \\times 3) = \\frac{5}{2} \\times 16 = 40$."
+  },
+  {
+   "ref": "7",
+   "number": 7,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "If $a = 10$, $b = 20$ and $c = 30$ are in A.P., what is the arithmetic mean of $a$ and $b$?",
+   "options": [
+    "21",
+    "15",
+    "18",
+    "9"
+   ],
+   "correct": 1,
+   "explanation": "Arithmetic mean $= \\frac{10 + 20}{2} = 15$."
+  },
+  {
+   "ref": "8",
+   "number": 8,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the 8th term of a G.P. whose first term is 3 and common ratio is 2.",
+   "options": [
+    "320",
+    "384",
+    "364",
+    "260"
+   ],
+   "correct": 1,
+   "explanation": "$T_8 = ar^7 = 3 \\times 2^7 = 3 \\times 128 = 384$."
+  },
+  {
+   "ref": "9",
+   "number": 9,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Find the sum of the first four terms of the series $36 + 24 + 16 + \\dots$",
+   "options": [
+    "$\\frac{265}{3}$",
+    "$\\frac{65}{3}$",
+    "$\\frac{250}{3}$",
+    "$\\frac{260}{3}$"
+   ],
+   "correct": 3,
+   "explanation": "$r = \\frac{2}{3}$, so the 4th term is $\\frac{32}{3}$ and $S_4 = 36 + 24 + 16 + \\frac{32}{3} = \\frac{260}{3}$."
+  },
+  {
+   "ref": "10",
+   "number": 10,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "If $A$, $B$ and $C$ are any three sets, $A \\cap (B \\cup C)$ equals",
+   "options": [
+    "$(A \\cup B) \\cup (A \\cup C)$",
+    "$(A \\cup B) \\cap (A \\cup C)$",
+    "$(A \\cap B) \\cup (A \\cap C)$",
+    "$(A \\cap B) \\cap (A \\cap C)$"
+   ],
+   "correct": 2,
+   "explanation": "This is the distributive law: intersection distributes over union."
+  },
+  {
+   "ref": "11",
+   "number": 11,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "Given that $A = \\emptyset$, find the cardinality of $P(A)$, the power set of $A$.",
+   "options": [
+    "No element",
+    "0",
+    "2",
+    "1"
+   ],
+   "correct": 3,
+   "explanation": "$P(\\emptyset) = \\{\\emptyset\\}$, which has one element ($2^0 = 1$)."
+  },
+  {
+   "ref": "12",
+   "number": 12,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The third term of a G.P. with a positive common ratio is 63 and the fifth term is 567. Find the sum of the first 4 terms.",
+   "options": [
+    "140",
+    "40",
+    "280",
+    "560"
+   ],
+   "correct": 2,
+   "explanation": "$r^2 = \\frac{567}{63} = 9$, so $r = 3$ and $a = \\frac{63}{9} = 7$. $S_4 = \\frac{7(3^4 - 1)}{3 - 1} = \\frac{7 \\times 80}{2} = 280$."
+  },
+  {
+   "ref": "13",
+   "number": 13,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "Given $U = \\{5, 6, 7, 8\\}$, $P = \\{6, 7\\}$ and $Q = \\{6, 8\\}$, find $P \\cap Q'$.",
+   "options": [
+    "$\\{7\\}$",
+    "$\\{6\\}$",
+    "$\\{6, 7\\}$",
+    "$\\{8\\}$"
+   ],
+   "correct": 0,
+   "explanation": "$Q' = \\{5, 7\\}$, so $P \\cap Q' = \\{7\\}$."
+  },
+  {
+   "ref": "14",
+   "number": 14,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "Find the cardinality of the set of natural numbers less than 11.",
+   "options": [
+    "11",
+    "9",
+    "10",
+    "8"
+   ],
+   "correct": 2,
+   "explanation": "The set is $\\{1, 2, \\dots, 10\\}$, which has 10 elements."
+  },
+  {
+   "ref": "15",
+   "number": 15,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the sum of the first five terms of the series $8 + 4 + 2 + \\dots$",
+   "options": [
+    "$15\\frac{1}{2}$",
+    "$8\\frac{1}{2}$",
+    "$9\\frac{1}{2}$",
+    "$10\\frac{1}{2}$"
+   ],
+   "correct": 0,
+   "explanation": "$8 + 4 + 2 + 1 + \\frac{1}{2} = 15\\frac{1}{2}$ (or $S_5 = \\frac{8(1 - (1/2)^5)}{1/2}$)."
+  },
+  {
+   "ref": "16",
+   "number": 16,
+   "topic": "Mathematical induction",
+   "difficulty": "easy",
+   "text": "For every positive integer $n$, $7^n - 3^n$ is divisible by",
+   "options": [
+    "3",
+    "6",
+    "4",
+    "5"
+   ],
+   "correct": 2,
+   "explanation": "$n = 1$ gives 4 and $n = 2$ gives 40. In general $7^{k+1} - 3^{k+1} = 7(7^k - 3^k) + 4 \\cdot 3^k$, so 4 always divides it."
+  },
+  {
+   "ref": "17",
+   "number": 17,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "What is the cardinality of the power set of $\\{x : x \\in \\mathbb{N},\\ x < 11\\}$?",
+   "options": [
+    "1023",
+    "2048",
+    "1024",
+    "10"
+   ],
+   "correct": 2,
+   "explanation": "The set has 10 elements, so its power set has $2^{10} = 1024$ elements."
+  },
+  {
+   "ref": "18",
+   "number": 18,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "In the G.P. $2, \\frac{2}{5}, \\frac{2}{25}, \\dots$, what is the fifth term?",
+   "options": [
+    "$\\frac{2}{125}$",
+    "$\\frac{1}{625}$",
+    "$\\frac{2}{625}$",
+    "$\\frac{2}{25}$"
+   ],
+   "correct": 2,
+   "explanation": "$r = \\frac{1}{5}$, so $T_5 = 2 \\times \\left(\\frac{1}{5}\\right)^4 = \\frac{2}{625}$."
+  },
+  {
+   "ref": "19",
+   "number": 19,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Insert three arithmetic means between $x - 2$ and $x + 38$.",
+   "options": [
+    "$x+4,\\ x+8,\\ x+16$",
+    "$x+8,\\ x+16,\\ x+12$",
+    "$x+8,\\ x+18,\\ 2x+28$",
+    "$x+8,\\ x+18,\\ x+28$"
+   ],
+   "correct": 3,
+   "explanation": "Five terms: $(x-2) + 4d = x + 38$, so $d = 10$. The means are $x+8, x+18, x+28$."
+  },
+  {
+   "ref": "20",
+   "number": 20,
+   "topic": "Mathematical induction",
+   "difficulty": "easy",
+   "text": "In the principle of mathematical induction, the statement $P(n)$ is proved true for $n$ in the set of",
+   "options": [
+    "rational numbers",
+    "real numbers",
+    "natural numbers",
+    "integers"
+   ],
+   "correct": 2,
+   "explanation": "Induction proves $P(1)$, then $P(k) \\Rightarrow P(k+1)$, which covers every natural number."
+  },
+  {
+   "ref": "21",
+   "number": 21,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "In a class of 60, 40 students speak Hausa, 19 speak Igbo and 7 speak both. How many speak neither?",
+   "options": [
+    "8",
+    "6",
+    "11",
+    "7"
+   ],
+   "correct": 0,
+   "explanation": "$n(H \\cup I) = 40 + 19 - 7 = 52$, so $60 - 52 = 8$ speak neither."
+  },
+  {
+   "ref": "22",
+   "number": 22,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "If $\\alpha$ and $\\beta$ are the roots of $2x^2 - 7x + 5 = 0$, find $\\alpha\\beta$.",
+   "options": [
+    "$\\frac{7}{2}$",
+    "$-\\frac{7}{5}$",
+    "$-\\frac{5}{2}$",
+    "$\\frac{5}{2}$"
+   ],
+   "correct": 3,
+   "explanation": "Product of roots $= \\frac{c}{a} = \\frac{5}{2}$."
+  },
+  {
+   "ref": "23",
+   "number": 23,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "For the G.P. $-\\frac{1}{3}, \\frac{1}{2}, \\dots$, find the product of the first term $a$ and the common ratio $r$.",
+   "options": [
+    "3",
+    "$\\frac{1}{3}$",
+    "$\\frac{1}{2}$",
+    "−3"
+   ],
+   "correct": 2,
+   "explanation": "$r = \\frac{1/2}{-1/3} = -\\frac{3}{2}$, so $ar = -\\frac{1}{3} \\times -\\frac{3}{2} = \\frac{1}{2}$ (which is just the second term)."
+  },
+  {
+   "ref": "24",
+   "number": 24,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "For $ax^2 + bx + c = 0$ with $a \\ne 0$, when the discriminant $D < 0$ the roots are",
+   "options": [
+    "real and distinct",
+    "real and equal",
+    "complex (not real) and distinct",
+    "rational and distinct"
+   ],
+   "correct": 2,
+   "explanation": "$D < 0$ puts a negative number under the square root, giving a pair of distinct complex conjugate roots."
+  },
+  {
+   "ref": "25",
+   "number": 25,
+   "topic": "Mathematical induction",
+   "difficulty": "easy",
+   "text": "By the principle of mathematical induction, $2^{4n-1}$ is divisible by",
+   "options": [
+    "8",
+    "10",
+    "5",
+    "3"
+   ],
+   "correct": 0,
+   "explanation": "$n = 1$ gives $2^3 = 8$, and $2^{4n-1} = 8 \\times 2^{4n-4}$ is always a multiple of 8."
+  },
+  {
+   "ref": "26",
+   "number": 26,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Find the sum of the first four terms of $1 + \\sqrt{3} + 3 + \\dots$",
+   "options": [
+    "$4(\\sqrt{3} - 1)$",
+    "$2(\\sqrt{3} + 1)$",
+    "$2(\\sqrt{3} - 1)$",
+    "$4(\\sqrt{3} + 1)$"
+   ],
+   "correct": 3,
+   "explanation": "$r = \\sqrt{3}$, so the 4th term is $3\\sqrt{3}$. $1 + \\sqrt{3} + 3 + 3\\sqrt{3} = 4 + 4\\sqrt{3} = 4(\\sqrt{3} + 1)$."
+  },
+  {
+   "ref": "27",
+   "number": 27,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "If $\\alpha$ and $\\beta$ are the roots of $2x^2 - 7x + 5 = 0$, find $\\alpha^3 + \\beta^3$.",
+   "options": [
+    "$\\frac{343}{8}$",
+    "$\\frac{125}{8}$",
+    "$\\frac{133}{8}$",
+    "$\\frac{29}{4}$"
+   ],
+   "correct": 2,
+   "explanation": "$\\alpha + \\beta = \\frac{7}{2}$, $\\alpha\\beta = \\frac{5}{2}$. $\\alpha^3 + \\beta^3 = (\\alpha+\\beta)^3 - 3\\alpha\\beta(\\alpha+\\beta) = \\frac{343}{8} - \\frac{105}{4} = \\frac{133}{8}$."
+  },
+  {
+   "ref": "28",
+   "number": 28,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the sum of the first 6 terms of an A.P. whose first term is 2 and last (6th) term is 20.",
+   "options": [
+    "54",
+    "72",
+    "66",
+    "84"
+   ],
+   "correct": 2,
+   "explanation": "$S_n = \\frac{n}{2}(a + l) = \\frac{6}{2}(2 + 20) = 66$."
+  },
+  {
+   "ref": "29",
+   "number": 29,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the sum of the first 5 terms of a G.P. whose first term and common ratio are both 3.",
+   "options": [
+    "363",
+    "242",
+    "360",
+    "243"
+   ],
+   "correct": 0,
+   "explanation": "$S_5 = \\frac{3(3^5 - 1)}{3 - 1} = \\frac{3 \\times 242}{2} = 363$."
+  },
+  {
+   "ref": "30",
+   "number": 30,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The sum of the first $n$ terms of an A.P. is $S_n = 5n^2 - 3n$. Find the 10th term.",
+   "options": [
+    "96",
+    "92",
+    "80",
+    "94"
+   ],
+   "correct": 1,
+   "explanation": "$T_{10} = S_{10} - S_9 = (500 - 30) - (405 - 27) = 470 - 378 = 92$."
+  },
+  {
+   "ref": "31",
+   "number": 31,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Insert three geometric means between $\\frac{x}{p^2}$ and $xp^2$.",
+   "options": [
+    "$\\frac{1}{p},\\ x,\\ p$",
+    "$\\frac{x}{p},\\ p,\\ xp$",
+    "$\\frac{x}{p},\\ x,\\ p$",
+    "$\\frac{x}{p},\\ x,\\ xp$"
+   ],
+   "correct": 3,
+   "explanation": "Five terms: $\\frac{x}{p^2} r^4 = xp^2$, so $r^4 = p^4$ and $r = p$. The means are $\\frac{x}{p}, x, xp$."
+  },
+  {
+   "ref": "32",
+   "number": 32,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "Determine the nature of the roots of $x^2 - 2x + 1 = 0$.",
+   "options": [
+    "real and equal",
+    "real and distinct",
+    "imaginary",
+    "none of these"
+   ],
+   "correct": 0,
+   "explanation": "$D = (-2)^2 - 4(1)(1) = 0$, so the roots are real and equal (both 1)."
+  },
+  {
+   "ref": "33",
+   "number": 33,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "If $\\alpha$ and $\\beta$ are the roots of $2x^2 - 7x + 5 = 0$, find $\\alpha^2 + \\beta^2$.",
+   "options": [
+    "$\\frac{35}{4}$",
+    "$\\frac{25}{4}$",
+    "$\\frac{17}{4}$",
+    "$\\frac{29}{4}$"
+   ],
+   "correct": 3,
+   "explanation": "$\\alpha^2 + \\beta^2 = (\\alpha+\\beta)^2 - 2\\alpha\\beta = \\frac{49}{4} - 5 = \\frac{29}{4}$."
+  },
+  {
+   "ref": "34",
+   "number": 34,
+   "topic": "Mathematical induction",
+   "difficulty": "easy",
+   "text": "If $P(n) = n^3(n + 1)$, what is $P(k + 1)$?",
+   "options": [
+    "$(k+1)^3(k+2)$",
+    "$k^3(k+1)$",
+    "$(k+1)^3(k+1)$",
+    "$k^3(k+2)$"
+   ],
+   "correct": 0,
+   "explanation": "Replace every $n$ with $k + 1$: $(k+1)^3(k+1+1) = (k+1)^3(k+2)$."
+  },
+  {
+   "ref": "35",
+   "number": 35,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Insert three arithmetic means between $x + 7y$ and $5x + 3y$.",
+   "options": [
+    "$2x+8y,\\ 3x+6y,\\ 4x+5y$",
+    "$2x+7y,\\ 3x+5y,\\ 4x+3y$",
+    "$2x+6y,\\ 3x+5y,\\ 4x+4y$",
+    "$2x+6y,\\ 3x+4y,\\ 4x+2y$"
+   ],
+   "correct": 2,
+   "explanation": "$(x + 7y) + 4d = 5x + 3y$ gives $d = x - y$, so the means are $2x+6y, 3x+5y, 4x+4y$."
+  },
+  {
+   "ref": "36",
+   "number": 36,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "What is the nature of the roots of $2x^2 - 3x + 5 = 0$?",
+   "options": [
+    "real and equal",
+    "real and distinct",
+    "imaginary",
+    "cannot be determined"
+   ],
+   "correct": 2,
+   "explanation": "$D = 9 - 40 = -31 < 0$, so the roots are imaginary (not real)."
+  },
+  {
+   "ref": "37",
+   "number": 37,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "For $ax^2 + bx + c = 0$ with $a \\ne 0$, if the discriminant $D > 0$, the roots are",
+   "options": [
+    "real and equal",
+    "real and distinct",
+    "imaginary",
+    "none of these"
+   ],
+   "correct": 1,
+   "explanation": "A positive discriminant gives two different real square roots, so two distinct real roots."
+  },
+  {
+   "ref": "38",
+   "number": 38,
+   "topic": "Real numbers & inequalities",
+   "difficulty": "medium",
+   "text": "$P = \\{x : x \\le 3\\}$, $Q = \\{x : 5 < x < 12\\}$ and $R = \\{x : -2 \\le x < 5\\}$. Find $P \\cap (Q \\cup R)$.",
+   "options": [
+    "$\\{x : -2 \\le x \\le 3\\}$",
+    "$\\emptyset$",
+    "$\\{x : x < 0\\}$",
+    "$\\{x : x < -4\\}$"
+   ],
+   "correct": 0,
+   "explanation": "$Q \\cup R$ covers $-2 \\le x < 12$ (except 5). Its overlap with $x \\le 3$ is $-2 \\le x \\le 3$."
+  },
+  {
+   "ref": "39",
+   "number": 39,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "An A.P. has first term 2, last term 50 and common difference 4. How many terms does it have?",
+   "options": [
+    "13",
+    "12",
+    "15",
+    "14"
+   ],
+   "correct": 0,
+   "explanation": "$50 = 2 + (n - 1)4$, so $n - 1 = 12$ and $n = 13$."
+  },
+  {
+   "ref": "40",
+   "number": 40,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "The mean of two numbers is 18. If the first number is 12, what is the second?",
+   "options": [
+    "18",
+    "24",
+    "26",
+    "30"
+   ],
+   "correct": 1,
+   "explanation": "$\\frac{12 + b}{2} = 18$, so $b = 36 - 12 = 24$."
+  },
+  {
+   "ref": "41",
+   "number": 41,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The sum of the first $n$ terms of an A.P. is $S_n = 2n^2 + 3n$. What is the $n$th term?",
+   "options": [
+    "$2n + 3$",
+    "$4n + 1$",
+    "$3n^2$",
+    "$4n - 1$"
+   ],
+   "correct": 1,
+   "explanation": "$T_n = S_n - S_{n-1} = (2n^2 + 3n) - (2(n-1)^2 + 3(n-1)) = 4n + 1$. Check: $T_1 = S_1 = 5$."
+  },
+  {
+   "ref": "42",
+   "number": 42,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the sum of the first five terms of $1 + 3 + 9 + \\dots$",
+   "options": [
+    "121",
+    "242",
+    "321",
+    "221"
+   ],
+   "correct": 0,
+   "explanation": "$S_5 = \\frac{3^5 - 1}{3 - 1} = \\frac{242}{2} = 121$."
+  },
+  {
+   "ref": "43",
+   "number": 43,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Find the geometric mean between $\\frac{x(x+1)}{x-2}$ and $\\frac{x(x+1)^3}{(x-2)^3}$.",
+   "options": [
+    "$\\frac{x(x+1)}{x-2}$",
+    "$\\frac{x(x+1)^2}{(x-2)^2}$",
+    "$\\frac{x(x+1)}{(x-3)^2}$",
+    "$\\frac{(x+1)^2}{(x-2)^2}$"
+   ],
+   "correct": 1,
+   "explanation": "G.M. $= \\sqrt{\\frac{x(x+1)}{x-2} \\cdot \\frac{x(x+1)^3}{(x-2)^3}} = \\sqrt{\\frac{x^2(x+1)^4}{(x-2)^4}} = \\frac{x(x+1)^2}{(x-2)^2}$."
+  },
+  {
+   "ref": "44",
+   "number": 44,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "The 2nd term of a G.P. with positive terms is 9 and the 4th term is 81. Find the first term.",
+   "options": [
+    "6",
+    "9",
+    "2",
+    "3"
+   ],
+   "correct": 3,
+   "explanation": "$r^2 = \\frac{81}{9} = 9$, so $r = 3$ and $a = \\frac{9}{3} = 3$."
+  },
+  {
+   "ref": "45",
+   "number": 45,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The 2nd term of a G.P. is 35 and the 4th term is 875. If the common ratio is positive, find the 3rd term.",
+   "options": [
+    "125",
+    "455",
+    "245",
+    "175"
+   ],
+   "correct": 3,
+   "explanation": "$r^2 = \\frac{875}{35} = 25$, so $r = 5$ and $T_3 = 35 \\times 5 = 175$."
+  },
+  {
+   "ref": "46",
+   "number": 46,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The 2nd term of an exponential (geometric) sequence is 35 and the 4th term is 875. Find the 6th term.",
+   "options": [
+    "4375",
+    "4025",
+    "109375",
+    "21875"
+   ],
+   "correct": 3,
+   "explanation": "$r^2 = \\frac{875}{35} = 25$, so $T_6 = T_4 \\times r^2 = 875 \\times 25 = 21875$."
+  },
+  {
+   "ref": "47",
+   "number": 47,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The 5th term of a G.P. is 162 and the 8th term is 4374. Find the sum of the first four terms.",
+   "options": [
+    "54",
+    "80",
+    "242",
+    "26"
+   ],
+   "correct": 1,
+   "explanation": "$r^3 = \\frac{4374}{162} = 27$, so $r = 3$ and $a = \\frac{162}{81} = 2$. $S_4 = \\frac{2(3^4 - 1)}{2} = 80$."
+  },
+  {
+   "ref": "48",
+   "number": 48,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The 4th term of a G.P. is 162 and the 7th term is 4374. What is the product of the first term and the common ratio?",
+   "options": [
+    "9",
+    "6",
+    "12",
+    "18"
+   ],
+   "correct": 3,
+   "explanation": "$r^3 = \\frac{4374}{162} = 27$, so $r = 3$ and $a = \\frac{162}{27} = 6$. $ar = 18$."
+  },
+  {
+   "ref": "49",
+   "number": 49,
+   "topic": "Mathematical induction",
+   "difficulty": "medium",
+   "text": "For which values of $n \\ge 2$ is $n^2 < 2^n$ true?",
+   "options": [
+    "$n \\ge 3$",
+    "$n \\ge 4$",
+    "$n \\ge 5$",
+    "$n \\ge 2$"
+   ],
+   "correct": 2,
+   "explanation": "$n = 2$: $4 = 4$; $n = 3$: $9 > 8$; $n = 4$: $16 = 16$; $n = 5$: $25 < 32$. From 5 on, $2^n$ doubles faster than $n^2$ grows, so it holds for $n \\ge 5$."
+  },
+  {
+   "ref": "50",
+   "number": 50,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "If $n(P \\cup Q) = 50$, $n(P) = 40$ and $n(Q) = 18$, find $n(P \\cap Q)$.",
+   "options": [
+    "108",
+    "58",
+    "32",
+    "8"
+   ],
+   "correct": 3,
+   "explanation": "$n(P \\cap Q) = n(P) + n(Q) - n(P \\cup Q) = 40 + 18 - 50 = 8$."
+  },
+  {
+   "ref": "51",
+   "number": 51,
+   "topic": "Sets",
+   "difficulty": "medium",
+   "text": "In a Venn diagram of sets $R$, $E$ and $N$, the regions hold: $R$ only 26, $E$ only 41, $N$ only 37, $R \\cap E$ only 9, $R \\cap N$ only 4, $E \\cap N$ only 13, and all three 7. Find $n(R \\cap E \\cap N)$.",
+   "options": [
+    "2",
+    "3",
+    "7",
+    "1"
+   ],
+   "correct": 2,
+   "explanation": "$R \\cap E \\cap N$ is the central region shared by all three circles, which holds 7."
+  },
+  {
+   "ref": "52",
+   "number": 52,
+   "topic": "Sets",
+   "difficulty": "hard",
+   "text": "In a class of 166 students, the Venn diagram for Mathematics, Physics and Chemistry has: Mathematics only $32 - x$, Physics only $7 + x$, Chemistry only $27 - x$, Mathematics and Physics only $4x$, Mathematics and Chemistry only $9x$, Physics and Chemistry only $6x$, and all three $2x$. Every student takes at least one subject. How many like at least two of the subjects?",
+   "options": [
+    "20",
+    "5",
+    "100",
+    "105"
+   ],
+   "correct": 3,
+   "explanation": "All regions add to 166: $66 + 20x = 166$, so $x = 5$. At least two subjects: $4x + 9x + 6x + 2x = 21x = 105$."
+  },
+  {
+   "ref": "53",
+   "number": 53,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "What is the nature of the roots of $x^2 - 5x + 6 = 0$?",
+   "options": [
+    "the roots are undefined",
+    "no real roots",
+    "real and equal roots",
+    "real and distinct roots"
+   ],
+   "correct": 3,
+   "explanation": "$D = 25 - 24 = 1 > 0$, so the roots are real and distinct (2 and 3)."
+  },
+  {
+   "ref": "54",
+   "number": 54,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "The first term of a G.P. is 2 and the common ratio is $\\frac{2}{6}$. Find the sum to infinity.",
+   "options": [
+    "4",
+    "−3",
+    "3",
+    "−2"
+   ],
+   "correct": 2,
+   "explanation": "$r = \\frac{1}{3}$, so $S_\\infty = \\frac{2}{1 - 1/3} = \\frac{2}{2/3} = 3$."
+  },
+  {
+   "ref": "55",
+   "number": 55,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Find $x$ if $1 + x$, $x$ and $-x^2$ are consecutive terms of an arithmetic (linear) sequence.",
+   "options": [
+    "$\\frac{1 \\pm \\sqrt{5}}{2}$",
+    "$\\frac{2 \\pm \\sqrt{5}}{2}$",
+    "$\\frac{2 \\pm \\sqrt{3}}{3}$",
+    "$\\frac{-1 \\pm \\sqrt{5}}{2}$"
+   ],
+   "correct": 3,
+   "explanation": "Middle term is the average: $2x = 1 + x - x^2$, so $x^2 + x - 1 = 0$ and $x = \\frac{-1 \\pm \\sqrt{5}}{2}$."
+  },
+  {
+   "ref": "56",
+   "number": 56,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The 6th term of an A.P. is 20 and the 10th term is 32. Find the sum of the first ten terms.",
+   "options": [
+    "185",
+    "225",
+    "195",
+    "200"
+   ],
+   "correct": 0,
+   "explanation": "$4d = 12$ so $d = 3$, and $a = 20 - 15 = 5$. $S_{10} = \\frac{10}{2}(5 + 32) = 185$."
+  },
+  {
+   "ref": "57",
+   "number": 57,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "Determine the nature of the roots of $3x^2 + 4x + 5 = 0$.",
+   "options": [
+    "no real roots",
+    "real and distinct",
+    "rational and real",
+    "repeated and real"
+   ],
+   "correct": 0,
+   "explanation": "$D = 16 - 60 = -44 < 0$, so there are no real roots."
+  },
+  {
+   "ref": "58",
+   "number": 58,
+   "topic": "Real numbers & inequalities",
+   "difficulty": "easy",
+   "text": "Given $P = \\{x : x \\le 3\\}$ and $Q = \\{x : -4 \\le x \\le 12\\}$, find $P \\cap Q$.",
+   "options": [
+    "$\\{x : -3 \\le x < 3\\}$",
+    "$\\{x : -3 \\le x \\le 3\\}$",
+    "$\\{x : -3 < x \\le 3\\}$",
+    "$\\{x : -4 \\le x \\le 3\\}$"
+   ],
+   "correct": 3,
+   "explanation": "The numbers in both sets are at least $-4$ (from $Q$) and at most 3 (from $P$): $-4 \\le x \\le 3$."
+  },
+  {
+   "ref": "59",
+   "number": 59,
+   "topic": "Real numbers & inequalities",
+   "difficulty": "medium",
+   "text": "The universal set is the set of all integers, $P = \\{x : x \\le 3\\}$ and $Q = \\{x : -4 \\le x < 12\\}$. Find $P \\cap (P \\cup Q)'$.",
+   "options": [
+    "$\\{x : x \\le 4\\}$",
+    "$\\{x : -4 \\le x \\le 3\\}$",
+    "$\\emptyset$",
+    "$\\{x : x \\ge 12\\}$"
+   ],
+   "correct": 2,
+   "explanation": "$(P \\cup Q)'$ contains nothing from $P$, so its intersection with $P$ is empty."
+  },
+  {
+   "ref": "60",
+   "number": 60,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "In a class of 35 students, 22 play table tennis, 18 play volleyball and 4 play neither. How many play both?",
+   "options": [
+    "8",
+    "9",
+    "7",
+    "6"
+   ],
+   "correct": 1,
+   "explanation": "$35 - 4 = 31$ play at least one, so both $= 22 + 18 - 31 = 9$."
+  },
+  {
+   "ref": "61",
+   "number": 61,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "What is the sum to infinity of the geometric series $x - x^2 + x^3 - x^4 + \\dots$ (for $|x| < 1$)?",
+   "options": [
+    "$\\frac{x}{1+x}$",
+    "$x$",
+    "$\\frac{x}{1-x}$",
+    "$\\frac{x+1}{x}$"
+   ],
+   "correct": 0,
+   "explanation": "$a = x$ and $r = -x$, so $S_\\infty = \\frac{x}{1 - (-x)} = \\frac{x}{1 + x}$."
+  },
+  {
+   "ref": "62",
+   "number": 62,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Insert two geometric means between 9 and 243.",
+   "options": [
+    "9, 27",
+    "27, 81",
+    "81, 243",
+    "27, 243"
+   ],
+   "correct": 1,
+   "explanation": "Four terms: $9r^3 = 243$, so $r^3 = 27$ and $r = 3$. The means are 27 and 81."
+  },
+  {
+   "ref": "63",
+   "number": 63,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "Find $P \\cap Q$ if $P = \\{1, 2, 5\\}$ and $Q = \\{6, 7\\}$.",
+   "options": [
+    "$\\{2\\}$",
+    "$\\{6\\}$",
+    "$\\{\\ \\}$",
+    "$\\{8\\}$"
+   ],
+   "correct": 2,
+   "explanation": "$P$ and $Q$ share no elements, so the intersection is the empty set."
+  },
+  {
+   "ref": "64",
+   "number": 64,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Insert three arithmetic means between $x$ and $5x + 4$.",
+   "options": [
+    "$2x+1,\\ 3x+2,\\ 4x+3$",
+    "$3x+2,\\ 2x-2,\\ 4x+3$",
+    "$2x+2,\\ 3x+3,\\ 4x+4$",
+    "$2x+1,\\ 3x-2,\\ 4x+3$"
+   ],
+   "correct": 0,
+   "explanation": "$x + 4d = 5x + 4$, so $d = x + 1$. The means are $2x+1, 3x+2, 4x+3$."
+  },
+  {
+   "ref": "65",
+   "number": 65,
+   "topic": "Mathematical induction",
+   "difficulty": "medium",
+   "text": "If $P(n) = n^2(n + 3)(n^2 - 1)$, which of these is $P(k + 1)$?",
+   "options": [
+    "$(k+1)^2(k+4)$",
+    "$(k+1)^2(k+4)(k^2+2k)$",
+    "$(k+4)(k^2+2k)$",
+    "$(k+1)^2(k^2+2k)$"
+   ],
+   "correct": 1,
+   "explanation": "Replace $n$ with $k+1$: $(k+1)^2(k+4)\\left((k+1)^2 - 1\\right) = (k+1)^2(k+4)(k^2 + 2k)$."
+  },
+  {
+   "ref": "66",
+   "number": 66,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "If $a$ and $b$ are the roots of $x^2 + 2x + 1 = 0$, find $a + b$.",
+   "options": [
+    "2",
+    "3",
+    "−2",
+    "$-\\frac{1}{3}$"
+   ],
+   "correct": 2,
+   "explanation": "Sum of roots $= -\\frac{b}{a} = -\\frac{2}{1} = -2$."
+  },
+  {
+   "ref": "67",
+   "number": 67,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "If $\\alpha$ and $\\beta$ are the roots of $2x^2 - 7x + 5 = 0$, find $\\frac{1}{\\alpha^2} + \\frac{1}{\\beta^2}$.",
+   "options": [
+    "$\\frac{29}{25}$",
+    "$\\frac{29}{4}$",
+    "$\\frac{4}{25}$",
+    "$\\frac{25}{29}$"
+   ],
+   "correct": 0,
+   "explanation": "$\\frac{1}{\\alpha^2} + \\frac{1}{\\beta^2} = \\frac{\\alpha^2 + \\beta^2}{(\\alpha\\beta)^2} = \\frac{29/4}{25/4} = \\frac{29}{25}$."
+  },
+  {
+   "ref": "68",
+   "number": 68,
+   "topic": "Real numbers & inequalities",
+   "difficulty": "easy",
+   "text": "If $P = \\{x : -4 \\le x < 13\\}$ and $Q = \\{x : -2 \\le x < 5\\}$, find $P \\cup Q$.",
+   "options": [
+    "$\\{x : x \\le 13\\}$",
+    "$\\{x : -3 \\le x \\le 13\\}$",
+    "$\\{x : -4 \\le x < 13\\}$",
+    "$\\{x : -4 < x \\le 13\\}$"
+   ],
+   "correct": 2,
+   "explanation": "$Q$ lies entirely inside $P$, so $P \\cup Q = P = \\{x : -4 \\le x < 13\\}$."
+  },
+  {
+   "ref": "69",
+   "number": 69,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "If $a$ and $b$ are the roots of $x^2 + 2x + 1 = 0$, find $a^2 + b^2$.",
+   "options": [
+    "8",
+    "4",
+    "1",
+    "2"
+   ],
+   "correct": 3,
+   "explanation": "$a^2 + b^2 = (a + b)^2 - 2ab = (-2)^2 - 2(1) = 2$."
+  },
+  {
+   "ref": "70",
+   "number": 70,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "The sum of three consecutive terms of an A.P. is 21. What is their arithmetic mean?",
+   "options": [
+    "3",
+    "21",
+    "10.5",
+    "7"
+   ],
+   "correct": 3,
+   "explanation": "The mean of the three terms is $\\frac{21}{3} = 7$, which is also the middle term."
+  },
+  {
+   "ref": "71",
+   "number": 71,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Insert four geometric means between $-243$ and $-1$.",
+   "options": [
+    "−81, 27, −9, 3",
+    "81, 27, 9, 3",
+    "−128, −64, −32, −16",
+    "−81, −27, −9, −3"
+   ],
+   "correct": 3,
+   "explanation": "Six terms: $-243 r^5 = -1$, so $r^5 = \\frac{1}{243}$ and $r = \\frac{1}{3}$. The means are $-81, -27, -9, -3$."
+  },
+  {
+   "ref": "72",
+   "number": 72,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "What is the sum to infinity of $1 + \\sqrt{3} + 3 + \\dots$?",
+   "options": [
+    "$4(\\sqrt{3} + 1)$",
+    "$\\frac{1}{1 - \\sqrt{3}}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "It does not exist, since $r = \\sqrt{3} > 1$"
+   ],
+   "correct": 3,
+   "explanation": "A geometric series has a sum to infinity only when $|r| < 1$. Here $r = \\sqrt{3} \\approx 1.73$, so the terms grow and the sum diverges."
+  },
+  {
+   "ref": "73",
+   "number": 73,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Find the sum of the first 6 terms of the series $18 + 6 + 2 + \\dots$",
+   "options": [
+    "$\\frac{27}{729}$",
+    "$\\frac{728}{27}$",
+    "$\\frac{729}{27}$",
+    "$\\frac{27}{728}$"
+   ],
+   "correct": 1,
+   "explanation": "$r = \\frac{1}{3}$: $S_6 = \\frac{18(1 - (1/3)^6)}{2/3} = 27\\left(1 - \\frac{1}{729}\\right) = \\frac{728}{27}$."
+  },
+  {
+   "ref": "74",
+   "number": 74,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "Given $U = \\{1, 2, 3, \\dots, 15\\}$, $A = \\{1, 2, 3, 4, 5, 6\\}$ and $B = \\{2, 5, 7, 13\\}$, find $n(A \\cup B)$.",
+   "options": [
+    "6",
+    "8",
+    "10",
+    "2"
+   ],
+   "correct": 1,
+   "explanation": "$A \\cup B = \\{1, 2, 3, 4, 5, 6, 7, 13\\}$, which has 8 elements."
+  },
+  {
+   "ref": "75",
+   "number": 75,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "$M = \\{a, b, c, d, e, f\\}$, $P = \\{b, c, k, f, i, j\\}$ and $N = \\{e, f, h, i, j, g\\}$. Find $M \\cap (N \\cap P)$.",
+   "options": [
+    "$\\{f\\}$",
+    "$\\{f, i, j\\}$",
+    "$\\emptyset$",
+    "$\\{e, f\\}$"
+   ],
+   "correct": 0,
+   "explanation": "$N \\cap P = \\{f, i, j\\}$, and of these only $f$ is in $M$."
+  },
+  {
+   "ref": "76",
+   "number": 76,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Express $\\sin 5x + \\sin 3x$ as a product.",
+   "options": [
+    "$\\sin 8x$",
+    "$2\\sin 4x \\sin x$",
+    "$2\\sin 4x \\cos x$",
+    "$2\\cos 4x \\sin x$"
+   ],
+   "correct": 2,
+   "explanation": "$\\sin A + \\sin B = 2\\sin\\frac{A+B}{2}\\cos\\frac{A-B}{2} = 2\\sin 4x \\cos x$."
+  },
+  {
+   "ref": "77",
+   "number": 77,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Simplify $\\frac{1 - \\tan^2 x}{1 + \\tan^2 x}$.",
+   "options": [
+    "$\\sin 2x$",
+    "$\\tan 2x$",
+    "$\\cos 2x$",
+    "$\\sec 2x$"
+   ],
+   "correct": 2,
+   "explanation": "Multiply top and bottom by $\\cos^2 x$: $\\frac{\\cos^2 x - \\sin^2 x}{\\cos^2 x + \\sin^2 x} = \\cos 2x$."
+  },
+  {
+   "ref": "78",
+   "number": 78,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "If $a$ and $b$ are the roots of $x^2 - 4x + 3 = 0$ with $a > b$, find $a^2 - b^2$.",
+   "options": [
+    "4",
+    "−8",
+    "8",
+    "10"
+   ],
+   "correct": 2,
+   "explanation": "The roots are $a = 3$ and $b = 1$, so $a^2 - b^2 = 9 - 1 = 8$."
+  },
+  {
+   "ref": "79",
+   "number": 79,
+   "topic": "Binomial theorem",
+   "difficulty": "easy",
+   "text": "Expand $(1 + 4x)^3$.",
+   "options": [
+    "$1 + 12x + 48x^2 + 64x^3$",
+    "$1 + 12x + 12x^2 + 64x^3$",
+    "$1 + 12x + 48x^2 + x^3$",
+    "$1 + 4x + 16x^2 + 64x^3$"
+   ],
+   "correct": 0,
+   "explanation": "$(1 + 4x)^3 = 1 + 3(4x) + 3(4x)^2 + (4x)^3 = 1 + 12x + 48x^2 + 64x^3$."
+  },
+  {
+   "ref": "80",
+   "number": 80,
+   "topic": "Complex numbers",
+   "difficulty": "medium",
+   "text": "Expand $(2 - i)^3$.",
+   "options": [
+    "$2 - 11i$",
+    "$8 - i$",
+    "$14 - 11i$",
+    "$2 - 13i$"
+   ],
+   "correct": 0,
+   "explanation": "$(2 - i)^2 = 3 - 4i$, then $(3 - 4i)(2 - i) = 6 - 3i - 8i + 4i^2 = 2 - 11i$."
+  },
+  {
+   "ref": "81",
+   "number": 81,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "Write $z$ with modulus 2 and argument $45°$, $z = (2, 45°)$, in Cartesian form.",
+   "options": [
+    "$\\sqrt{2} + i\\sqrt{2}$",
+    "$1 + i$",
+    "$2 + 2i$",
+    "$\\sqrt{2} - i\\sqrt{2}$"
+   ],
+   "correct": 0,
+   "explanation": "$z = 2(\\cos 45° + i\\sin 45°) = 2\\left(\\frac{\\sqrt{2}}{2} + i\\frac{\\sqrt{2}}{2}\\right) = \\sqrt{2} + i\\sqrt{2}$."
+  },
+  {
+   "ref": "82",
+   "number": 82,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "What is the coefficient of $u^3$ in the expansion of $(3u + 2x)^4$?",
+   "options": [
+    "$27x$",
+    "$54x$",
+    "$216x$",
+    "$108x$"
+   ],
+   "correct": 2,
+   "explanation": "The $u^3$ term is $\\binom{4}{1}(3u)^3(2x) = 4 \\times 27 \\times 2x\\,u^3 = 216x\\,u^3$."
+  },
+  {
+   "ref": "83",
+   "number": 83,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Which of these is equal to $\\sin 3A$?",
+   "options": [
+    "$3\\sin A + 4\\sin^3 A$",
+    "$3\\cos A - 4\\cos^3 A$",
+    "$4\\sin^3 A - 3\\sin A$",
+    "$3\\sin A - 4\\sin^3 A$"
+   ],
+   "correct": 3,
+   "explanation": "$\\sin 3A = \\sin(2A + A) = 2\\sin A\\cos^2 A + (1 - 2\\sin^2 A)\\sin A = 3\\sin A - 4\\sin^3 A$."
+  },
+  {
+   "ref": "84",
+   "number": 84,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "Write $z = -3$ in polar form $(r, \\theta)$.",
+   "options": [
+    "$(3, 90°)$",
+    "$(3, 180°)$",
+    "$(-3, 0°)$",
+    "$(3, 0°)$"
+   ],
+   "correct": 1,
+   "explanation": "$|z| = 3$ and $-3$ lies on the negative real axis, so the argument is $180°$."
+  },
+  {
+   "ref": "85",
+   "number": 85,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "If $P = \\{a, b, c, d, e\\}$, $Q = \\{b, d, e\\}$ and $U = \\{a, b, c, d, e, f, g, h, i\\}$, find $P' \\cap Q'$.",
+   "options": [
+    "$\\{b, d, e\\}$",
+    "$\\{g, h, i\\}$",
+    "$\\{a, c\\}$",
+    "$\\{f, g, h, i\\}$"
+   ],
+   "correct": 3,
+   "explanation": "$P' \\cap Q' = (P \\cup Q)'$. $P \\cup Q = \\{a, b, c, d, e\\}$, so the complement is $\\{f, g, h, i\\}$."
+  },
+  {
+   "ref": "86",
+   "number": 86,
+   "topic": "Real numbers & inequalities",
+   "difficulty": "easy",
+   "text": "Natural numbers are also known as",
+   "options": [
+    "integers",
+    "rational numbers",
+    "whole numbers",
+    "counting numbers"
+   ],
+   "correct": 3,
+   "explanation": "The natural numbers $1, 2, 3, \\dots$ are the numbers we count with."
+  },
+  {
+   "ref": "87",
+   "number": 87,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "Which law states that $(A \\cup B)' = A' \\cap B'$?",
+   "options": [
+    "Idempotent law",
+    "Associative law",
+    "Distributive law",
+    "De Morgan's law"
+   ],
+   "correct": 3,
+   "explanation": "De Morgan's laws: $(A \\cup B)' = A' \\cap B'$ and $(A \\cap B)' = A' \\cup B'$."
+  },
+  {
+   "ref": "88",
+   "number": 88,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Three consecutive terms of an A.P. have sum 3 and product −15. Find them.",
+   "options": [
+    "−1, 1, 3",
+    "−3, 1, 5",
+    "1, 3, 5",
+    "−5, 1, 3"
+   ],
+   "correct": 1,
+   "explanation": "Let the terms be $a - d, a, a + d$. Then $3a = 3$, so $a = 1$, and $(1 - d)(1 + d) = -15$ gives $d^2 = 16$, $d = 4$: $-3, 1, 5$."
+  },
+  {
+   "ref": "89",
+   "number": 89,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Find the sum of the multiples of 3 from 3 to 100.",
+   "options": [
+    "1650",
+    "1584",
+    "1683",
+    "1716"
+   ],
+   "correct": 2,
+   "explanation": "$3, 6, \\dots, 99$ has 33 terms, so the sum is $\\frac{33}{2}(3 + 99) = 1683$."
+  },
+  {
+   "ref": "90",
+   "number": 90,
+   "topic": "Quadratic equations",
+   "difficulty": "hard",
+   "text": "If $a$ and $b$ are the roots of $5x^2 - 3x - 1 = 0$, find the quadratic equation whose roots are $\\frac{a^3}{b^2}$ and $\\frac{b^3}{a^2}$.",
+   "options": [
+    "$125x^2 + 1293x - 25 = 0$",
+    "$125x^2 - 1293x - 25 = 0$",
+    "$25x^2 - 1293x - 125 = 0$",
+    "$125x^2 - 1293x + 25 = 0$"
+   ],
+   "correct": 1,
+   "explanation": "$a + b = \\frac{3}{5}$, $ab = -\\frac{1}{5}$. Product of new roots $= ab = -\\frac{1}{5}$. Sum $= \\frac{a^5 + b^5}{(ab)^2} = \\frac{1293/3125}{1/25} = \\frac{1293}{125}$. So $x^2 - \\frac{1293}{125}x - \\frac{1}{5} = 0$."
+  },
+  {
+   "ref": "91",
+   "number": 91,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "Find $i^{17}$.",
+   "options": [
+    "−1",
+    "1",
+    "$i$",
+    "$-i$"
+   ],
+   "correct": 2,
+   "explanation": "$i^{16} = (i^4)^4 = 1$, so $i^{17} = i$."
+  },
+  {
+   "ref": "92",
+   "number": 92,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "If $M = \\{3, 3\\}$, find $n(M)$.",
+   "options": [
+    "1",
+    "0",
+    "3",
+    "2"
+   ],
+   "correct": 0,
+   "explanation": "Repeated elements count once, so $M = \\{3\\}$ and $n(M) = 1$."
+  },
+  {
+   "ref": "93",
+   "number": 93,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Simplify $\\frac{\\operatorname{cosec} A}{\\sec A}$.",
+   "options": [
+    "$\\tan A$",
+    "$\\cot A$",
+    "$\\sin A$",
+    "$\\cos A$"
+   ],
+   "correct": 1,
+   "explanation": "$\\frac{1/\\sin A}{1/\\cos A} = \\frac{\\cos A}{\\sin A} = \\cot A$."
+  },
+  {
+   "ref": "94",
+   "number": 94,
+   "topic": "Binomial theorem",
+   "difficulty": "easy",
+   "text": "Which of these is equal to $a^3 + b^3$?",
+   "options": [
+    "$(a + b)^3 - 3ab(a + b)$",
+    "$(a - b)^3 + 3ab(a - b)$",
+    "$(a + b)^3 - 3ab$",
+    "$(a + b)^3 + 3ab(a + b)$"
+   ],
+   "correct": 0,
+   "explanation": "$(a + b)^3 = a^3 + b^3 + 3ab(a + b)$, so $a^3 + b^3 = (a + b)^3 - 3ab(a + b)$."
+  },
+  {
+   "ref": "95",
+   "number": 95,
+   "topic": "Binomial theorem",
+   "difficulty": "easy",
+   "text": "Find the coefficient of $x^3$ in $(1 + 4x)^5$.",
+   "options": [
+    "640",
+    "160",
+    "1280",
+    "40"
+   ],
+   "correct": 0,
+   "explanation": "$\\binom{5}{3}(4x)^3 = 10 \\times 64x^3 = 640x^3$."
+  },
+  {
+   "ref": "96",
+   "number": 96,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Simplify $2(\\cos^2 A + \\sin^2 A)$.",
+   "options": [
+    "1",
+    "2",
+    "$2\\cos 2A$",
+    "$\\sin 2A$"
+   ],
+   "correct": 1,
+   "explanation": "$\\cos^2 A + \\sin^2 A = 1$, so the expression is 2."
+  },
+  {
+   "ref": "97",
+   "number": 97,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "Which of these expresses the idempotent law?",
+   "options": [
+    "$A \\cup A = A$ and $A \\cap A = A$",
+    "$A \\cap \\emptyset = \\emptyset$",
+    "$A \\cup A' = U$",
+    "$(A')' = A$"
+   ],
+   "correct": 0,
+   "explanation": "Idempotent means combining a set with itself changes nothing: $A \\cup A = A$, $A \\cap A = A$."
+  },
+  {
+   "ref": "98",
+   "number": 98,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "What is the cardinality of $A = \\{2, 4, 5, 1\\}$?",
+   "options": [
+    "5",
+    "4",
+    "1",
+    "12"
+   ],
+   "correct": 1,
+   "explanation": "$A$ has four distinct elements."
+  },
+  {
+   "ref": "99",
+   "number": 99,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Find the third term in the expansion of $\\sqrt{1 + 2x}$.",
+   "options": [
+    "$-\\frac{1}{8}x^2$",
+    "$-\\frac{1}{2}x^2$",
+    "$-x^2$",
+    "$\\frac{1}{2}x^2$"
+   ],
+   "correct": 1,
+   "explanation": "Third term $= \\frac{\\frac{1}{2}\\left(-\\frac{1}{2}\\right)}{2!}(2x)^2 = -\\frac{1}{8} \\times 4x^2 = -\\frac{1}{2}x^2$."
+  },
+  {
+   "ref": "100",
+   "number": 100,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Simplify $\\tan A + \\cot A$.",
+   "options": [
+    "$2\\operatorname{cosec} 2A$",
+    "$\\operatorname{cosec} 2A$",
+    "$2\\sec 2A$",
+    "$2\\sin 2A$"
+   ],
+   "correct": 0,
+   "explanation": "$\\frac{\\sin A}{\\cos A} + \\frac{\\cos A}{\\sin A} = \\frac{1}{\\sin A\\cos A} = \\frac{2}{\\sin 2A} = 2\\operatorname{cosec} 2A$."
+  },
+  {
+   "ref": "101",
+   "number": 101,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Simplify $(\\cos A - \\sin A)(\\cos A + \\sin A)$.",
+   "options": [
+    "$\\sin 2A$",
+    "$\\cos 2A$",
+    "$\\cos^2 A$",
+    "1"
+   ],
+   "correct": 1,
+   "explanation": "Difference of squares: $\\cos^2 A - \\sin^2 A = \\cos 2A$."
+  },
+  {
+   "ref": "102",
+   "number": 102,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "If $\\sin A = \\frac{a}{b}$ and $A$ is acute, find $\\tan A$.",
+   "options": [
+    "$\\frac{a}{b^2 - a^2}$",
+    "$\\frac{a}{\\sqrt{b^2 - a^2}}$",
+    "$\\frac{\\sqrt{b^2 - a^2}}{a}$",
+    "$\\frac{b}{\\sqrt{b^2 - a^2}}$"
+   ],
+   "correct": 1,
+   "explanation": "Opposite $= a$, hypotenuse $= b$, so adjacent $= \\sqrt{b^2 - a^2}$ and $\\tan A = \\frac{a}{\\sqrt{b^2 - a^2}}$."
+  },
+  {
+   "ref": "103",
+   "number": 103,
+   "topic": "Real numbers & inequalities",
+   "difficulty": "easy",
+   "text": "Rational and irrational numbers together make up the set of",
+   "options": [
+    "complex numbers only",
+    "real numbers",
+    "integers",
+    "natural numbers"
+   ],
+   "correct": 1,
+   "explanation": "Every real number is either rational or irrational, and together they form $\\mathbb{R}$."
+  },
+  {
+   "ref": "104",
+   "number": 104,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "If $A \\cap B = \\emptyset$, then $A$ and $B$ are",
+   "options": [
+    "universal sets",
+    "disjoint sets",
+    "equal sets",
+    "equivalent sets"
+   ],
+   "correct": 1,
+   "explanation": "Sets with no element in common are called disjoint."
+  },
+  {
+   "ref": "105",
+   "number": 105,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Express $\\cos 4x - \\cos 2x$ as a product.",
+   "options": [
+    "$2\\cos 3x \\sin x$",
+    "$-2\\sin 3x \\sin x$",
+    "$2\\sin 3x \\sin x$",
+    "$-2\\cos 3x \\cos x$"
+   ],
+   "correct": 1,
+   "explanation": "$\\cos A - \\cos B = -2\\sin\\frac{A+B}{2}\\sin\\frac{A-B}{2} = -2\\sin 3x \\sin x$."
+  },
+  {
+   "ref": "106",
+   "number": 106,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "If $a$ and $b$ are the roots of $x^2 + kx + 10 = 0$ and $a^2 + b^2 = 29$, find $k$.",
+   "options": [
+    "$\\pm 3$",
+    "$\\pm 5$",
+    "$\\pm 9$",
+    "$\\pm 7$"
+   ],
+   "correct": 3,
+   "explanation": "$a^2 + b^2 = (a+b)^2 - 2ab = k^2 - 20 = 29$, so $k^2 = 49$ and $k = \\pm 7$."
+  },
+  {
+   "ref": "107",
+   "number": 107,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Expand $(x + 2y)^5$.",
+   "options": [
+    "$x^5 + 10x^4y + 40x^3y^2 + 80x^2y^3 + 80xy^4 + 32y^5$",
+    "$x^5 + 5x^4y + 10x^3y^2 + 10x^2y^3 + 5xy^4 + y^5$",
+    "$x^5 + 10x^4y + 20x^3y^2 + 40x^2y^3 + 80xy^4 + 32y^5$",
+    "$x^5 + 10x^4y + 40x^3y^2 + 40x^2y^3 + 10xy^4 + 32y^5$"
+   ],
+   "correct": 0,
+   "explanation": "Coefficients $\\binom{5}{r}2^r$: $1, 5 \\times 2, 10 \\times 4, 10 \\times 8, 5 \\times 16, 32$."
+  },
+  {
+   "ref": "108",
+   "number": 108,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Find the third term in the expansion of $(1 - x)^{1/2}$.",
+   "options": [
+    "$-\\frac{1}{2}x$",
+    "$\\frac{1}{8}x^2$",
+    "$-\\frac{1}{8}x^2$",
+    "$-\\frac{1}{4}x^2$"
+   ],
+   "correct": 2,
+   "explanation": "Third term $= \\frac{\\frac{1}{2}\\left(-\\frac{1}{2}\\right)}{2!}(-x)^2 = -\\frac{1}{8}x^2$."
+  },
+  {
+   "ref": "109",
+   "number": 109,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "A sequence starts $1, 2, \\dots$ and follows $U_n = 2U_{n-1} - U_{n-2}$. Find the next three terms.",
+   "options": [
+    "3, 6, 9",
+    "3, 5, 8",
+    "3, 4, 5",
+    "4, 8, 16"
+   ],
+   "correct": 2,
+   "explanation": "$U_3 = 2(2) - 1 = 3$, $U_4 = 2(3) - 2 = 4$, $U_5 = 2(4) - 3 = 5$."
+  },
+  {
+   "ref": "110",
+   "number": 110,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "The sum of the roots $a$ and $b$ of a quadratic is $\\frac{1}{2}$ and their product is 2. Evaluate $\\frac{a}{b} + \\frac{b}{a}$.",
+   "options": [
+    "$-\\frac{7}{8}$",
+    "$\\frac{15}{8}$",
+    "$-\\frac{15}{8}$",
+    "$\\frac{1}{4}$"
+   ],
+   "correct": 2,
+   "explanation": "$\\frac{a}{b} + \\frac{b}{a} = \\frac{(a+b)^2 - 2ab}{ab} = \\frac{\\frac{1}{4} - 4}{2} = -\\frac{15}{8}$."
+  },
+  {
+   "ref": "111",
+   "number": 111,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Insert four arithmetic means between 9 and 24.",
+   "options": [
+    "11, 14, 17, 20",
+    "10, 13, 16, 19",
+    "12, 16, 20, 24",
+    "12, 15, 18, 21"
+   ],
+   "correct": 3,
+   "explanation": "Six terms: $9 + 5d = 24$, so $d = 3$: $12, 15, 18, 21$."
+  },
+  {
+   "ref": "112",
+   "number": 112,
+   "topic": "Binomial theorem",
+   "difficulty": "easy",
+   "text": "Expand $(1 - 2x)^4$.",
+   "options": [
+    "$1 - 4x + 6x^2 - 4x^3 + x^4$",
+    "$1 + 8x + 24x^2 + 32x^3 + 16x^4$",
+    "$1 - 8x + 16x^2 - 32x^3 + 16x^4$",
+    "$1 - 8x + 24x^2 - 32x^3 + 16x^4$"
+   ],
+   "correct": 3,
+   "explanation": "Coefficients $\\binom{4}{r}(-2)^r$: $1, -8, 24, -32, 16$."
+  },
+  {
+   "ref": "113",
+   "number": 113,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "Find the roots of $x^2 + 3x - 7 = 0$.",
+   "options": [
+    "$\\frac{-3 \\pm \\sqrt{19}}{2}$",
+    "$-3 \\pm \\sqrt{37}$",
+    "$\\frac{-3 \\pm \\sqrt{37}}{2}$",
+    "$\\frac{3 \\pm \\sqrt{37}}{2}$"
+   ],
+   "correct": 2,
+   "explanation": "$x = \\frac{-3 \\pm \\sqrt{9 + 28}}{2} = \\frac{-3 \\pm \\sqrt{37}}{2}$."
+  },
+  {
+   "ref": "114",
+   "number": 114,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Expand $(1 + x)^{1/2}$ up to the term in $x^3$.",
+   "options": [
+    "$1 + \\frac{1}{2}x - \\frac{1}{4}x^2 + \\frac{1}{8}x^3$",
+    "$1 + \\frac{1}{2}x + \\frac{1}{8}x^2 + \\frac{1}{16}x^3$",
+    "$1 - \\frac{1}{2}x - \\frac{1}{8}x^2 - \\frac{1}{16}x^3$",
+    "$1 + \\frac{1}{2}x - \\frac{1}{8}x^2 + \\frac{1}{16}x^3$"
+   ],
+   "correct": 3,
+   "explanation": "Coefficients: $\\frac{1}{2}$, $\\frac{\\frac{1}{2}(-\\frac{1}{2})}{2} = -\\frac{1}{8}$, $\\frac{\\frac{1}{2}(-\\frac{1}{2})(-\\frac{3}{2})}{6} = \\frac{1}{16}$."
+  },
+  {
+   "ref": "115",
+   "number": 115,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "A department has 400 students. 100 offer MAT111, 150 offer MAT113 and 75 offer both. How many offer neither?",
+   "options": [
+    "150",
+    "225",
+    "250",
+    "175"
+   ],
+   "correct": 1,
+   "explanation": "$n(A \\cup B) = 100 + 150 - 75 = 175$, so $400 - 175 = 225$ offer neither."
+  },
+  {
+   "ref": "116",
+   "number": 116,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The sequence $1, 3, \\dots$ follows the rule $U_n = U_{n-1} + 2U_{n-2}$. Find the 3rd and 4th terms.",
+   "options": [
+    "5 and 11",
+    "4 and 10",
+    "7 and 17",
+    "5 and 13"
+   ],
+   "correct": 0,
+   "explanation": "$U_3 = 3 + 2(1) = 5$ and $U_4 = 5 + 2(3) = 11$."
+  },
+  {
+   "ref": "117",
+   "number": 117,
+   "topic": "Complex numbers",
+   "difficulty": "medium",
+   "text": "Evaluate $\\frac{1 - i}{2 - 3i}$.",
+   "options": [
+    "$\\frac{5 + i}{5}$",
+    "$\\frac{5 - i}{13}$",
+    "$\\frac{5 + i}{13}$",
+    "$\\frac{-1 + 5i}{13}$"
+   ],
+   "correct": 2,
+   "explanation": "Multiply by the conjugate: $\\frac{(1 - i)(2 + 3i)}{4 + 9} = \\frac{2 + 3i - 2i + 3}{13} = \\frac{5 + i}{13}$."
+  },
+  {
+   "ref": "118",
+   "number": 118,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "If $a$ and $b$ are the roots of $6x^2 - 5x + 1 = 0$, evaluate $a^3 + b^3$.",
+   "options": [
+    "$\\frac{1}{36}$",
+    "$\\frac{125}{216}$",
+    "$\\frac{5}{36}$",
+    "$\\frac{35}{216}$"
+   ],
+   "correct": 3,
+   "explanation": "The roots are $\\frac{1}{2}$ and $\\frac{1}{3}$, so $a^3 + b^3 = \\frac{1}{8} + \\frac{1}{27} = \\frac{35}{216}$."
+  },
+  {
+   "ref": "119",
+   "number": 119,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "Evaluate $(5 + 2i) - (7 - 3i) + (3 - 4i)$.",
+   "options": [
+    "$1 + i$",
+    "$-1 + i$",
+    "$15 + i$",
+    "$1 - 5i$"
+   ],
+   "correct": 0,
+   "explanation": "Real parts: $5 - 7 + 3 = 1$. Imaginary parts: $2 + 3 - 4 = 1$."
+  },
+  {
+   "ref": "120",
+   "number": 120,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "A G.P. with a positive common ratio has first term 6 and 5th term 486. Find the sum of its first 6 terms.",
+   "options": [
+    "1458",
+    "1092",
+    "728",
+    "2184"
+   ],
+   "correct": 3,
+   "explanation": "$r^4 = 81$, so $r = 3$. $S_6 = \\frac{6(3^6 - 1)}{3 - 1} = 3 \\times 728 = 2184$."
+  },
+  {
+   "ref": "121",
+   "number": 121,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "An A.P. has first term 6 and second term 18. Find the sum of its 5th and 7th terms.",
+   "options": [
+    "144",
+    "132",
+    "120",
+    "126"
+   ],
+   "correct": 1,
+   "explanation": "$d = 12$. $T_5 = 6 + 48 = 54$ and $T_7 = 6 + 72 = 78$, so the sum is 132."
+  },
+  {
+   "ref": "122",
+   "number": 122,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Evaluate $\\sin 15°$ in surd form.",
+   "options": [
+    "$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$",
+    "$\\frac{\\sqrt{6} - \\sqrt{2}}{4}$",
+    "$\\frac{\\sqrt{3} - 1}{2}$",
+    "$\\frac{\\sqrt{2} - 1}{2}$"
+   ],
+   "correct": 1,
+   "explanation": "$\\sin(45° - 30°) = \\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{2} = \\frac{\\sqrt{6} - \\sqrt{2}}{4}$."
+  },
+  {
+   "ref": "123",
+   "number": 123,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Express $\\sin 4x + \\sin 2x$ as a product.",
+   "options": [
+    "$2\\sin 3x \\cos x$",
+    "$2\\sin 3x \\sin x$",
+    "$\\sin 6x$",
+    "$2\\cos 3x \\sin x$"
+   ],
+   "correct": 0,
+   "explanation": "$\\sin A + \\sin B = 2\\sin\\frac{A+B}{2}\\cos\\frac{A-B}{2} = 2\\sin 3x\\cos x$."
+  },
+  {
+   "ref": "124",
+   "number": 124,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Express $30°$ in radians.",
+   "options": [
+    "$\\frac{\\pi}{6}$",
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{\\pi}{12}$",
+    "$\\frac{\\pi}{4}$"
+   ],
+   "correct": 0,
+   "explanation": "$30 \\times \\frac{\\pi}{180} = \\frac{\\pi}{6}$."
+  },
+  {
+   "ref": "125",
+   "number": 125,
+   "topic": "Trigonometry",
+   "difficulty": "hard",
+   "text": "Given $\\sin\\alpha = \\frac{2}{3}$ and $\\cos\\beta = \\frac{1}{2}$, with $\\alpha$ and $\\beta$ acute, find $\\sin(\\alpha + \\beta)$.",
+   "options": [
+    "$\\frac{1 + \\sqrt{15}}{6}$",
+    "$\\frac{2\\sqrt{3} + \\sqrt{5}}{6}$",
+    "$\\frac{2 + \\sqrt{15}}{6}$",
+    "$\\frac{2 - \\sqrt{15}}{6}$"
+   ],
+   "correct": 2,
+   "explanation": "$\\cos\\alpha = \\frac{\\sqrt{5}}{3}$, $\\sin\\beta = \\frac{\\sqrt{3}}{2}$. $\\sin(\\alpha+\\beta) = \\frac{2}{3}\\cdot\\frac{1}{2} + \\frac{\\sqrt{5}}{3}\\cdot\\frac{\\sqrt{3}}{2} = \\frac{2 + \\sqrt{15}}{6}$."
+  },
+  {
+   "ref": "126",
+   "number": 126,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Express $\\sin 75°$ in surd form.",
+   "options": [
+    "$\\frac{\\sqrt{3} + 1}{2}$",
+    "$\\frac{\\sqrt{6} - \\sqrt{2}}{4}$",
+    "$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$",
+    "$2 + \\sqrt{3}$"
+   ],
+   "correct": 2,
+   "explanation": "$\\sin(45° + 30°) = \\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{3}}{2} + \\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$."
+  },
+  {
+   "ref": "127",
+   "number": 127,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "The 4th term of an A.P. is 15 and the 9th term is 35. Find $T_{15}$.",
+   "options": [
+    "59",
+    "67",
+    "55",
+    "63"
+   ],
+   "correct": 0,
+   "explanation": "$5d = 20$ so $d = 4$ and $a = 15 - 12 = 3$. $T_{15} = 3 + 14 \\times 4 = 59$."
+  },
+  {
+   "ref": "128",
+   "number": 128,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Find the formula for $U_n$ in the sequence $\\frac{1}{2}, 2, 8, 32, 128, \\dots$",
+   "options": [
+    "$U_n = \\frac{1}{2} \\cdot 2^{n-1}$",
+    "$U_n = 2^{2n-3}$",
+    "$U_n = 2^{n-1}$",
+    "$U_n = 4^{n}$"
+   ],
+   "correct": 1,
+   "explanation": "It is a G.P. with $a = \\frac{1}{2}$, $r = 4$: $U_n = \\frac{1}{2}\\cdot 4^{n-1} = 2^{-1} \\cdot 2^{2n-2} = 2^{2n-3}$."
+  },
+  {
+   "ref": "129",
+   "number": 129,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Express $\\cos 300°$ in surd form.",
+   "options": [
+    "$-\\frac{1}{2}$",
+    "$\\frac{1}{2}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$-\\frac{\\sqrt{3}}{2}$"
+   ],
+   "correct": 1,
+   "explanation": "$300°$ is in the 4th quadrant where cosine is positive: $\\cos 300° = \\cos 60° = \\frac{1}{2}$."
+  },
+  {
+   "ref": "130",
+   "number": 130,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "If $\\sin\\theta = \\sqrt{\\frac{2}{5}}$ and $\\theta$ is obtuse, find $\\cos\\theta$.",
+   "options": [
+    "$-\\sqrt{\\frac{2}{3}}$",
+    "$-\\frac{3}{5}$",
+    "$-\\sqrt{\\frac{3}{5}}$",
+    "$\\sqrt{\\frac{3}{5}}$"
+   ],
+   "correct": 2,
+   "explanation": "$\\cos^2\\theta = 1 - \\frac{2}{5} = \\frac{3}{5}$. Cosine is negative for an obtuse angle, so $\\cos\\theta = -\\sqrt{\\frac{3}{5}}$."
+  },
+  {
+   "ref": "131",
+   "number": 131,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Which of these is equal to $\\tan 3A$?",
+   "options": [
+    "$\\frac{3\\tan A + \\tan^3 A}{1 - 3\\tan^2 A}$",
+    "$3\\tan A - 4\\tan^3 A$",
+    "$\\frac{3\\tan A - \\tan^3 A}{1 - 3\\tan^2 A}$",
+    "$\\frac{3\\tan A - \\tan^3 A}{1 + 3\\tan^2 A}$"
+   ],
+   "correct": 2,
+   "explanation": "Use $\\tan(2A + A)$ with $\\tan 2A = \\frac{2\\tan A}{1 - \\tan^2 A}$ and simplify to $\\frac{3\\tan A - \\tan^3 A}{1 - 3\\tan^2 A}$."
+  },
+  {
+   "ref": "132",
+   "number": 132,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "A chord of length 3.1 cm subtends an angle of $60°$ at the centre of a circle. Calculate the length of the minor arc.",
+   "options": [
+    "3.25 cm",
+    "3.10 cm",
+    "1.62 cm",
+    "6.49 cm"
+   ],
+   "correct": 0,
+   "explanation": "A $60°$ chord makes an equilateral triangle with the radii, so $r = 3.1$ cm. Arc $= r\\theta = 3.1 \\times \\frac{\\pi}{3} \\approx 3.25$ cm."
+  },
+  {
+   "ref": "133",
+   "number": 133,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Convert $75°$ to radians.",
+   "options": [
+    "$\\frac{3\\pi}{4}$",
+    "$\\frac{7\\pi}{12}$",
+    "$\\frac{5\\pi}{6}$",
+    "$\\frac{5\\pi}{12}$"
+   ],
+   "correct": 3,
+   "explanation": "$75 \\times \\frac{\\pi}{180} = \\frac{5\\pi}{12}$."
+  },
+  {
+   "ref": "134",
+   "number": 134,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Express $\\frac{3\\pi}{4}$ in degrees.",
+   "options": [
+    "135°",
+    "120°",
+    "270°",
+    "145°"
+   ],
+   "correct": 0,
+   "explanation": "$\\frac{3\\pi}{4} \\times \\frac{180°}{\\pi} = 135°$."
+  },
+  {
+   "ref": "135",
+   "number": 135,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Expand $(1 - x)^6$.",
+   "options": [
+    "$1 - 6x + 15x^2 - 20x^3 + 15x^4 - 6x^5 + x^6$",
+    "$1 - 6x + 15x^2 - 15x^3 + 6x^4 - x^5$",
+    "$1 + 6x + 15x^2 + 20x^3 + 15x^4 + 6x^5 + x^6$",
+    "$1 - 6x + 12x^2 - 20x^3 + 12x^4 - 6x^5 + x^6$"
+   ],
+   "correct": 0,
+   "explanation": "Row 6 of Pascal's triangle is $1, 6, 15, 20, 15, 6, 1$, with signs alternating because of $-x$."
+  },
+  {
+   "ref": "136",
+   "number": 136,
+   "topic": "Sequences & series",
+   "difficulty": "hard",
+   "text": "Insert 5 arithmetic means between $\\frac{1}{4}$ and $-\\frac{39}{4}$.",
+   "options": [
+    "$-\\frac{17}{12}, -\\frac{37}{12}, -\\frac{19}{4}, -\\frac{77}{12}, -\\frac{97}{12}$",
+    "$-\\frac{7}{4}, -\\frac{15}{4}, -\\frac{23}{4}, -\\frac{31}{4}, -\\frac{39}{4}$",
+    "$-\\frac{3}{2}, -\\frac{13}{4}, -5, -\\frac{27}{4}, -\\frac{17}{2}$",
+    "$-2, -4, -6, -8, -10$"
+   ],
+   "correct": 0,
+   "explanation": "Seven terms: $\\frac{1}{4} + 6d = -\\frac{39}{4}$, so $d = -\\frac{5}{3}$. Adding $-\\frac{5}{3}$ each time gives $-\\frac{17}{12}, -\\frac{37}{12}, -\\frac{19}{4}, -\\frac{77}{12}, -\\frac{97}{12}$."
+  },
+  {
+   "ref": "137",
+   "number": 137,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The sum of the 4th and 6th terms of an A.P. is 42, and the sum of the 3rd and 9th terms is 52. Find the sum of the first 10 terms.",
+   "options": [
+    "225",
+    "46",
+    "250",
+    "235"
+   ],
+   "correct": 3,
+   "explanation": "$2a + 8d = 42$ and $2a + 10d = 52$ give $d = 5$, $a = 1$. $S_{10} = 5(2 + 45) = 235$."
+  },
+  {
+   "ref": "138",
+   "number": 138,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "If $\\alpha$ and $\\beta$ are the roots of $2x^2 - x + 4 = 0$, find $\\alpha^3 + \\beta^3$.",
+   "options": [
+    "$-\\frac{23}{8}$",
+    "$\\frac{25}{8}$",
+    "$-\\frac{25}{8}$",
+    "$\\frac{23}{8}$"
+   ],
+   "correct": 0,
+   "explanation": "$\\alpha + \\beta = \\frac{1}{2}$, $\\alpha\\beta = 2$. $\\alpha^3 + \\beta^3 = \\frac{1}{8} - 3(2)\\left(\\frac{1}{2}\\right) = -\\frac{23}{8}$."
+  },
+  {
+   "ref": "139",
+   "number": 139,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "If $\\alpha$ and $\\beta$ are the roots of $2x^2 - 4x + 3 = 0$, find $\\frac{1}{\\alpha^2} + \\frac{1}{\\beta^2}$.",
+   "options": [
+    "$\\frac{4}{9}$",
+    "$\\frac{9}{4}$",
+    "$\\frac{16}{9}$",
+    "$\\frac{1}{3}$"
+   ],
+   "correct": 0,
+   "explanation": "$\\alpha + \\beta = 2$, $\\alpha\\beta = \\frac{3}{2}$. $\\alpha^2 + \\beta^2 = 4 - 3 = 1$, so the answer is $\\frac{1}{(3/2)^2} = \\frac{4}{9}$."
+  },
+  {
+   "ref": "140",
+   "number": 140,
+   "topic": "Complex numbers",
+   "difficulty": "medium",
+   "text": "Express $-1 + \\sqrt{3}i$ in polar form.",
+   "options": [
+    "$2(\\cos 60° + i\\sin 60°)$",
+    "$4(\\cos 120° + i\\sin 120°)$",
+    "$2(\\cos 120° + i\\sin 120°)$",
+    "$2(\\cos 150° + i\\sin 150°)$"
+   ],
+   "correct": 2,
+   "explanation": "$r = \\sqrt{1 + 3} = 2$. The point $(-1, \\sqrt{3})$ is in the 2nd quadrant with reference angle $60°$, so $\\theta = 120°$."
+  },
+  {
+   "ref": "141",
+   "number": 141,
+   "topic": "Quadratic equations",
+   "difficulty": "hard",
+   "text": "If $\\alpha$ and $\\beta$ are the roots of $3x^2 - 7x - 1 = 0$, find $\\frac{1}{\\alpha^3} + \\frac{1}{\\beta^3}$.",
+   "options": [
+    "406",
+    "−370",
+    "−406",
+    "$\\frac{406}{27}$"
+   ],
+   "correct": 2,
+   "explanation": "$\\alpha + \\beta = \\frac{7}{3}$, $\\alpha\\beta = -\\frac{1}{3}$. $\\alpha^3 + \\beta^3 = \\frac{343}{27} + \\frac{7}{3} = \\frac{406}{27}$. Divide by $(\\alpha\\beta)^3 = -\\frac{1}{27}$: $-406$."
+  },
+  {
+   "ref": "142",
+   "number": 142,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Express $2\\sin 5x \\sin 4x$ as a sum or difference of two trigonometric functions.",
+   "options": [
+    "$\\cos x - \\cos 9x$",
+    "$\\sin 9x + \\sin x$",
+    "$\\cos 9x - \\cos x$",
+    "$\\cos x + \\cos 9x$"
+   ],
+   "correct": 0,
+   "explanation": "$2\\sin A\\sin B = \\cos(A - B) - \\cos(A + B) = \\cos x - \\cos 9x$."
+  },
+  {
+   "ref": "143",
+   "number": 143,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Expand $(x + 2y)^6$.",
+   "options": [
+    "$x^6 + 6x^5y + 15x^4y^2 + 20x^3y^3 + 15x^2y^4 + 6xy^5 + y^6$",
+    "$x^6 + 12x^5y + 30x^4y^2 + 40x^3y^3 + 30x^2y^4 + 12xy^5 + 64y^6$",
+    "$x^6 + 12x^5y + 60x^4y^2 + 120x^3y^3 + 240x^2y^4 + 192xy^5 + 64y^6$",
+    "$x^6 + 12x^5y + 60x^4y^2 + 160x^3y^3 + 240x^2y^4 + 192xy^5 + 64y^6$"
+   ],
+   "correct": 3,
+   "explanation": "Coefficients $\\binom{6}{r}2^r$: $1, 12, 60, 160, 240, 192, 64$."
+  },
+  {
+   "ref": "144",
+   "number": 144,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "$A = \\{x : x \\text{ is an integer greater than } 11\\}$ and $B = \\{y : y \\text{ is an odd number less than } 10\\}$. Find $A \\cap B$.",
+   "options": [
+    "$\\{13, 15, 17\\}$",
+    "$\\{1, 3, 5, 7, 9\\}$",
+    "$\\emptyset$",
+    "$\\{11\\}$"
+   ],
+   "correct": 2,
+   "explanation": "Every element of $A$ is above 11 and every element of $B$ is below 10, so they share nothing."
+  },
+  {
+   "ref": "145",
+   "number": 145,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find $x$ if $x + 1$, $x + 2$ and $3x + 5$ are consecutive terms of an A.P.",
+   "options": [
+    "1",
+    "2",
+    "−2",
+    "−1"
+   ],
+   "correct": 3,
+   "explanation": "$2(x + 2) = (x + 1) + (3x + 5)$, so $2x + 4 = 4x + 6$ and $x = -1$."
+  },
+  {
+   "ref": "146",
+   "number": 146,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "Find the sum and product of the roots of $5x^2 + 9x = -8$.",
+   "options": [
+    "sum $-\\frac{9}{5}$, product $-\\frac{8}{5}$",
+    "sum $-\\frac{9}{5}$, product $\\frac{8}{5}$",
+    "sum $\\frac{9}{5}$, product $\\frac{8}{5}$",
+    "sum $-\\frac{8}{5}$, product $\\frac{9}{5}$"
+   ],
+   "correct": 1,
+   "explanation": "Rewrite as $5x^2 + 9x + 8 = 0$. Sum $= -\\frac{9}{5}$, product $= \\frac{8}{5}$."
+  },
+  {
+   "ref": "147",
+   "number": 147,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the arithmetic mean of 4 and 12.",
+   "options": [
+    "8",
+    "$4\\sqrt{3}$",
+    "16",
+    "6"
+   ],
+   "correct": 0,
+   "explanation": "$\\frac{4 + 12}{2} = 8$."
+  },
+  {
+   "ref": "148",
+   "number": 148,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "In a class of 20 students, 10 like Mathematics, 14 like English and 6 like both. How many like neither?",
+   "options": [
+    "2",
+    "0",
+    "4",
+    "6"
+   ],
+   "correct": 0,
+   "explanation": "$n(M \\cup E) = 10 + 14 - 6 = 18$, so $20 - 18 = 2$ like neither."
+  },
+  {
+   "ref": "149",
+   "number": 149,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the 4th term of $1 + 3 + 9 + \\dots$",
+   "options": [
+    "81",
+    "40",
+    "12",
+    "27"
+   ],
+   "correct": 3,
+   "explanation": "$T_4 = 1 \\times 3^3 = 27$."
+  },
+  {
+   "ref": "150",
+   "number": 150,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the geometric mean between 2 and 8.",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "16"
+   ],
+   "correct": 1,
+   "explanation": "G.M. $= \\sqrt{2 \\times 8} = 4$."
+  },
+  {
+   "ref": "151",
+   "number": 151,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the sum to infinity of $\\frac{1}{3} + \\frac{2}{9} + \\frac{4}{27} + \\dots$",
+   "options": [
+    "1",
+    "$\\frac{1}{2}$",
+    "3",
+    "$\\frac{2}{3}$"
+   ],
+   "correct": 0,
+   "explanation": "$a = \\frac{1}{3}$, $r = \\frac{2}{3}$: $S_\\infty = \\frac{1/3}{1 - 2/3} = 1$."
+  },
+  {
+   "ref": "152",
+   "number": 152,
+   "topic": "Sequences & series",
+   "difficulty": "hard",
+   "text": "Three terms of a G.P. have sum 38 and product 1728. Find the terms.",
+   "options": [
+    "9, 12, 16",
+    "8, 12, 18",
+    "6, 12, 24",
+    "4, 12, 22"
+   ],
+   "correct": 1,
+   "explanation": "Write them as $\\frac{a}{r}, a, ar$: product $a^3 = 1728$ so $a = 12$. Then $\\frac{12}{r} + 12 + 12r = 38$ gives $6r^2 - 13r + 6 = 0$, $r = \\frac{3}{2}$: $8, 12, 18$."
+  },
+  {
+   "ref": "153",
+   "number": 153,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Express $\\cos B - \\cos 13B$ as a product.",
+   "options": [
+    "$2\\sin 7B \\sin 6B$",
+    "$-2\\cos 7B \\sin 6B$",
+    "$2\\cos 7B \\cos 6B$",
+    "$-2\\sin 7B \\sin 6B$"
+   ],
+   "correct": 0,
+   "explanation": "$\\cos A - \\cos C = -2\\sin\\frac{A+C}{2}\\sin\\frac{A-C}{2} = -2\\sin 7B\\sin(-6B) = 2\\sin 7B\\sin 6B$."
+  },
+  {
+   "ref": "154",
+   "number": 154,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "$\\tan 520°$ is equal to",
+   "options": [
+    "$-\\cot 20°$",
+    "$-\\tan 20°$",
+    "$\\tan 20°$",
+    "$\\cot 20°$"
+   ],
+   "correct": 1,
+   "explanation": "$520° - 360° = 160°$, which is in the 2nd quadrant where tangent is negative: $\\tan 160° = -\\tan 20°$."
+  },
+  {
+   "ref": "155",
+   "number": 155,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "$\\sin 160°$ is equal to",
+   "options": [
+    "$\\cos 20°$",
+    "$-\\cos 70°$",
+    "$-\\sin 20°$",
+    "$\\sin 20°$"
+   ],
+   "correct": 3,
+   "explanation": "$\\sin(180° - \\theta) = \\sin\\theta$, so $\\sin 160° = \\sin 20°$."
+  },
+  {
+   "ref": "156",
+   "number": 156,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "Write $1 + \\sqrt{3}i$ in polar form.",
+   "options": [
+    "$2(\\cos 45° + i\\sin 45°)$",
+    "$2(\\cos 60° - i\\sin 60°)$",
+    "$2(\\cos 60° + i\\sin 60°)$",
+    "$\\sqrt{2}(\\cos 60° + i\\sin 60°)$"
+   ],
+   "correct": 2,
+   "explanation": "$r = \\sqrt{1 + 3} = 2$ and $\\tan\\theta = \\sqrt{3}$ in the 1st quadrant, so $\\theta = 60°$."
+  },
+  {
+   "ref": "157",
+   "number": 157,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Simplify $\\sin 60°\\cos 45° - \\cos 60°\\sin 45°$.",
+   "options": [
+    "$\\cos 15°$",
+    "$\\cos 30°$",
+    "$\\sin 15°$",
+    "$\\sin 30°$"
+   ],
+   "correct": 2,
+   "explanation": "This is $\\sin(A - B)$ with $A = 60°$, $B = 45°$: $\\sin 15°$."
+  },
+  {
+   "ref": "158",
+   "number": 158,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Find the 6th term in the expansion of $(x - 2y)^{10}$.",
+   "options": [
+    "$-252x^5y^5$",
+    "$8064x^5y^5$",
+    "$-8064x^5y^5$",
+    "$252x^5y^5$"
+   ],
+   "correct": 2,
+   "explanation": "$T_6 = \\binom{10}{5}x^5(-2y)^5 = 252 \\times (-32)x^5y^5 = -8064x^5y^5$."
+  },
+  {
+   "ref": "159",
+   "number": 159,
+   "topic": "Complex numbers",
+   "difficulty": "medium",
+   "text": "Find $(\\cos\\theta - i\\sin\\theta)^2$.",
+   "options": [
+    "$\\cos 2\\theta + i\\sin 2\\theta$",
+    "$\\cos 2\\theta - i\\sin 2\\theta$",
+    "$\\cos\\frac{\\theta}{2} - i\\sin\\frac{\\theta}{2}$"
+   ],
+   "correct": 1,
+   "explanation": "By De Moivre, $(\\cos\\theta - i\\sin\\theta)^n = \\cos n\\theta - i\\sin n\\theta$; with $n = 2$ this is $\\cos 2\\theta - i\\sin 2\\theta$."
+  },
+  {
+   "ref": "160",
+   "number": 160,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "If $6, x, y, 162$ form a G.P., find $x$ and $y$.",
+   "options": [
+    "4, 64",
+    "18, −54",
+    "18, 54",
+    "3, 27"
+   ],
+   "correct": 2,
+   "explanation": "$6r^3 = 162$, so $r^3 = 27$ and $r = 3$: $x = 18$, $y = 54$."
+  },
+  {
+   "ref": "161",
+   "number": 161,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the sum to infinity of $7 + \\frac{7}{4} + \\frac{7}{16} + \\dots$",
+   "options": [
+    "$-\\frac{28}{3}$",
+    "$\\frac{3}{28}$",
+    "$\\frac{28}{3}$",
+    "$-\\frac{3}{28}$"
+   ],
+   "correct": 2,
+   "explanation": "$r = \\frac{1}{4}$: $S_\\infty = \\frac{7}{1 - 1/4} = \\frac{28}{3}$."
+  },
+  {
+   "ref": "162",
+   "number": 162,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the 5th term of the G.P. $99, 33, 11, \\dots$",
+   "options": [
+    "9",
+    "$\\frac{9}{81}$",
+    "$\\frac{11}{9}$",
+    "$\\frac{11}{27}$"
+   ],
+   "correct": 2,
+   "explanation": "$r = \\frac{1}{3}$: $T_5 = 99 \\times \\frac{1}{81} = \\frac{11}{9}$."
+  },
+  {
+   "ref": "163",
+   "number": 163,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "If $\\tan x = \\frac{12}{5}$ and $x$ is acute, find $\\cos x$.",
+   "options": [
+    "$\\frac{14}{5}$",
+    "$\\frac{5}{13}$",
+    "$\\frac{12}{5}$",
+    "$\\frac{12}{13}$"
+   ],
+   "correct": 1,
+   "explanation": "Opposite 12, adjacent 5, hypotenuse $\\sqrt{144 + 25} = 13$. $\\cos x = \\frac{5}{13}$."
+  },
+  {
+   "ref": "164",
+   "number": 164,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Reduce $750°$ to an acute angle with the same trigonometric ratios.",
+   "options": [
+    "60°",
+    "30°",
+    "15°",
+    "10°"
+   ],
+   "correct": 1,
+   "explanation": "$750° - 2 \\times 360° = 30°$."
+  },
+  {
+   "ref": "165",
+   "number": 165,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "A sector of a circle of radius 10 cm has area 50 cm². Find the length of its arc.",
+   "options": [
+    "20 cm",
+    "10 cm",
+    "25 cm",
+    "15 cm"
+   ],
+   "correct": 1,
+   "explanation": "Sector area $= \\frac{1}{2}rs$, so $50 = \\frac{1}{2}(10)s$ and $s = 10$ cm."
+  },
+  {
+   "ref": "166",
+   "number": 166,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Find the length of the arc of a sector of radius 16 cm with angle $45°$.",
+   "options": [
+    "$\\frac{\\pi}{4}$ cm",
+    "$4\\pi$ cm²",
+    "$4\\pi$ cm",
+    "$2\\pi$ cm"
+   ],
+   "correct": 2,
+   "explanation": "$s = r\\theta = 16 \\times \\frac{\\pi}{4} = 4\\pi$ cm."
+  },
+  {
+   "ref": "167",
+   "number": 167,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "For $t^2 - 3t + 2 = 0$ with roots $\\alpha$ and $\\beta$, find $\\frac{\\alpha^2 + \\beta^2}{\\alpha\\beta}$.",
+   "options": [
+    "$\\frac{7}{2}$",
+    "$\\frac{2}{5}$",
+    "$\\frac{5}{2}$",
+    "$\\frac{2}{7}$"
+   ],
+   "correct": 2,
+   "explanation": "$\\alpha + \\beta = 3$, $\\alpha\\beta = 2$. $\\alpha^2 + \\beta^2 = 9 - 4 = 5$, so the ratio is $\\frac{5}{2}$."
+  },
+  {
+   "ref": "168",
+   "number": 168,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Find the 5th term of the expansion of $(a + 2y)^{10}$.",
+   "options": [
+    "$3630a^6y^4$",
+    "$3360a^6y^4$",
+    "$3306a^5y^5$",
+    "$3360a^5y^5$"
+   ],
+   "correct": 1,
+   "explanation": "$T_5 = \\binom{10}{4}a^6(2y)^4 = 210 \\times 16a^6y^4 = 3360a^6y^4$."
+  },
+  {
+   "ref": "169",
+   "number": 169,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the sum of the first 4 terms of the G.P. $6, 18, 54, \\dots$",
+   "options": [
+    "240",
+    "3",
+    "63",
+    "218"
+   ],
+   "correct": 0,
+   "explanation": "$6 + 18 + 54 + 162 = 240$."
+  },
+  {
+   "ref": "170",
+   "number": 170,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the 11th term of the A.P. $2, 5, 8, 11, \\dots$",
+   "options": [
+    "30",
+    "31",
+    "32",
+    "33"
+   ],
+   "correct": 2,
+   "explanation": "$T_{11} = 2 + 10 \\times 3 = 32$."
+  },
+  {
+   "ref": "171",
+   "number": 171,
+   "topic": "Complex numbers",
+   "difficulty": "medium",
+   "text": "What acute angle does the complex number $-5 - 5i$ make with the real axis (its reference angle)?",
+   "options": [
+    "30°",
+    "45°",
+    "60°",
+    "90°"
+   ],
+   "correct": 1,
+   "explanation": "$\\tan\\alpha = \\frac{5}{5} = 1$, so the reference angle is $45°$ (the argument itself is $225°$, or $-135°$)."
+  },
+  {
+   "ref": "172",
+   "number": 172,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "If $\\tan\\theta = \\frac{-5}{-12}$, find $\\sin 2\\theta$.",
+   "options": [
+    "$\\frac{60}{169}$",
+    "$\\frac{120}{169}$",
+    "$-\\frac{120}{169}$",
+    "$-\\frac{60}{169}$"
+   ],
+   "correct": 1,
+   "explanation": "$\\sin\\theta = -\\frac{5}{13}$, $\\cos\\theta = -\\frac{12}{13}$ (3rd quadrant). $\\sin 2\\theta = 2\\left(-\\frac{5}{13}\\right)\\left(-\\frac{12}{13}\\right) = \\frac{120}{169}$."
+  },
+  {
+   "ref": "173",
+   "number": 173,
+   "topic": "Binomial theorem",
+   "difficulty": "easy",
+   "text": "Find the 4th term in the expansion of $(1 + x)^9$.",
+   "options": [
+    "$84x^3$",
+    "$81x^3$",
+    "$80x^3$",
+    "$36x^3$"
+   ],
+   "correct": 0,
+   "explanation": "$T_4 = \\binom{9}{3}x^3 = 84x^3$."
+  },
+  {
+   "ref": "174",
+   "number": 174,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "Write $4(\\cos 30° - i\\sin 30°)$ in the form $a + bi$.",
+   "options": [
+    "$2 - 2\\sqrt{3}i$",
+    "$2 + 2\\sqrt{3}i$",
+    "$2\\sqrt{3} - 2i$",
+    "$2\\sqrt{3} + 2i$"
+   ],
+   "correct": 2,
+   "explanation": "$4 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$ and $4 \\times \\frac{1}{2} = 2$, so $2\\sqrt{3} - 2i$."
+  },
+  {
+   "ref": "175",
+   "number": 175,
+   "topic": "Binomial theorem",
+   "difficulty": "easy",
+   "text": "Find the 3rd term in the expansion of $(x - y)^7$.",
+   "options": [
+    "$35x^5y^2$",
+    "$35x^3y^2$",
+    "$21x^2y^2$",
+    "$21x^5y^2$"
+   ],
+   "correct": 3,
+   "explanation": "$T_3 = \\binom{7}{2}x^5(-y)^2 = 21x^5y^2$."
+  },
+  {
+   "ref": "176",
+   "number": 176,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the 11th term of the series $8, 14, 20, 26, \\dots$",
+   "options": [
+    "68",
+    "70",
+    "69",
+    "71"
+   ],
+   "correct": 0,
+   "explanation": "$T_{11} = 8 + 10 \\times 6 = 68$."
+  },
+  {
+   "ref": "177",
+   "number": 177,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the 10th term of the series $5, 10, 20, 40, \\dots$",
+   "options": [
+    "400",
+    "2560",
+    "2600",
+    "2550"
+   ],
+   "correct": 1,
+   "explanation": "$T_{10} = 5 \\times 2^9 = 5 \\times 512 = 2560$."
+  },
+  {
+   "ref": "178",
+   "number": 178,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "If $z_1 = 2 + 4i$ and $z_2 = 3 + 5i$, find $z_1 z_2$.",
+   "options": [
+    "$14 + 22i$",
+    "$14 - 22i$",
+    "$12 + 22i$",
+    "$-14 + 22i$"
+   ],
+   "correct": 3,
+   "explanation": "$(2 + 4i)(3 + 5i) = 6 + 10i + 12i + 20i^2 = -14 + 22i$."
+  },
+  {
+   "ref": "179",
+   "number": 179,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "If $z_1 = 2 + 4i$ and $z_2 = 3 + 5i$, find $z_1 + z_2$.",
+   "options": [
+    "$-9 + 5i$",
+    "$5 - 9i$",
+    "$-5 + 9i$",
+    "$5 + 9i$"
+   ],
+   "correct": 3,
+   "explanation": "Add real and imaginary parts: $5 + 9i$."
+  },
+  {
+   "ref": "180",
+   "number": 180,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Find the value of $\\cos 105°$.",
+   "options": [
+    "$\\frac{1 + \\sqrt{3}}{2\\sqrt{2}}$",
+    "$\\frac{1 - \\sqrt{3}}{2\\sqrt{2}}$",
+    "$\\frac{3 - \\sqrt{2}}{2\\sqrt{2}}$",
+    "$\\frac{2\\sqrt{2}}{1 - \\sqrt{3}}$"
+   ],
+   "correct": 1,
+   "explanation": "$\\cos(60° + 45°) = \\frac{1}{2}\\cdot\\frac{1}{\\sqrt{2}} - \\frac{\\sqrt{3}}{2}\\cdot\\frac{1}{\\sqrt{2}} = \\frac{1 - \\sqrt{3}}{2\\sqrt{2}}$."
+  },
+  {
+   "ref": "181",
+   "number": 181,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Find the value of $\\tan 75°$.",
+   "options": [
+    "$\\frac{2}{4 + 2\\sqrt{3}}$",
+    "$4 + 2\\sqrt{3}$",
+    "$\\frac{2}{4 - 2\\sqrt{3}}$",
+    "$2 - \\sqrt{3}$"
+   ],
+   "correct": 2,
+   "explanation": "$\\tan(45° + 30°) = \\frac{1 + 1/\\sqrt{3}}{1 - 1/\\sqrt{3}} = 2 + \\sqrt{3}$, and $\\frac{2}{4 - 2\\sqrt{3}} = \\frac{1}{2 - \\sqrt{3}} = 2 + \\sqrt{3}$."
+  },
+  {
+   "ref": "182",
+   "number": 182,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Convert $\\frac{\\pi}{2}$ to degrees.",
+   "options": [
+    "45°",
+    "60°",
+    "90°",
+    "180°"
+   ],
+   "correct": 2,
+   "explanation": "$\\frac{\\pi}{2} \\times \\frac{180°}{\\pi} = 90°$."
+  },
+  {
+   "ref": "183",
+   "number": 183,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "$\\sin 290°$ is equal to",
+   "options": [
+    "$-\\sin 5°$",
+    "$-\\sin 76°$",
+    "$-\\sin 70°$",
+    "$-\\sin 90°$"
+   ],
+   "correct": 2,
+   "explanation": "$290° = 360° - 70°$ is in the 4th quadrant where sine is negative: $\\sin 290° = -\\sin 70°$."
+  },
+  {
+   "ref": "184",
+   "number": 184,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find the sum to infinity of $2 + \\frac{3}{2} + \\frac{9}{8} + \\frac{27}{32} + \\dots$",
+   "options": [
+    "4",
+    "8",
+    "10",
+    "14"
+   ],
+   "correct": 1,
+   "explanation": "$r = \\frac{3}{4}$: $S_\\infty = \\frac{2}{1 - 3/4} = 8$."
+  },
+  {
+   "ref": "185",
+   "number": 185,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "If $8, X, Y, Z, 20$ are in A.P., find $X$, $Y$ and $Z$.",
+   "options": [
+    "11, 15, 18",
+    "10, 13, 16",
+    "11, 14, 17",
+    "12, 16, 18"
+   ],
+   "correct": 2,
+   "explanation": "$8 + 4d = 20$ gives $d = 3$: $11, 14, 17$."
+  },
+  {
+   "ref": "186",
+   "number": 186,
+   "topic": "Trigonometry",
+   "difficulty": "hard",
+   "text": "If $\\cot A = \\frac{12}{5}$ and $A$ is acute, evaluate $\\frac{\\cot 2A}{\\sin A + \\cos A}$.",
+   "options": [
+    "$\\frac{91}{120}$",
+    "$\\frac{119}{120}$",
+    "$\\frac{17}{13}$",
+    "$\\frac{120}{91}$"
+   ],
+   "correct": 0,
+   "explanation": "$\\sin A = \\frac{5}{13}$, $\\cos A = \\frac{12}{13}$. $\\cot 2A = \\frac{\\cot^2 A - 1}{2\\cot A} = \\frac{119}{120}$, and $\\sin A + \\cos A = \\frac{17}{13}$. So $\\frac{119}{120} \\times \\frac{13}{17} = \\frac{91}{120}$."
+  },
+  {
+   "ref": "187",
+   "number": 187,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "Factorise $25x^2 - 15x + 2$.",
+   "options": [
+    "$(5x - 1)(5x - 2)$",
+    "$(5x + 1)(5x - 2)$",
+    "$(5x - 1)(5x + 2)$",
+    "$(25x - 1)(x - 2)$"
+   ],
+   "correct": 0,
+   "explanation": "We need two numbers with product $25 \\times 2 = 50$ and sum $-15$: $-5$ and $-10$. $25x^2 - 5x - 10x + 2 = (5x - 1)(5x - 2)$."
+  },
+  {
+   "ref": "188",
+   "number": 188,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "Let $P = \\{1, 2, 3, 4, 5, 6, 7\\}$ and $Q = \\{2, 4, 6, 8, 10\\}$. Find $P - Q$.",
+   "options": [
+    "$\\{1, 3, 5, 7\\}$",
+    "$\\{8, 10\\}$",
+    "$\\{2, 4, 6\\}$",
+    "$\\{1, 3, 5, 7, 8, 10\\}$"
+   ],
+   "correct": 0,
+   "explanation": "$P - Q$ keeps the elements of $P$ that are not in $Q$."
+  },
+  {
+   "ref": "189",
+   "number": 189,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Write the general $n$th term of the sequence $3, 4, 6, 10, 18, \\dots$",
+   "options": [
+    "$2^n + 1$",
+    "$n^2 + 2$",
+    "$2n + 1$",
+    "$2^{n-1} + 2$"
+   ],
+   "correct": 3,
+   "explanation": "The differences are $1, 2, 4, 8$ (powers of 2), so $U_n = 2^{n-1} + 2$. Check: $n = 5$ gives $16 + 2 = 18$."
+  },
+  {
+   "ref": "190",
+   "number": 190,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "List the elements of $A = \\{x : x > 50 \\text{ and } x \\text{ is an odd number}\\}$.",
+   "options": [
+    "$\\{50, 51, 53, \\dots\\}$",
+    "$\\{1, 3, 5, \\dots, 49\\}$",
+    "$\\{51, 53, 55, \\dots\\}$",
+    "$\\{52, 54, 56, \\dots\\}$"
+   ],
+   "correct": 2,
+   "explanation": "The odd numbers greater than 50 start at 51 and go on without end."
+  },
+  {
+   "ref": "191",
+   "number": 191,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Find three numbers in G.P. whose sum is 7 and product is 8.",
+   "options": [
+    "0.5, 2, 4.5",
+    "1, 3, 9",
+    "1, 2, 4",
+    "2, 2, 2"
+   ],
+   "correct": 2,
+   "explanation": "Write them as $\\frac{a}{r}, a, ar$: $a^3 = 8$ so $a = 2$. Then $\\frac{2}{r} + 2 + 2r = 7$ gives $2r^2 - 5r + 2 = 0$, $r = 2$: $1, 2, 4$."
+  },
+  {
+   "ref": "192",
+   "number": 192,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "Let $U$ and $V$ be the roots of $3a^2 + 4a + 5 = 0$. Find $U^2 + V^2$.",
+   "options": [
+    "$\\frac{14}{9}$",
+    "$-\\frac{2}{3}$",
+    "$-\\frac{14}{9}$",
+    "$\\frac{46}{9}$"
+   ],
+   "correct": 2,
+   "explanation": "$U + V = -\\frac{4}{3}$, $UV = \\frac{5}{3}$. $U^2 + V^2 = \\frac{16}{9} - \\frac{10}{3} = -\\frac{14}{9}$ (negative because the roots are complex)."
+  },
+  {
+   "ref": "193",
+   "number": 193,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The first and second terms of a sequence are 9 and 44. If the general term is $U_n = A + Bn^3$, find $A$ and $B$.",
+   "options": [
+    "$A = 5,\\ B = 4$",
+    "$A = 1,\\ B = 8$",
+    "$A = 4,\\ B = 5$",
+    "$A = 9,\\ B = 35$"
+   ],
+   "correct": 2,
+   "explanation": "$A + B = 9$ and $A + 8B = 44$. Subtracting, $7B = 35$, so $B = 5$ and $A = 4$."
+  },
+  {
+   "ref": "194",
+   "number": 194,
+   "topic": "Complex numbers",
+   "difficulty": "medium",
+   "text": "Express $-2 - 2i$ in polar form.",
+   "options": [
+    "$2\\sqrt{2}\\left(\\cos(-135°) + i\\sin(-135°)\\right)$",
+    "$2\\sqrt{2}(\\cos 135° + i\\sin 135°)$",
+    "$2(\\cos 225° + i\\sin 225°)$",
+    "$2\\sqrt{2}(\\cos 45° + i\\sin 45°)$"
+   ],
+   "correct": 0,
+   "explanation": "$r = \\sqrt{4 + 4} = 2\\sqrt{2}$. The point $(-2, -2)$ is in the 3rd quadrant, so $\\theta = -135°$ (equivalently $225°$)."
+  },
+  {
+   "ref": "195",
+   "number": 195,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Using the expansion of $(1 - x)^4$, find $(0.98)^4$ to 4 decimal places.",
+   "options": [
+    "0.9216",
+    "0.9604",
+    "0.9200",
+    "0.9224"
+   ],
+   "correct": 3,
+   "explanation": "Put $x = 0.02$: $1 - 4(0.02) + 6(0.02)^2 - 4(0.02)^3 + \\dots = 1 - 0.08 + 0.0024 - 0.000032 \\approx 0.9224$."
+  },
+  {
+   "ref": "196",
+   "number": 196,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Insert 3 geometric means between 3 and 48.",
+   "options": [
+    "6, 18, 36",
+    "6, 12, 24",
+    "9, 18, 36",
+    "12, 24, 36"
+   ],
+   "correct": 1,
+   "explanation": "$3r^4 = 48$ gives $r^4 = 16$, $r = 2$: $6, 12, 24$."
+  },
+  {
+   "ref": "197",
+   "number": 197,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Which of these is $\\cos 2A$ in terms of angle $A$?",
+   "options": [
+    "$2\\sin A\\cos A$",
+    "$\\cos^2 A - \\sin^2 A$",
+    "$1 + 2\\sin^2 A$",
+    "$\\cos^2 A + \\sin^2 A$"
+   ],
+   "correct": 1,
+   "explanation": "$\\cos 2A = \\cos(A + A) = \\cos^2 A - \\sin^2 A$ (also $2\\cos^2 A - 1$ or $1 - 2\\sin^2 A$)."
+  },
+  {
+   "ref": "198",
+   "number": 198,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Write the general $n$th term of $1, -1, 1, -1, \\dots$",
+   "options": [
+    "$(-1)^{2n}$",
+    "$-1^n$",
+    "$(-1)^n$",
+    "$(-1)^{n+1}$"
+   ],
+   "correct": 3,
+   "explanation": "For $n = 1$ we need $+1$, so the sign is $(-1)^{n+1}$."
+  },
+  {
+   "ref": "199",
+   "number": 199,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "If $\\alpha$ and $\\beta$ are the roots of $x^2 + 5x - 6 = 0$, find $\\frac{1}{\\alpha + 1} + \\frac{1}{\\beta + 1}$.",
+   "options": [
+    "$\\frac{1}{2}$",
+    "$-\\frac{3}{10}$",
+    "$\\frac{7}{10}$",
+    "$\\frac{3}{10}$"
+   ],
+   "correct": 3,
+   "explanation": "$\\frac{\\alpha + \\beta + 2}{\\alpha\\beta + \\alpha + \\beta + 1} = \\frac{-5 + 2}{-6 - 5 + 1} = \\frac{-3}{-10} = \\frac{3}{10}$."
+  },
+  {
+   "ref": "200",
+   "number": 200,
+   "topic": "Real numbers & inequalities",
+   "difficulty": "easy",
+   "text": "For which values of $x$ is $\\frac{1}{x^2 + 8x + 15}$ undefined?",
+   "options": [
+    "$x = 3$ or $x = 5$",
+    "$x = -3$ or $x = -5$",
+    "$x = -3$ or $x = 5$",
+    "$x = 0$"
+   ],
+   "correct": 1,
+   "explanation": "It is undefined when the denominator is 0: $(x + 3)(x + 5) = 0$."
+  },
+  {
+   "ref": "201",
+   "number": 201,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Express $\\cos 9x \\sin 3x$ as a sum or difference of two trigonometric functions.",
+   "options": [
+    "$\\frac{1}{2}(\\sin 12x + \\sin 6x)$",
+    "$\\sin 12x - \\sin 6x$",
+    "$\\frac{1}{2}(\\cos 12x - \\cos 6x)$",
+    "$\\frac{1}{2}(\\sin 12x - \\sin 6x)$"
+   ],
+   "correct": 3,
+   "explanation": "$2\\cos A\\sin B = \\sin(A + B) - \\sin(A - B)$, so $\\cos 9x\\sin 3x = \\frac{1}{2}(\\sin 12x - \\sin 6x)$."
+  },
+  {
+   "ref": "202",
+   "number": 202,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "If $A = 2 - 3i$ and $B = 3 + 5i$, find $A - B$.",
+   "options": [
+    "$1 + 8i$",
+    "$-1 - 8i$",
+    "$-1 + 2i$",
+    "$5 + 2i$"
+   ],
+   "correct": 1,
+   "explanation": "$(2 - 3) + (-3 - 5)i = -1 - 8i$."
+  },
+  {
+   "ref": "203",
+   "number": 203,
+   "topic": "Trigonometry",
+   "difficulty": "hard",
+   "text": "Express $\\cos^4 A$ in terms of multiple angles.",
+   "options": [
+    "$\\frac{1}{8}(3 - 4\\cos 2A + \\cos 4A)$",
+    "$\\frac{1}{4}(3 + 4\\cos 2A + \\cos 4A)$",
+    "$\\frac{1}{8}(3 + 4\\cos 2A + \\cos 4A)$",
+    "$\\frac{1}{2}(1 + \\cos 4A)$"
+   ],
+   "correct": 2,
+   "explanation": "$\\cos^4 A = \\left(\\frac{1 + \\cos 2A}{2}\\right)^2 = \\frac{1}{4}\\left(1 + 2\\cos 2A + \\frac{1 + \\cos 4A}{2}\\right) = \\frac{1}{8}(3 + 4\\cos 2A + \\cos 4A)$."
+  },
+  {
+   "ref": "204",
+   "number": 204,
+   "topic": "Binomial theorem",
+   "difficulty": "easy",
+   "text": "Expand $(x + 5y)^4$.",
+   "options": [
+    "$x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4$",
+    "$x^4 + 20x^3y + 100x^2y^2 + 500xy^3 + 625y^4$",
+    "$x^4 + 20x^3y + 150x^2y^2 + 500xy^3 + 625y^4$",
+    "$x^4 + 5x^3y + 25x^2y^2 + 125xy^3 + 625y^4$"
+   ],
+   "correct": 2,
+   "explanation": "Coefficients $\\binom{4}{r}5^r$: $1, 20, 150, 500, 625$."
+  },
+  {
+   "ref": "205",
+   "number": 205,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The third term of a G.P. with positive common ratio is 63 and the fifth term is 567. Find the sum of the first 6 terms.",
+   "options": [
+    "1701",
+    "2548",
+    "5103",
+    "2555"
+   ],
+   "correct": 1,
+   "explanation": "$r^2 = 9$, $r = 3$, $a = 7$. $S_6 = \\frac{7(3^6 - 1)}{2} = \\frac{7 \\times 728}{2} = 2548$."
+  },
+  {
+   "ref": "206",
+   "number": 206,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "An arc $PQ$ of length 20 cm is marked on a circle of radius 6 cm. Find the area of the sector bounded by the arc and the radii.",
+   "options": [
+    "30 cm²",
+    "180 cm²",
+    "120 cm²",
+    "60 cm²"
+   ],
+   "correct": 3,
+   "explanation": "Sector area $= \\frac{1}{2}rs = \\frac{1}{2} \\times 6 \\times 20 = 60$ cm²."
+  },
+  {
+   "ref": "207",
+   "number": 207,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Find $x$ if $x + 1$, $2x$ and $2x + 3$ are consecutive terms of an A.P.",
+   "options": [
+    "2",
+    "−4",
+    "3",
+    "4"
+   ],
+   "correct": 3,
+   "explanation": "$2(2x) = (x + 1) + (2x + 3)$, so $4x = 3x + 4$ and $x = 4$."
+  },
+  {
+   "ref": "208",
+   "number": 208,
+   "topic": "Quadratic equations",
+   "difficulty": "medium",
+   "text": "Find the values of $a$ for which $(5a + 1)x^2 - 8ax + 3a = 0$ has equal roots.",
+   "options": [
+    "$a = 0$ or $a = -3$",
+    "$a = 3$ only",
+    "$a = \\frac{1}{3}$ or $a = 3$",
+    "$a = 0$ or $a = 3$"
+   ],
+   "correct": 3,
+   "explanation": "Equal roots need $b^2 = 4ac$: $64a^2 = 12a(5a + 1)$, so $4a^2 - 12a = 0$ and $a = 0$ or $3$."
+  },
+  {
+   "ref": "209",
+   "number": 209,
+   "topic": "Binomial theorem",
+   "difficulty": "hard",
+   "text": "Obtain the expansion of $(2 + x + x^2)^4$ as far as the term in $x^3$.",
+   "options": [
+    "$16 + 8x + 56x^2 + 56x^3$",
+    "$16 + 32x + 56x^2 + 56x^3$",
+    "$16 + 32x + 48x^2 + 32x^3$",
+    "$16 + 32x + 24x^2 + 8x^3$"
+   ],
+   "correct": 1,
+   "explanation": "Write it as $(2 + u)^4$ with $u = x + x^2$: $16 + 32u + 24u^2 + 8u^3 + \\dots$. Then $u = x + x^2$, $u^2 = x^2 + 2x^3 + \\dots$, $u^3 = x^3 + \\dots$ give $16 + 32x + 56x^2 + 56x^3$."
+  },
+  {
+   "ref": "210",
+   "number": 210,
+   "topic": "Quadratic equations",
+   "difficulty": "easy",
+   "text": "Find the sum of the roots of $3x^2 - 2 = 1.5x$.",
+   "options": [
+    "0.5",
+    "$\\frac{2}{3}$",
+    "1.5",
+    "−0.5"
+   ],
+   "correct": 0,
+   "explanation": "Rewrite as $3x^2 - 1.5x - 2 = 0$. Sum $= \\frac{1.5}{3} = 0.5$."
+  },
+  {
+   "ref": "211",
+   "number": 211,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "The sum of the terms of an A.P. is 110. The first term is 2 and the last term is 20. Find the number of terms.",
+   "options": [
+    "9",
+    "11",
+    "12",
+    "10"
+   ],
+   "correct": 3,
+   "explanation": "$\\frac{n}{2}(2 + 20) = 110$ gives $11n = 110$, so $n = 10$."
+  },
+  {
+   "ref": "212",
+   "number": 212,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "If $\\sin A = \\frac{4}{5}$ and $\\cos B = \\frac{\\sqrt{2}}{2}$, with $A$ and $B$ acute, find $\\tan(A + B)$ without tables.",
+   "options": [
+    "−7",
+    "7",
+    "$\\frac{1}{7}$",
+    "$-\\frac{1}{7}$"
+   ],
+   "correct": 0,
+   "explanation": "$\\tan A = \\frac{4}{3}$ and $\\tan B = 1$. $\\tan(A + B) = \\frac{4/3 + 1}{1 - 4/3} = \\frac{7/3}{-1/3} = -7$."
+  },
+  {
+   "ref": "213",
+   "number": 213,
+   "topic": "Sets",
+   "difficulty": "hard",
+   "text": "In a class of 50, 39 students like at least one of Physics, Chemistry and Biology. 4 like only Physics, 7 only Chemistry and 5 only Biology. 5 like Physics and Biology only, 10 like both Biology and Chemistry, and 11 like both Physics and Chemistry (these last two counts include those who like all three). How many like all three?",
+   "options": [
+    "2",
+    "8",
+    "3",
+    "5"
+   ],
+   "correct": 2,
+   "explanation": "Let $x$ like all three. Total $= 4 + 7 + 5 + 5 + (10 - x) + (11 - x) + x = 42 - x = 39$, so $x = 3$."
+  },
+  {
+   "ref": "214",
+   "number": 214,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Simplify $\\cos 75°$ in surd form.",
+   "options": [
+    "$\\frac{\\sqrt{3} - 1}{2}$",
+    "$2 - \\sqrt{3}$",
+    "$\\frac{\\sqrt{6} - \\sqrt{2}}{4}$",
+    "$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$"
+   ],
+   "correct": 2,
+   "explanation": "$\\cos(45° + 30°) = \\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{2} = \\frac{\\sqrt{6} - \\sqrt{2}}{4}$."
+  },
+  {
+   "ref": "215",
+   "number": 215,
+   "topic": "Trigonometry",
+   "difficulty": "easy",
+   "text": "Express $45°$ in radians.",
+   "options": [
+    "$\\frac{\\pi}{2}$",
+    "$\\frac{\\pi}{8}$",
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{\\pi}{4}$"
+   ],
+   "correct": 3,
+   "explanation": "$45 \\times \\frac{\\pi}{180} = \\frac{\\pi}{4}$."
+  },
+  {
+   "ref": "216",
+   "number": 216,
+   "topic": "Complex numbers",
+   "difficulty": "easy",
+   "text": "Express $z = 1 + i$ in polar form.",
+   "options": [
+    "$\\sqrt{2}(\\cos 45° - i\\sin 45°)$",
+    "$\\sqrt{2}(\\cos 45° + i\\sin 45°)$",
+    "$2(\\cos 45° + i\\sin 45°)$",
+    "$\\sqrt{2}(\\cos 135° + i\\sin 135°)$"
+   ],
+   "correct": 1,
+   "explanation": "$r = \\sqrt{1 + 1} = \\sqrt{2}$ and $\\tan\\theta = 1$ in the 1st quadrant, so $\\theta = 45°$."
+  },
+  {
+   "ref": "217",
+   "number": 217,
+   "topic": "Complex numbers",
+   "difficulty": "hard",
+   "text": "Find the complex number $Z$ that satisfies $Z(3 + 5i) = -1 - i$.",
+   "options": [
+    "$\\frac{4 + i}{17}$",
+    "$\\frac{-4 + i}{17}$",
+    "$\\frac{-4 - i}{17}$",
+    "$\\frac{-8 - 2i}{17}$"
+   ],
+   "correct": 1,
+   "explanation": "$Z = \\frac{-1 - i}{3 + 5i} = \\frac{(-1 - i)(3 - 5i)}{34} = \\frac{-3 + 5i - 3i - 5}{34} = \\frac{-8 + 2i}{34} = \\frac{-4 + i}{17}$."
+  },
+  {
+   "ref": "218",
+   "number": 218,
+   "topic": "Binomial theorem",
+   "difficulty": "medium",
+   "text": "Find $a$ if the coefficient of $x^4$ in $(a + 2x)^7$ is 35,840.",
+   "options": [
+    "4",
+    "8",
+    "2",
+    "3"
+   ],
+   "correct": 0,
+   "explanation": "Coefficient of $x^4$ $= \\binom{7}{4}a^3 2^4 = 560a^3 = 35840$, so $a^3 = 64$ and $a = 4$."
+  },
+  {
+   "ref": "219",
+   "number": 219,
+   "topic": "Sets",
+   "difficulty": "easy",
+   "text": "List the elements of $B = \\{y : y^2 = 4 \\text{ and } y \\text{ is positive}\\}$.",
+   "options": [
+    "$\\emptyset$",
+    "$\\{-2, 2\\}$",
+    "$\\{4\\}$",
+    "$\\{2\\}$"
+   ],
+   "correct": 3,
+   "explanation": "$y^2 = 4$ gives $y = \\pm 2$, and only $2$ is positive."
+  },
+  {
+   "ref": "220",
+   "number": 220,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Insert 4 arithmetic means between 6 and 31.",
+   "options": [
+    "10, 15, 20, 25",
+    "11, 16, 21, 26",
+    "11, 17, 23, 29",
+    "12, 18, 24, 30"
+   ],
+   "correct": 1,
+   "explanation": "Six terms: $6 + 5d = 31$, so $d = 5$: $11, 16, 21, 26$."
+  },
+  {
+   "ref": "221",
+   "number": 221,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "Insert 6 geometric means between 2 and 4374.",
+   "options": [
+    "3, 9, 27, 81, 243, 729",
+    "4, 8, 16, 32, 64, 128",
+    "6, 18, 54, 162, 486, 1458",
+    "6, 18, 54, 162, 486, 4374"
+   ],
+   "correct": 2,
+   "explanation": "Eight terms: $2r^7 = 4374$, so $r^7 = 2187 = 3^7$ and $r = 3$."
+  },
+  {
+   "ref": "222",
+   "number": 222,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "Express $\\sin 5x \\sin 3x$ as a sum or difference of two trigonometric ratios.",
+   "options": [
+    "$\\cos 2x - \\cos 8x$",
+    "$\\frac{1}{2}(\\sin 8x + \\sin 2x)$",
+    "$\\frac{1}{2}(\\cos 8x - \\cos 2x)$",
+    "$\\frac{1}{2}(\\cos 2x - \\cos 8x)$"
+   ],
+   "correct": 3,
+   "explanation": "$2\\sin A\\sin B = \\cos(A - B) - \\cos(A + B)$, so $\\sin 5x\\sin 3x = \\frac{1}{2}(\\cos 2x - \\cos 8x)$."
+  },
+  {
+   "ref": "223",
+   "number": 223,
+   "topic": "Sequences & series",
+   "difficulty": "medium",
+   "text": "The sum of the first 3 terms of an A.P. is 21 and the third term minus the first term is 4. Find the sum of the next 4 terms.",
+   "options": [
+    "64",
+    "77",
+    "45",
+    "56"
+   ],
+   "correct": 3,
+   "explanation": "$3(a + d) = 21$ and $2d = 4$, so $d = 2$, $a = 5$. Terms 4 to 7 are $11, 13, 15, 17$, which add to 56."
+  },
+  {
+   "ref": "224",
+   "number": 224,
+   "topic": "Trigonometry",
+   "difficulty": "medium",
+   "text": "If $t = \\tan\\frac{A}{2}$, what is $\\cos A$ in terms of $t$?",
+   "options": [
+    "$\\frac{1 + t^2}{1 - t^2}$",
+    "$\\frac{1 - t^2}{1 + t^2}$",
+    "$\\frac{2t}{1 - t^2}$",
+    "$\\frac{2t}{1 + t^2}$"
+   ],
+   "correct": 1,
+   "explanation": "$\\cos A = \\cos^2\\frac{A}{2} - \\sin^2\\frac{A}{2}$; dividing by $\\cos^2\\frac{A}{2} + \\sin^2\\frac{A}{2} = 1$ and then by $\\cos^2\\frac{A}{2}$ gives $\\frac{1 - t^2}{1 + t^2}$."
+  },
+  {
+   "ref": "225",
+   "number": 225,
+   "topic": "Sequences & series",
+   "difficulty": "easy",
+   "text": "Evaluate $\\sum_{r=0}^{3} (2r^2 + 4r + 6)$.",
+   "options": [
+    "56",
+    "70",
+    "76",
+    "82"
+   ],
+   "correct": 2,
+   "explanation": "$r = 0, 1, 2, 3$ give $6, 12, 22, 36$, which add to 76."
+  }
+ ],
+ "held": [
+  {
+   "ref": "h1",
+   "number": 0,
+   "text": "Which is the formula for the sum of the first n terms of an arithmetic progression?",
+   "options": [
+    "Sn = n/2 (2a + (n−1)d)",
+    "Sn = n(a + l)/2",
+    "Sn = a(1 − rⁿ)/(1 − r)",
+    "Sn = arⁿ⁻¹"
+   ],
+   "reason": "Two options (the first two) are both correct formulas for the A.P. sum. (source: JS37/HJ55)"
+  },
+  {
+   "ref": "h2",
+   "number": 0,
+   "text": "In an A.P., the sum of the first n terms is Sn = 2n² − 3n. What is the nth term?",
+   "options": [
+    "4n − 1",
+    "4n + 1",
+    "2n − 1",
+    "2n + 1"
+   ],
+   "reason": "Tn = Sn − Sn−1 = 4n − 5, which is not among the options (likely a misremembered version of Sn = 2n² + 3n). (source: JS95/HJ69)"
+  },
+  {
+   "ref": "h3",
+   "number": 0,
+   "text": "Find n(E − R) from the Venn diagram of R, E and N.",
+   "options": [
+    "4",
+    "2",
+    "{9, 41}",
+    "{7, 4}"
+   ],
+   "reason": "Needs the diagram; from the regions shown n(E − R) = 41 + 13 = 54 (or 41 + 15 = 56 in one copy, the diagrams disagree), not any option. (source: JS100/HJ72/MB44)"
+  },
+  {
+   "ref": "h4",
+   "number": 0,
+   "text": "Given that the last term of an A.P. is 20 and its first term is 10, find the sum of the first ten terms if the 5th term is 22.",
+   "options": [
+    "120",
+    "150",
+    "300",
+    "90"
+   ],
+   "reason": "Self-contradictory data: a = 10 and T5 = 22 give d = 3 and S10 = 235, while a = 10, l = 20 give 150. (source: HJ18)"
+  },
+  {
+   "ref": "h5",
+   "number": 0,
+   "text": "Insert 5 arithmetic means between 3 and 13.",
+   "options": [
+    "4, 6, 8, 10, 12",
+    "2, 4, 6, 8, 10",
+    "6, 9, 12, 15, 18",
+    "9, 12, 15, 18, 21"
+   ],
+   "reason": "Correct means are 14/3, 19/3, 8, 29/3, 34/3; no option matches (key's 6, 9, …, 18 fits 3 and 21). (source: HJ26)"
+  },
+  {
+   "ref": "h6",
+   "number": 0,
+   "text": "Suppose x ≠ −1. For what values of x will x, x(x−2)/(x+1), x(x−2)²/(x+1)² have a sum to infinity?",
+   "options": [
+    "(x−2)/(x+1) ≤ 1",
+    "x < 1",
+    "(x−2)/(x+1) < 1",
+    "x(x−2)/(x+1) < 1"
+   ],
+   "reason": "Needs |(x−2)/(x+1)| < 1, i.e. x > 1/2. No option is exactly right (the key's option drops the absolute value); Holajoy's version had garbled options. (source: HJ59/MB26)"
+  },
+  {
+   "ref": "h7",
+   "number": 0,
+   "text": "Given x² + 2x + 1 = 0, what is α³ + β³ if α and β are the roots?",
+   "options": [
+    "8",
+    "4",
+    "1",
+    "2"
+   ],
+   "reason": "α = β = −1, so α³ + β³ = −2, which is not an option. (source: HW-p13)"
+  },
+  {
+   "ref": "h8",
+   "number": 0,
+   "text": "For which values of n will 2^(4n−1) be divisible by 8?",
+   "options": [
+    "0",
+    "1",
+    "3",
+    "5"
+   ],
+   "reason": "It is divisible by 8 for every n ≥ 1, so options 1, 3 and 5 all work; the question is ambiguous. (source: MB37)"
+  },
+  {
+   "ref": "h9",
+   "number": 0,
+   "text": "If the nth term of a sequence is (−1)ⁿ, it is",
+   "options": [
+    "Divergent",
+    "Alternating",
+    "Increasing"
+   ],
+   "reason": "Both 'divergent' (it oscillates) and 'alternating' are true. (source: MB33)"
+  },
+  {
+   "ref": "h10",
+   "number": 0,
+   "text": "x² − 2x + 4 = 0. If P and Q are the roots of the equation, find P + iQ.",
+   "options": [],
+   "reason": "Depends on which root is called P; the source answer (1 + i√3) does not follow from either choice. (source: AN15)"
+  },
+  {
+   "ref": "h11",
+   "number": 0,
+   "text": "If the nth term of a series is defined by Un = 2Un−1 + Un−1, find the sum of the next five terms of 1 + 3 + …",
+   "options": [],
+   "reason": "Recurrence is garbled (Un−1 appears twice). (source: DE7)"
+  },
+  {
+   "ref": "h12",
+   "number": 0,
+   "text": "Find the value of 2.5π in degrees.",
+   "options": [
+    "360",
+    "480",
+    "270",
+    "720"
+   ],
+   "reason": "2.5π = 450°, which is not an option (key gave 480). (source: IM9)"
+  },
+  {
+   "ref": "h13",
+   "number": 0,
+   "text": "If 30 players in a sports club play cricket, 45 play golf, 23 play hockey and 11 play all, how many play cricket only?",
+   "options": [
+    "20",
+    "22",
+    "30",
+    "14"
+   ],
+   "reason": "Not enough information: the two-sport overlaps are not given. (source: IM13)"
+  },
+  {
+   "ref": "h14",
+   "number": 0,
+   "text": "Express cos240 − i sin240 as a polar form of an acute angle.",
+   "options": [
+    "30",
+    "45",
+    "60",
+    "90"
+   ],
+   "reason": "Unclear what is being asked; cos240° − i sin240° = cos120° + i sin120°. (source: IM16)"
+  },
+  {
+   "ref": "h15",
+   "number": 0,
+   "text": "Find the value of (−9 + 9i)/(i − 2i)",
+   "options": [],
+   "reason": "Garbled expression, no options or key. (source: IM19)"
+  },
+  {
+   "ref": "h16",
+   "number": 0,
+   "text": "Find the equivalent of 22°",
+   "options": [
+    "62°",
+    "42°",
+    "52°",
+    "40°"
+   ],
+   "reason": "Garbled: the trigonometric function is missing. (source: IM33)"
+  },
+  {
+   "ref": "h17",
+   "number": 0,
+   "text": "Z1 = 5[cos50° + i sin50°] and Z2 = 2[cos65° + i sin65°], find Z1Z2.",
+   "options": [
+    "25[sin115 + i cos115]",
+    "5/2[cos115 + i sin115]",
+    "10[sin115 + i cos115]",
+    "25[sin15 + i cos15]"
+   ],
+   "reason": "Z1Z2 = 10(cos115° + i sin115°); the options swap sin and cos, so none is correct. (source: IM34)"
+  },
+  {
+   "ref": "h18",
+   "number": 0,
+   "text": "The sum of the first n terms of a series is given by the formula en². What is the formula for the nth term?",
+   "options": [],
+   "reason": "Garbled formula ('en²'). (source: SL33)"
+  },
+  {
+   "ref": "h19",
+   "number": 0,
+   "text": "The first and second terms of a sequence are 3 and 5. If the 3rd term and above is gotten by multiplying 3 to the two terms before and subtracting the term before, find the sum of the first five terms.",
+   "options": [],
+   "reason": "The recurrence rule is ambiguous as written. (source: SL49)"
+  }
+ ],
+ "quizzes": [
+  {
+   "ref": "q1",
+   "title": "Past Questions · Quiz 1",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "1",
+    "4",
+    "5",
+    "34",
+    "48",
+    "53",
+    "67",
+    "70",
+    "83",
+    "86",
+    "88",
+    "101",
+    "103",
+    "124",
+    "132",
+    "144",
+    "152",
+    "154",
+    "176",
+    "179",
+    "180",
+    "200",
+    "213"
+   ]
+  },
+  {
+   "ref": "q2",
+   "title": "Past Questions · Quiz 2",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "11",
+    "14",
+    "16",
+    "30",
+    "38",
+    "58",
+    "64",
+    "65",
+    "91",
+    "96",
+    "110",
+    "117",
+    "148",
+    "151",
+    "168",
+    "174",
+    "177",
+    "186",
+    "197",
+    "206",
+    "207",
+    "222",
+    "225"
+   ]
+  },
+  {
+   "ref": "q3",
+   "title": "Past Questions · Quiz 3",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "7",
+    "10",
+    "24",
+    "28",
+    "63",
+    "75",
+    "77",
+    "81",
+    "90",
+    "97",
+    "100",
+    "105",
+    "140",
+    "156",
+    "159",
+    "184",
+    "190",
+    "194",
+    "196",
+    "205",
+    "212",
+    "214",
+    "221"
+   ]
+  },
+  {
+   "ref": "q4",
+   "title": "Past Questions · Quiz 4",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "18",
+    "26",
+    "35",
+    "37",
+    "51",
+    "61",
+    "73",
+    "76",
+    "79",
+    "82",
+    "99",
+    "116",
+    "127",
+    "134",
+    "135",
+    "143",
+    "147",
+    "150",
+    "161",
+    "163",
+    "181",
+    "193",
+    "211"
+   ]
+  },
+  {
+   "ref": "q5",
+   "title": "Past Questions · Quiz 5",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "12",
+    "15",
+    "27",
+    "32",
+    "33",
+    "41",
+    "60",
+    "87",
+    "106",
+    "107",
+    "112",
+    "126",
+    "130",
+    "141",
+    "166",
+    "182",
+    "185",
+    "187",
+    "195",
+    "202",
+    "203",
+    "219",
+    "224"
+   ]
+  },
+  {
+   "ref": "q6",
+   "title": "Past Questions · Quiz 6",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "8",
+    "21",
+    "31",
+    "36",
+    "44",
+    "45",
+    "46",
+    "49",
+    "52",
+    "71",
+    "115",
+    "118",
+    "123",
+    "133",
+    "142",
+    "158",
+    "165",
+    "169",
+    "173",
+    "183",
+    "199",
+    "210"
+   ]
+  },
+  {
+   "ref": "q7",
+   "title": "Past Questions · Quiz 7",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "9",
+    "22",
+    "39",
+    "40",
+    "43",
+    "47",
+    "72",
+    "80",
+    "122",
+    "128",
+    "131",
+    "136",
+    "145",
+    "146",
+    "153",
+    "157",
+    "162",
+    "172",
+    "188",
+    "189",
+    "215",
+    "218"
+   ]
+  },
+  {
+   "ref": "q8",
+   "title": "Past Questions · Quiz 8",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "2",
+    "3",
+    "6",
+    "20",
+    "25",
+    "56",
+    "59",
+    "68",
+    "69",
+    "89",
+    "93",
+    "95",
+    "98",
+    "102",
+    "108",
+    "119",
+    "137",
+    "171",
+    "175",
+    "191",
+    "192",
+    "208"
+   ]
+  },
+  {
+   "ref": "q9",
+   "title": "Past Questions · Quiz 9",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "17",
+    "23",
+    "29",
+    "42",
+    "54",
+    "62",
+    "78",
+    "84",
+    "94",
+    "104",
+    "109",
+    "111",
+    "114",
+    "121",
+    "138",
+    "160",
+    "164",
+    "167",
+    "198",
+    "204",
+    "209",
+    "220"
+   ]
+  },
+  {
+   "ref": "q10",
+   "title": "Past Questions · Quiz 10",
+   "timeLimitMin": 25,
+   "negativeMark": 0,
+   "questions": [
+    "13",
+    "19",
+    "50",
+    "55",
+    "57",
+    "66",
+    "74",
+    "85",
+    "92",
+    "113",
+    "120",
+    "125",
+    "129",
+    "139",
+    "149",
+    "155",
+    "170",
+    "178",
+    "201",
+    "216",
+    "217",
+    "223"
+   ]
+  }
+ ]
+}

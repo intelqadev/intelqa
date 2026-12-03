@@ -4,7 +4,7 @@
  *   npx tsx scripts/import-quizzes.ts content/ca-2025-2026            dry run: checks files, shows what would change
  *   npx tsx scripts/import-quizzes.ts content/ca-2025-2026 --write    saves
  *     --update   also overwrite questions and quizzes a previous run added (never a quiz's question set once students have sat it)
- *     --notify   tell each course's students, once per course, in their in-app inbox
+ *     --notify   tell each course's students, once per course: in their in-app inbox and as a web push
  *
  * Ids are derived from the set, course and question, so running it twice never makes copies.
  */
@@ -22,6 +22,8 @@ const File = z.object({
   /** Only used when the course isn't in the catalogue yet. */
   courseTitle: z.string().optional(),
   instructions: z.string().max(500),
+  /** Body of the "new quizzes" notification; defaults to the 2025/2026 CA wording. */
+  notice: z.string().max(200).optional(),
   topics: z.array(z.string()).min(1),
   questions: z.array(
     z.object({
@@ -102,7 +104,7 @@ async function main() {
     console.log(`${d.course}${course ? "" : " (new course)"}: ${d.questions.length} questions (${existing} already saved), ${d.quizzes.length} quizzes, ${d.held.length} held for review`);
     if (!flag("write")) continue;
 
-    await db.transaction(async (tx) => {
+    const courseId = await db.transaction(async (tx) => {
       const courseId = course?.id ?? (await tx.insert(s.courses).values({ institutionId: inst.id, code: d.course, title: d.courseTitle! }).returning())[0].id;
 
       const have = await tx.select().from(s.topics).where(eq(s.topics.courseId, courseId));
@@ -162,17 +164,21 @@ async function main() {
       }
       await tx.update(s.courses).set({ status: "live" }).where(eq(s.courses.id, courseId));
 
-      if (flag("notify")) {
-        const url = `/course?id=${courseId}`;
-        const title = `${d.quizzes.length} new ${d.course} quizzes`;
-        const told = await tx.select({ id: s.notifications.userId }).from(s.notifications).where(and(eq(s.notifications.url, url), eq(s.notifications.title, title)));
-        const skip = new Set(told.map((t) => t.id));
-        const students = (await tx.select({ id: s.userCourses.userId }).from(s.userCourses).where(eq(s.userCourses.courseId, courseId))).filter((u) => !skip.has(u.id));
-        const body = `${d.questions.length} questions from the 2025/2026 CA, with every answer explained.`;
-        if (students.length) await tx.insert(s.notifications).values(students.map((u) => ({ userId: u.id, kind: "paper" as const, title, body, url })));
-        console.log(`  told ${students.length} student${students.length === 1 ? "" : "s"}`);
-      }
+      return courseId;
     });
+
+    if (flag("notify")) {
+      // After the commit, so a failed push never undoes the import. notify() stores the inbox entry and sends the web push.
+      const { notify } = await import("../src/server/services/notify");
+      const url = `/course?id=${courseId}`;
+      const title = `${d.quizzes.length} new ${d.course} quizzes`;
+      const told = await db.select({ id: s.notifications.userId }).from(s.notifications).where(and(eq(s.notifications.url, url), eq(s.notifications.title, title)));
+      const skip = new Set(told.map((t) => t.id));
+      const students = (await db.select({ id: s.userCourses.userId }).from(s.userCourses).where(eq(s.userCourses.courseId, courseId))).filter((u) => !skip.has(u.id));
+      const body = d.notice ?? `${d.questions.length} questions from the 2025/2026 CA, with every answer explained.`;
+      const { stored, pushed } = await notify(students.map((u) => u.id), { kind: "paper", title, body, url });
+      console.log(`  told ${stored} student${stored === 1 ? "" : "s"}, ${pushed} push${pushed === 1 ? "" : "es"} sent`);
+    }
   }
   process.exit(0);
 }

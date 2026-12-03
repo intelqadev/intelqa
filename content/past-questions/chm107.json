@@ -1,0 +1,4241 @@
+{
+ "course": "CHM 107",
+ "courseTitle": "General Practical Chemistry I",
+ "instructions": "Past questions from earlier CHM 107/CHM 115 CBT and exam papers. Every answer is explained after you submit.",
+ "notice": "239 questions from CHM 107/CHM 115 past CBT and exam papers, with every answer explained.",
+ "topics": [
+  "Analytical methods & laboratory practice",
+  "Errors, statistics & significant figures",
+  "Solutions & volumetric calculations",
+  "Acid–base titration & indicators",
+  "Redox reactions & oxidation numbers",
+  "Complexometric titration (EDTA)",
+  "Precipitation titration & solubility",
+  "Gravimetric analysis"
+ ],
+ "questions": [
+  {
+   "ref": "1",
+   "number": 1,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "The following measurements were obtained for a metal bar: 4.012 g, 4.022 g, 4.019 g, 4.011 g, 4.017 g, 4.018 g and 4.024 g. Calculate the mean.",
+   "options": [
+    "4.0175 g",
+    "4.018 g",
+    "4.01757 g",
+    "4.017 g"
+   ],
+   "correct": 1,
+   "explanation": "Sum = 28.123 g, and 28.123 ÷ 7 = 4.01757 g. Reported to three decimal places like the data, the mean is 4.018 g."
+  },
+  {
+   "ref": "2",
+   "number": 2,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "medium",
+   "text": "A method of analysis yields weights for gold that are low by 0.3 mg. Calculate the percent relative error caused by this uncertainty if the weight of gold in the sample is 800 mg.",
+   "options": [
+    "0.04%",
+    "0.0375%",
+    "0.038%",
+    "−0.04%"
+   ],
+   "correct": 3,
+   "explanation": "Relative error = (−0.3 ÷ 800) × 100 = −0.0375% ≈ −0.04%. It is negative because the method gives low results."
+  },
+  {
+   "ref": "3",
+   "number": 3,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "medium",
+   "text": "The colour change of a chemical indicator requires an overtitration of 0.03 mL. Calculate the percent relative error if the total volume of titrant is 50.00 mL.",
+   "options": [
+    "0.03%",
+    "0.06%",
+    "6%",
+    "−0.06%"
+   ],
+   "correct": 1,
+   "explanation": "Relative error = (0.03 ÷ 50.00) × 100 = +0.06%. It is positive because too much titrant is added."
+  },
+  {
+   "ref": "4",
+   "number": 4,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "In the analysis of chromium in three samples of stainless steel, the following results were obtained: A: 6.25%, 6.24%, 6.26%; B: 6.71%, 6.72%, 6.71%; C: 6.05%, 6.57%, 6.32%. If the true value is 6.25%, how accurate and precise are the results?",
+   "options": [
+    "A, B and C are accurate and precise",
+    "Only A is accurate and precise",
+    "A and B are accurate and precise",
+    "A and C are accurate and precise"
+   ],
+   "correct": 1,
+   "explanation": "A is close to 6.25% and tightly grouped (accurate and precise). B is tightly grouped but far from 6.25% (precise only), and C is widely scattered."
+  },
+  {
+   "ref": "5",
+   "number": 5,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "hard",
+   "text": "A sample of pure potassium chloride was analysed for chloride ion (Cl⁻) with the following results: 47.24, 47.08, 47.31, 47.42, 47.29 and 47.38. Calculate the standard deviation and the percentage relative standard deviation.",
+   "options": [
+    "0.18 and 0.38%",
+    "0.19 and 0.40%",
+    "0.12 and 0.25%",
+    "0.13 and 0.27%"
+   ],
+   "correct": 2,
+   "explanation": "Mean = 283.72 ÷ 6 = 47.29. Sum of squared deviations ≈ 0.0719, so s = √(0.0719 ÷ 5) ≈ 0.12, and RSD = 0.12 ÷ 47.29 × 100 ≈ 0.25%."
+  },
+  {
+   "ref": "6",
+   "number": 6,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "medium",
+   "text": "Calculate the mean and standard deviation of the following set of analytical results: 15.67 g, 15.69 g and 16.03 g.",
+   "options": [
+    "15.80 and 0.20",
+    "1.580 and 2.0",
+    "15.80 and 2.0",
+    "15.80 and 0.04"
+   ],
+   "correct": 0,
+   "explanation": "Mean = 47.39 ÷ 3 = 15.80 g. Squared deviations sum to ≈ 0.0819, so s = √(0.0819 ÷ 2) ≈ 0.20 g."
+  },
+  {
+   "ref": "7",
+   "number": 7,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "medium",
+   "text": "Consider the following set of data: 2.4, 2.1, 2.1, 2.3 and 1.5. Calculate the mean and the absolute error if the accepted value is 2.0.",
+   "options": [
+    "2.06 and −2.08",
+    "2.08 and 0.08",
+    "2.08 and −0.08",
+    "2.06 and 0.08"
+   ],
+   "correct": 1,
+   "explanation": "Mean = 10.4 ÷ 5 = 2.08. Absolute error = measured − accepted = 2.08 − 2.0 = +0.08."
+  },
+  {
+   "ref": "8",
+   "number": 8,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "A sample known to contain 2.62 g of a material is analysed and found to contain 2.52 g. What is the absolute error?",
+   "options": [
+    "0.10 g",
+    "0.01 g",
+    "−0.10 g",
+    "0.100 g"
+   ],
+   "correct": 2,
+   "explanation": "Absolute error = measured − true = 2.52 − 2.62 = −0.10 g."
+  },
+  {
+   "ref": "9",
+   "number": 9,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "medium",
+   "text": "A loss of 0.4 mg of Zn occurs in the course of an analysis for that element. If the sample contains 400 mg of Zn, what is the size of the relative error caused by this loss?",
+   "options": [
+    "1.0%",
+    "−1.0%",
+    "0.1%",
+    "0.2%"
+   ],
+   "correct": 2,
+   "explanation": "Relative error = 0.4 ÷ 400 × 100 = 0.1% (strictly −0.1%, since it is a loss). One source key gives −1.0%, which is ten times too large."
+  },
+  {
+   "ref": "10",
+   "number": 10,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "Evaluate the sum 0.0631 + 0.0226 + 0.0821 to the correct number of significant figures.",
+   "options": [
+    "1.01678",
+    "0.01678",
+    "1.6780",
+    "0.1678"
+   ],
+   "correct": 3,
+   "explanation": "The sum is 0.1678. Each number has four decimal places, so the answer keeps four decimal places."
+  },
+  {
+   "ref": "11",
+   "number": 11,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "hard",
+   "text": "Round off 21.9994 and 27845 to four significant figures.",
+   "options": [
+    "21.99 and 2.784 × 10⁴",
+    "22.00 and 2.784 × 10⁻⁴",
+    "22.00 and 2.785 × 10⁴",
+    "22.00 and 2.784 × 10⁴"
+   ],
+   "correct": 2,
+   "explanation": "21.9994 rounds to 22.00. In 27845 the dropped digit is 5, which this course rounds up, giving 2.785 × 10⁴. (Texts that round a lone 5 to the even digit would give 2.784 × 10⁴.)"
+  },
+  {
+   "ref": "12",
+   "number": 12,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "hard",
+   "text": "Round off 36.9645 and 297846 to five significant figures.",
+   "options": [
+    "36.964 and 2.9785 × 10⁴",
+    "36.965 and 2.9785 × 10⁵",
+    "36.964 and 2.9785 × 10⁵",
+    "36.964 and 2.9784 × 10⁶"
+   ],
+   "correct": 1,
+   "explanation": "297846 → 2.9785 × 10⁵. In 36.9645 the dropped digit is 5, which this course rounds up, giving 36.965. (Round-half-to-even would give 36.964.)"
+  },
+  {
+   "ref": "13",
+   "number": 13,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "The true volume of a liquid is 2.55 cm³ and the measured value is 2.58 cm³. Calculate the relative error.",
+   "options": [
+    "0.03",
+    "1.2",
+    "0.012",
+    "0.12"
+   ],
+   "correct": 2,
+   "explanation": "Relative error = (2.58 − 2.55) ÷ 2.55 = 0.03 ÷ 2.55 ≈ 0.012."
+  },
+  {
+   "ref": "14",
+   "number": 14,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "medium",
+   "text": "Using an analytical procedure, the percentages of chloride (Cl⁻) in a standard milk sample were found to be 54.01, 54.24, 54.05, 54.27 and 54.11. If the accepted value is 54.20, calculate the absolute error.",
+   "options": [
+    "−0.06",
+    "0.07",
+    "0.06",
+    "0.11"
+   ],
+   "correct": 0,
+   "explanation": "Mean = 270.68 ÷ 5 = 54.136. Absolute error = 54.136 − 54.20 ≈ −0.06."
+  },
+  {
+   "ref": "15",
+   "number": 15,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "medium",
+   "text": "Calculate the relative error of the following set of data: 2.4, 2.1, 2.1, 2.3 and 1.5, if the accepted value is 2.0.",
+   "options": [
+    "40",
+    "0.04",
+    "0.4",
+    "0.004"
+   ],
+   "correct": 1,
+   "explanation": "Mean = 2.08. Relative error = (2.08 − 2.0) ÷ 2.0 = 0.04."
+  },
+  {
+   "ref": "16",
+   "number": 16,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "The sum of 0.508, 110.1 and 21.27 gives",
+   "options": [
+    "131.878",
+    "131.88",
+    "131.9",
+    "131.90"
+   ],
+   "correct": 2,
+   "explanation": "The raw sum is 131.878, but 110.1 has only one decimal place, so the answer is rounded to 131.9."
+  },
+  {
+   "ref": "17",
+   "number": 17,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "Express 3.00 g/mL × 1.207 mL to the correct number of significant figures.",
+   "options": [
+    "3.62 g",
+    "3.621 g",
+    "3.62 g/mL",
+    "3.621 g/mL"
+   ],
+   "correct": 0,
+   "explanation": "3.00 × 1.207 = 3.621, but 3.00 has three significant figures, so the answer is 3.62. The mL units cancel, leaving grams."
+  },
+  {
+   "ref": "18",
+   "number": 18,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "The following statements are true about random error except",
+   "options": [
+    "They are indeterminate or accidental errors",
+    "The error can be predicted or estimated",
+    "The errors follow a normal (Gaussian) distribution",
+    "Some of the error arises from the statistical nature of things"
+   ],
+   "correct": 1,
+   "explanation": "Random errors cannot be predicted or traced to a source; they scatter results according to a normal distribution."
+  },
+  {
+   "ref": "19",
+   "number": 19,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "An experimental error whose source cannot be traced is known as",
+   "options": [
+    "Definite error",
+    "Indeterminate (random) error",
+    "Determinate error",
+    "Systematic error"
+   ],
+   "correct": 1,
+   "explanation": "Indeterminate or random errors have no identifiable source. Determinate (systematic) errors have a definite cause that can be found and corrected."
+  },
+  {
+   "ref": "20",
+   "number": 20,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "medium",
+   "text": "The error in weighing a hygroscopic sample can be described by all of the following except",
+   "options": [
+    "Systematic error",
+    "Determinate error",
+    "Positive error",
+    "Random error"
+   ],
+   "correct": 3,
+   "explanation": "A hygroscopic sample absorbs moisture, so it always weighs too much. This is a definite, one-directional (positive, systematic, determinate) error, not a random one."
+  },
+  {
+   "ref": "21",
+   "number": 21,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "Common determinate errors include all of the following except",
+   "options": [
+    "Accidental error",
+    "Instrumental error",
+    "Errors of method",
+    "Operative (personal) error"
+   ],
+   "correct": 0,
+   "explanation": "Instrumental, method and operative (personal) errors are determinate. Accidental errors are random (indeterminate)."
+  },
+  {
+   "ref": "22",
+   "number": 22,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "Random errors are",
+   "options": [
+    "Avoidable",
+    "Unavoidable",
+    "Intentional",
+    "Deliberate"
+   ],
+   "correct": 1,
+   "explanation": "Random errors arise from uncontrollable variables and cannot be completely avoided; they can only be reduced by repeating measurements."
+  },
+  {
+   "ref": "23",
+   "number": 23,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "All physical measurements have limitations called",
+   "options": [
+    "Stability",
+    "Instability",
+    "Certainty",
+    "Uncertainty"
+   ],
+   "correct": 3,
+   "explanation": "Every measurement carries some uncertainty, because no instrument or method is perfect."
+  },
+  {
+   "ref": "24",
+   "number": 24,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "Mathematical errors in calculation and personal prejudice are what type of error?",
+   "options": [
+    "Instrumental error",
+    "Operator (personal) error",
+    "Indeterminate error",
+    "Method error"
+   ],
+   "correct": 1,
+   "explanation": "Mistakes in calculation and bias in reading results come from the analyst, so they are operator (personal) errors, a type of determinate error."
+  },
+  {
+   "ref": "25",
+   "number": 25,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "The normal distribution curve is also called the",
+   "options": [
+    "Gaussian curve",
+    "Lagrangian curve",
+    "Laplacian curve",
+    "Cauchy curve"
+   ],
+   "correct": 0,
+   "explanation": "The normal error curve is the Gaussian distribution, named after Carl Friedrich Gauss."
+  },
+  {
+   "ref": "26",
+   "number": 26,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "What is the shape of the normal error curve?",
+   "options": [
+    "Bell-shaped",
+    "Spiked",
+    "Circular",
+    "Flat"
+   ],
+   "correct": 0,
+   "explanation": "The normal (Gaussian) error curve is a symmetric bell shape centred on the mean."
+  },
+  {
+   "ref": "27",
+   "number": 27,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "The degree of repeatability of a set of measurements is called",
+   "options": [
+    "Precision",
+    "Accuracy"
+   ],
+   "correct": 0,
+   "explanation": "Precision describes how closely repeated measurements agree with each other. Accuracy describes closeness to the true value."
+  },
+  {
+   "ref": "28",
+   "number": 28,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "The closeness of a measured value to the true value is called",
+   "options": [
+    "Accuracy",
+    "Precision",
+    "Absolute error"
+   ],
+   "correct": 0,
+   "explanation": "Accuracy is closeness to the true value. Precision is the agreement among repeated measurements."
+  },
+  {
+   "ref": "29",
+   "number": 29,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "An error that always pushes results in one direction (to one side) is called",
+   "options": [
+    "Random error",
+    "Systematic error",
+    "Erratic error",
+    "Sided error"
+   ],
+   "correct": 1,
+   "explanation": "Systematic (determinate) errors shift all results in the same direction, either always high or always low."
+  },
+  {
+   "ref": "30",
+   "number": 30,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "The first step in ensuring accuracy is",
+   "options": [
+    "Proper calibration",
+    "Carefulness",
+    "Avoiding error",
+    "Proper cleaning"
+   ],
+   "correct": 0,
+   "explanation": "Calibrating instruments and glassware against known standards removes instrumental systematic error, which is the basis of accurate results."
+  },
+  {
+   "ref": "31",
+   "number": 31,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "Increasing the number of observations helps to improve the",
+   "options": [
+    "Deviation",
+    "Variation",
+    "Precision",
+    "Error"
+   ],
+   "correct": 2,
+   "explanation": "Averaging more replicate measurements reduces the effect of random error, which improves precision."
+  },
+  {
+   "ref": "32",
+   "number": 32,
+   "topic": "Errors, statistics & significant figures",
+   "difficulty": "easy",
+   "text": "Errors in measurement can never be completely",
+   "options": [
+    "Studied",
+    "Eliminated",
+    "Avoided",
+    "Known"
+   ],
+   "correct": 1,
+   "explanation": "Systematic errors can be reduced and random errors averaged out, but some error always remains, so errors can never be completely eliminated."
+  },
+  {
+   "ref": "33",
+   "number": 33,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Chemical analysis concerned with how much of a substance is present in a sample is",
+   "options": [
+    "Quantitative analysis",
+    "Qualitative analysis",
+    "Volumetric analysis",
+    "Theory and practice"
+   ],
+   "correct": 0,
+   "explanation": "Quantitative analysis measures how much is present. Qualitative analysis identifies what is present."
+  },
+  {
+   "ref": "34",
+   "number": 34,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "medium",
+   "text": "Which of the following is not one of the groups of analyses based on the amount of sample taken?",
+   "options": [
+    "Macroanalysis",
+    "Single-constituent analysis",
+    "Microanalysis",
+    "Ultra-microanalysis"
+   ],
+   "correct": 1,
+   "explanation": "Classification by sample size gives macro, meso (semimicro), micro and ultra-micro analysis. Single-constituent analysis refers to how many components are determined, not sample size."
+  },
+  {
+   "ref": "35",
+   "number": 35,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "medium",
+   "text": "Meso (semimicro) analysis deals with samples in what mass range?",
+   "options": [
+    "10⁻¹ to 1 g",
+    "10⁻² to 10⁻¹ g",
+    "10⁻³ to 10⁻² g",
+    "10⁻⁴ to 10⁻³ g"
+   ],
+   "correct": 1,
+   "explanation": "Macro analysis uses more than 0.1 g, meso (semimicro) 0.01–0.1 g (10⁻² to 10⁻¹ g), and micro and ultra-micro analysis use less."
+  },
+  {
+   "ref": "36",
+   "number": 36,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "medium",
+   "text": "Which is the correct order of steps in a chemical analysis?",
+   "options": [
+    "Formulating the question, selecting the analytical procedure, sampling, sample preparation, analysis, reporting and interpreting results, drawing conclusions",
+    "Formulating the question, sampling, sample preparation, selecting the analytical procedure, analysis, reporting and interpreting results, drawing conclusions",
+    "Sampling, sample preparation, analysis, reporting and interpreting results, drawing conclusions"
+   ],
+   "correct": 0,
+   "explanation": "You must first define the question and choose a suitable procedure before collecting and preparing samples, then analyse, report and conclude."
+  },
+  {
+   "ref": "37",
+   "number": 37,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Which apparatus is used to make up a standard solution to an accurately known volume?",
+   "options": [
+    "Volumetric flask",
+    "Conical flask"
+   ],
+   "correct": 0,
+   "explanation": "A volumetric (standard) flask holds a precise volume at its graduation mark. A conical flask is only used to hold the solution during titration."
+  },
+  {
+   "ref": "38",
+   "number": 38,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "A solution of accurately known concentration is called a",
+   "options": [
+    "Molar solution",
+    "Normal solution",
+    "Standard solution",
+    "Formal solution"
+   ],
+   "correct": 2,
+   "explanation": "A standard solution is one whose concentration is accurately known, so it can be used to determine the concentration of other solutions."
+  },
+  {
+   "ref": "39",
+   "number": 39,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "An ultrapure compound that serves as the reference material for a titrimetric method of analysis is known as",
+   "options": [
+    "A secondary standard",
+    "A primary standard",
+    "A standard solution",
+    "A pure solution"
+   ],
+   "correct": 1,
+   "explanation": "A primary standard is a highly pure, stable compound that can be weighed directly to prepare or check standard solutions."
+  },
+  {
+   "ref": "40",
+   "number": 40,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "medium",
+   "text": "A primary standard solution is one which contains\nI. A known amount of reagent in a definite volume of solvent\nII. A known mass of an analytically pure substance dissolved in a suitable solvent\nIII. A known mass of solute in a given volume of solvent\nIV. A known mass of an analytically pure substance",
+   "options": [
+    "II only",
+    "I and II",
+    "II and III",
+    "IV only"
+   ],
+   "correct": 0,
+   "explanation": "A primary standard solution is made by dissolving an accurately weighed, analytically pure substance in a suitable solvent and making it up to volume."
+  },
+  {
+   "ref": "41",
+   "number": 41,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Which of these is not a unit of concentration?",
+   "options": [
+    "mg/L",
+    "ppm",
+    "Normality",
+    "Moles"
+   ],
+   "correct": 3,
+   "explanation": "Moles measure amount of substance only. mg/L, ppm and normality all express amount per unit volume or mass of solution."
+  },
+  {
+   "ref": "42",
+   "number": 42,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "In volumetric analysis, the symbol M is used for",
+   "options": [
+    "mol cm⁻³",
+    "mmol cm⁻³",
+    "mol dm⁻³",
+    "g cm⁻³"
+   ],
+   "correct": 2,
+   "explanation": "M stands for molarity, the number of moles of solute per dm³ (litre) of solution."
+  },
+  {
+   "ref": "43",
+   "number": 43,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "The number of gram-equivalents of solute in one litre of solution is the",
+   "options": [
+    "Molality",
+    "Molarity",
+    "Normality",
+    "Mole"
+   ],
+   "correct": 2,
+   "explanation": "Normality is equivalents of solute per litre of solution. Molarity counts moles per litre instead."
+  },
+  {
+   "ref": "44",
+   "number": 44,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "A well-labelled sample bottle shows",
+   "options": [
+    "The concentration of the solution",
+    "The location of the solution",
+    "The colour of the solution",
+    "The level of the solution"
+   ],
+   "correct": 0,
+   "explanation": "A reagent label should state the identity and concentration of the solution so it can be used correctly."
+  },
+  {
+   "ref": "45",
+   "number": 45,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "medium",
+   "text": "Which of these steps is not necessary in an acid–base titration?",
+   "options": [
+    "Rinsing the burette and pipette with the solutions they are to hold",
+    "Removing the funnel from the burette before titrating",
+    "Rinsing the titration flask with the solution it is to hold",
+    "None of the above steps is necessary"
+   ],
+   "correct": 2,
+   "explanation": "The conical flask is rinsed only with distilled water; rinsing it with the analyte would add extra analyte to the pipetted volume."
+  },
+  {
+   "ref": "46",
+   "number": 46,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "medium",
+   "text": "The last drop at the tip of a pipette should not be blown out, in order to avoid\nI. Delivering more than the calibrated volume\nII. Breaking the glassware\nIII. Contaminating the sample",
+   "options": [
+    "I only",
+    "I and II only",
+    "I and III only",
+    "I, II and III"
+   ],
+   "correct": 0,
+   "explanation": "Pipettes are calibrated to deliver their volume with that last drop left in the tip, so blowing it out delivers extra volume."
+  },
+  {
+   "ref": "47",
+   "number": 47,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Clamping the burette in a vertical position is a precaution taken mainly to",
+   "options": [
+    "Avoid leakage",
+    "Allow proper flow of the contents",
+    "Avoid error due to parallax",
+    "Allow the titrant to fall into the centre of the flask"
+   ],
+   "correct": 2,
+   "explanation": "A vertical burette lets you read the meniscus at eye level against the graduations, avoiding parallax error."
+  },
+  {
+   "ref": "48",
+   "number": 48,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Which of the following affects the determination of the density of gases and liquids?",
+   "options": [
+    "Concentration",
+    "Temperature",
+    "Solubility",
+    "Pressure"
+   ],
+   "correct": 1,
+   "explanation": "Liquids and gases expand when heated, so their density changes with temperature, which is why densities are quoted at a stated temperature."
+  },
+  {
+   "ref": "49",
+   "number": 49,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Which of the following correctly describes the use of a crucible in the laboratory?",
+   "options": [
+    "To dry a sample",
+    "To ash a sample",
+    "To evaporate a sample",
+    "All of the above"
+   ],
+   "correct": 3,
+   "explanation": "A crucible withstands high temperatures, so it is used for drying, ashing (igniting) and evaporating samples."
+  },
+  {
+   "ref": "50",
+   "number": 50,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Potassium permanganate solution is normally stored in a",
+   "options": [
+    "White bottle",
+    "Yellow bottle",
+    "Brown bottle",
+    "Pink bottle"
+   ],
+   "correct": 2,
+   "explanation": "KMnO₄ decomposes slowly in light, so it is stored in brown (amber) bottles."
+  },
+  {
+   "ref": "51",
+   "number": 51,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "A solid of mass 5.00 kg is gently lowered into a measuring cylinder containing water, and the water level rises from 60 cm³ to 100 cm³. Calculate the density of the solid.",
+   "options": [
+    "0.125 g/cm³",
+    "125 g/cm³",
+    "12.5 g/cm³",
+    "1.25 g/cm³"
+   ],
+   "correct": 1,
+   "explanation": "Volume displaced = 100 − 60 = 40 cm³. Density = 5000 g ÷ 40 cm³ = 125 g/cm³."
+  },
+  {
+   "ref": "52",
+   "number": 52,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Which of the following is the odd one out?",
+   "options": [
+    "Lewis base",
+    "Electrophile",
+    "Nucleophile",
+    "Ligand"
+   ],
+   "correct": 1,
+   "explanation": "A Lewis base, a nucleophile and a ligand all donate an electron pair. An electrophile accepts an electron pair."
+  },
+  {
+   "ref": "53",
+   "number": 53,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "True or false: the solvent in a solution is always a liquid.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "False. Solvents can be solid (as in alloys), liquid or gas (as in air)."
+  },
+  {
+   "ref": "54",
+   "number": 54,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "True or false: the solute is always the solid part of a solution.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "False. Solutes can be gases (CO₂ in soda), liquids (ethanol in water) or solids."
+  },
+  {
+   "ref": "55",
+   "number": 55,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Which of these is not a type of solution (dispersion)?",
+   "options": [
+    "Colloidal solution",
+    "True solution",
+    "Precipitate solution",
+    "Suspension"
+   ],
+   "correct": 2,
+   "explanation": "Dispersions are classed as true solutions, colloids and suspensions by particle size. A precipitate is a separated solid, not a type of solution."
+  },
+  {
+   "ref": "56",
+   "number": 56,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "A solution that resists changes in pH when a small amount of acid or base is added is known as a",
+   "options": [
+    "Normal solution",
+    "Molar solution",
+    "Buffer solution",
+    "Concentrated solution"
+   ],
+   "correct": 2,
+   "explanation": "A buffer, usually a weak acid or base mixed with its salt, resists pH change on adding small amounts of acid or base."
+  },
+  {
+   "ref": "57",
+   "number": 57,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "Ammonium chloride dissolved in aqueous ammonia acts as a",
+   "options": [
+    "Titrant",
+    "Titrand",
+    "Buffer",
+    "Salt"
+   ],
+   "correct": 2,
+   "explanation": "NH₃ (a weak base) together with its salt NH₄Cl forms a basic buffer, used to hold pH near 10 in EDTA titrations."
+  },
+  {
+   "ref": "58",
+   "number": 58,
+   "topic": "Analytical methods & laboratory practice",
+   "difficulty": "easy",
+   "text": "The ammonium ion forms an insoluble salt with which of the following?",
+   "options": [
+    "Carbonate",
+    "Sulphate",
+    "Chloride",
+    "None of these"
+   ],
+   "correct": 3,
+   "explanation": "Ammonium salts are soluble in water, so NH₄⁺ does not precipitate with carbonate, sulphate or chloride."
+  },
+  {
+   "ref": "59",
+   "number": 59,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "hard",
+   "text": "A titre value of 38.8 cm³ of a solution containing 0.4563 g of HCl in 250 cm³ was obtained when the acid was titrated against 25.0 cm³ of calcium hydroxide solution. What is the molarity and the concentration in g dm⁻³ of the base? (Ca = 40, O = 16, Cl = 35.5, H = 1)",
+   "options": [
+    "0.078 M, 5.74 g dm⁻³",
+    "0.039 M, 2.21 g dm⁻³",
+    "0.039 M, 2.87 g dm⁻³",
+    "2.87 M, 0.039 g dm⁻³"
+   ],
+   "correct": 2,
+   "explanation": "[HCl] = (0.4563 ÷ 36.5) ÷ 0.250 = 0.0500 M, so mol HCl = 0.0500 × 0.0388 = 1.94 × 10⁻³. Ca(OH)₂ reacts 1:2, so mol = 9.7 × 10⁻⁴ in 25 cm³ = 0.039 M; × 74 = 2.87 g dm⁻³."
+  },
+  {
+   "ref": "60",
+   "number": 60,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "medium",
+   "text": "C is a solution of hydrochloric acid containing 3.65 g of HCl per dm³ and D is a solution of impure sodium carbonate. If 25 cm³ of D requires 22.7 cm³ of C for complete reaction, what are the molarity and mass concentration of sodium carbonate?",
+   "options": [
+    "0.045 M, 3.74 g dm⁻³",
+    "0.091 M, 9.65 g dm⁻³",
+    "0.182 M, 19.29 g dm⁻³",
+    "0.045 M, 4.81 g dm⁻³"
+   ],
+   "correct": 3,
+   "explanation": "[HCl] = 3.65 ÷ 36.5 = 0.100 M; mol HCl = 2.27 × 10⁻³. Na₂CO₃ + 2HCl, so mol Na₂CO₃ = 1.135 × 10⁻³ in 25 cm³ = 0.045 M; × 106 = 4.81 g dm⁻³."
+  },
+  {
+   "ref": "61",
+   "number": 61,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "medium",
+   "text": "Solution A is 0.050 M H₂SO₄ and B is a solution of sodium hydroxide. The titre for A against 25 cm³ of B with phenolphthalein indicator was 38.80 cm³. Calculate the molarity and mass concentration of B.",
+   "options": [
+    "0.16 M, 6.4 g dm⁻³",
+    "0.08 M, 3.2 g dm⁻³",
+    "0.04 M, 1.6 g dm⁻³",
+    "0.16 M, 3.2 g dm⁻³"
+   ],
+   "correct": 0,
+   "explanation": "mol H₂SO₄ = 0.050 × 0.0388 = 1.94 × 10⁻³; NaOH = 2 × that = 3.88 × 10⁻³ mol in 25 cm³ = 0.155 ≈ 0.16 M. Then 0.16 × 40 = 6.4 g dm⁻³."
+  },
+  {
+   "ref": "62",
+   "number": 62,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "hard",
+   "text": "Solution X contains 2.100 g of H₂SO₄ in 250 cm³ and Y is a solution of sodium hydrogencarbonate. If 25 cm³ of Y (in the conical flask) requires 26.8 cm³ of X for complete neutralisation, what is the general name for Y and its concentration?",
+   "options": [
+    "Analyte, 0.184 g dm⁻³",
+    "Titrant, 0.184 g dm⁻³",
+    "Titrant, 18.400 g dm⁻³",
+    "Analyte, 15.434 g dm⁻³"
+   ],
+   "correct": 3,
+   "explanation": "[H₂SO₄] = (2.100 ÷ 98) ÷ 0.250 = 0.0857 M; mol = 2.30 × 10⁻³. NaHCO₃ reacts 2:1, so 4.59 × 10⁻³ mol in 25 cm³ = 0.184 M; × 84 = 15.4 g dm⁻³. Y is in the flask, so it is the analyte."
+  },
+  {
+   "ref": "63",
+   "number": 63,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "hard",
+   "text": "Solution A contains 2.5 g of H₂SO₄ in 250 cm³ and B is a solution of sodium hydrogencarbonate. If 25 cm³ of B requires 19.50 cm³ of A for complete reaction, what is the concentration of B in g dm⁻³? (H = 1, Na = 23, O = 16, C = 12, S = 32)",
+   "options": [
+    "3.9",
+    "13.44",
+    "0.16",
+    "0.08"
+   ],
+   "correct": 1,
+   "explanation": "[H₂SO₄] = (2.5 ÷ 98) ÷ 0.250 = 0.102 M; mol = 1.99 × 10⁻³. NaHCO₃ = 2 × that = 3.98 × 10⁻³ mol in 25 cm³ = 0.159 ≈ 0.16 M; × 84 ≈ 13.4 g dm⁻³."
+  },
+  {
+   "ref": "64",
+   "number": 64,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "medium",
+   "text": "Solution A is 0.050 M HNO₃ and B is a solution of sodium carbonate. If 25.0 cm³ of B requires 19.70 cm³ of A in a titration to the methyl orange end point, what is the concentration of B in mol per litre?",
+   "options": [
+    "0.02 mol/L",
+    "2.09 g/dm³",
+    "0.04 mol/L",
+    "4.18 g/L"
+   ],
+   "correct": 0,
+   "explanation": "mol HNO₃ = 0.050 × 0.0197 = 9.85 × 10⁻⁴. To the methyl orange end point Na₂CO₃ reacts 1:2, so mol Na₂CO₃ = 4.93 × 10⁻⁴ in 25 cm³ = 0.0197 ≈ 0.02 mol/L."
+  },
+  {
+   "ref": "65",
+   "number": 65,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "hard",
+   "text": "A is a solution of hydrochloric acid containing 1.825 g of HCl per dm³. B is a solution of impure sodium carbonate, made by dissolving 5.00 g of the impure solid in 1 dm³ of solution. If 25 cm³ of B requires 22.7 cm³ of A for complete reaction, what is the concentration of pure Na₂CO₃ in B and the percentage purity?",
+   "options": [
+    "2.41 g dm⁻³, 48.20%",
+    "4.81 g dm⁻³, 96.20%",
+    "9.63 g dm⁻³, 60.3%",
+    "4.81 g dm⁻³, 48.20%"
+   ],
+   "correct": 0,
+   "explanation": "[HCl] = 1.825 ÷ 36.5 = 0.050 M; mol = 1.135 × 10⁻³. Na₂CO₃ = 5.68 × 10⁻⁴ mol in 25 cm³ = 0.0227 M × 106 = 2.41 g dm⁻³. Purity = 2.41 ÷ 5.00 × 100 ≈ 48.2%."
+  },
+  {
+   "ref": "66",
+   "number": 66,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "medium",
+   "text": "A titre of 28.6 cm³ of a solution containing 0.4562 g of HCl per 250 cm³ was obtained when the acid was titrated against 25.0 cm³ of sodium hydroxide. What are the molarity and the concentration in g dm⁻³ of the sodium hydroxide?",
+   "options": [
+    "0.06 M, 2.29 g dm⁻³",
+    "2.29 M, 0.06 g dm⁻³",
+    "0.11 M, 4.4 g dm⁻³",
+    "0.05 M, 2.00 g dm⁻³"
+   ],
+   "correct": 0,
+   "explanation": "[HCl] = (0.4562 ÷ 36.5) ÷ 0.250 = 0.0500 M; mol = 1.43 × 10⁻³. NaOH reacts 1:1, so 1.43 × 10⁻³ mol in 25 cm³ = 0.057 ≈ 0.06 M; × 40 = 2.29 g dm⁻³."
+  },
+  {
+   "ref": "67",
+   "number": 67,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "medium",
+   "text": "Solution E is 0.100 M HCl and F is a solution of sodium carbonate. If 25 cm³ of F requires 23.5 cm³ of E using methyl orange indicator, what is the concentration of F in g dm⁻³? (Na = 23, O = 16, C = 12)",
+   "options": [
+    "4.982 g dm⁻³",
+    "0.047 g dm⁻³",
+    "4.0982 g dm⁻³",
+    "0.470 g dm⁻³"
+   ],
+   "correct": 0,
+   "explanation": "mol HCl = 0.100 × 0.0235 = 2.35 × 10⁻³; Na₂CO₃ = 1.175 × 10⁻³ mol in 25 cm³ = 0.047 M. 0.047 × 106 = 4.982 g dm⁻³."
+  },
+  {
+   "ref": "68",
+   "number": 68,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "hard",
+   "text": "Solution A contains 7.000 g of H₂SO₄ in 1 dm³ and B is a solution of sodium hydrogencarbonate. If 25 cm³ of B requires 26.9 cm³ of A for complete neutralisation, what is the concentration of B in g dm⁻³? (S = 32, Na = 23, H = 1, C = 12, O = 16)",
+   "options": [
+    "12.752 g dm⁻³",
+    "15.300 g dm⁻³",
+    "12.852 g dm⁻³",
+    "15.400 g dm⁻³"
+   ],
+   "correct": 2,
+   "explanation": "[H₂SO₄] = 7.000 ÷ 98 = 0.0714 M; mol = 1.92 × 10⁻³. NaHCO₃ = 3.84 × 10⁻³ mol in 25 cm³ ≈ 0.153 M; × 84 ≈ 12.9 g dm⁻³, closest to 12.852."
+  },
+  {
+   "ref": "69",
+   "number": 69,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "hard",
+   "text": "4.20 g of NaHCO₃ was dissolved in water and made up to 500 cm³. 25 cm³ of this solution required 27.50 cm³ of HCl for neutralisation. What are the molarity and mass concentration of the HCl? (Na = 23, C = 12, H = 1, O = 16, Cl = 35.5)",
+   "options": [
+    "909 M, 33.18 g dm⁻³",
+    "0.909 M, 3.322 g dm⁻³",
+    "0.091 M, 3.322 g dm⁻³",
+    "0.046 M, 1.679 g dm⁻³"
+   ],
+   "correct": 2,
+   "explanation": "[NaHCO₃] = (4.20 ÷ 84) ÷ 0.500 = 0.100 M, so mol in 25 cm³ = 2.50 × 10⁻³. HCl reacts 1:1: 2.50 × 10⁻³ ÷ 0.0275 = 0.091 M; × 36.5 ≈ 3.32 g dm⁻³."
+  },
+  {
+   "ref": "70",
+   "number": 70,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "medium",
+   "text": "If three litres of a solution of H₃PO₄ contain 294 g of H₃PO₄, what is the normality of the solution? (H = 1, O = 16, P = 31)",
+   "options": [
+    "0.1 N",
+    "1.0 N",
+    "3.0 N",
+    "9.8 N"
+   ],
+   "correct": 2,
+   "explanation": "Molar mass = 98, so 294 g = 3.0 mol in 3 L = 1.0 M. H₃PO₄ is tribasic (3 equivalents per mole), so normality = 3 × 1.0 = 3.0 N. One source key gives 9.8, which is wrong."
+  },
+  {
+   "ref": "71",
+   "number": 71,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "hard",
+   "text": "25.0 cm³ of tetraoxosulphate(VI) acid requires 32.30 cm³ of 0.1 M sodium hydroxide for complete neutralisation. What is the concentration of the acid in g dm⁻³ and its general name?",
+   "options": [
+    "6.21, titrant",
+    "0.06, analyte",
+    "6.21, analyte",
+    "0.06, titrant"
+   ],
+   "correct": 2,
+   "explanation": "mol NaOH = 3.23 × 10⁻³; H₂SO₄ = 1.615 × 10⁻³ mol in 25 cm³ = 0.0646 M ≈ 6.3 g dm⁻³ (the option closest is 6.21; 0.06 is the molarity, not g dm⁻³). The acid was pipetted, so it is the analyte."
+  },
+  {
+   "ref": "72",
+   "number": 72,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "4.00 g of sodium hydroxide is dissolved and made up to 500 cm³ in a volumetric flask. What is the concentration? (Na = 23, O = 16, H = 1)",
+   "options": [
+    "0.2 mol/dm³",
+    "5 mol/dm³",
+    "2.0 mol/dm³",
+    "0.50 g/dm³"
+   ],
+   "correct": 0,
+   "explanation": "4.00 g ÷ 40 g/mol = 0.100 mol; 0.100 mol ÷ 0.500 dm³ = 0.2 mol/dm³."
+  },
+  {
+   "ref": "73",
+   "number": 73,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "What is the volume of methanol in 3 litres of an aqueous solution containing 80% (v/v) methanol, assuming volumes are additive?",
+   "options": [
+    "400 mL",
+    "2400 mL",
+    "1200 mL",
+    "1600 mL"
+   ],
+   "correct": 1,
+   "explanation": "80% of 3000 mL = 0.80 × 3000 = 2400 mL of methanol."
+  },
+  {
+   "ref": "74",
+   "number": 74,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "hard",
+   "text": "A is a solution of hydrochloric acid containing 2.92 g of HCl per litre and B is a solution of impure sodium carbonate. If 25 cm³ of B requires 26.4 cm³ of A using methyl orange indicator, what are the molarity and the concentration in g/dm³ of B? (Na = 23, C = 12, O = 16, H = 1, Cl = 35.5)",
+   "options": [
+    "4.48 M, 0.04 g/dm³",
+    "0.09 M, 9.54 g/dm³",
+    "0.08 M, 9.01 g/dm³",
+    "0.04 M, 4.48 g/dm³"
+   ],
+   "correct": 3,
+   "explanation": "[HCl] = 2.92 ÷ 36.5 = 0.080 M; mol = 2.11 × 10⁻³. Na₂CO₃ = 1.056 × 10⁻³ mol in 25 cm³ = 0.042 ≈ 0.04 M; × 106 = 4.48 g/dm³. (The source wrote 2.92 mol per litre; the key only works for 2.92 g.)"
+  },
+  {
+   "ref": "75",
+   "number": 75,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "Calculate the concentration in mol dm⁻³ of a solution containing 36.5 g of hydrogen chloride in 4.00 dm³ of solution.",
+   "options": [
+    "2.5 × 10⁻⁴ mol dm⁻³",
+    "2.5 × 10⁻³ mol dm⁻³",
+    "2.5 × 10⁻¹ mol dm⁻³",
+    "2.5 × 10⁻² mol dm⁻³"
+   ],
+   "correct": 2,
+   "explanation": "36.5 g ÷ 36.5 g/mol = 1.00 mol; 1.00 ÷ 4.00 dm³ = 0.25 = 2.5 × 10⁻¹ mol dm⁻³."
+  },
+  {
+   "ref": "76",
+   "number": 76,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "medium",
+   "text": "5.6 g of Na₂CO₃ was dissolved in distilled water and made up to 250 cm³. 25 cm³ of the solution was titrated against H₂SO₄ and the titre was 15.0 cm³. Calculate the concentration of the H₂SO₄.",
+   "options": [
+    "0.40 M",
+    "0.30 M",
+    "0.25 M",
+    "0.35 M"
+   ],
+   "correct": 3,
+   "explanation": "[Na₂CO₃] = (5.6 ÷ 106) ÷ 0.250 = 0.211 M; mol in 25 cm³ = 5.28 × 10⁻³. Na₂CO₃ + H₂SO₄ react 1:1, so [H₂SO₄] = 5.28 × 10⁻³ ÷ 0.0150 = 0.35 M."
+  },
+  {
+   "ref": "77",
+   "number": 77,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "What mass of potassium hydroxide must be weighed to prepare 1000 cm³ of a 1.0 M solution? (KOH = 56.1 g/mol)",
+   "options": [
+    "0.56 g",
+    "5.60 g",
+    "56.1 g",
+    "0.056 g"
+   ],
+   "correct": 2,
+   "explanation": "mol = 1.0 M × 1.000 dm³ = 1.0 mol; mass = 1.0 × 56.1 = 56.1 g."
+  },
+  {
+   "ref": "78",
+   "number": 78,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "Twenty students are each to be supplied with 100 mL of 0.05 M NaOH solution. What mass of NaOH should be weighed out? (NaOH = 40 g/mol)",
+   "options": [
+    "4.50 g",
+    "4.00 g",
+    "5.00 g",
+    "5.50 g"
+   ],
+   "correct": 1,
+   "explanation": "Total volume = 20 × 100 mL = 2.0 L; mol = 0.05 × 2.0 = 0.10 mol; mass = 0.10 × 40 = 4.00 g."
+  },
+  {
+   "ref": "79",
+   "number": 79,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "What mass of solute is needed to prepare 500 cm³ of 0.0100 mol/dm³ NaOH(aq) from NaOH(s)?",
+   "options": [
+    "2.0 g",
+    "0.2 g",
+    "2.55 g",
+    "0.210 g"
+   ],
+   "correct": 1,
+   "explanation": "mol = 0.0100 × 0.500 = 5.00 × 10⁻³; mass = 5.00 × 10⁻³ × 40 = 0.200 g."
+  },
+  {
+   "ref": "80",
+   "number": 80,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "medium",
+   "text": "250 cm³ of 0.8 M NaOH was diluted to 1 litre. Calculate the amount of solute in 200 cm³ of the dilute solution.",
+   "options": [
+    "0.64 mol",
+    "1.00 mol",
+    "0.02 mol",
+    "0.04 mol"
+   ],
+   "correct": 3,
+   "explanation": "Dilute concentration = 0.8 × 250 ÷ 1000 = 0.2 M. In 200 cm³: 0.2 × 0.200 = 0.04 mol."
+  },
+  {
+   "ref": "81",
+   "number": 81,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "Calculate the amount (in moles) of solute in 250 cm³ of 1.00 mol dm⁻³ sodium hydroxide solution.",
+   "options": [
+    "0.20 mol",
+    "0.30 mol",
+    "0.25 mol",
+    "0.03 mol"
+   ],
+   "correct": 2,
+   "explanation": "n = C × V = 1.00 × 0.250 = 0.25 mol."
+  },
+  {
+   "ref": "82",
+   "number": 82,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "What volume of 0.20 M NaOH, when diluted to 600 cm³, will give a solution of concentration 0.05 M?",
+   "options": [
+    "2400 cm³",
+    "150 cm³",
+    "100 cm³",
+    "200 cm³"
+   ],
+   "correct": 1,
+   "explanation": "C₁V₁ = C₂V₂: V₁ = 0.05 × 600 ÷ 0.20 = 150 cm³."
+  },
+  {
+   "ref": "83",
+   "number": 83,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "3000 mL of a 20 ppm solution of ethanol contains how many mg of ethanol?",
+   "options": [
+    "20 mg",
+    "40 mg",
+    "60 mg",
+    "80 mg"
+   ],
+   "correct": 2,
+   "explanation": "20 ppm in dilute aqueous solution = 20 mg/L. 20 mg/L × 3.0 L = 60 mg."
+  },
+  {
+   "ref": "84",
+   "number": 84,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "1500 mL of a 15 ppm solution of potassium hydroxide contains about how many mg of potassium hydroxide?",
+   "options": [
+    "30 mg",
+    "15 mg",
+    "22 mg",
+    "25 mg"
+   ],
+   "correct": 2,
+   "explanation": "15 ppm = 15 mg/L, and 15 mg/L × 1.5 L = 22.5 mg, closest to 22 mg."
+  },
+  {
+   "ref": "85",
+   "number": 85,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "Calculate the percent by weight of a solution that weighs 200 g and contains 25 g of sodium sulphate.",
+   "options": [
+    "25% (w/v)",
+    "12.5% (w/v)",
+    "25% (w/w)",
+    "12.5% (w/w)"
+   ],
+   "correct": 3,
+   "explanation": "% w/w = 25 g ÷ 200 g × 100 = 12.5%. Both quantities are masses, so it is w/w."
+  },
+  {
+   "ref": "86",
+   "number": 86,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "What mass of Fe(NO₃)₂ is required to make 500 mL of a 0.02 mol/dm³ solution? (Fe = 56, N = 14, O = 16)",
+   "options": [
+    "0.72 g",
+    "18 g",
+    "7.2 g",
+    "1.8 g"
+   ],
+   "correct": 3,
+   "explanation": "Molar mass = 56 + 2(62) = 180 g/mol; mol = 0.02 × 0.500 = 0.01; mass = 0.01 × 180 = 1.8 g."
+  },
+  {
+   "ref": "87",
+   "number": 87,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "What is the mole ratio of acid to base in the reaction between CH₃COOH and Ba(OH)₂?",
+   "options": [
+    "1:1",
+    "4:2",
+    "2:1",
+    "1:2"
+   ],
+   "correct": 2,
+   "explanation": "2CH₃COOH + Ba(OH)₂ → (CH₃COO)₂Ba + 2H₂O. Ba(OH)₂ supplies two OH⁻, so two moles of the monobasic acid react with one mole of base."
+  },
+  {
+   "ref": "88",
+   "number": 88,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "medium",
+   "text": "In an oxide of X, the molecular mass is 110 and oxygen makes up 29.1% of the compound. If the atomic mass of X is 39, what is the formula of the oxide?",
+   "options": [
+    "X₂O₂",
+    "XO₂",
+    "X₂O",
+    "XO"
+   ],
+   "correct": 0,
+   "explanation": "Mass of O = 0.291 × 110 = 32 (2 O atoms). Mass of X = 110 − 32 = 78 = 2 × 39 (2 X atoms). Formula X₂O₂ (e.g. K₂O₂)."
+  },
+  {
+   "ref": "89",
+   "number": 89,
+   "topic": "Solutions & volumetric calculations",
+   "difficulty": "easy",
+   "text": "A sample of water has a mass of 234.9 g at 25 °C. What is its volume in cubic metres, given that the density of water at 25 °C is 0.99707 g/mL?",
+   "options": [
+    "235.590 mL",
+    "236.6 m³",
+    "0.0002356 m³",
+    "0.0023559 m³"
+   ],
+   "correct": 2,
+   "explanation": "V = 234.9 ÷ 0.99707 = 235.6 mL = 235.6 cm³ = 2.356 × 10⁻⁴ m³ (1 m³ = 10⁶ cm³)."
+  },
+  {
+   "ref": "90",
+   "number": 90,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "The choice of a suitable indicator for an acid–base titration depends on",
+   "options": [
+    "The basicity of the acid and base",
+    "The molarity of the acid and base",
+    "The molality of the acid and base",
+    "The strength of the acid and base"
+   ],
+   "correct": 3,
+   "explanation": "Whether the acid and base are strong or weak sets the pH at the equivalence point, and the indicator must change colour in that pH range."
+  },
+  {
+   "ref": "91",
+   "number": 91,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "Which indicator can be used for the titration of a weak acid with a weak base?",
+   "options": [
+    "Methyl orange and phenolphthalein",
+    "Methyl red and methyl orange",
+    "Phenolphthalein and methyl red",
+    "No suitable indicator"
+   ],
+   "correct": 3,
+   "explanation": "A weak acid–weak base titration has no sharp pH jump at the equivalence point, so no indicator gives a clear end point."
+  },
+  {
+   "ref": "92",
+   "number": 92,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "Which indicator cannot be used in the titration of NH₄OH with HNO₃?",
+   "options": [
+    "Methyl orange",
+    "Phenolphthalein"
+   ],
+   "correct": 1,
+   "explanation": "This is a strong acid–weak base titration with an acidic equivalence point (about pH 5). Phenolphthalein changes colour at pH 8–10, so it is unsuitable."
+  },
+  {
+   "ref": "93",
+   "number": 93,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "Which indicator is suitable for the titration of ethanedioic (oxalic) acid with sodium hydroxide solution?",
+   "options": [
+    "Methyl orange",
+    "Congo red",
+    "Phenolphthalein",
+    "No suitable indicator"
+   ],
+   "correct": 2,
+   "explanation": "Oxalic acid is a weak acid titrated with a strong base, so the equivalence point is basic and phenolphthalein (pH 8.3–10) is suitable."
+  },
+  {
+   "ref": "94",
+   "number": 94,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "Which indicator is used for the titration of CH₃COOH with NaOH?",
+   "options": [
+    "Methyl orange",
+    "Phenolphthalein",
+    "Chromate salt",
+    "Ferric ion"
+   ],
+   "correct": 1,
+   "explanation": "Weak acid against strong base gives a basic equivalence point, so phenolphthalein is used."
+  },
+  {
+   "ref": "95",
+   "number": 95,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "medium",
+   "text": "Which of the following indicators is suitable for the titration of H₂SO₄ with Ca(OH)₂?",
+   "options": [
+    "Methyl orange",
+    "Phenolphthalein",
+    "Bromothymol blue",
+    "All of the above"
+   ],
+   "correct": 3,
+   "explanation": "Both are strong, so the pH jumps steeply from about 4 to 10 at the equivalence point, which covers the ranges of all three indicators. One source key picks phenolphthalein only."
+  },
+  {
+   "ref": "96",
+   "number": 96,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "During a typical acid–base titration, what colour is methyl orange in a basic medium?",
+   "options": [
+    "Red",
+    "Orange",
+    "Yellow"
+   ],
+   "correct": 2,
+   "explanation": "Methyl orange is red below pH 3.1 and yellow above pH 4.4, so it is yellow in basic solution."
+  },
+  {
+   "ref": "97",
+   "number": 97,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "Over what pH range does methyl orange change from red to yellow?",
+   "options": [
+    "3.0 to 4.6",
+    "3.0 to 5.0",
+    "3.2 to 4.4",
+    "3.8 to 5.4"
+   ],
+   "correct": 2,
+   "explanation": "Methyl orange changes colour over roughly pH 3.1/3.2 to 4.4."
+  },
+  {
+   "ref": "98",
+   "number": 98,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "Methyl orange is used in a titration where HCl is added from the burette to NaOH in the flask. What colour change is seen at the end point?",
+   "options": [
+    "Yellow to red",
+    "Yellow to pink",
+    "Pink to yellow"
+   ],
+   "correct": 0,
+   "explanation": "Methyl orange is yellow in the basic NaOH solution and turns red (through orange) once the acid is in slight excess."
+  },
+  {
+   "ref": "99",
+   "number": 99,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "In an acid–base titration of NaOH with HCl, methyl red indicator changes colour from",
+   "options": [
+    "Pink to red",
+    "Pink to yellow",
+    "Yellow to red",
+    "Red to yellow"
+   ],
+   "correct": 2,
+   "explanation": "Methyl red is yellow above pH 6.2 and red below 4.4, so as acid is added to the base it changes from yellow to red."
+  },
+  {
+   "ref": "100",
+   "number": 100,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "Which indicator is pink in basic medium and colourless in acidic medium?",
+   "options": [
+    "Phenolphthalein",
+    "Methyl orange",
+    "Methyl red"
+   ],
+   "correct": 0,
+   "explanation": "Phenolphthalein is colourless below about pH 8.3 and pink above it."
+  },
+  {
+   "ref": "101",
+   "number": 101,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "What colours do bromocresol green and bromothymol blue show in acidic medium, respectively?",
+   "options": [
+    "Green and blue",
+    "Yellow and blue",
+    "Yellow and yellow",
+    "Yellow and green"
+   ],
+   "correct": 2,
+   "explanation": "Both are sulphonephthalein indicators that are yellow in acid; bromocresol green turns blue above pH 5.4 and bromothymol blue above pH 7.6."
+  },
+  {
+   "ref": "102",
+   "number": 102,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "What is the colour of bromocresol green in acid and in base, respectively?",
+   "options": [
+    "Red and blue",
+    "Yellow and blue",
+    "Yellow and yellow",
+    "Pink and blue"
+   ],
+   "correct": 1,
+   "explanation": "Bromocresol green is yellow below pH 3.8 and blue above pH 5.4."
+  },
+  {
+   "ref": "103",
+   "number": 103,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "medium",
+   "text": "In an acid–base titration, which colour change would be seen with thymol blue over its pH 1.2–2.8 transition (from acidic to basic)?",
+   "options": [
+    "Yellow to green",
+    "Red to yellow",
+    "Yellow to blue",
+    "Blue to colourless"
+   ],
+   "correct": 1,
+   "explanation": "Thymol blue's acid range (pH 1.2–2.8) goes from red to yellow; its second range (pH 8.0–9.6) goes from yellow to blue."
+  },
+  {
+   "ref": "104",
+   "number": 104,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "medium",
+   "text": "In an acid–base titration, which colour change would be seen with Congo red over its pH 3.0–5.0 transition (from acidic to basic)?",
+   "options": [
+    "Red to yellow",
+    "Yellow to blue",
+    "Blue to red",
+    "Colourless to pink"
+   ],
+   "correct": 2,
+   "explanation": "Congo red is blue below pH 3 and red above pH 5."
+  },
+  {
+   "ref": "105",
+   "number": 105,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "medium",
+   "text": "Which of the following indicators is yellow at pH 10?",
+   "options": [
+    "Bromocresol green",
+    "Phenol red",
+    "Thymol blue",
+    "Alizarin yellow"
+   ],
+   "correct": 3,
+   "explanation": "At pH 10 bromocresol green and thymol blue are blue and phenol red is red. Alizarin yellow R changes from yellow to red only above about pH 10.1, so it is still yellow."
+  },
+  {
+   "ref": "106",
+   "number": 106,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "medium",
+   "text": "The titration of 0.1 M ammonia with 0.1 M hydrochloric acid has its equivalence point at a pH between",
+   "options": [
+    "5 and 6",
+    "6 and 7",
+    "7 and 8",
+    "4 and 5"
+   ],
+   "correct": 0,
+   "explanation": "At equivalence the solution is about 0.05 M NH₄Cl, a weak acid (pKa 9.25): pH ≈ ½(9.25 + 1.3) ≈ 5.3."
+  },
+  {
+   "ref": "107",
+   "number": 107,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "medium",
+   "text": "The pH at the equivalence point of a weak acid–strong base titration depends on\nI. The dissociation constant and concentration of the weak species\nII. The dissociation constant and concentration of the strong species\nIII. The dissociation constant of the acid and the concentration of the base\nIV. The dissociation constant of the base and the concentration of the acid",
+   "options": [
+    "I only",
+    "II only",
+    "III only",
+    "IV only"
+   ],
+   "correct": 0,
+   "explanation": "At equivalence the solution contains the conjugate base of the weak acid, so the pH depends on the weak acid's Ka and the concentration of that species."
+  },
+  {
+   "ref": "108",
+   "number": 108,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "medium",
+   "text": "The equivalence point in an acid–base titration occurs when\nI. A stoichiometric amount of titrant has been added to the analyte\nII. An equivalent quantity of titrant has been added to the analyte\nIII. A noticeable change in a property of the titrant or analyte occurs\nIV. Excess titrant causes the indicator to change colour",
+   "options": [
+    "I and IV",
+    "II and III",
+    "I and II",
+    "I and III"
+   ],
+   "correct": 2,
+   "explanation": "The equivalence point is the theoretical point where exactly equivalent (stoichiometric) amounts have reacted. III and IV describe the end point."
+  },
+  {
+   "ref": "109",
+   "number": 109,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "medium",
+   "text": "Which statement is true of the end point of an acid–base titration?\nI. Equivalent quantities of reactants have been brought into reaction\nII. A slight excess of titrant gives rise to the indicator reaction\nIII. An excess of analyte gives rise to the indicator reaction\nIV. Equimolar quantities of analyte and titrant give rise to the indicator reaction",
+   "options": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "correct": 1,
+   "explanation": "The end point is where the indicator visibly changes, which needs a slight excess of titrant beyond the equivalence point."
+  },
+  {
+   "ref": "110",
+   "number": 110,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "hard",
+   "text": "Which statements are true of indicator behaviour in an acid–base titration?\nI. Most people cannot see a colour change until about a tenth of the indicator has been converted to its other form\nII. The indicator acts as a second acid or base and is titrated after the primary analyte\nIII. An acid indicator acts as a conjugate base that reacts with the primary acid\nIV. A base indicator acts as a conjugate acid that reacts with the primary base",
+   "options": [
+    "I and IV",
+    "II and III",
+    "III and IV",
+    "I and II"
+   ],
+   "correct": 3,
+   "explanation": "The eye needs roughly a 10:1 ratio of the two forms to see a change, and the indicator is itself a weak acid or base titrated just after the analyte."
+  },
+  {
+   "ref": "111",
+   "number": 111,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "During an acid–base titration, the point at which equivalent amounts of acid and base have been added together is called the",
+   "options": [
+    "End point",
+    "Neutralisation point",
+    "Equivalence point",
+    "Titration point"
+   ],
+   "correct": 2,
+   "explanation": "The equivalence point is where stoichiometrically equivalent amounts have reacted; the end point is where the indicator changes."
+  },
+  {
+   "ref": "112",
+   "number": 112,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "Which theory of acid–base indicators is based on the ionisation of the indicator?",
+   "options": [
+    "Ostwald's theory",
+    "Quinonoid theory"
+   ],
+   "correct": 0,
+   "explanation": "Ostwald's theory explains the colour change by ionisation of the weak-acid indicator (HIn ⇌ H⁺ + In⁻). The quinonoid theory explains it by structural change."
+  },
+  {
+   "ref": "113",
+   "number": 113,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "A red litmus paper is dropped into an aqueous solution of potassium trioxocarbonate(IV). What colour does the paper turn?",
+   "options": [
+    "Red",
+    "Orange",
+    "Yellow",
+    "Blue"
+   ],
+   "correct": 3,
+   "explanation": "K₂CO₃ is the salt of a strong base and a weak acid, so its solution is alkaline and turns red litmus blue."
+  },
+  {
+   "ref": "114",
+   "number": 114,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "In a titration, the solution in the conical flask is called the",
+   "options": [
+    "Titrant",
+    "Analyte",
+    "Base"
+   ],
+   "correct": 1,
+   "explanation": "The solution of unknown concentration in the flask is the analyte (titrand); the titrant is added from the burette."
+  },
+  {
+   "ref": "115",
+   "number": 115,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "In a titration, the end point is detected by a change in colour of the",
+   "options": [
+    "Filter paper",
+    "Pipette",
+    "Burette",
+    "Indicator"
+   ],
+   "correct": 3,
+   "explanation": "An indicator changes colour at (or very near) the equivalence point, signalling the end point."
+  },
+  {
+   "ref": "116",
+   "number": 116,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "A solution with pH = 2 is more acidic than one with pH = 6 by a factor of",
+   "options": [
+    "4",
+    "12",
+    "400",
+    "10,000"
+   ],
+   "correct": 3,
+   "explanation": "pH is logarithmic: [H⁺] differs by 10⁽⁶⁻²⁾ = 10⁴ = 10,000."
+  },
+  {
+   "ref": "117",
+   "number": 117,
+   "topic": "Acid–base titration & indicators",
+   "difficulty": "easy",
+   "text": "All of the following can be used to detect the end point of a titration except",
+   "options": [
+    "pH meter",
+    "Potentiometer",
+    "Hygrometer"
+   ],
+   "correct": 2,
+   "explanation": "A hygrometer measures humidity. pH meters and potentiometers follow changes in the solution during titration."
+  },
+  {
+   "ref": "118",
+   "number": 118,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "What is the oxidation state of Mn in MnO₂?",
+   "options": [
+    "−2",
+    "+4",
+    "+7",
+    "+2"
+   ],
+   "correct": 1,
+   "explanation": "Mn + 2(−2) = 0, so Mn = +4."
+  },
+  {
+   "ref": "119",
+   "number": 119,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "What is the oxidation number of Mn in MnSO₄?",
+   "options": [
+    "+7",
+    "+2",
+    "7",
+    "−1"
+   ],
+   "correct": 1,
+   "explanation": "SO₄ carries −2, so Mn must be +2."
+  },
+  {
+   "ref": "120",
+   "number": 120,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "In the reaction 2FeCl₃ + SnCl₂ → 2FeCl₂ + SnCl₄, tin (Sn) is",
+   "options": [
+    "Oxidised",
+    "Reduced",
+    "Displaced"
+   ],
+   "correct": 0,
+   "explanation": "Sn goes from +2 in SnCl₂ to +4 in SnCl₄, an increase in oxidation number, so it is oxidised."
+  },
+  {
+   "ref": "121",
+   "number": 121,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "In the reaction 2FeCl₃ + SnCl₂ → 2FeCl₂ + SnCl₄, iron (Fe) undergoes",
+   "options": [
+    "Reduction",
+    "Oxidation",
+    "Decomposition",
+    "Addition"
+   ],
+   "correct": 0,
+   "explanation": "Fe goes from +3 in FeCl₃ to +2 in FeCl₂, gaining an electron, so it is reduced."
+  },
+  {
+   "ref": "122",
+   "number": 122,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "In the reaction H₂S + Br₂ → 2HBr + S, the oxidant is",
+   "options": [
+    "H₂S",
+    "Br₂",
+    "HBr",
+    "S"
+   ],
+   "correct": 1,
+   "explanation": "Br₂ goes from 0 to −1 (it is reduced), so it is the oxidising agent; it oxidises S from −2 to 0."
+  },
+  {
+   "ref": "123",
+   "number": 123,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "Using the oxidation-number method, what is the valency of carbon in H₂C₂O₄, and what is its actual valency?",
+   "options": [
+    "+6, +8",
+    "3, 4",
+    "6, 8",
+    "+3, +4"
+   ],
+   "correct": 3,
+   "explanation": "2(+1) + 2C + 4(−2) = 0 gives C = +3 by the oxidation-number method, but each carbon actually forms four bonds, so its true valency is 4."
+  },
+  {
+   "ref": "124",
+   "number": 124,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "True or false: the oxidation number can give an inaccurate value for the valency of an element.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 0,
+   "explanation": "True. In H₂C₂O₄, for example, carbon has oxidation number +3 but a real valency of 4. One source key says false, which contradicts the course's own oxalic acid example."
+  },
+  {
+   "ref": "125",
+   "number": 125,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Which of the following represents the expression for a redox (reduction) potential half-reaction?",
+   "options": [
+    "Ox = Red + ne⁻",
+    "Ox − ne⁻ = Red",
+    "Ox + ne⁻ = Red",
+    "Ox + ne⁻ + On = Red"
+   ],
+   "correct": 2,
+   "explanation": "Electrode potentials are written as reductions: the oxidised form gains n electrons to give the reduced form."
+  },
+  {
+   "ref": "126",
+   "number": 126,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "The most general definition of oxidation and reduction is in terms of",
+   "options": [
+    "Transfer of electrons",
+    "Addition and removal of oxygen",
+    "Addition and removal of hydrogen"
+   ],
+   "correct": 0,
+   "explanation": "Electron transfer covers every redox reaction; the oxygen and hydrogen definitions apply only to some."
+  },
+  {
+   "ref": "127",
+   "number": 127,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "What is reduction?",
+   "options": [
+    "Removal of oxygen or addition of hydrogen",
+    "Removal of hydrogen through oxygen",
+    "Addition of oxygen",
+    "Removal of oxygen through hydrogen"
+   ],
+   "correct": 0,
+   "explanation": "In the classical definition, reduction is the removal of oxygen from, or the addition of hydrogen to, a substance."
+  },
+  {
+   "ref": "128",
+   "number": 128,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Reduction involves",
+   "options": [
+    "An increase in valency and gain of electrons",
+    "A decrease in valency and gain of electrons",
+    "An increase in valency and loss of electrons",
+    "A decrease in valency and loss of electrons"
+   ],
+   "correct": 1,
+   "explanation": "A species that is reduced gains electrons, so its oxidation number (valency) decreases."
+  },
+  {
+   "ref": "129",
+   "number": 129,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "What is the change in the oxidation number of carbon when H₂C₂O₄ is converted to CO₂?",
+   "options": [
+    "+3 to +4",
+    "+2 to +1",
+    "−3 to −4",
+    "−2 to −1"
+   ],
+   "correct": 0,
+   "explanation": "Carbon is +3 in H₂C₂O₄ and +4 in CO₂, so it is oxidised by one unit per carbon."
+  },
+  {
+   "ref": "130",
+   "number": 130,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "Calculate the equivalent weight of oxalic acid (present as H₂C₂O₄·2H₂O) when it is oxidised to CO₂.",
+   "options": [
+    "63",
+    "42"
+   ],
+   "correct": 0,
+   "explanation": "Each C goes from +3 to +4, so one mole loses 2 electrons. Equivalent weight = 126 ÷ 2 = 63."
+  },
+  {
+   "ref": "131",
+   "number": 131,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "What is the normality, in a redox reaction, of a 0.100 M solution of NaHC₂O₄?",
+   "options": [
+    "0.200 N",
+    "0.100 N",
+    "0.050 N",
+    "0.0250 N"
+   ],
+   "correct": 0,
+   "explanation": "HC₂O₄⁻ is oxidised to 2CO₂, with each of the two carbons going from +3 to +4, so it gives 2 electrons per mole. N = 2 × 0.100 = 0.200 N. The source key's 0.100 N ignores the electron count."
+  },
+  {
+   "ref": "132",
+   "number": 132,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "In the presence of dilute H₂SO₄, K₂Cr₂O₇ is reduced to Cr₂(SO₄)₃. What is the equivalent weight of K₂Cr₂O₇? (K₂Cr₂O₇ = 294)",
+   "options": [
+    "98",
+    "49",
+    "294"
+   ],
+   "correct": 1,
+   "explanation": "Each Cr goes from +6 to +3, so one mole of Cr₂O₇²⁻ gains 6 electrons. Equivalent weight = 294 ÷ 6 = 49."
+  },
+  {
+   "ref": "133",
+   "number": 133,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "True or false: KMnO₄ reacting with dilute acid to give MnO₂ is an example of oxidation.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1,
+   "explanation": "False. Mn goes from +7 in KMnO₄ to +4 in MnO₂, a decrease in oxidation number, so manganese is reduced."
+  },
+  {
+   "ref": "134",
+   "number": 134,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "What is the oxidation number of sulphur in Na₂SO₄?",
+   "options": [
+    "+6",
+    "+8",
+    "−6",
+    "+5"
+   ],
+   "correct": 0,
+   "explanation": "2(+1) + S + 4(−2) = 0, so S = +6."
+  },
+  {
+   "ref": "135",
+   "number": 135,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "The oxidation number of an element in its uncombined (free) state is",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "correct": 3,
+   "explanation": "Atoms in an element are bonded only to identical atoms, so no electrons are transferred and the oxidation number is zero."
+  },
+  {
+   "ref": "136",
+   "number": 136,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "Which pair of compounds has the same oxidation state for their common element?",
+   "options": [
+    "SO₃ and H₂SO₄",
+    "K₂Cr₂O₇ and Cr(OH)₃",
+    "CO and CO₂",
+    "FeO and Fe₂O₃"
+   ],
+   "correct": 0,
+   "explanation": "S is +6 in both SO₃ and H₂SO₄. Cr is +6 vs +3, C is +2 vs +4, and Fe is +2 vs +3 in the other pairs."
+  },
+  {
+   "ref": "137",
+   "number": 137,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "The oxidation states of chlorine in HOCl, HClO₃ and HClO₄ are, respectively,",
+   "options": [
+    "+7, +5 and +1",
+    "+1, +5 and +7",
+    "+1, +3 and +4",
+    "−1, −5 and +7"
+   ],
+   "correct": 1,
+   "explanation": "With H = +1 and O = −2: HOCl gives Cl = +1, HClO₃ gives +5 and HClO₄ gives +7."
+  },
+  {
+   "ref": "138",
+   "number": 138,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Reducing agent X reacts with oxidising agent Y. Which statement is true?",
+   "options": [
+    "X is reduced",
+    "Y is oxidised",
+    "X gains electrons",
+    "Y gains electrons"
+   ],
+   "correct": 3,
+   "explanation": "The oxidising agent is itself reduced, so Y gains electrons; the reducing agent X loses electrons and is oxidised."
+  },
+  {
+   "ref": "139",
+   "number": 139,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "Arrange the following compounds in order of increasing oxidation state of manganese: KMnO₄, MnCl₂, MnO₂.",
+   "options": [
+    "MnCl₂, MnO₂, KMnO₄",
+    "KMnO₄, MnO₂, MnCl₂",
+    "MnO₂, KMnO₄, MnCl₂",
+    "MnO₂, MnCl₂, KMnO₄"
+   ],
+   "correct": 0,
+   "explanation": "Mn is +2 in MnCl₂, +4 in MnO₂ and +7 in KMnO₄, so the increasing order is MnCl₂ < MnO₂ < KMnO₄. The source key gives the decreasing order."
+  },
+  {
+   "ref": "140",
+   "number": 140,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "In the reaction Zn + CuSO₄ → ZnSO₄ + Cu, the reducing agent is",
+   "options": [
+    "Zn",
+    "CuSO₄",
+    "ZnSO₄",
+    "Cu"
+   ],
+   "correct": 0,
+   "explanation": "Zn loses electrons (0 → +2), reducing Cu²⁺ to Cu, so zinc is the reducing agent."
+  },
+  {
+   "ref": "141",
+   "number": 141,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Which of these types of chemical reaction is not a redox reaction?",
+   "options": [
+    "Decomposition",
+    "Single replacement",
+    "Double replacement",
+    "Combustion"
+   ],
+   "correct": 2,
+   "explanation": "In a double replacement (metathesis) reaction the ions just swap partners and no oxidation numbers change."
+  },
+  {
+   "ref": "142",
+   "number": 142,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "The indicator commonly used in potassium permanganate titrations is",
+   "options": [
+    "A redox indicator",
+    "A self-indicator",
+    "A starch indicator",
+    "A couple indicator"
+   ],
+   "correct": 1,
+   "explanation": "KMnO₄ is intensely purple while Mn²⁺ is almost colourless, so the first excess drop of permanganate shows the end point by itself."
+  },
+  {
+   "ref": "143",
+   "number": 143,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Which indicator is used in redox titrations with K₂Cr₂O₇?",
+   "options": [
+    "KMnO₄",
+    "Diphenylamine",
+    "Starch",
+    "Triphenylamine"
+   ],
+   "correct": 1,
+   "explanation": "Dichromate's own colour change (orange to green) is not sharp enough, so a redox indicator such as diphenylamine (or its sulphonate) is used."
+  },
+  {
+   "ref": "144",
+   "number": 144,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Which acids are not suitable for potassium permanganate redox titrations?",
+   "options": [
+    "Both HCl and HNO₃",
+    "HCl and H₂SO₄",
+    "HCl only",
+    "H₂SO₄ only"
+   ],
+   "correct": 0,
+   "explanation": "KMnO₄ oxidises Cl⁻ from HCl, and HNO₃ is itself an oxidising agent, so both interfere. Dilute H₂SO₄ is used instead."
+  },
+  {
+   "ref": "145",
+   "number": 145,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Why is KMnO₄ solution standardised before use in a redox experiment?",
+   "options": [
+    "To ensure its quality",
+    "To know its actual concentration",
+    "Because KMnO₄ decomposes after some time",
+    "All of the above"
+   ],
+   "correct": 3,
+   "explanation": "KMnO₄ is not a primary standard. It contains MnO₂ impurity and slowly decomposes, so its exact concentration must be found by standardisation."
+  },
+  {
+   "ref": "146",
+   "number": 146,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Standardisation of KMnO₄ solution with sodium oxalate (Na₂C₂O₄) is carried out in which medium?",
+   "options": [
+    "Acid",
+    "Basic",
+    "Neutral",
+    "Salty"
+   ],
+   "correct": 0,
+   "explanation": "In acid (dilute H₂SO₄), MnO₄⁻ is reduced fully to Mn²⁺. In neutral or basic medium brown MnO₂ forms instead."
+  },
+  {
+   "ref": "147",
+   "number": 147,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "Which of these is not true of K₂Cr₂O₇ titrations?",
+   "options": [
+    "It cannot be used in the presence of HCl or its salts",
+    "With diphenylamine, the colour changes from deep green to violet-blue",
+    "The diphenylamine indicator is oxidised at the end point",
+    "K₂Cr₂O₇ is reduced"
+   ],
+   "correct": 0,
+   "explanation": "Unlike KMnO₄, dichromate does not oxidise Cl⁻ under titration conditions, so it can be used in HCl solution."
+  },
+  {
+   "ref": "148",
+   "number": 148,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Primary standards used in redox titrimetry include",
+   "options": [
+    "Ferrous ammonium sulphate",
+    "Potassium dichromate",
+    "Potassium iodate",
+    "Any of the above"
+   ],
+   "correct": 3,
+   "explanation": "All three are stable solids that can be weighed accurately and are used as primary standards in redox titrations."
+  },
+  {
+   "ref": "149",
+   "number": 149,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "What marks the sudden change in oxidation potential near the equivalence point of an oxidation–reduction titration?",
+   "options": [
+    "Acid–base indicators",
+    "Oxidation–reduction indicators",
+    "The oxidant",
+    "The reductant"
+   ],
+   "correct": 1,
+   "explanation": "Redox indicators change colour at a particular electrode potential, so they signal the sharp potential jump at equivalence."
+  },
+  {
+   "ref": "150",
+   "number": 150,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "Iodimetry deals with",
+   "options": [
+    "The indirect method of iodine estimation",
+    "The direct method of iodine estimation",
+    "Addition of iodine",
+    "Removal of iodine"
+   ],
+   "correct": 1,
+   "explanation": "In iodimetry a standard iodine solution is used directly as the titrant. Iodometry is the indirect method, where liberated iodine is titrated with thiosulphate. The source key confuses the two."
+  },
+  {
+   "ref": "151",
+   "number": 151,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "easy",
+   "text": "Iodometry is the",
+   "options": [
+    "Titration of iodine liberated in a reaction",
+    "Titration with a standard iodine solution"
+   ],
+   "correct": 0,
+   "explanation": "In iodometry an oxidant liberates I₂ from excess iodide, and the liberated iodine is then titrated with standard thiosulphate."
+  },
+  {
+   "ref": "152",
+   "number": 152,
+   "topic": "Redox reactions & oxidation numbers",
+   "difficulty": "medium",
+   "text": "Which statement about electrolysis is correct?",
+   "options": [
+    "The negative electrode (cathode) gives up electrons, which are taken up by ions discharged at the cathode",
+    "Reduction takes place at the positive electrode",
+    "Oxidation takes place at the negative electrode",
+    "The negative electrode gives up electrons, which are taken up by ions discharged at the anode"
+   ],
+   "correct": 0,
+   "explanation": "In electrolysis the negative electrode is the cathode, where cations gain electrons and are discharged (reduction). One source key picks the anode, which is wrong."
+  },
+  {
+   "ref": "153",
+   "number": 153,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "What is the useful pH range of murexide as an indicator?",
+   "options": [
+    "8–12",
+    "7.5–10.5",
+    "9–11",
+    "6–13"
+   ],
+   "correct": 3,
+   "explanation": "Murexide is used over a wide pH range, about 6–13; for Ca²⁺ it is used near pH 12–13."
+  },
+  {
+   "ref": "154",
+   "number": 154,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "What is the useful pH range of Calmagite in complexometric titration?",
+   "options": [
+    "8.5–11",
+    "9–11",
+    "6–13",
+    "7.5–10.5"
+   ],
+   "correct": 1,
+   "explanation": "Calmagite is used at about pH 9–11 (usually pH 10 in NH₃/NH₄Cl buffer). Eriochrome Black T is 7.5–10.5 and murexide 6–13."
+  },
+  {
+   "ref": "155",
+   "number": 155,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "What colour is Eriochrome Black T in a sample containing Ca²⁺ ions?",
+   "options": [
+    "Colourless",
+    "Blue",
+    "Red",
+    "Yellow"
+   ],
+   "correct": 2,
+   "explanation": "Free EBT is blue at pH 10, but its metal complex is wine-red, so in a Ca²⁺ solution it appears red until the end point."
+  },
+  {
+   "ref": "156",
+   "number": 156,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "A molecule or ion that forms a covalent bond with a cation or neutral metal atom by donating a pair of electrons is called",
+   "options": [
+    "A ligand",
+    "A coordinate",
+    "A chelate",
+    "A complex"
+   ],
+   "correct": 0,
+   "explanation": "A ligand is an electron-pair donor (Lewis base) bonded to a central metal ion or atom."
+  },
+  {
+   "ref": "157",
+   "number": 157,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "Dyes used as indicators in complexometric titrations are called",
+   "options": [
+    "Metallochromic indicators",
+    "Solochrome indicators",
+    "Eriochrome indicators",
+    "Chrome indicators"
+   ],
+   "correct": 0,
+   "explanation": "Metallochromic indicators are organic dyes whose colour changes when they bind metal ions."
+  },
+  {
+   "ref": "158",
+   "number": 158,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "When a single ligand has 2 donor groups, it is said to be",
+   "options": [
+    "Monodentate",
+    "Bidentate"
+   ],
+   "correct": 1,
+   "explanation": "Bidentate means two donor atoms in the same ligand bind to the metal."
+  },
+  {
+   "ref": "159",
+   "number": 159,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "How many bonding sites does EDTA have?",
+   "options": [
+    "2",
+    "6",
+    "4",
+    "8"
+   ],
+   "correct": 1,
+   "explanation": "EDTA has four carboxylate oxygens and two amine nitrogens, giving six donor sites (it is hexadentate)."
+  },
+  {
+   "ref": "160",
+   "number": 160,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "How many carboxylate groups are on a fully deprotonated EDTA molecule?",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "correct": 1,
+   "explanation": "EDTA (H₄Y) has four –COOH groups. Fully deprotonated Y⁴⁻ has four carboxylate groups, plus two amine nitrogens."
+  },
+  {
+   "ref": "161",
+   "number": 161,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "Which of the following is not a bidentate ligand?",
+   "options": [
+    "Thiocyanato",
+    "Ethylenediamine",
+    "Oxalato",
+    "Glycinato"
+   ],
+   "correct": 0,
+   "explanation": "Thiocyanate (SCN⁻) binds through either S or N but only one at a time, so it is monodentate (ambidentate). Ethylenediamine, oxalate and glycinate are bidentate. The source key picks ethylenediamine, which is wrong."
+  },
+  {
+   "ref": "162",
+   "number": 162,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "Which of these is bidentate?",
+   "options": [
+    "Ammine",
+    "Oxalato"
+   ],
+   "correct": 1,
+   "explanation": "Oxalate (C₂O₄²⁻) binds through two oxygen atoms. Ammine (NH₃) has one donor atom."
+  },
+  {
+   "ref": "163",
+   "number": 163,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "What is oxine?",
+   "options": [
+    "2-Hydroquinone",
+    "2-Hydroxyquinone",
+    "4-Hydroxyquinone",
+    "8-Hydroxyquinoline"
+   ],
+   "correct": 3,
+   "explanation": "Oxine is 8-hydroxyquinoline, a chelating precipitating agent for many metal ions."
+  },
+  {
+   "ref": "164",
+   "number": 164,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "Complete the equation: Zn²⁺ + H₂Y²⁻ → ? + 2H⁺",
+   "options": [
+    "ZnY²⁻",
+    "ZnY",
+    "ZnY³⁻",
+    "ZnY⁻"
+   ],
+   "correct": 0,
+   "explanation": "Charge balance: (+2) + (−2) = 0 on the left, so ? + 2(+1) = 0 and ? = ZnY²⁻ (Zn²⁺ with Y⁴⁻). One source key gives ZnY, which is wrong."
+  },
+  {
+   "ref": "165",
+   "number": 165,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "In which form is EDTA commonly used as a reagent?",
+   "options": [
+    "CH₃COONa",
+    "NaHCO₃",
+    "Na₂H₂Y·2H₂O",
+    "Ca-EDTA"
+   ],
+   "correct": 2,
+   "explanation": "The free acid H₄Y is poorly soluble, so the disodium dihydrate salt Na₂H₂Y·2H₂O is used to prepare EDTA solutions."
+  },
+  {
+   "ref": "166",
+   "number": 166,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "Why is a buffer added to the titrand during complexometric titration?",
+   "options": [
+    "To vary the pH of the titrand",
+    "To speed up the reaction",
+    "To maintain the pH",
+    "To make up the titrant"
+   ],
+   "correct": 2,
+   "explanation": "Metal–EDTA complex stability and indicator colour both depend on pH, and each binding step releases H⁺, so a buffer keeps the pH constant."
+  },
+  {
+   "ref": "167",
+   "number": 167,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "Back titration in complexometric titration is done with",
+   "options": [
+    "Eriochrome Black T",
+    "A standard magnesium or zinc solution",
+    "A calcium solution",
+    "An unstandardised magnesium or zinc solution"
+   ],
+   "correct": 1,
+   "explanation": "Excess standard EDTA is added and the unreacted EDTA is titrated with a standard Mg²⁺ or Zn²⁺ solution. The solution must be standard for the result to be meaningful; the source key's calcium solution is wrong."
+  },
+  {
+   "ref": "168",
+   "number": 168,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "The role of masking and demasking in EDTA titrations is to",
+   "options": [
+    "Improve unselectivity",
+    "Improve reactivity",
+    "Improve selectivity",
+    "Lower reactivity"
+   ],
+   "correct": 2,
+   "explanation": "Masking hides interfering ions and demasking releases them when needed, so specific metals can be titrated selectively."
+  },
+  {
+   "ref": "169",
+   "number": 169,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "2,3-Dimercapto-1-propanol (BAL) is a",
+   "options": [
+    "Masking agent",
+    "Demasking agent"
+   ],
+   "correct": 0,
+   "explanation": "BAL binds metals such as Hg, Cd, Zn and Pb, hiding them from EDTA, so it is a masking agent. One source key says demasking agent, which is wrong."
+  },
+  {
+   "ref": "170",
+   "number": 170,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "Which of these is not a masking agent?",
+   "options": [
+    "R(SH)₂",
+    "CH₂(SH)CH(SH)CH₂OH",
+    "NaCN",
+    "HCHO"
+   ],
+   "correct": 3,
+   "explanation": "Thiols, BAL and cyanide all mask metal ions. Formaldehyde (HCHO) is a demasking agent that frees Zn²⁺ from Zn(CN)₄²⁻. Source keys give NaCN, the classic masking agent."
+  },
+  {
+   "ref": "171",
+   "number": 171,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "EDTA forms stable complexes with most metal ions. This makes it",
+   "options": [
+    "Unselective",
+    "Selective"
+   ],
+   "correct": 0,
+   "explanation": "Because EDTA binds nearly all metal ions strongly, it is unselective; pH control and masking are needed to make titrations selective."
+  },
+  {
+   "ref": "172",
+   "number": 172,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "All of the following are needed to achieve selectivity in complexometric titrations except",
+   "options": [
+    "The use of an appropriate masking agent",
+    "pH control",
+    "Temperature variation",
+    "All of the above"
+   ],
+   "correct": 2,
+   "explanation": "Selectivity comes from pH control and masking/demasking, not from varying temperature."
+  },
+  {
+   "ref": "173",
+   "number": 173,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "The following are true of complexometric titration except",
+   "options": [
+    "It is useful for determining a large number of metals",
+    "Many metal ions form slightly dissociated complexes",
+    "It can determine metal ions at the millimole level",
+    "It is independent of pH"
+   ],
+   "correct": 3,
+   "explanation": "Complexometric titrations depend strongly on pH, which controls both complex stability and indicator colour."
+  },
+  {
+   "ref": "174",
+   "number": 174,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "A molecule or ion that acts as a complexing agent by donating electron pairs to a metal ion is called",
+   "options": [
+    "A ligand",
+    "A stability constant",
+    "A formation constant",
+    "A Lewis acid"
+   ],
+   "correct": 0,
+   "explanation": "The electron-pair donor bound to the metal is the ligand. The metal ion is the Lewis acid."
+  },
+  {
+   "ref": "175",
+   "number": 175,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "The number of ligands that bind to a metal ion often depends on\nI. The coordination number of the metal\nII. The number of complexing groups on the ligand molecule\nIII. The bonding site",
+   "options": [
+    "I only",
+    "II only",
+    "I and III only",
+    "I and II only"
+   ],
+   "correct": 3,
+   "explanation": "The metal's coordination number sets how many donor atoms it can accept, and the ligand's denticity sets how many sites each ligand fills."
+  },
+  {
+   "ref": "176",
+   "number": 176,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "Ammonia, a simple complexing agent with one lone pair of electrons, may form a complex with which of these ions?",
+   "options": [
+    "Silver",
+    "Calcium",
+    "Sulphate",
+    "Nitrate"
+   ],
+   "correct": 0,
+   "explanation": "Ag⁺ readily forms [Ag(NH₃)₂]⁺. Ca²⁺ forms only weak ammine complexes, and anions cannot accept a lone pair."
+  },
+  {
+   "ref": "177",
+   "number": 177,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "Simple complexing agents such as ammonia are rarely used as titrants because",
+   "options": [
+    "A sharp end point corresponding to a stoichiometric complex is generally difficult to achieve",
+    "A sharp end point is obtained at equilibrium",
+    "The stepwise formation constants are large",
+    "All of the above"
+   ],
+   "correct": 0,
+   "explanation": "Monodentate ligands add in several steps with similar formation constants, so no single stoichiometric complex forms sharply and the end point is poor."
+  },
+  {
+   "ref": "178",
+   "number": 178,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "An organic agent that has two or more groups capable of complexing with a metal ion is called",
+   "options": [
+    "A chelating agent",
+    "A chelate",
+    "A complex",
+    "A ligand"
+   ],
+   "correct": 0,
+   "explanation": "A multidentate ligand is a chelating agent; the ring-containing product it forms with the metal is the chelate."
+  },
+  {
+   "ref": "179",
+   "number": 179,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "Which of the following is not true of ethylenediaminetetraacetic acid (EDTA)?",
+   "options": [
+    "It has six complexing groups",
+    "It is a tetraprotic acid",
+    "It has four ionisable hydrogens on the four carboxyl groups",
+    "It has four complexing groups"
+   ],
+   "correct": 3,
+   "explanation": "EDTA has six complexing groups (four carboxylates and two amine nitrogens), not four."
+  },
+  {
+   "ref": "180",
+   "number": 180,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "easy",
+   "text": "Which of these is a suitable indicator for complexometric titration?",
+   "options": [
+    "Methyl orange",
+    "Eriochrome Black T",
+    "Methyl red",
+    "Phenolphthalein"
+   ],
+   "correct": 1,
+   "explanation": "Eriochrome Black T is a metallochromic indicator. The others are acid–base indicators."
+  },
+  {
+   "ref": "181",
+   "number": 181,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "Which of the following metals gives a poor end point with Calmagite?",
+   "options": [
+    "Ca",
+    "Zn",
+    "Ni",
+    "Mg"
+   ],
+   "correct": 2,
+   "explanation": "Ni²⁺ (like Cu²⁺, Co²⁺ and Fe³⁺) binds Calmagite so strongly that EDTA cannot displace it, so the indicator is blocked and no sharp end point is seen."
+  },
+  {
+   "ref": "182",
+   "number": 182,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "hard",
+   "text": "Silver ion forms a stable 1:1 complex with triethylenetetramine (\"trien\"). Calculate the silver ion concentration at equilibrium when 25 mL of 0.010 M silver nitrate is added to 50 mL of 0.015 M trien. (Kf = 5.0 × 10⁷)",
+   "options": [
+    "9.8 × 10⁻¹¹ M",
+    "9.8 × 10⁻¹⁰ M",
+    "9.8 × 10⁻⁹ M",
+    "9.8 × 10⁻⁸ M"
+   ],
+   "correct": 2,
+   "explanation": "Total 75 mL: [AgL] = 0.25 mmol ÷ 75 = 3.33 × 10⁻³ M and excess trien = 0.50 mmol ÷ 75 = 6.67 × 10⁻³ M. [Ag⁺] = 3.33 × 10⁻³ ÷ (5.0 × 10⁷ × 6.67 × 10⁻³) ≈ 1.0 × 10⁻⁸ M, which matches 9.8 × 10⁻⁹ M."
+  },
+  {
+   "ref": "183",
+   "number": 183,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "medium",
+   "text": "The formation constant of CaY²⁻ is 5.0 × 10¹⁰, and at pH 10 the conditional constant is 1.8 × 10¹⁰. Calculate pCa in 100 mL of 0.100 M Ca²⁺ at pH 10 before any EDTA is added.",
+   "options": [
+    "1.00",
+    "2.00",
+    "0.10",
+    "0.15"
+   ],
+   "correct": 0,
+   "explanation": "Before any EDTA is added, [Ca²⁺] = 0.100 M, so pCa = −log 0.100 = 1.00."
+  },
+  {
+   "ref": "184",
+   "number": 184,
+   "topic": "Complexometric titration (EDTA)",
+   "difficulty": "hard",
+   "text": "A divalent metal ion M²⁺ reacts with a ligand L to form a 1:1 complex. Calculate the concentration of M²⁺ in a solution made by mixing equal volumes of 0.20 M M²⁺ and 0.20 M L. (Kf = 1.0 × 10⁸)",
+   "options": [
+    "3.2 × 10⁻⁴ M",
+    "3.2 × 10⁻⁵ M",
+    "3.2 × 10⁻³ M",
+    "3.1 × 10⁻⁵ M"
+   ],
+   "correct": 1,
+   "explanation": "After mixing, [ML] ≈ 0.10 M and [M²⁺] = [L] = x. Then x² = 0.10 ÷ 1.0 × 10⁸ = 1.0 × 10⁻⁹, so x = 3.16 × 10⁻⁵ ≈ 3.2 × 10⁻⁵ M."
+  },
+  {
+   "ref": "185",
+   "number": 185,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "The titrant most commonly used in precipitation titrations is",
+   "options": [
+    "AgNO₃",
+    "KSCN",
+    "FeSCN²⁺",
+    "AgCl"
+   ],
+   "correct": 0,
+   "explanation": "Argentometric titrations, the main precipitation titrations, use standard silver nitrate."
+  },
+  {
+   "ref": "186",
+   "number": 186,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "In precipitation titration, the titration of chloride using an adsorption indicator is called",
+   "options": [
+    "Volhard's method",
+    "Potentiometric method",
+    "Fajans' method",
+    "Mohr's method"
+   ],
+   "correct": 2,
+   "explanation": "Fajans' method uses adsorption indicators such as dichlorofluorescein. Mohr uses chromate and Volhard uses Fe³⁺/SCN⁻."
+  },
+  {
+   "ref": "187",
+   "number": 187,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "Mohr's method is not used in acidic medium because",
+   "options": [
+    "The chromate ion is protonated to chromic acid (HCrO₄⁻/Cr₂O₇²⁻)",
+    "The brown colour of silver hydroxide interferes with the reaction"
+   ],
+   "correct": 0,
+   "explanation": "In acid, CrO₄²⁻ is converted to HCrO₄⁻ and Cr₂O₇²⁻, so too little chromate is left to form red Ag₂CrO₄ at the end point."
+  },
+  {
+   "ref": "188",
+   "number": 188,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "If a Mohr titration is carried out at pH > 10, what happens?",
+   "options": [
+    "Ag₂CrO₄ is precipitated",
+    "AgOH is precipitated",
+    "CrO₄²⁻ is precipitated",
+    "HCrO₄⁻ is formed"
+   ],
+   "correct": 1,
+   "explanation": "In strongly alkaline solution, Ag⁺ precipitates as AgOH (brown Ag₂O), using up titrant and spoiling the end point."
+  },
+  {
+   "ref": "189",
+   "number": 189,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "In the Mohr titration, the ideal pH is about",
+   "options": [
+    "4",
+    "12",
+    "8",
+    "5"
+   ],
+   "correct": 2,
+   "explanation": "Mohr titrations are run in neutral to slightly alkaline solution (about pH 7–10). Of the choices, 8 is the only value in that range."
+  },
+  {
+   "ref": "190",
+   "number": 190,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "Which titration is useful for determining chloride in neutral or unbuffered solutions such as drinking water?",
+   "options": [
+    "Volhard titration",
+    "Acid–base titration",
+    "Adsorption-indicator titration",
+    "Mohr titration"
+   ],
+   "correct": 3,
+   "explanation": "The Mohr method works in neutral solution and is the standard way to determine chloride in drinking water."
+  },
+  {
+   "ref": "191",
+   "number": 191,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "In the Mohr method, chloride is titrated with standard AgNO₃ solution using an indicator. Which is the indicator?",
+   "options": [
+    "Iron(III) (red at the equivalence point)",
+    "Dichlorofluorescein (yellow at the equivalence point)",
+    "Ag₂CrO₄ (yellow at the equivalence point)",
+    "Potassium chromate (yellow before the equivalence point)"
+   ],
+   "correct": 3,
+   "explanation": "K₂CrO₄ is added as indicator. It gives the solution a yellow colour until the first excess Ag⁺ forms red-brown Ag₂CrO₄ at the end point."
+  },
+  {
+   "ref": "192",
+   "number": 192,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "In which method is a chromate salt used as an indicator that forms a coloured compound with excess titrant?",
+   "options": [
+    "Volhard",
+    "Indirect",
+    "Mohr",
+    "Argentometric"
+   ],
+   "correct": 2,
+   "explanation": "In the Mohr method, excess Ag⁺ reacts with chromate to give red Ag₂CrO₄."
+  },
+  {
+   "ref": "193",
+   "number": 193,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "Which precipitation method involves the formation of a coloured complex and an indirect (back) titration?",
+   "options": [
+    "Mohr method",
+    "Volhard method",
+    "Fajans method",
+    "None of the above"
+   ],
+   "correct": 1,
+   "explanation": "In the Volhard method, excess Ag⁺ is back-titrated with SCN⁻, and the end point is the red complex FeSCN²⁺. The source key picks Fajans, which uses an adsorption indicator instead."
+  },
+  {
+   "ref": "194",
+   "number": 194,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "Which method involves filtering off the precipitated AgCl?",
+   "options": [
+    "Mohr",
+    "Volhard",
+    "Adsorption-indicator method"
+   ],
+   "correct": 1,
+   "explanation": "In Volhard's chloride determination, AgCl is more soluble than AgSCN, so it is filtered off before back-titrating the excess Ag⁺. The source key picks Mohr, which is wrong."
+  },
+  {
+   "ref": "195",
+   "number": 195,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "Which ion is used to form a coloured complex with Fe³⁺ as the indicator in the Volhard method?",
+   "options": [
+    "Cl⁻",
+    "SCN⁻"
+   ],
+   "correct": 1,
+   "explanation": "Fe³⁺ forms the blood-red complex FeSCN²⁺ with the first excess thiocyanate."
+  },
+  {
+   "ref": "196",
+   "number": 196,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "In the titration of Br⁻, which titrant(s) can be used?",
+   "options": [
+    "AgNO₃ only",
+    "KSCN only",
+    "AgNO₃ directly, or AgNO₃ followed by back titration with KSCN",
+    "Neither AgNO₃ nor KSCN"
+   ],
+   "correct": 2,
+   "explanation": "Bromide can be titrated directly with AgNO₃ (Mohr or Fajans), or by adding excess AgNO₃ and back-titrating with KSCN (Volhard)."
+  },
+  {
+   "ref": "197",
+   "number": 197,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "What is the colour at the end point of the Fajans method (with dichlorofluorescein)?",
+   "options": [
+    "Pink",
+    "Red",
+    "Orange",
+    "Blue"
+   ],
+   "correct": 0,
+   "explanation": "After the equivalence point the indicator anion adsorbs on the AgCl, which is now positively charged, and the precipitate turns pink."
+  },
+  {
+   "ref": "198",
+   "number": 198,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "Which method is the most recent and accurate among the precipitation titration methods?",
+   "options": [
+    "Adsorption-indicator method",
+    "Mohr",
+    "Volhard",
+    "Amperometric"
+   ],
+   "correct": 0,
+   "explanation": "Fajans' adsorption-indicator method came after the Mohr and Volhard methods and gives a sharp, accurate end point."
+  },
+  {
+   "ref": "199",
+   "number": 199,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "The different types of precipitation titration include all of the following except",
+   "options": [
+    "Mohr",
+    "Adsorption indicators",
+    "Fajans",
+    "None of the above"
+   ],
+   "correct": 3,
+   "explanation": "Mohr, adsorption-indicator (Fajans) and Volhard are all precipitation titration methods, so none of the listed options is excluded."
+  },
+  {
+   "ref": "200",
+   "number": 200,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "hard",
+   "text": "If the Ksp value for the halide being titrated with standard AgNO₃ is small, what happens to the break (pX jump) at the equivalence point?",
+   "options": [
+    "It is large",
+    "It is short",
+    "It is small",
+    "It is unrestricted"
+   ],
+   "correct": 0,
+   "explanation": "The less soluble the precipitate (smaller Ksp), the more completely the halide is removed, so the jump in pX at equivalence is larger."
+  },
+  {
+   "ref": "201",
+   "number": 201,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "What concentration of Ag⁺ must be added to just start the precipitation of AgCl in a 1.0 × 10⁻³ M NaCl solution? (Ksp of AgCl = 1.0 × 10⁻¹⁰)",
+   "options": [
+    "1.0 × 10⁻⁵ M",
+    "1.0 × 10⁻⁶ M",
+    "1.0 × 10⁻⁷ M",
+    "1.0 × 10⁻⁸ M"
+   ],
+   "correct": 2,
+   "explanation": "Precipitation starts when [Ag⁺][Cl⁻] = Ksp: [Ag⁺] = 1.0 × 10⁻¹⁰ ÷ 1.0 × 10⁻³ = 1.0 × 10⁻⁷ M."
+  },
+  {
+   "ref": "202",
+   "number": 202,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "The Ksp of AgCl at 25 °C is 1.0 × 10⁻¹⁰. Calculate the molar solubility of AgCl.",
+   "options": [
+    "1.0 × 10⁻⁴ M",
+    "1.0 × 10⁻⁵ M",
+    "1.0 × 10⁻⁶ M",
+    "1.0 × 10⁻⁷ M"
+   ],
+   "correct": 1,
+   "explanation": "Ksp = s², so s = √(1.0 × 10⁻¹⁰) = 1.0 × 10⁻⁵ M."
+  },
+  {
+   "ref": "203",
+   "number": 203,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "The Ksp for the dissolution of AgCl in water is given by",
+   "options": [
+    "[H⁺][Cl⁻]",
+    "[Ag⁺][OH⁻]",
+    "[Ag⁺][Cl⁻]",
+    "[H⁺][OH⁻]"
+   ],
+   "correct": 2,
+   "explanation": "AgCl(s) ⇌ Ag⁺ + Cl⁻, so Ksp = [Ag⁺][Cl⁻]; the pure solid is left out."
+  },
+  {
+   "ref": "204",
+   "number": 204,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "The solubility of barium sulphate is 1.05 × 10⁻³ M at 298 K. Calculate its solubility product.",
+   "options": [
+    "1.05 × 10⁻³ mol² dm⁻⁶",
+    "2.10 × 10⁻⁶ mol² dm⁻⁶",
+    "1.10 × 10⁻⁶ mol² dm⁻⁶",
+    "1.40 × 10⁻⁶ mol² dm⁻⁶"
+   ],
+   "correct": 2,
+   "explanation": "BaSO₄ ⇌ Ba²⁺ + SO₄²⁻, so Ksp = s² = (1.05 × 10⁻³)² = 1.10 × 10⁻⁶ mol² dm⁻⁶."
+  },
+  {
+   "ref": "205",
+   "number": 205,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "When chloride ion is titrated with silver nitrate, what is present before the equivalence point?",
+   "options": [
+    "Excess chloride ion",
+    "Excess silver ion",
+    "Equal amounts of silver ion and chloride ion",
+    "None of the above"
+   ],
+   "correct": 0,
+   "explanation": "Before equivalence not all Cl⁻ has been precipitated, so chloride is in excess; after equivalence Ag⁺ is in excess."
+  },
+  {
+   "ref": "206",
+   "number": 206,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "The p-function of a species is",
+   "options": [
+    "The log to base 10 of its molar concentration",
+    "The function of activity in precipitation reactions",
+    "The negative log to base 10 of its molar concentration",
+    "Always unity"
+   ],
+   "correct": 2,
+   "explanation": "pX = −log₁₀[X], just as pH = −log₁₀[H⁺]."
+  },
+  {
+   "ref": "207",
+   "number": 207,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "medium",
+   "text": "To keep the pH in the right range for a Mohr titration of an acidic sample, which of these should be added?",
+   "options": [
+    "CaCO₃",
+    "NH₃",
+    "Na₂CO₃"
+   ],
+   "correct": 0,
+   "explanation": "Solid CaCO₃ (or NaHCO₃) neutralises acid and holds the pH near neutral. NH₃ would complex Ag⁺, and Na₂CO₃ makes the solution too alkaline. The source answer (NaHCO₃) is not among the options."
+  },
+  {
+   "ref": "208",
+   "number": 208,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "hard",
+   "text": "Match each method with its indicator: 1. Mohr, 2. Fajans, 3. Volhard, 4. Iodimetry; P. Starch, Q. Fe³⁺ ion, R. 5% K₂CrO₄, S. 0.5% organic dye.",
+   "options": [
+    "1-Q, 2-R, 3-P, 4-S",
+    "1-S, 2-Q, 3-R, 4-P",
+    "1-R, 2-Q, 3-S, 4-P",
+    "1-R, 2-S, 3-Q, 4-P"
+   ],
+   "correct": 3,
+   "explanation": "Mohr uses chromate (R), Fajans uses an organic adsorption dye (S), Volhard uses Fe³⁺ (Q) and iodimetry uses starch (P). The source key swaps Fajans and Volhard."
+  },
+  {
+   "ref": "209",
+   "number": 209,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "easy",
+   "text": "Which of the following is used to detect the end point in a precipitation titration?",
+   "options": [
+    "pH meter",
+    "Methyl orange",
+    "Potentiometer"
+   ],
+   "correct": 2,
+   "explanation": "A potentiometer with a silver electrode follows pAg during the titration. pH meters and acid–base indicators respond to H⁺, not to the precipitation."
+  },
+  {
+   "ref": "210",
+   "number": 210,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "hard",
+   "text": "A 1.963 g sample of an alloy is dissolved in nitric acid and diluted to volume in a 100 mL volumetric flask. Titrating a 25 mL portion with 0.1078 M KSCN requires 27.19 mL to reach the end point. Calculate the % w/w of silver in the alloy. (Ag = 107.87)",
+   "options": [
+    "84.4%",
+    "64.4%",
+    "25.6%",
+    "32.3%"
+   ],
+   "correct": 1,
+   "explanation": "mol Ag⁺ in 25 mL = 0.1078 × 0.02719 = 2.931 × 10⁻³; in 100 mL = 1.172 × 10⁻² mol × 107.87 = 1.265 g. % Ag = 1.265 ÷ 1.963 × 100 = 64.4%."
+  },
+  {
+   "ref": "211",
+   "number": 211,
+   "topic": "Precipitation titration & solubility",
+   "difficulty": "hard",
+   "text": "An alloy is 64.4% (w/w) silver. A sample of it is dissolved in nitric acid and diluted to 100 mL, and a 25 mL portion needs 27.19 mL of 0.1078 M KSCN to reach the end point. Calculate the mass of the sample in mg.",
+   "options": [
+    "196 mg",
+    "1960 mg",
+    "1096 mg",
+    "1.96 mg"
+   ],
+   "correct": 1,
+   "explanation": "Ag in 100 mL = 4 × 0.1078 × 0.02719 = 1.172 × 10⁻² mol = 1.265 g. Sample mass = 1.265 ÷ 0.644 = 1.96 g ≈ 1960 mg."
+  },
+  {
+   "ref": "212",
+   "number": 212,
+   "topic": "Gravimetric analysis",
+   "difficulty": "hard",
+   "text": "In the analysis of a 2.72 g sample containing potassium iodide (KI, FW = 166), 0.0720 g of barium iodate, Ba(IO₃)₂ (FW = 487.1), was recovered. Express the result as percent potassium iodide.",
+   "options": [
+    "1.2%",
+    "2.8%",
+    "1.8%",
+    "2.0%"
+   ],
+   "correct": 2,
+   "explanation": "mol Ba(IO₃)₂ = 0.0720 ÷ 487.1 = 1.478 × 10⁻⁴; each contains 2 I, so KI = 2.956 × 10⁻⁴ mol × 166 = 0.0491 g. % KI = 0.0491 ÷ 2.72 × 100 = 1.8%."
+  },
+  {
+   "ref": "213",
+   "number": 213,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "Manganese in a 1.52 g sample was precipitated as Mn₃O₄ (FW = 228.8) weighing 0.126 g. Find the percentage of Mn (FW = 54.94) in the sample.",
+   "options": [
+    "8.97%",
+    "6.97%",
+    "5.97%",
+    "7.97%"
+   ],
+   "correct": 2,
+   "explanation": "Mass Mn = 0.126 × (3 × 54.94 ÷ 228.8) = 0.0908 g. % Mn = 0.0908 ÷ 1.52 × 100 = 5.97%."
+  },
+  {
+   "ref": "214",
+   "number": 214,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "A 2.5 g sample of limestone is dissolved in HCl and treated with excess ammonium oxalate, (NH₄)₂C₂O₄, to precipitate the calcium as calcium oxalate, CaC₂O₄ (FW = 128). The dried precipitate weighed 3.23 g. Determine the percentage by mass of calcium in the limestone. (Ca = 40)",
+   "options": [
+    "38.7%",
+    "28.2%",
+    "36.3%",
+    "40.3%"
+   ],
+   "correct": 3,
+   "explanation": "Mass Ca = 3.23 × 40 ÷ 128 = 1.009 g. % Ca = 1.009 ÷ 2.5 × 100 ≈ 40.4%, which matches 40.3%."
+  },
+  {
+   "ref": "215",
+   "number": 215,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "What is the gravimetric factor for the conversion of SO₃ to BaSO₄? (Ba = 137, S = 32, O = 16)",
+   "options": [
+    "0.3433",
+    "0.2516",
+    "0.4321",
+    "0.2448"
+   ],
+   "correct": 0,
+   "explanation": "GF = M(SO₃) ÷ M(BaSO₄) = 80 ÷ 233 = 0.3433."
+  },
+  {
+   "ref": "216",
+   "number": 216,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "What is the gravimetric factor (GF) for converting Ca²⁺ to a CaC₂O₄ precipitate? (Ca = 40, C = 12, O = 16)",
+   "options": [
+    "0.3125",
+    "0.4125",
+    "0.1125",
+    "0.2125"
+   ],
+   "correct": 0,
+   "explanation": "GF = M(Ca) ÷ M(CaC₂O₄) = 40 ÷ 128 = 0.3125."
+  },
+  {
+   "ref": "217",
+   "number": 217,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "Calculate the percentage of Ba in pure BaSO₄. (Ba = 137.3, S = 32, O = 16)",
+   "options": [
+    "59%",
+    "70%",
+    "57%",
+    "60%"
+   ],
+   "correct": 0,
+   "explanation": "M(BaSO₄) = 137.3 + 32 + 64 = 233.3. % Ba = 137.3 ÷ 233.3 × 100 = 58.9% ≈ 59%."
+  },
+  {
+   "ref": "218",
+   "number": 218,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "1.5 g of pyrite (impure FeS₂) is analysed for sulphur, and 1.14 g of BaSO₄ is precipitated. Calculate the percentage of sulphur in the sample. (Ba = 137, S = 32, O = 16)",
+   "options": [
+    "5.05%",
+    "10.4%",
+    "15.6%",
+    "21.0%"
+   ],
+   "correct": 1,
+   "explanation": "Mass S = 1.14 × 32 ÷ 233 = 0.157 g. % S = 0.157 ÷ 1.5 × 100 = 10.4%."
+  },
+  {
+   "ref": "219",
+   "number": 219,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "In gravimetric analysis, measurements are based on",
+   "options": [
+    "Volume",
+    "Density",
+    "Mass",
+    "Pressure"
+   ],
+   "correct": 2,
+   "explanation": "Gravimetric methods determine the analyte from the mass of a pure compound related to it."
+  },
+  {
+   "ref": "220",
+   "number": 220,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "In precipitation gravimetric methods, the analyte is converted to",
+   "options": [
+    "A sparingly soluble precipitate of known composition",
+    "A colloidal precipitate of known composition",
+    "A soluble precipitate of known composition",
+    "A precipitate that reacts with atmospheric constituents"
+   ],
+   "correct": 0,
+   "explanation": "The precipitate must be very insoluble (so nothing is lost) and of known composition (so its mass can be converted to analyte)."
+  },
+  {
+   "ref": "221",
+   "number": 221,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "In the precipitation of chloride ion as silver chloride, all of these ions interfere except",
+   "options": [
+    "Cyanide ion",
+    "Nitrate ion",
+    "Bromide ion",
+    "Iodide ion"
+   ],
+   "correct": 1,
+   "explanation": "CN⁻, Br⁻ and I⁻ also form insoluble silver salts and would be weighed with the AgCl. Silver nitrate is soluble, so NO₃⁻ does not interfere."
+  },
+  {
+   "ref": "222",
+   "number": 222,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "All of the following are correct about the counter-ion except that it is",
+   "options": [
+    "Held by a chemical bond",
+    "Held by electrostatic attraction",
+    "Opposite in charge to the primary adsorbed ion",
+    "Loosely held in the solution surrounding the precipitate"
+   ],
+   "correct": 0,
+   "explanation": "The counter-ion layer is held only by electrostatic attraction to the primary adsorbed layer; it is not chemically bonded."
+  },
+  {
+   "ref": "223",
+   "number": 223,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "Which of these is not true of the primary adsorbed ion?",
+   "options": [
+    "It is held by a chemical bond",
+    "It is the lattice ion that is in excess",
+    "It is held by electrostatic attraction",
+    "It is fixed on the particle surface"
+   ],
+   "correct": 2,
+   "explanation": "The primary adsorbed ion is the lattice ion in excess, chemically bound to the crystal surface. Electrostatic holding describes the counter-ion layer."
+  },
+  {
+   "ref": "224",
+   "number": 224,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "The completeness of a precipitation reaction is determined by",
+   "options": [
+    "The solubility of the precipitate formed",
+    "The time taken for the reaction to occur",
+    "The concentrations of the reacting mixtures",
+    "The colour of the precipitate formed"
+   ],
+   "correct": 0,
+   "explanation": "The lower the solubility of the precipitate, the less analyte stays in solution, so the more complete the precipitation."
+  },
+  {
+   "ref": "225",
+   "number": 225,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "A precipitating reagent should react with the analyte",
+   "options": [
+    "Specifically, or at least selectively, to form a precipitate",
+    "Neither specifically nor selectively",
+    "To give a coloured solution",
+    "None of the above"
+   ],
+   "correct": 0,
+   "explanation": "An ideal precipitating agent reacts specifically (only with the analyte) or at least selectively (with very few species)."
+  },
+  {
+   "ref": "226",
+   "number": 226,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "A precipitate for gravimetric analysis must be",
+   "options": [
+    "Readily filterable and washable",
+    "Filterable and soluble",
+    "Filterable but not washable",
+    "Neither filterable nor washable"
+   ],
+   "correct": 0,
+   "explanation": "Large, pure particles that filter easily and can be washed free of contaminants give accurate gravimetric results."
+  },
+  {
+   "ref": "227",
+   "number": 227,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "All of the following requirements must be met for a successful gravimetric determination except",
+   "options": [
+    "The desired substance must be completely precipitated",
+    "The weighed form should be a stoichiometric compound of known composition",
+    "The precipitate must be pure and easily filtered",
+    "Nucleation must be followed by particle growth"
+   ],
+   "correct": 3,
+   "explanation": "Completeness, known composition and purity/filterability are the requirements. Nucleation and particle growth describe how any precipitate forms; they are not a requirement."
+  },
+  {
+   "ref": "228",
+   "number": 228,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "The quantitative determination of a substance by precipitation, followed by isolation and weighing of the precipitate, is called",
+   "options": [
+    "Qualitative analysis",
+    "Gravimetric analysis",
+    "Titrimetric analysis",
+    "Colorimetric analysis"
+   ],
+   "correct": 1,
+   "explanation": "Precipitation gravimetry measures the analyte by weighing an isolated precipitate."
+  },
+  {
+   "ref": "229",
+   "number": 229,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "A source of contamination of a precipitate in gravimetric analysis could be",
+   "options": [
+    "Washing",
+    "Igniting",
+    "Surface adsorption",
+    "Weighing"
+   ],
+   "correct": 2,
+   "explanation": "Impurities adsorbed on the large surface of the precipitate (a form of coprecipitation) are a major source of contamination."
+  },
+  {
+   "ref": "230",
+   "number": 230,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "In gravimetric determinations, coprecipitated impurities adsorbed on the precipitate can be removed by",
+   "options": [
+    "Peptisation",
+    "Washing",
+    "Coagulation",
+    "Post-precipitation"
+   ],
+   "correct": 1,
+   "explanation": "Washing the precipitate (often with a volatile electrolyte) removes surface-adsorbed impurities. Peptisation and post-precipitation are problems, not cures."
+  },
+  {
+   "ref": "231",
+   "number": 231,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "The first step in precipitation is the formation of very tiny particles when molecules or ions come together. This process is called",
+   "options": [
+    "Nucleation",
+    "Crystal growth",
+    "Particle growth"
+   ],
+   "correct": 0,
+   "explanation": "Nucleation is the formation of the smallest stable aggregates; particle growth then enlarges them."
+  },
+  {
+   "ref": "232",
+   "number": 232,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "The two stages of crystal (precipitate) formation are",
+   "options": [
+    "Suspension and saturation",
+    "Nucleation and particle growth",
+    "Coprecipitation and post-precipitation",
+    "Occlusion and inclusion"
+   ],
+   "correct": 1,
+   "explanation": "A precipitate forms first by nucleation and then by growth of those nuclei into larger particles."
+  },
+  {
+   "ref": "233",
+   "number": 233,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "Impurities that are precipitated along with the desired product even though their own solubility has not been exceeded are called",
+   "options": [
+    "Coprecipitates",
+    "Suspended solids",
+    "Supersaturated solids",
+    "Post-precipitates"
+   ],
+   "correct": 0,
+   "explanation": "Coprecipitation carries normally soluble species down with the precipitate, by adsorption, occlusion or inclusion."
+  },
+  {
+   "ref": "234",
+   "number": 234,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "Impurities that occupy sites in the crystal lattice normally occupied by the ions of the precipitate are called",
+   "options": [
+    "Inclusions",
+    "Occlusions",
+    "Precipitates"
+   ],
+   "correct": 0,
+   "explanation": "In inclusion (mixed-crystal formation), a foreign ion of similar size and charge replaces a lattice ion. Occlusion traps pockets of solution inside a growing crystal. The source key picks occlusions, which is wrong."
+  },
+  {
+   "ref": "235",
+   "number": 235,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "Impurities adsorbed and bound to the surface of a crystal are an example of",
+   "options": [
+    "Nucleation and particle growth",
+    "Coprecipitation (and post-precipitation)",
+    "Occlusion and inclusion",
+    "Suspension and saturation"
+   ],
+   "correct": 1,
+   "explanation": "Surface adsorption is a type of coprecipitation. Occlusion and inclusion are impurities trapped inside the crystal, not on its surface."
+  },
+  {
+   "ref": "236",
+   "number": 236,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "Which of these is not a type of gravimetric analysis?",
+   "options": [
+    "Electronic gravimetry",
+    "Volatilisation gravimetry",
+    "Particulate gravimetry",
+    "Precipitation gravimetry"
+   ],
+   "correct": 0,
+   "explanation": "The types are precipitation, volatilisation, electro- and particulate gravimetry. There is no 'electronic gravimetry'."
+  },
+  {
+   "ref": "237",
+   "number": 237,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "The moisture content of a substance can be found gravimetrically by",
+   "options": [
+    "Volatilisation",
+    "Precipitation",
+    "Electrogravimetry",
+    "Particulate gravimetry"
+   ],
+   "correct": 0,
+   "explanation": "Heating drives off water, and the loss in mass (volatilisation gravimetry) gives the moisture content."
+  },
+  {
+   "ref": "238",
+   "number": 238,
+   "topic": "Gravimetric analysis",
+   "difficulty": "medium",
+   "text": "The indirect determination of phosphite (PO₃³⁻) by precipitating Hg₂Cl₂ with HgCl₂ is an example of",
+   "options": [
+    "Volatilisation method",
+    "Precipitation method",
+    "Electrogravimetry",
+    "Particulate method"
+   ],
+   "correct": 1,
+   "explanation": "Phosphite reduces HgCl₂ to insoluble Hg₂Cl₂, which is weighed, so this is precipitation gravimetry."
+  },
+  {
+   "ref": "239",
+   "number": 239,
+   "topic": "Gravimetric analysis",
+   "difficulty": "easy",
+   "text": "A substance that brings out a precipitate from solution is called a",
+   "options": [
+    "Precipitant",
+    "Coagulant",
+    "Analyte"
+   ],
+   "correct": 0,
+   "explanation": "The precipitant (precipitating agent) reacts with the analyte to form the precipitate."
+  }
+ ],
+ "held": [
+  {
+   "ref": "h1",
+   "number": 0,
+   "text": "The volume of methanol in a 2-litre water solution containing 80% methanol (assuming volumes are additive) is",
+   "options": [
+    "400 mL",
+    "800 mL",
+    "1200 mL",
+    "1860 mL"
+   ],
+   "reason": "0.80 × 2000 mL = 1600 mL, which is not among the options (the key's 1860 mL is wrong)."
+  },
+  {
+   "ref": "h2",
+   "number": 0,
+   "text": "The number of significant figures in 0.0030900 and 0.002008 are",
+   "options": [
+    "5 and 6",
+    "4 and 5",
+    "7 and 7",
+    "6 and 4"
+   ],
+   "reason": "Correct answer is 5 and 4, which is not offered; the keys give 5 and 6."
+  },
+  {
+   "ref": "h3",
+   "number": 0,
+   "text": "Volumetric titration is best described as a class of experiment where\nI. A known property of one solution is used to infer an unknown property of another solution\nII. Titrant, analyte and product involve volume measurement\nIII. A chemical indicator must be used to locate the end point\nIV. A known concentration of one solution is used to infer an unknown concentration of another solution",
+   "options": [
+    "I",
+    "II",
+    "IV",
+    "III"
+   ],
+   "reason": "Ambiguous: both I and IV describe titration; the key's choice of I over IV is not defensible from the wording."
+  },
+  {
+   "ref": "h4",
+   "number": 0,
+   "text": "A is a solution of HCl containing 3.650 g per dm³; B is impure Na₂CO₃ (5.00 g in 1 dm³). 25 cm³ of B requires 22.7 cm³ of A. What is the percentage purity of the sodium carbonate?",
+   "options": [
+    "80.2%",
+    "78.6%",
+    "40.2%",
+    "60.2%"
+   ],
+   "reason": "Working gives 4.81 g dm⁻³ ÷ 5.00 = 96.2%, which is not among the options; the key's 80.2% does not follow from the data."
+  },
+  {
+   "ref": "h5",
+   "number": 0,
+   "text": "Consider the data 4.4, 4.1, 4.2, 4.3 and 4.5. Calculate the mean and relative error if the accepted value is 4.0.",
+   "options": [
+    "4.3 and 0.075",
+    "4.3 and 0.3",
+    "4.3 and 75%",
+    "4.3 and 7.5%"
+   ],
+   "reason": "Two options are the same value (0.075 = 7.5%), so the question has two correct answers."
+  },
+  {
+   "ref": "h6",
+   "number": 0,
+   "text": "Consider the data 4.4, 4.1, 4.2, 4.3 and 4.5. Calculate the absolute error if the accepted value is 4.0.",
+   "options": [
+    "4.3",
+    "6.3",
+    "2.5",
+    "1.0"
+   ],
+   "reason": "Absolute error = 4.3 − 4.0 = 0.3, which is not offered; the key's 6.3 is wrong."
+  },
+  {
+   "ref": "h7",
+   "number": 0,
+   "text": "Manganese content of an earth crust is determined by converting the Mn to Mn₃O₄. 1.52 g of the sample produces Mn₃O₄, which is ignited to Mn₂O₃. Calculate the percentage of Mn in the sample.",
+   "options": [
+    "5.90%",
+    "5.97%",
+    "6.0%",
+    "6.27%"
+   ],
+   "reason": "Missing data: no mass of oxide is given, so it cannot be calculated (appears to be a garbled copy of the Mn₃O₄ question)."
+  },
+  {
+   "ref": "h8",
+   "number": 0,
+   "text": "Chloride ion in a 3.10 g iron(III) chloride sample is converted to the hydrous oxide and ignited to iron oxide. If the oxide weighed 1.53 g, calculate the percentage of iron in the sample.",
+   "options": [
+    "16.0%",
+    "18.0%",
+    "20.0%",
+    "22.0%"
+   ],
+   "reason": "Fe from 1.53 g of Fe₂O₃ is 34.5% (38.4% if FeO); no option matches and the key's 18.0% cannot be reproduced."
+  },
+  {
+   "ref": "h9",
+   "number": 0,
+   "text": "The volume of a cylindrical rod is V = πr²h. If r = 4.5 ± 0.1 cm and h = 11.7 ± 0.02 cm, calculate the percentage error in the volume.",
+   "options": [
+    "7%",
+    "6%",
+    "10%",
+    "9%"
+   ],
+   "reason": "Error = 2(0.1/4.5) + 0.02/11.7 ≈ 4.6%; none of the options (key 6%) matches."
+  },
+  {
+   "ref": "h10",
+   "number": 0,
+   "text": "An acid–base indicator\nI. Is an organic dye which is a weak acid having different colours for dissociated and undissociated forms\nII. Is a weak acid or base having different colours for dissociated and undissociated forms\nIII. Is an organic acid or base having different colours for dissociated and undissociated forms\nIV. Is any chemical that produces different colours for dissociated and undissociated forms",
+   "options": [
+    "III only",
+    "II only",
+    "II and III only",
+    "IV only"
+   ],
+   "reason": "Ambiguous: the textbook definition is a weak organic acid or base, which II and III each only partly state."
+  },
+  {
+   "ref": "h11",
+   "number": 0,
+   "text": "Which of these is a suitable indicator for a titration involving sodium hydroxide and hydrochloric acid solution?",
+   "options": [
+    "Any indicator",
+    "Methyl red",
+    "Phenolphthalein",
+    "Congo red"
+   ],
+   "reason": "Ambiguous: for a strong acid–strong base titration both methyl red and phenolphthalein are suitable."
+  },
+  {
+   "ref": "h12",
+   "number": 0,
+   "text": "Which of the following techniques can be a very selective process?",
+   "options": [
+    "Gravimetric method",
+    "Precipitation method",
+    "Colorimetric method",
+    "Titrimetric method"
+   ],
+   "reason": "Ambiguous wording; gravimetric and precipitation methods overlap and the key's choice is not defensible."
+  },
+  {
+   "ref": "h13",
+   "number": 0,
+   "text": "NiSO₄ reacts with which of these ions, using an I-ion indicator, to form a complex?",
+   "options": [
+    "Cl⁻",
+    "F⁻",
+    "CN⁻",
+    "SCN⁻"
+   ],
+   "reason": "Garbled question text."
+  },
+  {
+   "ref": "h14",
+   "number": 0,
+   "text": "What forms the secondary layer in Fajans' precipitation?",
+   "options": [
+    "Dichlorofluorescein",
+    "Silver dichlorofluoresceinate",
+    "Chloride ion"
+   ],
+   "reason": "Key (chloride ion) describes the primary layer before equivalence; the question does not say before or after the equivalence point."
+  },
+  {
+   "ref": "h15",
+   "number": 0,
+   "text": "Which of the following methods is used in a basic medium?",
+   "options": [
+    "Mohr's",
+    "Volhard's",
+    "Fajans'",
+    "None"
+   ],
+   "reason": "Keys say Fajans', but Mohr's method is the one run in neutral to slightly alkaline medium; ambiguous."
+  },
+  {
+   "ref": "h16",
+   "number": 0,
+   "text": "An immediate example of a redox reaction is",
+   "options": [
+    "Displacement",
+    "Double decomposition",
+    "Electrolysis",
+    "Neutralisation"
+   ],
+   "reason": "Both displacement and electrolysis are redox processes; two defensible answers."
+  },
+  {
+   "ref": "h17",
+   "number": 0,
+   "text": "In a reaction where KMnO₄ produces MnSO₄, what are the oxidation number of Mn in KMnO₄ and the equivalent weight?",
+   "options": [
+    "7 & 55",
+    "7 & 22",
+    "5 & 55",
+    "5 & 22"
+   ],
+   "reason": "Mn is +7 and the equivalent weight of KMnO₄ is 158/5 = 31.6 (Mn alone 11); no option is correct."
+  },
+  {
+   "ref": "h18",
+   "number": 0,
+   "text": "Which of the following has the greatest precision?",
+   "options": [
+    "Gravimetric analysis",
+    "Volumetric analysis",
+    "Precipitation titration",
+    "Complexometric titration"
+   ],
+   "reason": "Keys say precipitation titration, but gravimetry is usually regarded as the most precise; not defensible."
+  },
+  {
+   "ref": "h19",
+   "number": 0,
+   "text": "Which of these is not a determinate error?",
+   "options": [
+    "Operative error",
+    "Methodic error",
+    "Instrumental error",
+    "Constant error"
+   ],
+   "reason": "Constant errors are a kind of determinate error, so no option is correct as worded."
+  },
+  {
+   "ref": "h20",
+   "number": 0,
+   "text": "A saturated solution of AB₂ contains 8.6 × 10⁻³ mol of AB₂ per litre. Determine the solubility product.",
+   "options": [
+    "1.2 × 10⁻⁷",
+    "3.6 × 10⁻⁷",
+    "7.4 × 10⁻⁷",
+    "2.54 × 10⁻⁷"
+   ],
+   "reason": "Ksp = 4s³ = 2.54 × 10⁻⁶, which is not offered (the closest option has the wrong exponent); key 7.4 × 10⁻⁷ is wrong."
+  },
+  {
+   "ref": "h21",
+   "number": 0,
+   "text": "End point determination in the Volhard method involves",
+   "options": [
+    "Filtration",
+    "Washing",
+    "Fractional precipitation",
+    "Masking"
+   ],
+   "reason": "Key (fractional precipitation) describes the Mohr method; Volhard involves filtration of AgCl, so the intended answer is unclear."
+  },
+  {
+   "ref": "h22",
+   "number": 0,
+   "text": "Volhard titration is carried out in which solution?",
+   "options": [
+    "H₂SO₄",
+    "HCl",
+    "NaOH"
+   ],
+   "reason": "Volhard titrations are done in nitric acid, which is not among the options."
+  },
+  {
+   "ref": "h23",
+   "number": 0,
+   "text": "25 cm³ of water was titrated with 0.1 M EDTA. If 15.503 cm³ of EDTA was required to reach the end point, what is the number of moles of EDTA?",
+   "options": [
+    "1.85 × 10⁻³",
+    "1.85",
+    "18.5 × 10⁻³",
+    "0.18 × 10⁻³"
+   ],
+   "reason": "0.1 × 0.015503 = 1.55 × 10⁻³ mol, which is not offered."
+  },
+  {
+   "ref": "h24",
+   "number": 0,
+   "text": "Which of these is not a common oxidant in redox reactions?",
+   "options": [
+    "Ceric sulphate",
+    "Potassium bromate",
+    "Potassium periodate"
+   ],
+   "reason": "All three are common oxidants; no correct option and no key."
+  },
+  {
+   "ref": "h25",
+   "number": 0,
+   "text": "If an adsorption indicator is strongly adsorbed within a pH range, it will",
+   "options": [
+    "Displace the anion",
+    "Displace the cation",
+    "Obscure the end point"
+   ],
+   "reason": "Ambiguous: a too strongly adsorbed indicator displaces the primary adsorbed anion, which also spoils the end point."
+  },
+  {
+   "ref": "h26",
+   "number": 0,
+   "text": "The normal error curve depends on",
+   "options": [
+    "Mean",
+    "Mean deviation",
+    "Standard deviation"
+   ],
+   "reason": "The curve is defined by both the mean and the standard deviation; single-answer format makes it ambiguous."
+  },
+  {
+   "ref": "h27",
+   "number": 0,
+   "text": "Phenolphthalein is colourless in which solution?",
+   "options": [
+    "Neutral",
+    "Alkaline",
+    "Acidic",
+    "Strongly acidic"
+   ],
+   "reason": "Phenolphthalein is colourless in neutral, acidic and strongly acidic solution; several options are correct."
+  },
+  {
+   "ref": "h28",
+   "number": 0,
+   "text": "A mixture of a weak acid and a strong base will give what solution?",
+   "options": [
+    "Acidic",
+    "Basic",
+    "Alkaline"
+   ],
+   "reason": "Basic and alkaline mean the same thing here; two correct options."
+  },
+  {
+   "ref": "h29",
+   "number": 0,
+   "text": "Which of the following is an experimental error?",
+   "options": [
+    "Imprecision of measurements",
+    "Wrong measurements",
+    "Use of (garbled)"
+   ],
+   "reason": "Garbled: the third option is incomplete in the source."
+  },
+  {
+   "ref": "h30",
+   "number": 0,
+   "text": "Uncertainty is",
+   "options": [
+    "Known error",
+    "Unknown error"
+   ],
+   "reason": "The source says it could not remember all the options; incomplete."
+  },
+  {
+   "ref": "h31",
+   "number": 0,
+   "text": "What gravimetry conditions must be controlled to selectively precipitate how many species?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "reason": "Garbled question text."
+  }
+ ],
+ "quizzes": [
+  {
+   "ref": "q1",
+   "title": "Past Questions · Quiz 1",
+   "timeLimitMin": 20,
+   "negativeMark": 0,
+   "questions": [
+    "33",
+    "1",
+    "59",
+    "90",
+    "118",
+    "153",
+    "185",
+    "212",
+    "34",
+    "2",
+    "60",
+    "91",
+    "119",
+    "154",
+    "186",
+    "213",
+    "35",
+    "3",
+    "61",
+    "92",
+    "120",
+    "155",
+    "187",
+    "214"
+   ]
+  },
+  {
+   "ref": "q2",
+   "title": "Past Questions · Quiz 2",
+   "timeLimitMin": 20,
+   "negativeMark": 0,
+   "questions": [
+    "36",
+    "4",
+    "62",
+    "93",
+    "121",
+    "156",
+    "188",
+    "215",
+    "37",
+    "5",
+    "63",
+    "94",
+    "122",
+    "157",
+    "189",
+    "216",
+    "38",
+    "6",
+    "64",
+    "95",
+    "123",
+    "158",
+    "190",
+    "217"
+   ]
+  },
+  {
+   "ref": "q3",
+   "title": "Past Questions · Quiz 3",
+   "timeLimitMin": 20,
+   "negativeMark": 0,
+   "questions": [
+    "39",
+    "7",
+    "65",
+    "96",
+    "124",
+    "159",
+    "191",
+    "218",
+    "40",
+    "8",
+    "66",
+    "97",
+    "125",
+    "160",
+    "192",
+    "219",
+    "41",
+    "9",
+    "67",
+    "98",
+    "126",
+    "161",
+    "193",
+    "220"
+   ]
+  },
+  {
+   "ref": "q4",
+   "title": "Past Questions · Quiz 4",
+   "timeLimitMin": 20,
+   "negativeMark": 0,
+   "questions": [
+    "42",
+    "10",
+    "68",
+    "99",
+    "127",
+    "162",
+    "194",
+    "221",
+    "43",
+    "11",
+    "69",
+    "100",
+    "128",
+    "163",
+    "195",
+    "222",
+    "44",
+    "12",
+    "70",
+    "101",
+    "129",
+    "164",
+    "196",
+    "223"
+   ]
+  },
+  {
+   "ref": "q5",
+   "title": "Past Questions · Quiz 5",
+   "timeLimitMin": 20,
+   "negativeMark": 0,
+   "questions": [
+    "45",
+    "13",
+    "71",
+    "102",
+    "130",
+    "165",
+    "197",
+    "224",
+    "46",
+    "14",
+    "72",
+    "103",
+    "131",
+    "166",
+    "198",
+    "225",
+    "47",
+    "15",
+    "73",
+    "104",
+    "132",
+    "167",
+    "199",
+    "226"
+   ]
+  },
+  {
+   "ref": "q6",
+   "title": "Past Questions · Quiz 6",
+   "timeLimitMin": 20,
+   "negativeMark": 0,
+   "questions": [
+    "48",
+    "16",
+    "74",
+    "105",
+    "133",
+    "168",
+    "200",
+    "227",
+    "49",
+    "17",
+    "75",
+    "106",
+    "134",
+    "169",
+    "201",
+    "228",
+    "50",
+    "18",
+    "76",
+    "107",
+    "135",
+    "170",
+    "202",
+    "229"
+   ]
+  },
+  {
+   "ref": "q7",
+   "title": "Past Questions · Quiz 7",
+   "timeLimitMin": 20,
+   "negativeMark": 0,
+   "questions": [
+    "51",
+    "19",
+    "77",
+    "108",
+    "136",
+    "171",
+    "203",
+    "230",
+    "52",
+    "20",
+    "78",
+    "109",
+    "137",
+    "172",
+    "204",
+    "231",
+    "53",
+    "21",
+    "79",
+    "110",
+    "138",
+    "173",
+    "205",
+    "232"
+   ]
+  },
+  {
+   "ref": "q8",
+   "title": "Past Questions · Quiz 8",
+   "timeLimitMin": 20,
+   "negativeMark": 0,
+   "questions": [
+    "54",
+    "22",
+    "80",
+    "111",
+    "139",
+    "174",
+    "206",
+    "233",
+    "55",
+    "23",
+    "81",
+    "112",
+    "140",
+    "175",
+    "207",
+    "234",
+    "56",
+    "24",
+    "82",
+    "113",
+    "141",
+    "176",
+    "208",
+    "235"
+   ]
+  },
+  {
+   "ref": "q9",
+   "title": "Past Questions · Quiz 9",
+   "timeLimitMin": 20,
+   "negativeMark": 0,
+   "questions": [
+    "57",
+    "25",
+    "83",
+    "114",
+    "142",
+    "177",
+    "209",
+    "236",
+    "58",
+    "26",
+    "84",
+    "115",
+    "143",
+    "178",
+    "210",
+    "237",
+    "27",
+    "85",
+    "116",
+    "144",
+    "179",
+    "211",
+    "238",
+    "28"
+   ]
+  },
+  {
+   "ref": "q10",
+   "title": "Past Questions · Quiz 10",
+   "timeLimitMin": 19,
+   "negativeMark": 0,
+   "questions": [
+    "86",
+    "117",
+    "145",
+    "180",
+    "239",
+    "29",
+    "87",
+    "146",
+    "181",
+    "30",
+    "88",
+    "147",
+    "182",
+    "31",
+    "89",
+    "148",
+    "183",
+    "32",
+    "149",
+    "184",
+    "150",
+    "151",
+    "152"
+   ]
+  }
+ ]
+}

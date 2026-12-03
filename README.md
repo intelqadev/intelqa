@@ -87,7 +87,8 @@ The same paper (course, session, semester, type) can't be uploaded twice; delete
 `content/<set>/*.json` holds ready-made quizzes, one file per course (questions, answers, explanations, and which quiz each question is in). Figures go in `public/figures`. A course can have any number of quizzes.
 
 - `npx tsx scripts/import-quizzes.ts content/ca-2025-2026` checks the files and shows what would be added to the database in `.env.local`.
-- Add `--write` to save, `--update` to overwrite what an earlier run added, `--notify` to put one message per course in students' inboxes. Running it twice never makes copies.
+- Add `--write` to save, `--update` to overwrite what an earlier run added, `--notify` to tell each course's students once (inbox plus a web push when the VAPID keys are set; the file's `notice` is the message). Running it twice never makes copies or repeat notifications.
+- Sets: `ca-2025-2026` (2025/2026 CA) and `past-questions` (earlier CA, CBT and exam papers for BIO 101, CHM 107, GST 111 and MTH 101). Unclear source questions sit in each file's `held` list and are saved as flagged drafts for an admin.
 
 ## Production setup
 
