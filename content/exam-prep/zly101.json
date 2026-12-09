@@ -1,0 +1,477 @@
+{
+  "course": "ZLY 101",
+  "courseTitle": "Ecology & General Zoology",
+  "instructions": "Timed like the real CBT: 50 questions in 45 minutes. Every answer is explained after you submit.",
+  "notice": "1 new timed practice test, with 24 new past questions, every answer explained.",
+  "topics": [
+    "Ecology"
+  ],
+  "questions": [
+    {
+      "ref": "1",
+      "number": 1,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "Which layer of a lake is characterised by high (warm) water temperature?",
+      "options": [
+        "Thermolimnion",
+        "Epilimnion",
+        "Hypolimnion",
+        "Thermocline"
+      ],
+      "correct": 1,
+      "explanation": "The epilimnion is the warm, well-mixed upper layer of a stratified lake; the hypolimnion is the cold bottom layer and the thermocline is the zone of rapid temperature change between them."
+    },
+    {
+      "ref": "2",
+      "number": 2,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "In which form do plants mainly take in nitrogen?",
+      "options": [
+        "Nitrate",
+        "Nitrite",
+        "Nitrogen gas",
+        "Ammonia"
+      ],
+      "correct": 0,
+      "explanation": "Plants absorb nitrogen from the soil mainly as nitrate ions (and some ammonium); they cannot use atmospheric nitrogen gas directly. The source key gave 'Nitrogen', which is wrong."
+    },
+    {
+      "ref": "3",
+      "number": 4,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "Which organism fixes atmospheric nitrogen?",
+      "options": [
+        "Azotobacter",
+        "Nitrosomonas",
+        "Nitrobium",
+        "Nitrobacter"
+      ],
+      "correct": 0,
+      "explanation": "Azotobacter is a free-living nitrogen-fixing bacterium. Nitrosomonas and Nitrobacter are nitrifying bacteria that oxidise ammonia and nitrite."
+    },
+    {
+      "ref": "4",
+      "number": 5,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "Ecology deals with the study of",
+      "options": [
+        "Living beings",
+        "Living and non-living components",
+        "Reciprocal relationship between living and non-living components",
+        "Environment"
+      ],
+      "correct": 2,
+      "explanation": "Ecology is the study of the interrelationships between organisms and their environment, i.e. between the living and non-living components."
+    },
+    {
+      "ref": "5",
+      "number": 6,
+      "topic": "Ecology",
+      "difficulty": "medium",
+      "text": "Which soil layer (horizon) is light coloured?",
+      "options": [
+        "A1",
+        "A2",
+        "B2",
+        "O"
+      ],
+      "correct": 1,
+      "explanation": "The A2 (E) horizon is the zone of eluviation, where clay, iron and organic matter are leached out, leaving a pale, light-coloured layer."
+    },
+    {
+      "ref": "6",
+      "number": 7,
+      "topic": "Ecology",
+      "difficulty": "medium",
+      "text": "Which soil layer consists of partially decomposed organic matter?",
+      "options": [
+        "O1",
+        "B3",
+        "O2",
+        "A2"
+      ],
+      "correct": 2,
+      "explanation": "The O1 layer is fresh, undecomposed litter; the O2 layer beneath it is made of partially decomposed organic matter."
+    },
+    {
+      "ref": "7",
+      "number": 8,
+      "topic": "Ecology",
+      "difficulty": "medium",
+      "text": "Sulphur is involved in the synthesis of the following except",
+      "options": [
+        "Carbohydrates",
+        "Amino acids",
+        "Certain enzymes",
+        "Certain glycosides"
+      ],
+      "correct": 0,
+      "explanation": "Sulphur is part of the amino acids cysteine and methionine (hence proteins and enzymes) and of some glycosides. Carbohydrates contain only C, H and O."
+    },
+    {
+      "ref": "8",
+      "number": 9,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "Which atmospheric layer has the highest gas density?",
+      "options": [
+        "Troposphere",
+        "Stratosphere",
+        "Exosphere",
+        "Thermosphere"
+      ],
+      "correct": 0,
+      "explanation": "The troposphere is the lowest layer and holds about 75–80% of the atmosphere's mass, so its gas density is highest."
+    },
+    {
+      "ref": "9",
+      "number": 10,
+      "topic": "Ecology",
+      "difficulty": "medium",
+      "text": "The following are problems caused by excessive phosphate in water except",
+      "options": [
+        "Plant growth",
+        "Algal bloom",
+        "Depletion of oxygen",
+        "Pollution of water"
+      ],
+      "correct": 0,
+      "explanation": "Excess phosphate causes eutrophication: algal blooms, oxygen depletion and water pollution. Plant growth itself is a normal effect of the nutrient, not a problem."
+    },
+    {
+      "ref": "10",
+      "number": 11,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "Which atmospheric layer prevents direct penetration of ultraviolet rays?",
+      "options": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "correct": 1,
+      "explanation": "The ozone layer, which absorbs most incoming ultraviolet radiation, lies in the stratosphere."
+    },
+    {
+      "ref": "11",
+      "number": 12,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "The type of succession that takes place in a swamp is",
+      "options": [
+        "Hydrarch",
+        "Psammosere",
+        "Halosere",
+        "Xerarch"
+      ],
+      "correct": 0,
+      "explanation": "Hydrarch (hydrosere) succession starts in water bodies such as ponds and swamps. A psammosere starts on sand, a halosere in saline areas, and a xerarch on dry rock."
+    },
+    {
+      "ref": "12",
+      "number": 14,
+      "topic": "Ecology",
+      "difficulty": "medium",
+      "text": "Which of these is not a characteristic of a climax community?",
+      "options": [
+        "It is stable",
+        "It is complex",
+        "It is reached by a fast process",
+        "It perpetuates itself"
+      ],
+      "correct": 2,
+      "explanation": "A climax community is stable, complex and self-perpetuating, and it is reached only slowly through a long series of successional stages. The source key chose 'complex', which is wrong."
+    },
+    {
+      "ref": "13",
+      "number": 15,
+      "topic": "Ecology",
+      "difficulty": "medium",
+      "text": "Which of the following organisms converts nitrates to nitrogen gas?",
+      "options": [
+        "Nitrococcus",
+        "Pseudomonas fluorescens",
+        "Nitrosomonas",
+        "Nitrobacter"
+      ],
+      "correct": 1,
+      "explanation": "Pseudomonas species are denitrifying bacteria that reduce nitrate to nitrogen gas. Nitrococcus, Nitrosomonas and Nitrobacter are nitrifiers."
+    },
+    {
+      "ref": "14",
+      "number": 16,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "Plants take in carbon in the form of",
+      "options": [
+        "Carbon monoxide",
+        "Carbon dioxide",
+        "Methane",
+        "Limestone"
+      ],
+      "correct": 1,
+      "explanation": "Plants fix carbon dioxide from the air during photosynthesis."
+    },
+    {
+      "ref": "15",
+      "number": 17,
+      "topic": "Ecology",
+      "difficulty": "hard",
+      "text": "The ratio of gross productivity to the amount of light energy supplied is called",
+      "options": [
+        "Net productivity",
+        "Total productivity",
+        "All of the above",
+        "None of the above"
+      ],
+      "correct": 3,
+      "explanation": "Gross productivity divided by incident energy is the ecological (photosynthetic) efficiency. Net productivity is gross productivity minus respiration, so neither listed term fits. The source key chose 'net productivity'."
+    },
+    {
+      "ref": "16",
+      "number": 18,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "A population grows when",
+      "options": [
+        "Mortality exceeds natality",
+        "Mortality equals natality",
+        "Natality exceeds mortality",
+        "None of the above"
+      ],
+      "correct": 2,
+      "explanation": "When the birth rate (natality) is higher than the death rate (mortality), the population increases."
+    },
+    {
+      "ref": "17",
+      "number": 19,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "What is the correct order of the layers of the atmosphere, from the ground up?",
+      "options": [
+        "Exosphere, Troposphere, Stratosphere, Mesosphere, Thermosphere",
+        "Troposphere, Stratosphere, Mesosphere, Thermosphere, Exosphere",
+        "Exosphere, Troposphere, Mesosphere, Stratosphere, Thermosphere",
+        "Troposphere, Mesosphere, Stratosphere, Thermosphere, Exosphere"
+      ],
+      "correct": 1,
+      "explanation": "From the Earth's surface outward, the layers are troposphere, stratosphere, mesosphere, thermosphere and exosphere."
+    },
+    {
+      "ref": "18",
+      "number": 20,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "Which ecological pyramid shows the transfer of calories (energy)?",
+      "options": [
+        "Pyramid of numbers",
+        "Pyramid of energy",
+        "Pyramid of biomass",
+        "None of the above"
+      ],
+      "correct": 1,
+      "explanation": "The pyramid of energy shows the energy (in calories or joules) transferred through each trophic level."
+    },
+    {
+      "ref": "19",
+      "number": 22,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "Plants take in water and release it by",
+      "options": [
+        "Evaporation",
+        "Transpiration",
+        "Precipitation",
+        "Excretion"
+      ],
+      "correct": 1,
+      "explanation": "Transpiration is the loss of water vapour from plants, mainly through the stomata."
+    },
+    {
+      "ref": "20",
+      "number": 23,
+      "topic": "Ecology",
+      "difficulty": "medium",
+      "text": "A group of rats shows clumped dispersion. A particular bird species feeds only on these rats. What form of dispersion will the bird show?",
+      "options": [
+        "Clumped dispersion",
+        "Random dispersion",
+        "Uniform dispersion",
+        "None of the above"
+      ],
+      "correct": 0,
+      "explanation": "A predator that depends on a single prey species gathers where that prey is concentrated, so the bird's distribution follows the clumped pattern of the rats."
+    },
+    {
+      "ref": "21",
+      "number": 24,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "Which element of a nucleotide serves in energy storage within cells?",
+      "options": [
+        "Phosphorus",
+        "Carbon",
+        "Sulphur",
+        "Oxygen"
+      ],
+      "correct": 0,
+      "explanation": "Energy is stored in the high-energy phosphate bonds of nucleotides such as ATP, so phosphorus is the key element."
+    },
+    {
+      "ref": "22",
+      "number": 25,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "An ecosystem within an ecosystem is called a",
+      "options": [
+        "Macro ecosystem",
+        "Micro ecosystem",
+        "Meso ecosystem",
+        "Biocenosis"
+      ],
+      "correct": 1,
+      "explanation": "A small ecosystem contained within a larger one (e.g. a rotting log in a forest) is a micro-ecosystem."
+    },
+    {
+      "ref": "23",
+      "number": 29,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "The first person to write a book on animal ecology was",
+      "options": [
+        "Charles Elton",
+        "Eugenius Warming",
+        "Ernst Haeckel",
+        "Emil Fischer"
+      ],
+      "correct": 0,
+      "explanation": "Charles Elton published 'Animal Ecology' in 1927. Haeckel coined the word 'ecology', and Warming wrote an early book on plant ecology."
+    },
+    {
+      "ref": "24",
+      "number": 30,
+      "topic": "Ecology",
+      "difficulty": "medium",
+      "text": "Sulphate is reduced to sulphide by",
+      "options": [
+        "Desulfovibrio spp.",
+        "Chromatium and Chlorobium",
+        "Thiobacillus thiooxidans",
+        "Nitrobacter"
+      ],
+      "correct": 0,
+      "explanation": "Desulfovibrio is an anaerobic sulphate-reducing bacterium. Thiobacillus oxidises sulphur, and Chromatium/Chlorobium are photosynthetic sulphur bacteria."
+    }
+  ],
+  "held": [
+    {
+      "ref": "h1",
+      "number": 3,
+      "text": "Which is not a soil component?",
+      "options": [
+        "Inorganic",
+        "Mineral",
+        "Organic",
+        "Soil water"
+      ],
+      "reason": "Ambiguous: 'inorganic' and 'mineral' matter are the same soil component, so no option is clearly the odd one out."
+    },
+    {
+      "ref": "h2",
+      "number": 13,
+      "text": "Which of these does not affect the growth rate (of a population)?",
+      "options": [
+        "Food",
+        "Fecundity",
+        "Dispersion",
+        "Migration"
+      ],
+      "reason": "Source key (fecundity) is wrong, since fecundity directly affects natality; 'dispersion' could be argued either way, so no clear single answer."
+    },
+    {
+      "ref": "h3",
+      "number": 21,
+      "text": "When saprophytic organisms feed on decomposed matter, carbon is released to the atmosphere by",
+      "options": [
+        "Respiration",
+        "Decay",
+        "Combustion",
+        "Photosynthesis"
+      ],
+      "reason": "Ambiguous: decomposers release CO2 through their own respiration during decay, so both 'respiration' and 'decay' are defensible."
+    },
+    {
+      "ref": "h4",
+      "number": 26,
+      "text": "Deep-sea animals have the problem of",
+      "options": [
+        "Breathing",
+        "Reproduction",
+        "Feeding"
+      ],
+      "reason": "Ambiguous: the main stated deep-sea problems are pressure, darkness and food scarcity; 'feeding' is at least as defensible as the keyed 'breathing'."
+    },
+    {
+      "ref": "h5",
+      "number": 27,
+      "text": "When Ranatra sp. is flexing its left leg muscle it is (showing)",
+      "options": [
+        "Chemotaxis",
+        "Phototaxis",
+        "Geotaxis",
+        "Rheotaxis"
+      ],
+      "reason": "Question text is garbled; the stimulus is not stated, so no answer can be worked out."
+    },
+    {
+      "ref": "h6",
+      "number": 28,
+      "text": "Reason why winged animals and birds require large wind fields",
+      "options": [
+        "To conserve energy",
+        "For reproduction",
+        "To reduce stress and physical exertion costs"
+      ],
+      "reason": "Question text is garbled and the options overlap (conserving energy vs reducing exertion)."
+    }
+  ],
+  "quizzes": [
+    {
+      "ref": "t1",
+      "title": "Exam Practice · Test 1 (24 Qs)",
+      "timeLimitMin": 22,
+      "negativeMark": 0,
+      "questions": [
+        "17",
+        "19",
+        "23",
+        "18",
+        "6",
+        "9",
+        "5",
+        "16",
+        "20",
+        "10",
+        "11",
+        "22",
+        "14",
+        "2",
+        "13",
+        "12",
+        "8",
+        "7",
+        "24",
+        "1",
+        "3",
+        "15",
+        "21",
+        "4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,991 @@
+{
+  "course": "PLB 101",
+  "courseTitle": "General Botany",
+  "instructions": "Timed like the real CBT: 50 questions in 45 minutes. Every answer is explained after you submit.",
+  "notice": "1 new timed practice test, with 44 new past questions, every answer explained.",
+  "topics": [
+    "Chromosomes & cell division",
+    "Respiration & plant physiology",
+    "Ecology",
+    "Cells & biomolecules",
+    "Genetics & inheritance"
+  ],
+  "questions": [
+    {
+      "ref": "1",
+      "number": 2,
+      "topic": "Chromosomes & cell division",
+      "difficulty": "medium",
+      "text": "Which of the following is usually the longest phase of the cell cycle?",
+      "options": [
+        "G1",
+        "G2",
+        "M",
+        "S"
+      ],
+      "correct": 0,
+      "explanation": "In most cells, the G1 (first gap) phase of interphase lasts longest, while the cell grows and makes proteins. Mitosis (M) is the shortest."
+    },
+    {
+      "ref": "2",
+      "number": 3,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "Which of the following is an obligate anaerobe?",
+      "options": [
+        "Clostridium botulinum",
+        "Escherichia coli",
+        "Staphylococcus aureus",
+        "All of the above"
+      ],
+      "correct": 0,
+      "explanation": "Clostridium botulinum cannot grow in oxygen. E. coli and S. aureus are facultative anaerobes."
+    },
+    {
+      "ref": "3",
+      "number": 6,
+      "topic": "Chromosomes & cell division",
+      "difficulty": "easy",
+      "text": "The deeply stained part of the chromosome is called",
+      "options": [
+        "Centromere",
+        "Kinetochore",
+        "Euchromatin",
+        "Heterochromatin"
+      ],
+      "correct": 3,
+      "explanation": "Heterochromatin is tightly condensed and stains darkly. Euchromatin is loosely packed and stains lightly."
+    },
+    {
+      "ref": "4",
+      "number": 10,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "FAD stands for",
+      "options": [
+        "Flavin adenosine dinucleotide",
+        "Flavin adenine dinucleotide",
+        "Fumarase adenosine dinucleotide"
+      ],
+      "correct": 1,
+      "explanation": "FAD is flavin adenine dinucleotide, an electron carrier made from riboflavin and adenine nucleotides."
+    },
+    {
+      "ref": "5",
+      "number": 11,
+      "topic": "Chromosomes & cell division",
+      "difficulty": "medium",
+      "text": "At what phase of meiosis does chromosomal non-disjunction occur?",
+      "options": [
+        "Prophase",
+        "Metaphase",
+        "Anaphase",
+        "Telophase"
+      ],
+      "correct": 2,
+      "explanation": "Non-disjunction is the failure of homologues or sister chromatids to separate, which happens during anaphase."
+    },
+    {
+      "ref": "6",
+      "number": 14,
+      "topic": "Chromosomes & cell division",
+      "difficulty": "easy",
+      "text": "Which of the following is a significance of meiosis?",
+      "options": [
+        "It is the basis of vegetative propagation",
+        "It repairs damaged body parts",
+        "It brings about variation and evolution of species"
+      ],
+      "correct": 2,
+      "explanation": "Crossing over and independent assortment in meiosis produce genetic variation. Vegetative propagation and repair depend on mitosis."
+    },
+    {
+      "ref": "7",
+      "number": 15,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "The innermost part of the bark of a plant is the",
+      "options": [
+        "Phloem",
+        "Xylem",
+        "Vascular bundles",
+        "Companion cells"
+      ],
+      "correct": 0,
+      "explanation": "Bark includes all tissues outside the vascular cambium, so its innermost layer is the secondary phloem. Xylem lies inside the cambium (wood). The source gave no key."
+    },
+    {
+      "ref": "8",
+      "number": 16,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "Root hairs absorb water by",
+      "options": [
+        "Osmosis",
+        "Diffusion",
+        "Active transport"
+      ],
+      "correct": 0,
+      "explanation": "Water moves into root hair cells by osmosis, down a water-potential gradient from the soil into the more concentrated cell sap."
+    },
+    {
+      "ref": "9",
+      "number": 17,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "The phloem transports materials",
+      "options": [
+        "Upwards only",
+        "Downwards only",
+        "In all directions (up and down)"
+      ],
+      "correct": 2,
+      "explanation": "Phloem carries sugars from sources to sinks, which can lie above or below, so translocation is bidirectional."
+    },
+    {
+      "ref": "10",
+      "number": 18,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "Which of the following is not a component of xylem tissue?",
+      "options": [
+        "Tracheids",
+        "Parenchyma cells",
+        "Sclereids",
+        "Vessel elements"
+      ],
+      "correct": 2,
+      "explanation": "Xylem consists of tracheids, vessel elements, xylem parenchyma and xylem fibres. Sclereids are not a xylem element."
+    },
+    {
+      "ref": "11",
+      "number": 19,
+      "topic": "Ecology",
+      "difficulty": "easy",
+      "text": "About what percentage of the Earth's surface is covered by water?",
+      "options": [
+        "60–70%",
+        "70–80%",
+        "80–90%",
+        "50–60%"
+      ],
+      "correct": 1,
+      "explanation": "About 71% of the Earth's surface is covered by water."
+    },
+    {
+      "ref": "12",
+      "number": 21,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The human body is made up of about how much water?",
+      "options": [
+        "60%",
+        "70%",
+        "80%",
+        "90%"
+      ],
+      "correct": 0,
+      "explanation": "Water makes up about 60% of adult human body mass."
+    },
+    {
+      "ref": "13",
+      "number": 24,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "The following materials are transported in both plants and animals except",
+      "options": [
+        "Hormones",
+        "Urea",
+        "CO2",
+        "Oxygen"
+      ],
+      "correct": 1,
+      "explanation": "Hormones, CO2 and O2 move around both plants and animals. Urea is an animal excretory product carried in blood and is not transported in plants."
+    },
+    {
+      "ref": "14",
+      "number": 25,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "Alcohol (ethanol) is a product of",
+      "options": [
+        "Aerobic respiration",
+        "Anaerobic respiration",
+        "The Krebs cycle",
+        "The electron transport chain"
+      ],
+      "correct": 1,
+      "explanation": "Yeast and plant cells ferment pyruvate to ethanol and CO2 when oxygen is absent. The source key chose aerobic respiration, which is wrong."
+    },
+    {
+      "ref": "15",
+      "number": 26,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Histones are found in",
+      "options": [
+        "Bacterial cells",
+        "Viruses",
+        "Eukaryotic cells"
+      ],
+      "correct": 2,
+      "explanation": "Histones package DNA into nucleosomes in eukaryotes. Bacteria and viruses do not have true histones."
+    },
+    {
+      "ref": "16",
+      "number": 27,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "Phloem loading at sugar sources is by",
+      "options": [
+        "Osmosis",
+        "Active transport",
+        "Diffusion",
+        "Translocation"
+      ],
+      "correct": 1,
+      "explanation": "Sucrose is pumped into sieve tube–companion cell complexes against its concentration gradient, using ATP (proton–sucrose cotransport)."
+    },
+    {
+      "ref": "17",
+      "number": 31,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "How many carbon atoms are in 2 molecules of mannose?",
+      "options": [
+        "24",
+        "12",
+        "6",
+        "18"
+      ],
+      "correct": 1,
+      "explanation": "Mannose is a hexose (C6H12O6), so 2 molecules contain 2 × 6 = 12 carbon atoms."
+    },
+    {
+      "ref": "18",
+      "number": 32,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "Which enzyme catalyses the conversion of glucose-6-phosphate to fructose-6-phosphate?",
+      "options": [
+        "Phosphoglucose isomerase",
+        "Aldolase",
+        "Kinase",
+        "Maltase"
+      ],
+      "correct": 0,
+      "explanation": "Phosphoglucose isomerase converts the aldose glucose-6-phosphate into its ketose isomer fructose-6-phosphate (step 2 of glycolysis)."
+    },
+    {
+      "ref": "19",
+      "number": 33,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "Water enters the sieve elements by",
+      "options": [
+        "Diffusion",
+        "Osmosis",
+        "Active transport"
+      ],
+      "correct": 1,
+      "explanation": "Sugar loading lowers the water potential in the sieve tubes, so water enters by osmosis from the xylem and builds up turgor pressure."
+    },
+    {
+      "ref": "20",
+      "number": 34,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "Which enzyme converts 2-phosphoglycerate to phosphoenolpyruvate?",
+      "options": [
+        "Kinase",
+        "Isomerase",
+        "Enolase"
+      ],
+      "correct": 2,
+      "explanation": "Enolase removes water from 2-phosphoglycerate to form phosphoenolpyruvate (PEP)."
+    },
+    {
+      "ref": "21",
+      "number": 37,
+      "topic": "Genetics & inheritance",
+      "difficulty": "easy",
+      "text": "Lack of green pigmentation in seedlings raised in the dark is an example of",
+      "options": [
+        "Inheritable variation",
+        "Heritable variation",
+        "Environmental variation"
+      ],
+      "correct": 2,
+      "explanation": "Etiolation is caused by the environment (no light for chlorophyll synthesis), not by genes, so it is not inherited."
+    },
+    {
+      "ref": "22",
+      "number": 38,
+      "topic": "Genetics & inheritance",
+      "difficulty": "easy",
+      "text": "An abnormal change in the replication of genes is called",
+      "options": [
+        "Splicing",
+        "Mutation",
+        "Breakage"
+      ],
+      "correct": 1,
+      "explanation": "A mutation is a heritable change in DNA sequence, for example from an error during replication."
+    },
+    {
+      "ref": "23",
+      "number": 39,
+      "topic": "Chromosomes & cell division",
+      "difficulty": "easy",
+      "text": "The stage of cell division in which the chromosomes are lined up at the centre (equator) of the cell is",
+      "options": [
+        "Interphase",
+        "Metaphase",
+        "Anaphase",
+        "Prophase"
+      ],
+      "correct": 1,
+      "explanation": "During metaphase, the chromosomes line up on the metaphase plate at the equator of the spindle."
+    },
+    {
+      "ref": "24",
+      "number": 40,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Which of the following did not take part in formulating the cell theory?",
+      "options": [
+        "Virchow",
+        "Schwann",
+        "Schleiden",
+        "Weismann"
+      ],
+      "correct": 3,
+      "explanation": "Schleiden (1838) and Schwann (1839) proposed the cell theory, and Virchow added that cells arise from pre-existing cells. Weismann is known for the germ-plasm theory."
+    },
+    {
+      "ref": "25",
+      "number": 44,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "Which of the following is not part of the phloem?",
+      "options": [
+        "Tracheids",
+        "Sclereids",
+        "Albuminous cells",
+        "Companion cells"
+      ],
+      "correct": 0,
+      "explanation": "Tracheids are water-conducting cells of the xylem. Phloem contains sieve elements, companion (or albuminous) cells, phloem parenchyma and fibres/sclereids."
+    },
+    {
+      "ref": "26",
+      "number": 45,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "When ADP is phosphorylated, it produces",
+      "options": [
+        "Adenosine triphosphate",
+        "Adenosine diphosphate",
+        "Adenine triphosphate"
+      ],
+      "correct": 0,
+      "explanation": "Adding a phosphate group to adenosine diphosphate gives adenosine triphosphate (ATP)."
+    },
+    {
+      "ref": "27",
+      "number": 46,
+      "topic": "Genetics & inheritance",
+      "difficulty": "medium",
+      "text": "Which is not a recognised major type of RNA?",
+      "options": [
+        "mRNA",
+        "nRNA",
+        "tRNA",
+        "rRNA"
+      ],
+      "correct": 1,
+      "explanation": "The three main types of RNA are messenger (mRNA), transfer (tRNA) and ribosomal (rRNA). 'nRNA' is not a standard class."
+    },
+    {
+      "ref": "28",
+      "number": 47,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "Translocation of food occurs in the",
+      "options": [
+        "Phloem",
+        "Xylem"
+      ],
+      "correct": 0,
+      "explanation": "Translocation is the movement of organic solutes, mainly sucrose, through the phloem."
+    },
+    {
+      "ref": "29",
+      "number": 52,
+      "topic": "Chromosomes & cell division",
+      "difficulty": "easy",
+      "text": "Which of these is not part of a chromosome?",
+      "options": [
+        "Arm",
+        "Constriction",
+        "Metaphase"
+      ],
+      "correct": 2,
+      "explanation": "Arms and constrictions (primary and secondary) are parts of a chromosome. Metaphase is a stage of cell division."
+    },
+    {
+      "ref": "30",
+      "number": 54,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "Aerobic respiration takes place in the cytoplasm (not in mitochondria) of",
+      "options": [
+        "Animals",
+        "Plants",
+        "Prokaryotes",
+        "None of the above"
+      ],
+      "correct": 2,
+      "explanation": "Prokaryotes have no mitochondria, so their whole respiratory pathway runs in the cytoplasm and on the plasma membrane."
+    },
+    {
+      "ref": "31",
+      "number": 55,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The further the pH value is above 7, the greater the",
+      "options": [
+        "Alkalinity",
+        "Acidity",
+        "Neutrality",
+        "Hydrogen ion concentration"
+      ],
+      "correct": 0,
+      "explanation": "pH above 7 is alkaline; a higher pH means a lower hydrogen ion concentration and greater alkalinity."
+    },
+    {
+      "ref": "32",
+      "number": 56,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "The oxygen released during photosynthesis comes from",
+      "options": [
+        "H2O",
+        "CO2",
+        "Chlorophyll",
+        "C6H12O6"
+      ],
+      "correct": 0,
+      "explanation": "Photolysis of water in the light reactions releases O2. Isotope (18O) experiments showed it comes from water, not CO2."
+    },
+    {
+      "ref": "33",
+      "number": 59,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "The Golgi apparatus is made up of",
+      "options": [
+        "Golgi cisternae and vesicles",
+        "Golgi body and vesicles",
+        "Golgi body and cisternae",
+        "Cristae and vesicles"
+      ],
+      "correct": 0,
+      "explanation": "The Golgi apparatus is a stack of flattened membrane sacs (cisternae) with associated vesicles. 'Golgi body' is just another name for the whole organelle. The source key chose C."
+    },
+    {
+      "ref": "34",
+      "number": 60,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "The term 'protoplasm' was first used (for living cell contents) by",
+      "options": [
+        "Robert Hooke",
+        "Purkinje",
+        "Virchow",
+        "von Baer"
+      ],
+      "correct": 1,
+      "explanation": "J. E. Purkinje introduced the term protoplasm in 1839 for the living substance of cells."
+    },
+    {
+      "ref": "35",
+      "number": 65,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "The solvent property of water is due to the ______ arrangement of its hydrogen and oxygen atoms.",
+      "options": [
+        "Spatial",
+        "Asymmetrical",
+        "Linear",
+        "All of the above"
+      ],
+      "correct": 1,
+      "explanation": "The water molecule is bent (asymmetrical), so it is polar, with partial charges that let it dissolve ionic and polar substances."
+    },
+    {
+      "ref": "36",
+      "number": 66,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The cell theory was first postulated in",
+      "options": [
+        "1665",
+        "1838",
+        "1839",
+        "1855"
+      ],
+      "correct": 2,
+      "explanation": "Schwann published the unified cell theory in 1839, building on Schleiden's 1838 work on plants."
+    },
+    {
+      "ref": "37",
+      "number": 67,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Which of the following macromolecules is constantly found in the nucleus of a cell?",
+      "options": [
+        "RNA",
+        "DNA",
+        "Histones and RNA",
+        "Proteins"
+      ],
+      "correct": 1,
+      "explanation": "DNA is the permanent genetic material of the nucleus; RNA moves out to the cytoplasm."
+    },
+    {
+      "ref": "38",
+      "number": 68,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "The isomer of glyceraldehyde-3-phosphate (produced by aldolase in glycolysis) is",
+      "options": [
+        "Dihydroxyacetone phosphate",
+        "Dihydroxy-3-phosphate",
+        "Dihydroxyacetate phosphate",
+        "Glyceraldehyde-1-phosphate"
+      ],
+      "correct": 0,
+      "explanation": "Aldolase splits fructose-1,6-bisphosphate into G3P and its ketose isomer dihydroxyacetone phosphate (DHAP), which triose phosphate isomerase interconverts."
+    },
+    {
+      "ref": "39",
+      "number": 69,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "Which type of enzyme is responsible for phosphorylation during glycolysis?",
+      "options": [
+        "Mutase",
+        "Carbonase",
+        "Kinase",
+        "Aldolase"
+      ],
+      "correct": 2,
+      "explanation": "Kinases (hexokinase, phosphofructokinase, phosphoglycerate kinase, pyruvate kinase) transfer phosphate groups. Aldolase splits fructose-1,6-bisphosphate. The source key chose aldolase."
+    },
+    {
+      "ref": "40",
+      "number": 70,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "Which of the following is true?",
+      "options": [
+        "Phloem tissue is made up of dead cells",
+        "Xylem tissue is made up of dead cells",
+        "Xylem tissue is made up of living cells",
+        "None of the above"
+      ],
+      "correct": 1,
+      "explanation": "The conducting cells of xylem (vessels and tracheids) are dead and lignified at maturity. Phloem sieve tubes are living."
+    },
+    {
+      "ref": "41",
+      "number": 71,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "The process of water loss from plants is",
+      "options": [
+        "Transpiration",
+        "Adhesion",
+        "Cohesion",
+        "All of the above"
+      ],
+      "correct": 0,
+      "explanation": "Transpiration is the evaporation of water from plant surfaces, mainly the stomata. Adhesion and cohesion are forces that help pull water up the xylem."
+    },
+    {
+      "ref": "42",
+      "number": 72,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "When sieve elements absorb water in the phloem, what happens?",
+      "options": [
+        "Turgor pressure builds up",
+        "The sieve element moves up"
+      ],
+      "correct": 0,
+      "explanation": "Water entering by osmosis raises the hydrostatic (turgor) pressure, which drives mass flow of sap towards the sinks."
+    },
+    {
+      "ref": "43",
+      "number": 73,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "In the TCA (Krebs) cycle, fumarate is decarboxylated to malic acid.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "Fumarase adds water to fumarate (hydration) to form malate; no CO2 is removed. The source key said 'True'."
+    },
+    {
+      "ref": "44",
+      "number": 74,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "A spherical organelle bounded by a single membrane, containing fine granular or filamentous material, is the",
+      "options": [
+        "Endoplasmic reticulum",
+        "Nucleus",
+        "Chloroplast",
+        "Microbodies"
+      ],
+      "correct": 3,
+      "explanation": "Microbodies (peroxisomes and glyoxysomes) are small spherical organelles with a single membrane and granular contents. The nucleus and chloroplast have double membranes."
+    }
+  ],
+  "held": [
+    {
+      "ref": "h1",
+      "number": 1,
+      "text": "How many FAD are used in aerobic respiration?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "reason": "Ambiguous wording: 2 FAD are reduced per glucose in the Krebs cycle, while the key says 0; unclear what 'used' means."
+    },
+    {
+      "ref": "h2",
+      "number": 4,
+      "text": "What part of light is used by higher plants?",
+      "options": [
+        "Red",
+        "Blue",
+        "Green",
+        "None of the above"
+      ],
+      "reason": "Two correct options: chlorophyll absorbs both red and blue light."
+    },
+    {
+      "ref": "h3",
+      "number": 5,
+      "text": "Which of the following is not an example (type) of chromosome?",
+      "options": [
+        "Hollowcentric (holocentric)",
+        "Acrocentric",
+        "Telocentric",
+        "Metacentric"
+      ],
+      "reason": "Holocentric chromosomes (diffuse centromere) do exist, so the keyed 'odd one out' is also a real chromosome type."
+    },
+    {
+      "ref": "h4",
+      "number": 7,
+      "text": "Lactic acid formation in plants takes place in the absence of",
+      "options": [
+        "O2",
+        "ATP",
+        "None of the above"
+      ],
+      "reason": "Conflicting: lactic acid forms in the absence of O2, but the key says 'none', perhaps because plants mostly make ethanol; not clear-cut."
+    },
+    {
+      "ref": "h5",
+      "number": 12,
+      "text": "How many NAD are reduced during the Krebs cycle?",
+      "options": [
+        "6",
+        "3",
+        "4",
+        "8"
+      ],
+      "reason": "Ambiguous: 3 NADH per turn but 6 per glucose; both appear as options."
+    },
+    {
+      "ref": "h6",
+      "number": 20,
+      "text": "Sugar sinks are",
+      "options": [
+        "Sites of sugar production",
+        "Sites of sugar storage",
+        "Where sugar is not produced",
+        "None"
+      ],
+      "reason": "Ambiguous: sinks are sites of sugar use or storage, so B and C are both partly correct, and the key says D."
+    },
+    {
+      "ref": "h7",
+      "number": 22,
+      "text": "The intermediate product of glycolysis is",
+      "options": [
+        "Glucose",
+        "Fructose",
+        "Glucose-6-phosphate",
+        "Fructose-6-phosphate"
+      ],
+      "reason": "Two correct options: glucose-6-phosphate and fructose-6-phosphate are both glycolytic intermediates."
+    },
+    {
+      "ref": "h8",
+      "number": 23,
+      "text": "The number of ATP produced after the first stage of respiration is",
+      "options": [
+        "4",
+        "6",
+        "3",
+        "1"
+      ],
+      "reason": "Ambiguous: glycolysis gives 4 ATP gross but 2 net; the question does not say which."
+    },
+    {
+      "ref": "h9",
+      "number": 28,
+      "text": "Which of the following is the waste product of respiration?",
+      "options": [
+        "ATP",
+        "CO2",
+        "H2O",
+        "All of the above"
+      ],
+      "reason": "Two correct options (CO2 and H2O), while 'all of the above' wrongly includes ATP."
+    },
+    {
+      "ref": "h10",
+      "number": 29,
+      "text": "How many NAD are required to convert pyruvate (to acetyl CoA)?",
+      "options": [
+        "2",
+        "4",
+        "1"
+      ],
+      "reason": "Ambiguous: 1 NAD+ per pyruvate but 2 per glucose; both appear as options."
+    },
+    {
+      "ref": "h11",
+      "number": 30,
+      "text": "Which of the following is not correct?",
+      "options": [
+        "None of the following",
+        "All of the following",
+        "Plants do not have special excretory organs",
+        "All living organisms have special excretory organs"
+      ],
+      "reason": "Options are garbled self-references; the question cannot be answered reliably."
+    },
+    {
+      "ref": "h12",
+      "number": 35,
+      "text": "Which of the following will have a higher number of mitochondria?",
+      "options": [
+        "Bacteria",
+        "Mammals",
+        "Fungi"
+      ],
+      "reason": "Ill-posed comparison: bacteria have no mitochondria, and 'mammals' vs 'fungi' is not a meaningful per-cell comparison."
+    },
+    {
+      "ref": "h13",
+      "number": 36,
+      "text": "At what percentage of oxygen does anaerobic respiration occur?",
+      "options": [
+        "10%",
+        "0.9%"
+      ],
+      "reason": "Lecture-specific figure that cannot be verified."
+    },
+    {
+      "ref": "h14",
+      "number": 41,
+      "text": "Solid wastes (in plants) are removed from",
+      "options": [
+        "Barks",
+        "Leaves",
+        "Leaves and stems"
+      ],
+      "reason": "No key given and the answer is not clear-cut (plants shed wastes via bark, leaves and other organs)."
+    },
+    {
+      "ref": "h15",
+      "number": 42,
+      "text": "Glycolysis is also known as the",
+      "options": [
+        "Embden Meyerhoff pathway",
+        "Emeden Meyerhoff pathway",
+        "Emden Neyerfof pathway",
+        "Embden-Meyerhof pathway"
+      ],
+      "reason": "Options differ only by spelling; not a meaningful content question."
+    },
+    {
+      "ref": "h16",
+      "number": 48,
+      "text": "Excretion in plants can occur through how many ways?",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "2"
+      ],
+      "reason": "Lecture-specific count that cannot be verified."
+    },
+    {
+      "ref": "h17",
+      "number": 49,
+      "text": "Which one of these is not a source of sugar?",
+      "options": [
+        "Flower",
+        "Root",
+        "Leaf",
+        "None of the options"
+      ],
+      "reason": "Ambiguous: flowers are typically sinks, and storage roots can act as sources; the key (root) is doubtful."
+    },
+    {
+      "ref": "h18",
+      "number": 51,
+      "text": "The following are biological variations that can be passed from parent to offspring except",
+      "options": [
+        "Leaf",
+        "Germline",
+        "Root",
+        "Skin"
+      ],
+      "reason": "Garbled question; only germline variation is heritable, so three options are 'except' answers."
+    },
+    {
+      "ref": "h19",
+      "number": 53,
+      "text": "Carboxylation does not occur in",
+      "options": [
+        "ETC",
+        "Krebs cycle",
+        "EMP",
+        "None of the above"
+      ],
+      "reason": "Garbled: carboxylation occurs in none of these (they involve decarboxylation, if anything); likely means decarboxylation, which also fails in both ETC and EMP."
+    },
+    {
+      "ref": "h20",
+      "number": 58,
+      "text": "Which of the following statements is true of H2O?",
+      "options": [
+        "70% of the cell is made of water",
+        "The brain is made of 78% water",
+        "Both of the above",
+        "None of the above"
+      ],
+      "reason": "No key given; the figures vary by source, so the answer cannot be verified."
+    },
+    {
+      "ref": "h21",
+      "number": 61,
+      "text": "A chromosome attached to another chromosome is called",
+      "options": [
+        "Satellite chromosome",
+        "Metacentric",
+        "Acrocentric",
+        "Sub-metacentric"
+      ],
+      "reason": "Premise is wrong: a satellite chromosome bears a small terminal segment (satellite), not another chromosome."
+    },
+    {
+      "ref": "h22",
+      "number": 63,
+      "text": "Plant nutrients are absorbed from the soil by the",
+      "options": [
+        "Root",
+        "Root cells",
+        "Root hairs",
+        "All are correct"
+      ],
+      "reason": "Ambiguous: root hairs are the main site, but 'all are correct' is also defensible."
+    },
+    {
+      "ref": "h23",
+      "number": 64,
+      "text": "All the following have a double membrane except",
+      "options": [
+        "Mitochondria",
+        "Cytoplasm",
+        "Nucleus",
+        "Endoplasmic reticulum"
+      ],
+      "reason": "Two correct options: the cytoplasm has no membrane envelope, and the ER has a single membrane."
+    },
+    {
+      "ref": "h24",
+      "number": 75,
+      "text": "Which process in respiration doesn't involve decarboxylation?",
+      "options": [],
+      "reason": "No options given in the source (answer stated as 'glycolysis'); not usable as a multiple-choice question."
+    }
+  ],
+  "quizzes": [
+    {
+      "ref": "t1",
+      "title": "Exam Practice · Test 1 (44 Qs)",
+      "timeLimitMin": 40,
+      "negativeMark": 0,
+      "questions": [
+        "16",
+        "4",
+        "11",
+        "17",
+        "31",
+        "10",
+        "19",
+        "21",
+        "37",
+        "7",
+        "35",
+        "24",
+        "27",
+        "44",
+        "15",
+        "25",
+        "12",
+        "41",
+        "34",
+        "23",
+        "28",
+        "13",
+        "29",
+        "42",
+        "18",
+        "30",
+        "32",
+        "14",
+        "40",
+        "2",
+        "1",
+        "6",
+        "20",
+        "39",
+        "43",
+        "33",
+        "8",
+        "36",
+        "3",
+        "26",
+        "38",
+        "9",
+        "5",
+        "22"
+      ]
+    }
+  ]
+}

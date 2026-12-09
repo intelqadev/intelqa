@@ -85,7 +85,7 @@ export const DAILY_SIZE = 10;
 export const DAILY_TIME_SEC = 8 * 60;
 
 /** Admin-set quizzes: questions per test, and the time limit range in minutes. */
-export const QUIZ_MAX_QUESTIONS = 25;
+export const QUIZ_MAX_QUESTIONS = 50;
 export const QUIZ_MIN_QUESTIONS = 5;
 export const QUIZ_MAX_MINUTES = 120;
 

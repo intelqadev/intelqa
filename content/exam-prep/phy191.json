@@ -1,0 +1,452 @@
+{
+  "course": "PHY 191",
+  "courseTitle": "Experimental Physics I",
+  "instructions": "Timed like the real CBT: 50 questions in 45 minutes. Every answer is explained after you submit.",
+  "notice": "1 new timed practice test, with 27 new past questions, every answer explained.",
+  "topics": [
+    "Properties of matter & fluids",
+    "Forces",
+    "Units & measurement",
+    "Heat & thermodynamics",
+    "Rotation & oscillations"
+  ],
+  "questions": [
+    {
+      "ref": "1",
+      "number": 1,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "An increase in the viscosity of a liquid causes",
+      "options": [
+        "an increase in terminal velocity",
+        "a decrease in terminal velocity"
+      ],
+      "correct": 1,
+      "explanation": "Terminal velocity v = 2r²(ρ − σ)g/9η is inversely proportional to viscosity η, so higher viscosity lowers it."
+    },
+    {
+      "ref": "2",
+      "number": 2,
+      "topic": "Forces",
+      "difficulty": "easy",
+      "text": "How can friction between two surfaces in contact be reduced?",
+      "options": [
+        "Add a lubricant",
+        "Add a rubricant",
+        "Add a wedge"
+      ],
+      "correct": 0,
+      "explanation": "A lubricant forms a thin layer between the surfaces, reducing direct contact and friction."
+    },
+    {
+      "ref": "3",
+      "number": 4,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "Experimental readings are repeated (and averaged) in order to reduce",
+      "options": [
+        "zero error",
+        "systematic error",
+        "environmental error",
+        "random error"
+      ],
+      "correct": 3,
+      "explanation": "Random errors scatter readings on both sides of the true value, so averaging repeated readings reduces them. Repeating does not remove systematic errors. (The source key gave systematic error.)"
+    },
+    {
+      "ref": "4",
+      "number": 5,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "medium",
+      "text": "The lid on a calorimeter reduces heat loss by",
+      "options": [
+        "conduction",
+        "convection",
+        "radiation"
+      ],
+      "correct": 1,
+      "explanation": "The lid stops warm air (and vapour) escaping from the surface, which is heat loss by convection. A copper lid is a good conductor, so it does nothing to stop conduction. (The source key gave conduction.)"
+    },
+    {
+      "ref": "5",
+      "number": 6,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "A set of readings that are close to one another is said to be",
+      "options": [
+        "accurate",
+        "precise",
+        "concise",
+        "real"
+      ],
+      "correct": 1,
+      "explanation": "Precision describes how closely repeated readings agree with each other."
+    },
+    {
+      "ref": "6",
+      "number": 7,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "Values that are close to the true value are said to be",
+      "options": [
+        "accurate",
+        "precise",
+        "concise",
+        "real"
+      ],
+      "correct": 0,
+      "explanation": "Accuracy describes how close a measurement is to the true value."
+    },
+    {
+      "ref": "7",
+      "number": 9,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "A metre rule can be read to an accuracy of",
+      "options": [
+        "0.1 cm",
+        "0.001 cm",
+        "0.5 cm",
+        "0.05 cm"
+      ],
+      "correct": 0,
+      "explanation": "The smallest division on a metre rule is 1 mm, so it reads to 0.1 cm."
+    },
+    {
+      "ref": "8",
+      "number": 10,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "Internal friction in a liquid is called",
+      "options": [
+        "surface tension",
+        "amalgamation",
+        "viscosity",
+        "all of the above"
+      ],
+      "correct": 2,
+      "explanation": "Viscosity is the internal friction between layers of a fluid moving at different speeds."
+    },
+    {
+      "ref": "9",
+      "number": 11,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "In Hooke's law F = ke, k is also called the",
+      "options": [
+        "elastic constant",
+        "spring constant",
+        "stiffness",
+        "all of the above"
+      ],
+      "correct": 3,
+      "explanation": "k, the force per unit extension, is called the spring constant, elastic constant, force constant or stiffness."
+    },
+    {
+      "ref": "10",
+      "number": 13,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "The length of a rod measured with a metre rule is 15 cm. The measurement is best reported as",
+      "options": [
+        "(15.0 ± 1.0) cm",
+        "(15.0 ± 0.1) cm",
+        "(15.0 ± 0.05) cm",
+        "(15.0 ± 0.5) cm"
+      ],
+      "correct": 1,
+      "explanation": "A metre rule reads to the nearest 1 mm, so the reading is (15.0 ± 0.1) cm."
+    },
+    {
+      "ref": "11",
+      "number": 14,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "Which instrument is best for measuring short horizontal or vertical distances accurately?",
+      "options": [
+        "Metre rule",
+        "Travelling microscope",
+        "Vernier calipers",
+        "Micrometer screw gauge"
+      ],
+      "correct": 1,
+      "explanation": "A travelling microscope moves on horizontal or vertical scales with a vernier, so it measures small horizontal or vertical distances very accurately."
+    },
+    {
+      "ref": "12",
+      "number": 15,
+      "topic": "Units & measurement",
+      "difficulty": "medium",
+      "text": "In the construction of a thermometer, the diameter of the bore (capillary) is measured using a",
+      "options": [
+        "metre rule",
+        "vernier calipers",
+        "micrometer screw gauge",
+        "vernier (travelling) microscope"
+      ],
+      "correct": 3,
+      "explanation": "The bore is a very fine internal opening that calipers and micrometers cannot reach into, so it is measured optically with a travelling (vernier) microscope."
+    },
+    {
+      "ref": "13",
+      "number": 16,
+      "topic": "Units & measurement",
+      "difficulty": "medium",
+      "text": "A student measures the speed of light as 2.97 × 10⁸ m/s, while the accepted value is 3.0 × 10⁸ m/s. Calculate the percentage error.",
+      "options": [
+        "1%",
+        "0.1%",
+        "0.01%",
+        "0.001%"
+      ],
+      "correct": 0,
+      "explanation": "% error = (3.00 − 2.97)/3.00 × 100 = 0.03/3 × 100 = 1%."
+    },
+    {
+      "ref": "14",
+      "number": 17,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "medium",
+      "text": "Which set of apparatus is used to determine the coefficient of viscosity of glycerol?",
+      "options": [
+        "Stopwatch, vernier calipers, measuring cylinder containing glycerol",
+        "Stopwatch, vernier calipers and glycerol",
+        "Stopwatch, micrometer screw gauge, measuring cylinder containing glycerol, steel ball bearings",
+        "Stopwatch, micrometer screw gauge and glycerol"
+      ],
+      "correct": 2,
+      "explanation": "Steel balls are dropped through glycerol in a tall measuring cylinder, the micrometer gives the ball diameters and the stopwatch times the fall to find terminal velocity."
+    },
+    {
+      "ref": "15",
+      "number": 18,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "medium",
+      "text": "When determining the coefficient of viscosity of glycerol, balls of different sizes are dropped through it. What is the purpose of this?",
+      "options": [
+        "It is a waste of time",
+        "Different balls have different speeds",
+        "Different balls have different terminal speeds",
+        "To find the relationship between terminal velocity and the size of the ball"
+      ],
+      "correct": 3,
+      "explanation": "Stokes' law gives v = 2r²(ρ − σ)g/9η, so timing balls of several radii lets you plot v against r² and find η from the slope. (The source key gave C, which is a fact rather than the purpose.)"
+    },
+    {
+      "ref": "16",
+      "number": 19,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "When the jaws of a vernier calipers do not read zero when closed, the instrument is said to have",
+      "options": [
+        "random error",
+        "zero error",
+        "absolute error",
+        "relative error"
+      ],
+      "correct": 1,
+      "explanation": "A non-zero reading when the jaws are closed is a zero error, a type of systematic error that must be corrected for."
+    },
+    {
+      "ref": "17",
+      "number": 20,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "Hooke's law holds for a spring whose",
+      "options": [
+        "elastic limit has been exceeded",
+        "proportional limit has been reached",
+        "elastic limit has not been exceeded",
+        "all of the above"
+      ],
+      "correct": 2,
+      "explanation": "Extension is proportional to load only while the spring has not gone past its elastic (proportional) limit."
+    },
+    {
+      "ref": "18",
+      "number": 21,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "medium",
+      "text": "What happens to a ball falling through glycerol in the viscosity experiment?",
+      "options": [
+        "Acceleration increases before terminal velocity is attained",
+        "Velocity decreases before terminal velocity is attained",
+        "Acceleration decreases before terminal velocity",
+        "Velocity increases and becomes constant when terminal velocity is attained"
+      ],
+      "correct": 3,
+      "explanation": "The ball speeds up until viscous drag plus upthrust balance its weight; from then on it falls at a constant terminal velocity."
+    },
+    {
+      "ref": "19",
+      "number": 22,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "Which forces act on a body at rest, immersed in water?\nI. Weight\nII. Upthrust\nIII. Viscosity\nIV. Mass",
+      "options": [
+        "I, II and III",
+        "II, III and IV",
+        "I and II",
+        "II and IV"
+      ],
+      "correct": 2,
+      "explanation": "A stationary immersed body experiences only its weight and the upthrust. Viscous drag acts only on a moving body, and mass is not a force."
+    },
+    {
+      "ref": "20",
+      "number": 23,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "Given a spiral spring, a retort stand and a set of masses, which experiment are you most likely to perform?",
+      "options": [
+        "Experiment to determine the spring constant k of the spring",
+        "Experiment to determine the extension e of the spring"
+      ],
+      "correct": 0,
+      "explanation": "Hanging known masses and measuring extensions lets you plot load against extension, and the slope gives the spring constant k. The extension is only a measured quantity along the way. (The source key gave B.)"
+    },
+    {
+      "ref": "21",
+      "number": 24,
+      "topic": "Rotation & oscillations",
+      "difficulty": "easy",
+      "text": "A cylindrical drum rolling down an inclined plane undergoes which types of motion?",
+      "options": [
+        "Circular and translational",
+        "Rotational and translational",
+        "Rotational and circular",
+        "Rectilinear and circular"
+      ],
+      "correct": 1,
+      "explanation": "The drum spins about its axis (rotation) while its centre moves down the slope (translation)."
+    },
+    {
+      "ref": "22",
+      "number": 25,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "For T = 2π√(L/g), what is the slope of the graph of T² against L?",
+      "options": [
+        "π²/g",
+        "2π²/g",
+        "4π²/g",
+        "2π/g"
+      ],
+      "correct": 2,
+      "explanation": "Squaring gives T² = (4π²/g)L, so the slope is 4π²/g."
+    },
+    {
+      "ref": "23",
+      "number": 26,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "For T = 2π√(m/k), the slope of the graph of T² against m is 0.05. What is k?",
+      "options": [
+        "0.8π²",
+        "8π²",
+        "80π²",
+        "800π²"
+      ],
+      "correct": 2,
+      "explanation": "T² = (4π²/k)m, so slope = 4π²/k = 0.05 and k = 4π²/0.05 = 80π²."
+    },
+    {
+      "ref": "24",
+      "number": 27,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "For T = 2π√(m/k), the slope of the graph of T² against m is 0.5. What is k?",
+      "options": [
+        "0.8π²",
+        "8π²",
+        "80π²",
+        "800π²"
+      ],
+      "correct": 1,
+      "explanation": "Slope = 4π²/k = 0.5, so k = 4π²/0.5 = 8π²."
+    },
+    {
+      "ref": "25",
+      "number": 28,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "What is parallax?",
+      "options": [
+        "The apparent relative movement of two observers owing to a movement of the object",
+        "The apparent relative movement of two objects owing to a movement of the observer",
+        "The apparent relative movement of an object owing to a movement of two observers",
+        "None of the above"
+      ],
+      "correct": 1,
+      "explanation": "Parallax is the apparent shift of one object relative to another when the observer's eye moves; in reading scales it is avoided by looking straight at the mark."
+    },
+    {
+      "ref": "26",
+      "number": 29,
+      "topic": "Units & measurement",
+      "difficulty": "hard",
+      "text": "For the relation Q^m = a p^n, what is the slope of the graph of log Q against log p?",
+      "options": [
+        "n/m",
+        "1/m",
+        "1/n",
+        "m/n"
+      ],
+      "correct": 0,
+      "explanation": "Taking logs: m log Q = log a + n log p, so log Q = (1/m) log a + (n/m) log p, and the slope is n/m."
+    },
+    {
+      "ref": "27",
+      "number": 30,
+      "topic": "Units & measurement",
+      "difficulty": "medium",
+      "text": "For log I = log A + n log T, how are A and n obtained from the graph of log I against log T?",
+      "options": [
+        "A from the slope and n from the y-intercept",
+        "A from the y-intercept and n from the slope",
+        "A from the slope and n from the x-intercept",
+        "A from the x-intercept and n from the slope"
+      ],
+      "correct": 1,
+      "explanation": "This is a straight line y = c + mx with gradient n and y-intercept log A, so n is the slope and A comes from the intercept."
+    }
+  ],
+  "held": [],
+  "quizzes": [
+    {
+      "ref": "t1",
+      "title": "Exam Practice · Test 1 (27 Qs)",
+      "timeLimitMin": 24,
+      "negativeMark": 0,
+      "questions": [
+        "23",
+        "14",
+        "11",
+        "5",
+        "20",
+        "12",
+        "21",
+        "4",
+        "7",
+        "10",
+        "8",
+        "6",
+        "13",
+        "16",
+        "17",
+        "3",
+        "1",
+        "26",
+        "25",
+        "15",
+        "27",
+        "22",
+        "2",
+        "18",
+        "19",
+        "9",
+        "24"
+      ]
+    }
+  ]
+}

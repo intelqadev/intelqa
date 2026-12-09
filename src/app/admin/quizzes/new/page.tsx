@@ -11,7 +11,7 @@ import { QUIZ_MAX_MINUTES, QUIZ_MAX_QUESTIONS, QUIZ_MIN_QUESTIONS } from "@/shar
 
 type Pool = { topics: { id: string; name: string; available: number }[]; untagged: number; total: number };
 
-const SIZES = [5, 10, 15, 20, 25] as const;
+const SIZES = [5, 10, 20, 25, 40, 50] as const;
 
 export default function NewQuizPage() {
   return (

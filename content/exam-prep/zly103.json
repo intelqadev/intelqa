@@ -1,0 +1,4943 @@
+{
+  "course": "ZLY 103",
+  "courseTitle": "Animal Diversity",
+  "instructions": "Timed like the real CBT: 50 questions in 45 minutes. Every answer is explained after you submit.",
+  "notice": "6 new timed practice tests, with 271 new past questions, every answer explained.",
+  "topics": [
+    "Molluscs, arthropods & echinoderms",
+    "Protozoa, sponges & cnidarians",
+    "Worms & annelids",
+    "Classification & diversity",
+    "Cells & biomolecules",
+    "Reproduction"
+  ],
+  "questions": [
+    {
+      "ref": "1",
+      "number": 1,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following does not undergo ecdysis (moulting)?",
+      "options": [
+        "Polychaetes",
+        "Snakes",
+        "Cockroaches",
+        "Insects"
+      ],
+      "correct": 0,
+      "explanation": "Insects such as cockroaches moult their cuticle, and snakes shed their skin. Polychaete annelids grow without moulting."
+    },
+    {
+      "ref": "2",
+      "number": 2,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which of the following has biramous appendages?",
+      "options": [
+        "Mites",
+        "Copepods",
+        "Spiders",
+        "Millipedes"
+      ],
+      "correct": 1,
+      "explanation": "Biramous (two-branched) appendages are typical of crustaceans such as copepods. Mites and spiders are chelicerates and millipedes are uniramous myriapods."
+    },
+    {
+      "ref": "3",
+      "number": 3,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which mollusc class is also known as Siphonopoda?",
+      "options": [
+        "Bivalvia",
+        "Polyplacophora",
+        "Cephalopoda",
+        "Gastropoda"
+      ],
+      "correct": 2,
+      "explanation": "Cephalopods are called Siphonopoda because the foot is modified into a siphon (funnel) used for jet propulsion."
+    },
+    {
+      "ref": "4",
+      "number": 4,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following correctly describes Leucosolenia?",
+      "options": [
+        "Sessile, solitary and marine",
+        "Sessile, colonial and marine",
+        "Free-living, colonial and freshwater",
+        "Sessile, colonial and freshwater"
+      ],
+      "correct": 1,
+      "explanation": "Leucosolenia is a simple asconoid calcareous sponge that lives as sessile, branching colonies on rocks in the sea."
+    },
+    {
+      "ref": "5",
+      "number": 5,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which class of molluscs undergoes torsion?",
+      "options": [
+        "Gastropoda",
+        "Siphonopoda",
+        "Monoplacophora",
+        "Scaphopoda"
+      ],
+      "correct": 0,
+      "explanation": "Torsion, the 180° twisting of the visceral mass during larval development, is characteristic of gastropods."
+    },
+    {
+      "ref": "6",
+      "number": 6,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "How many pairs of metanephridia (kidneys) does a chiton have?",
+      "options": [
+        "1",
+        "4",
+        "2",
+        "8"
+      ],
+      "correct": 0,
+      "explanation": "Chitons (Polyplacophora) have a single pair of metanephridia, opening on each side near the posterior end."
+    },
+    {
+      "ref": "7",
+      "number": 7,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which of these is the intermediate host of Taenia saginata?",
+      "options": [
+        "Dog",
+        "Cattle",
+        "Pig",
+        "Goat"
+      ],
+      "correct": 1,
+      "explanation": "Taenia saginata is the beef tapeworm; its larval (cysticercus) stage develops in cattle. The pig is the intermediate host of T. solium."
+    },
+    {
+      "ref": "8",
+      "number": 8,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "To which class do elephant tusk shells belong?",
+      "options": [
+        "Caudofoveata",
+        "Solenogastres",
+        "Bivalvia",
+        "Scaphopoda"
+      ],
+      "correct": 3,
+      "explanation": "Tusk shells such as Dentalium have tubular, tusk-shaped shells and belong to the class Scaphopoda."
+    },
+    {
+      "ref": "9",
+      "number": 9,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which class of cnidarians (Radiata) is exclusively polypoid, with no medusa stage?",
+      "options": [
+        "Anthozoa",
+        "Scyphozoa",
+        "Hydrozoa",
+        "Cubozoa"
+      ],
+      "correct": 0,
+      "explanation": "Anthozoans (sea anemones and corals) exist only as polyps; the other classes have a medusa stage."
+    },
+    {
+      "ref": "10",
+      "number": 10,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Which is not a function of the tegument of flatworms?",
+      "options": [
+        "Reproduction",
+        "Secretion",
+        "Digestion (absorption of food)",
+        "Protection"
+      ],
+      "correct": 0,
+      "explanation": "The flatworm tegument protects the parasite, secretes substances and absorbs digested food from the host. It plays no part in reproduction."
+    },
+    {
+      "ref": "11",
+      "number": 11,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which of these is not a nematode?",
+      "options": [
+        "Wuchereria bancrofti",
+        "Onchocerca volvulus",
+        "Ascaris lumbricoides",
+        "Schistosoma mansoni"
+      ],
+      "correct": 3,
+      "explanation": "Schistosoma mansoni is a blood fluke (Platyhelminthes: Trematoda). The other three are roundworms. The source key chose Onchocerca, which is a nematode."
+    },
+    {
+      "ref": "12",
+      "number": 13,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The most advanced class of cnidarians is",
+      "options": [
+        "Scyphozoa",
+        "Anthozoa",
+        "Cubozoa"
+      ],
+      "correct": 1,
+      "explanation": "Anthozoa are regarded as the most advanced cnidarians: they have a cellular mesoglea, septa that divide the gut, and a pharynx with siphonoglyphs."
+    },
+    {
+      "ref": "13",
+      "number": 15,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Which of the following has a cuticle (tegument) bearing spines?",
+      "options": [
+        "Fasciola",
+        "Taenia",
+        "Ascaris",
+        "Dracunculus"
+      ],
+      "correct": 0,
+      "explanation": "The body covering of the liver fluke Fasciola hepatica bears many backward-pointing spines. The cuticles of Ascaris and Dracunculus are smooth. The source key chose Ascaris."
+    },
+    {
+      "ref": "14",
+      "number": 16,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following is a distinguishing feature of Ciliophora?",
+      "options": [
+        "Unicellular and uninucleate",
+        "Multinucleate (macronucleus and micronucleus)",
+        "Motile",
+        "Free-living"
+      ],
+      "correct": 1,
+      "explanation": "Ciliates have nuclear dimorphism, with at least one macronucleus and one micronucleus. Being motile or free-living is shared with many other protozoa."
+    },
+    {
+      "ref": "15",
+      "number": 18,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Rhabdites are found in",
+      "options": [
+        "Trematoda",
+        "Turbellaria",
+        "Cestoda"
+      ],
+      "correct": 1,
+      "explanation": "Rhabdites are rod-shaped secretory bodies in the epidermis of free-living flatworms (Turbellaria) such as planarians. They help form protective mucus."
+    },
+    {
+      "ref": "16",
+      "number": 20,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Sycon belongs to the class",
+      "options": [
+        "Demospongiae",
+        "Calcarea",
+        "Hexactinellida",
+        "Porifera"
+      ],
+      "correct": 1,
+      "explanation": "Sycon has calcium carbonate spicules and so belongs to class Calcarea. Porifera is the phylum, not a class."
+    },
+    {
+      "ref": "17",
+      "number": 22,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The name 'Arthropoda' refers to",
+      "options": [
+        "Body segments",
+        "Jointed appendages",
+        "Triploblastic body",
+        "Metameric segmentation"
+      ],
+      "correct": 1,
+      "explanation": "'Arthropoda' comes from the Greek arthron (joint) and pous/podos (foot), meaning 'jointed feet'."
+    },
+    {
+      "ref": "18",
+      "number": 23,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "What is the sense organ of Ctenophora?",
+      "options": [
+        "Tentaculocyst",
+        "Statocyst",
+        "Nematocyst",
+        "Cnidocyte"
+      ],
+      "correct": 1,
+      "explanation": "Ctenophores have an aboral statocyst (apical organ) that senses balance and coordinates the beating of the comb rows."
+    },
+    {
+      "ref": "19",
+      "number": 24,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which sample is examined to detect an Ascaris infection?",
+      "options": [
+        "Blood",
+        "Faeces",
+        "Tissue",
+        "Cerebrospinal fluid"
+      ],
+      "correct": 1,
+      "explanation": "Ascaris lives in the intestine, and its eggs pass out in the stool, so diagnosis is by finding eggs in the faeces."
+    },
+    {
+      "ref": "20",
+      "number": 25,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The prawn belongs to which phylum?",
+      "options": [
+        "Annelida",
+        "Arthropoda",
+        "Echinodermata",
+        "Platyhelminthes"
+      ],
+      "correct": 1,
+      "explanation": "Prawns are crustaceans, with jointed appendages and a chitinous exoskeleton, in the phylum Arthropoda."
+    },
+    {
+      "ref": "21",
+      "number": 26,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "Roughly what percentage of the known species of life on Earth are animals?",
+      "options": [
+        "5",
+        "73",
+        "22",
+        "100"
+      ],
+      "correct": 1,
+      "explanation": "Animals make up about three-quarters (around 73%) of all described species, mostly because there are so many insects."
+    },
+    {
+      "ref": "22",
+      "number": 27,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "What is the main nitrogenous excretory product of cephalopods?",
+      "options": [
+        "Uric acid",
+        "Ammonia",
+        "Urea",
+        "Dissolved nitrogen"
+      ],
+      "correct": 1,
+      "explanation": "Like most aquatic molluscs, cephalopods are ammonotelic: they excrete ammonia, which diffuses easily into the surrounding water. The source key gave 'dissolved nitrogen'."
+    },
+    {
+      "ref": "23",
+      "number": 28,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The body of a mosquito is divided into",
+      "options": [
+        "Head, thorax and abdomen",
+        "Cephalothorax and abdomen",
+        "Prosoma and opisthosoma",
+        "Head and thorax"
+      ],
+      "correct": 0,
+      "explanation": "A mosquito is an insect, and insects have three body regions: head, thorax and abdomen."
+    },
+    {
+      "ref": "24",
+      "number": 29,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The larva of ctenophores is the",
+      "options": [
+        "Cydippid larva",
+        "Planula",
+        "Auricularia",
+        "Ephyra"
+      ],
+      "correct": 0,
+      "explanation": "Ctenophores develop through a cydippid larva. The planula and ephyra are cnidarian larvae, and the auricularia is a sea cucumber larva."
+    },
+    {
+      "ref": "25",
+      "number": 32,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "What is the sequence of the larval stages in the life cycle of Fasciola sp.?",
+      "options": [
+        "Miracidium – Sporocyst – Redia – Cercaria – Metacercaria",
+        "Redia – Miracidium – Sporocyst – Cercaria – Metacercaria",
+        "Miracidium – Cercaria – Redia – Sporocyst – Metacercaria",
+        "Redia – Sporocyst – Miracidium – Cercaria – Metacercaria"
+      ],
+      "correct": 0,
+      "explanation": "The miracidium hatches from the egg and enters the snail, where it becomes a sporocyst. The sporocyst produces rediae, which produce cercariae, and these encyst on vegetation as metacercariae."
+    },
+    {
+      "ref": "26",
+      "number": 33,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following is not in class Bivalvia?",
+      "options": [
+        "Scallops",
+        "Mussels",
+        "Periwinkles",
+        "Shipworms"
+      ],
+      "correct": 2,
+      "explanation": "Periwinkles are gastropods (snails with a single coiled shell). Scallops, mussels and shipworms are bivalves."
+    },
+    {
+      "ref": "27",
+      "number": 35,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The mesoglea of Anthozoa is",
+      "options": [
+        "Thin, non-cellular, fibrous",
+        "Thin, non-cellular, gelatinous",
+        "Thick, cellular, gelatinous",
+        "Thick, cellular, fibrous"
+      ],
+      "correct": 3,
+      "explanation": "Anthozoans have a thick mesoglea that contains cells and fibres, making it a true connective-tissue layer, unlike the thin, acellular mesoglea of Hydra."
+    },
+    {
+      "ref": "28",
+      "number": 36,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The classification of Porifera is based on",
+      "options": [
+        "Locomotion",
+        "Skeletal composition",
+        "Size"
+      ],
+      "correct": 1,
+      "explanation": "Sponge classes are separated by their skeleton: calcareous spicules (Calcarea), siliceous six-rayed spicules (Hexactinellida), or spongin and/or siliceous spicules (Demospongiae)."
+    },
+    {
+      "ref": "29",
+      "number": 37,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The adhesive (glue) cells on the tentacles of Pleurobrachia, used to catch prey, are called",
+      "options": [
+        "Cnidoblasts",
+        "Statocysts",
+        "Colloblasts",
+        "Combs"
+      ],
+      "correct": 2,
+      "explanation": "Ctenophores lack nematocysts. Instead they use colloblasts, sticky lasso cells on the tentacles, to capture prey."
+    },
+    {
+      "ref": "30",
+      "number": 40,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which of the following is a pseudocoelomate?",
+      "options": [
+        "Nematoda",
+        "Platyhelminthes",
+        "Porifera",
+        "Annelida"
+      ],
+      "correct": 0,
+      "explanation": "Nematodes have a pseudocoel, a body cavity not fully lined by mesoderm. Flatworms are acoelomate, sponges have no body cavity, and annelids are true coelomates."
+    },
+    {
+      "ref": "31",
+      "number": 41,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which of these is a sporozoan?",
+      "options": [
+        "Difflugia",
+        "Trypanosoma",
+        "Vorticella",
+        "Monocystis"
+      ],
+      "correct": 3,
+      "explanation": "Monocystis, a gregarine parasite of earthworm seminal vesicles, is a sporozoan (apicomplexan). Difflugia is a rhizopod, Trypanosoma a flagellate and Vorticella a ciliate."
+    },
+    {
+      "ref": "32",
+      "number": 42,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which of the following molluscs does not have a haemocoelic (open) circulatory system?",
+      "options": [
+        "Scaphopoda",
+        "Lamellibranchia",
+        "Cephalopoda",
+        "Gastropoda"
+      ],
+      "correct": 2,
+      "explanation": "Cephalopods have a closed circulatory system with blood vessels and capillaries. Other molluscs have an open system in which blood flows through a haemocoel."
+    },
+    {
+      "ref": "33",
+      "number": 44,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Entamoeba histolytica is classified under the phylum",
+      "options": [
+        "Zoomastigina",
+        "Apicomplexa",
+        "Rhizopoda",
+        "Ciliophora"
+      ],
+      "correct": 2,
+      "explanation": "Entamoeba moves and feeds using lobose pseudopodia, which places it in Rhizopoda (Sarcodina)."
+    },
+    {
+      "ref": "34",
+      "number": 45,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The paired ciliated grooves at the edge of the mouth of anthozoans are called",
+      "options": [
+        "Velum",
+        "Siphonoglyphs",
+        "Septa",
+        "Setae"
+      ],
+      "correct": 1,
+      "explanation": "Siphonoglyphs are ciliated grooves in the pharynx of sea anemones that drive water into the gastrovascular cavity."
+    },
+    {
+      "ref": "35",
+      "number": 46,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The gastrovascular cavity of anthozoans is partitioned by",
+      "options": [
+        "Septa (mesenteries)",
+        "Siphonoglyphs",
+        "Velum",
+        "Setae"
+      ],
+      "correct": 0,
+      "explanation": "Radial septa (mesenteries) divide the anthozoan gastrovascular cavity into compartments, which increases the surface area for digestion."
+    },
+    {
+      "ref": "36",
+      "number": 50,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "Multicellularity has the following effects except",
+      "options": [
+        "Ability to attain large size",
+        "Ability to move out of aquatic habitats",
+        "High level of specialisation",
+        "Increase in surface area to volume ratio"
+      ],
+      "correct": 3,
+      "explanation": "Bigger, multicellular bodies have a lower surface area to volume ratio. Multicellularity does allow large size, specialisation and colonisation of land."
+    },
+    {
+      "ref": "37",
+      "number": 51,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The flattened polygonal cells forming the outer epidermal layer of sponges are called",
+      "options": [
+        "Nematocysts",
+        "Cnidocytes",
+        "Pinacocytes",
+        "Porocytes"
+      ],
+      "correct": 2,
+      "explanation": "Pinacocytes are flat cells forming the outer pinacoderm of sponges. Porocytes form the pores, and cnidocytes/nematocysts belong to cnidarians."
+    },
+    {
+      "ref": "38",
+      "number": 52,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following uses gills as its respiratory organ?",
+      "options": [
+        "Copepod",
+        "Moth",
+        "Spider",
+        "Grasshopper"
+      ],
+      "correct": 0,
+      "explanation": "Copepods are aquatic crustaceans (gills or simple diffusion through the body surface). Moths and grasshoppers use tracheae, and spiders use book lungs."
+    },
+    {
+      "ref": "39",
+      "number": 53,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "The type of taxonomy that groups organisms on the basis of evolutionary and genetic relationships is",
+      "options": [
+        "Phyletic",
+        "Phenetic",
+        "Homology",
+        "Cytotaxonomy"
+      ],
+      "correct": 0,
+      "explanation": "Phyletic (phylogenetic) taxonomy groups organisms by evolutionary descent. Phenetic taxonomy groups them by overall similarity, whatever their ancestry."
+    },
+    {
+      "ref": "40",
+      "number": 54,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Most sponges belong to the class",
+      "options": [
+        "Calcarea",
+        "Demospongiae",
+        "Hyalospongiae",
+        "Anthozoa"
+      ],
+      "correct": 1,
+      "explanation": "Demospongiae is by far the largest sponge class, with about 90% of all species, including the bath sponges."
+    },
+    {
+      "ref": "41",
+      "number": 56,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which cells secrete the skeleton (spicules) in sponges?",
+      "options": [
+        "Choanocytes",
+        "Pinacocytes",
+        "Sclerocytes",
+        "Thesocytes"
+      ],
+      "correct": 2,
+      "explanation": "Sclerocytes are amoebocytes that secrete spicules. Choanocytes create water currents and trap food, and thesocytes store food."
+    },
+    {
+      "ref": "42",
+      "number": 57,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which of the following is not true about the phylum Radiata (Cnidaria)?",
+      "options": [
+        "They are triploblastic",
+        "They are radially symmetrical",
+        "Their body cells form true tissues",
+        "They have an incomplete alimentary canal"
+      ],
+      "correct": 0,
+      "explanation": "Cnidarians are diploblastic, with only ectoderm and endoderm and a mesoglea between them. They are radially symmetrical, have true tissues and a sac-like gut with one opening."
+    },
+    {
+      "ref": "43",
+      "number": 58,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The organism known as dead man's fingers coral belongs to which class?",
+      "options": [
+        "Hydrozoa",
+        "Scyphozoa",
+        "Anthozoa",
+        "Cubozoa"
+      ],
+      "correct": 2,
+      "explanation": "Dead man's fingers (Alcyonium) is a soft coral, and all corals are anthozoans."
+    },
+    {
+      "ref": "44",
+      "number": 59,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which of the following is not a mandibulate?",
+      "options": [
+        "Millipede",
+        "Scorpion",
+        "Crustacean",
+        "Insect"
+      ],
+      "correct": 1,
+      "explanation": "Scorpions are chelicerates, with chelicerae instead of mandibles. Millipedes, crustaceans and insects all have mandibles."
+    },
+    {
+      "ref": "45",
+      "number": 60,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Another name for Bivalvia is",
+      "options": [
+        "Cephalopoda",
+        "Pelecypoda",
+        "Gastropoda",
+        "Polyplacophora"
+      ],
+      "correct": 1,
+      "explanation": "Bivalves are also called Pelecypoda ('hatchet foot') or Lamellibranchia."
+    },
+    {
+      "ref": "46",
+      "number": 61,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Neopilina is an example of",
+      "options": [
+        "Monoplacophora",
+        "Polyplacophora",
+        "Solenogastres",
+        "Cephalopoda"
+      ],
+      "correct": 0,
+      "explanation": "Neopilina is a 'living fossil' monoplacophoran with a single cap-shaped shell and serially repeated organs."
+    },
+    {
+      "ref": "47",
+      "number": 62,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following has a closed circulatory system?",
+      "options": [
+        "Oyster",
+        "Neopilina",
+        "Snail",
+        "Cuttlefish"
+      ],
+      "correct": 3,
+      "explanation": "The cuttlefish is a cephalopod, and cephalopods have a closed circulatory system. The other molluscs listed have open systems."
+    },
+    {
+      "ref": "48",
+      "number": 64,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "What is used for the removal of waste in Planaria?",
+      "options": [
+        "Kidneys",
+        "Nephridia",
+        "Flame cells",
+        "Malpighian tubules"
+      ],
+      "correct": 2,
+      "explanation": "Flatworms excrete and osmoregulate with protonephridia made of flame cells."
+    },
+    {
+      "ref": "49",
+      "number": 43,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Which of these taxonomic ranks is the most exclusive?",
+      "options": [
+        "Class",
+        "Species",
+        "Kingdom",
+        "Phylum"
+      ],
+      "correct": 1,
+      "explanation": "The most exclusive rank is the lowest, with the fewest and most similar members: the species."
+    },
+    {
+      "ref": "50",
+      "number": 48,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Scientists have problems with classification as a result of a high rate of",
+      "options": [
+        "Reproduction",
+        "Extinction",
+        "Evolution"
+      ],
+      "correct": 2,
+      "explanation": "Organisms keep evolving and diverging into new forms, which blurs group boundaries and makes classification difficult."
+    },
+    {
+      "ref": "51",
+      "number": 1,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Dugesia spp. has the following characteristics except",
+      "options": [
+        "It is a carnivorous feeder",
+        "It is non-parasitic",
+        "It has the power of regeneration",
+        "It has the ability to swim"
+      ],
+      "correct": 3,
+      "explanation": "Dugesia is a free-living turbellarian: it is carnivorous and has strong regenerative power. It glides over surfaces on cilia and mucus rather than swimming."
+    },
+    {
+      "ref": "52",
+      "number": 2,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "All of the following organisms possess protonephridia except",
+      "options": [
+        "Fasciola hepatica",
+        "Gyrodactylus elegans",
+        "Taenia saginata",
+        "Hirudo medicinalis"
+      ],
+      "correct": 3,
+      "explanation": "Hirudo (the medicinal leech) is an annelid and excretes with metanephridia. The other three are flatworms with protonephridia (flame cells)."
+    },
+    {
+      "ref": "53",
+      "number": 5,
+      "topic": "Worms & annelids",
+      "difficulty": "hard",
+      "text": "All of the following organisms are ectoparasites except",
+      "options": [
+        "Gyrodactylus elegans",
+        "Lobatostoma manteri",
+        "Diplozoon paradoxum",
+        "Polystoma integerrimum"
+      ],
+      "correct": 1,
+      "explanation": "Lobatostoma manteri is an aspidogastrean that lives inside the gut of fish. Gyrodactylus, Diplozoon and Polystoma are monogeneans, which are (mainly) ectoparasites."
+    },
+    {
+      "ref": "54",
+      "number": 7,
+      "topic": "Worms & annelids",
+      "difficulty": "hard",
+      "text": "Which of the following organisms depends on its host for mating?",
+      "options": [
+        "Polystoma integerrimum",
+        "Diplozoon paradoxum",
+        "Austramphilina elongata",
+        "Lobatostoma manteri"
+      ],
+      "correct": 0,
+      "explanation": "Polystoma, the frog bladder fluke, times its reproduction to the frog's breeding season, which is triggered by the host's hormones, so its larvae can infect the new tadpoles."
+    },
+    {
+      "ref": "55",
+      "number": 8,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Alternation of generations is exhibited by which of the following classes?",
+      "options": [
+        "Cestoda",
+        "Monogenea",
+        "Digenea",
+        "Aspidogastrea"
+      ],
+      "correct": 2,
+      "explanation": "Digenean flukes alternate a sexual generation in the vertebrate host with asexual generations (sporocysts, rediae) in the snail host."
+    },
+    {
+      "ref": "56",
+      "number": 9,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The reproductive segments of Taenia saginata are called",
+      "options": [
+        "Scolex",
+        "Proglottids",
+        "Hooks",
+        "Suckers"
+      ],
+      "correct": 1,
+      "explanation": "The tapeworm body (strobila) is made of proglottids, each containing male and female reproductive organs. The scolex, hooks and suckers are for attachment."
+    },
+    {
+      "ref": "57",
+      "number": 10,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The difference between Taenia saginata and Taenia solium is that",
+      "options": [
+        "Proglottids are present in the former and absent in the latter",
+        "Hooks are present in the latter and absent in the former",
+        "A gut is present in the former and absent in the latter",
+        "Suckers are present in the latter and absent in the former"
+      ],
+      "correct": 1,
+      "explanation": "T. solium has an armed scolex with a rostellum of hooks; T. saginata's scolex is unarmed. Both have proglottids and suckers, and neither has a gut."
+    },
+    {
+      "ref": "58",
+      "number": 11,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "What primary body function is carried out within tapeworm proglottids?",
+      "options": [
+        "Digestion",
+        "Reproduction",
+        "Communication",
+        "Excretion"
+      ],
+      "correct": 1,
+      "explanation": "Each proglottid is essentially a reproductive unit with its own male and female organs; mature (gravid) proglottids are full of eggs."
+    },
+    {
+      "ref": "59",
+      "number": 12,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which of the following body functions does not take place in Taenia saginata?",
+      "options": [
+        "Digestion",
+        "Reproduction",
+        "Respiration",
+        "Communication"
+      ],
+      "correct": 0,
+      "explanation": "Tapeworms have no mouth or gut. They absorb food already digested by the host through their tegument."
+    },
+    {
+      "ref": "60",
+      "number": 13,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Which of the following is incorrectly matched?",
+      "options": [
+        "Cestoda / Taenia saginata",
+        "Monogenea / Gyrodactylus elegans",
+        "Aspidogastrea / Schistosomiasis",
+        "Trematoda / Fasciola hepatica"
+      ],
+      "correct": 2,
+      "explanation": "Schistosomiasis is caused by Schistosoma, a digenean trematode, not by an aspidogastrean."
+    },
+    {
+      "ref": "61",
+      "number": 14,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which of the following is incorrectly matched?",
+      "options": [
+        "Cestoda / tapeworms",
+        "Trematoda / parasitic flukes",
+        "Turbellaria / photosynthetic flatworms",
+        "Monogenea / fish parasites"
+      ],
+      "correct": 2,
+      "explanation": "Turbellarians are free-living, mostly carnivorous flatworms. None of them is photosynthetic."
+    },
+    {
+      "ref": "62",
+      "number": 15,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "What term describes the concentration of sense organs and appendages at the head end of an organism?",
+      "options": [
+        "Proximation",
+        "Cephalization",
+        "Polymorphism",
+        "Sclerotization"
+      ],
+      "correct": 1,
+      "explanation": "Cephalization is the concentration of nerve tissue and sense organs at the anterior (head) end. It goes with bilateral symmetry and forward movement."
+    },
+    {
+      "ref": "63",
+      "number": 16,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "The study of the diversity of living things and the evolutionary relationships between them is",
+      "options": [
+        "Taxonomy",
+        "Nomenclature",
+        "Systematics",
+        "Phylogeny"
+      ],
+      "correct": 2,
+      "explanation": "Systematics studies the diversity of organisms and their evolutionary relationships. Taxonomy deals with naming and classifying, and nomenclature only with naming."
+    },
+    {
+      "ref": "64",
+      "number": 17,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Who is regarded as the father of taxonomy?",
+      "options": [
+        "Aristotle (c. 300 BC)",
+        "Carolus Linnaeus (1707–1778)",
+        "John Ray (1627–1705)",
+        "R. H. Whittaker (1969)"
+      ],
+      "correct": 1,
+      "explanation": "Linnaeus founded modern taxonomy with the hierarchical system and binomial nomenclature (Systema Naturae)."
+    },
+    {
+      "ref": "65",
+      "number": 18,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "The scientific name of the housefly is Musca domestica. The first word is the generic name, while the second is the",
+      "options": [
+        "Specific name",
+        "Specific taxon",
+        "Specific epithet",
+        "Specific gravity"
+      ],
+      "correct": 2,
+      "explanation": "In binomial nomenclature, the second word is the specific epithet; together, genus plus epithet form the species name."
+    },
+    {
+      "ref": "66",
+      "number": 20,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "A zoology student who forgot the specific name of the lion wrote its scientific name as",
+      "options": [
+        "Panthera sp.",
+        "Panthera",
+        "Panthera pardus",
+        "Panthera spp."
+      ],
+      "correct": 0,
+      "explanation": "'sp.' stands for one unnamed species of a genus; 'spp.' means several species. Panthera pardus is the leopard."
+    },
+    {
+      "ref": "67",
+      "number": 21,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Which of the following is not a reason for classifying living things?",
+      "options": [
+        "To establish criteria for their identification",
+        "To reduce the enormous variety of organisms to manageable groups",
+        "To provide information on their possible line of evolution",
+        "To reduce their common names"
+      ],
+      "correct": 3,
+      "explanation": "Classification aids identification, organises diversity and reflects evolution. Reducing common names is not one of its purposes."
+    },
+    {
+      "ref": "68",
+      "number": 22,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "The basic unit of classification of animals is the",
+      "options": [
+        "Kingdom",
+        "Species",
+        "Order",
+        "Family"
+      ],
+      "correct": 1,
+      "explanation": "The species is the basic unit of classification: a group of organisms that can interbreed to produce fertile offspring."
+    },
+    {
+      "ref": "69",
+      "number": 23,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "Which of the following taxa is the most exclusive?",
+      "options": [
+        "Class",
+        "Phylum",
+        "Order",
+        "Kingdom"
+      ],
+      "correct": 2,
+      "explanation": "Exclusive means lower in the hierarchy with fewer members. Of those listed, order is the lowest (kingdom > phylum > class > order)."
+    },
+    {
+      "ref": "70",
+      "number": 24,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Which of the following taxa is the most inclusive?",
+      "options": [
+        "Species",
+        "Genus",
+        "Family",
+        "Kingdom"
+      ],
+      "correct": 3,
+      "explanation": "The kingdom is the highest rank listed, so it includes the most organisms."
+    },
+    {
+      "ref": "71",
+      "number": 26,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "Which of the following hierarchical arrangements (ascending) is correct?",
+      "options": [
+        "Species – Infra-order – Order – Subclass – Phylum",
+        "Species – Order – Infra-order – Subclass – Phylum",
+        "Species – Subclass – Infra-order – Order – Phylum",
+        "Species – Subclass – Order – Infra-order – Phylum"
+      ],
+      "correct": 0,
+      "explanation": "Going up the hierarchy: species, then infra-order (below order), then order, then subclass (below class), then phylum."
+    },
+    {
+      "ref": "72",
+      "number": 27,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Which of the following descending arrangements of taxa is correct?",
+      "options": [
+        "Kingdom – Phylum – Subphylum – Order",
+        "Order – Phylum – Kingdom – Subphylum",
+        "Order – Subphylum – Phylum – Kingdom",
+        "Kingdom – Phylum – Order – Subphylum"
+      ],
+      "correct": 0,
+      "explanation": "Going down: kingdom, then phylum, then subphylum, then (class and then) order."
+    },
+    {
+      "ref": "73",
+      "number": 28,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "The five-kingdom system of classification follows the arrangement",
+      "options": [
+        "Monera – Protista – Plantae – Fungi – Animalia",
+        "Monera – Protista – Fungi – Plantae – Animalia",
+        "Monera – Fungi – Protista – Plantae – Animalia",
+        "Monera – Plantae – Protista – Fungi – Animalia"
+      ],
+      "correct": 1,
+      "explanation": "Whittaker's kingdoms run from prokaryotic Monera to unicellular eukaryotic Protista, then to the multicellular Fungi, Plantae and Animalia, in that conventional order."
+    },
+    {
+      "ref": "74",
+      "number": 29,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Entamoeba gingivalis possesses the following characteristics except",
+      "options": [
+        "Presence of a pellicle",
+        "Presence of pseudopodia for locomotion",
+        "Having a blob shape",
+        "Using diffusion for metabolic exchange"
+      ],
+      "correct": 0,
+      "explanation": "Amoebae have only a thin, flexible plasma membrane and no rigid pellicle, which allows them to form pseudopodia and change shape."
+    },
+    {
+      "ref": "75",
+      "number": 30,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "All of the following organisms are blob-shaped except",
+      "options": [
+        "Foraminiferans",
+        "Difflugia spp.",
+        "Giardia spp.",
+        "Entamoeba histolytica"
+      ],
+      "correct": 2,
+      "explanation": "Giardia is a flagellate with a fixed, pear (tear-drop) shape. The others are amoeboid sarcodines."
+    },
+    {
+      "ref": "76",
+      "number": 31,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which of the following organisms causes amoebic dysentery in man?",
+      "options": [
+        "Leishmania spp.",
+        "Amoeba proteus",
+        "Entamoeba histolytica",
+        "Entamoeba gingivalis"
+      ],
+      "correct": 2,
+      "explanation": "Entamoeba histolytica invades the wall of the large intestine and causes amoebic dysentery. E. gingivalis lives harmlessly in the mouth."
+    },
+    {
+      "ref": "77",
+      "number": 32,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "All of the following organisms use pseudopodia for locomotion except",
+      "options": [
+        "Ceratium sp.",
+        "Difflugia sp.",
+        "Foraminiferans",
+        "Amoeba proteus"
+      ],
+      "correct": 0,
+      "explanation": "Ceratium is a dinoflagellate that moves with two flagella. The others are sarcodines that move with pseudopodia."
+    },
+    {
+      "ref": "78",
+      "number": 33,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Glossina sp. (tsetse fly) is the vector of",
+      "options": [
+        "Paranema sp.",
+        "Trypanosoma sp.",
+        "Plasmodium sp.",
+        "Leishmania spp."
+      ],
+      "correct": 1,
+      "explanation": "Tsetse flies transmit Trypanosoma, which causes sleeping sickness in man and nagana in cattle. Plasmodium is spread by mosquitoes and Leishmania by sandflies."
+    },
+    {
+      "ref": "79",
+      "number": 34,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following organisms causes low productivity in cattle?",
+      "options": [
+        "Trypanosoma brucei brucei",
+        "Trypanosoma brucei gambiense",
+        "Trypanosomiasis",
+        "Trichomonas vaginalis"
+      ],
+      "correct": 0,
+      "explanation": "T. brucei brucei causes nagana in cattle, reducing their productivity. T. b. gambiense causes human sleeping sickness, and trypanosomiasis is the name of the disease, not an organism."
+    },
+    {
+      "ref": "80",
+      "number": 35,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which of the following shapes describes Euglena viridis?",
+      "options": [
+        "Blob",
+        "Spindle",
+        "Clover",
+        "Slipper"
+      ],
+      "correct": 1,
+      "explanation": "Euglena is elongated and spindle-shaped (fusiform). Paramecium is slipper-shaped and Amoeba blob-shaped."
+    },
+    {
+      "ref": "81",
+      "number": 37,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following is the correct pathway of food intake in Paramecium caudatum?",
+      "options": [
+        "Oral groove – Cytostome – Cytoproct",
+        "Oral groove – Cytostome – Cytopharynx",
+        "Cytopharynx – Cytostome – Oral groove",
+        "Cytoproct – Cytostome – Oral groove"
+      ],
+      "correct": 1,
+      "explanation": "Food is swept down the oral groove to the cytostome (cell mouth) and into the cytopharynx, where food vacuoles form. The cytoproct is for egestion."
+    },
+    {
+      "ref": "82",
+      "number": 38,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The erythrocytic cycle of Plasmodium falciparum is initiated in the",
+      "options": [
+        "Liver",
+        "Blood",
+        "Stomach",
+        "Heart"
+      ],
+      "correct": 1,
+      "explanation": "Merozoites released from the liver enter the blood and invade red blood cells, starting the erythrocytic cycle."
+    },
+    {
+      "ref": "83",
+      "number": 39,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "All of the following are merits (advantages) of protozoans except",
+      "options": [
+        "High surface area to volume ratio",
+        "Restriction to aquatic environments",
+        "Little energy requirement",
+        "Cellular independence"
+      ],
+      "correct": 1,
+      "explanation": "Being restricted to water or moist habitats is a limitation of protozoans. A high SA:V ratio, low energy needs and independence are advantages."
+    },
+    {
+      "ref": "84",
+      "number": 40,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "All of the following are demerits (disadvantages) of protozoans except",
+      "options": [
+        "Low food requirement",
+        "Lack of differentiated units",
+        "High risk to survival",
+        "Inability to attain large size"
+      ],
+      "correct": 0,
+      "explanation": "A low food requirement helps protozoans survive, so it is an advantage. The other options are limitations of the single-celled body plan."
+    },
+    {
+      "ref": "85",
+      "number": 41,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "All of the following organisms lack a defensive organelle except",
+      "options": [
+        "Amoeba proteus",
+        "Paramecium caudatum",
+        "Euglena viridis",
+        "Plasmodium falciparum"
+      ],
+      "correct": 1,
+      "explanation": "Paramecium has trichocysts, which can be discharged for defence (and anchorage)."
+    },
+    {
+      "ref": "86",
+      "number": 42,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The distinguishing feature of Euglena viridis is its",
+      "options": [
+        "Heterotrophic feeding habit",
+        "Autotrophic feeding habit",
+        "Saprozoic feeding habit",
+        "Holozoic feeding habit"
+      ],
+      "correct": 1,
+      "explanation": "Euglena has chloroplasts and makes its own food by photosynthesis, which sets it apart from animal-like protozoa."
+    },
+    {
+      "ref": "87",
+      "number": 43,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following phyla appears to form an evolutionary dead end?",
+      "options": [
+        "Protoctista",
+        "Porifera",
+        "Radiata",
+        "Platyhelminthes"
+      ],
+      "correct": 1,
+      "explanation": "Sponges, with their unique cellular-level organisation and canal system, are thought to have given rise to no other animal group, so they form an evolutionary dead end."
+    },
+    {
+      "ref": "88",
+      "number": 44,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "What level of organisation is found in members of the phylum Porifera?",
+      "options": [
+        "Organ level",
+        "Tissue level",
+        "Cellular level",
+        "Organ-system level"
+      ],
+      "correct": 2,
+      "explanation": "Sponge cells are loosely aggregated and do not form true tissues, so sponges are at the cellular level of organisation."
+    },
+    {
+      "ref": "89",
+      "number": 45,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which of the following correctly shows the path of water through Leucosolenia sp.?",
+      "options": [
+        "Ostia – Spongocoel – Osculum",
+        "Ostia – Osculum – Spongocoel",
+        "Osculum – Ostia – Spongocoel",
+        "Osculum – Spongocoel – Ostia"
+      ],
+      "correct": 0,
+      "explanation": "Water enters through the many small ostia, passes into the central spongocoel and leaves through the single large osculum."
+    },
+    {
+      "ref": "90",
+      "number": 46,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The bath sponge is an example of the class",
+      "options": [
+        "Calcarea",
+        "Demospongiae",
+        "Hexactinellida",
+        "Choanoflagellata"
+      ],
+      "correct": 1,
+      "explanation": "Bath sponges (Spongia/Euspongia) have a skeleton of spongin fibres and belong to Demospongiae."
+    },
+    {
+      "ref": "91",
+      "number": 47,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which cell is used for feeding and respiration in Leucosolenia sp.?",
+      "options": [
+        "Pinacocyte",
+        "Mesohyl",
+        "Choanocyte",
+        "Amoebocyte"
+      ],
+      "correct": 2,
+      "explanation": "Choanocytes (collar cells) beat their flagella to drive water through the sponge and trap food particles. This water current also brings in oxygen."
+    },
+    {
+      "ref": "92",
+      "number": 48,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "All of the following are amoebocytes except",
+      "options": [
+        "Sclerocytes",
+        "Porocytes",
+        "Lophocytes",
+        "Thesocytes"
+      ],
+      "correct": 1,
+      "explanation": "Porocytes are tubular cells that form the ostia. Sclerocytes, lophocytes and thesocytes are wandering amoebocytes in the mesohyl."
+    },
+    {
+      "ref": "93",
+      "number": 50,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The excretory product of Leucosolenia is",
+      "options": [
+        "Uric acid",
+        "Ammonia",
+        "Carbon(IV) oxide",
+        "Water"
+      ],
+      "correct": 1,
+      "explanation": "Like most aquatic invertebrates, sponges excrete nitrogenous waste as ammonia, which diffuses out into the water current."
+    },
+    {
+      "ref": "94",
+      "number": 51,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which of the following canal systems is the most advanced?",
+      "options": [
+        "Sycon",
+        "Leucon",
+        "Ascon"
+      ],
+      "correct": 1,
+      "explanation": "The leucon type, with flagellated chambers scattered through a thick body wall, is the most complex and efficient canal system."
+    },
+    {
+      "ref": "95",
+      "number": 52,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The most primitive type of sponge canal system is the",
+      "options": [
+        "Sycon",
+        "Ascon",
+        "Leucon"
+      ],
+      "correct": 1,
+      "explanation": "The ascon type is the simplest: a thin-walled tube with choanocytes lining the spongocoel directly."
+    },
+    {
+      "ref": "96",
+      "number": 58,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following sponges is the most advanced?",
+      "options": [
+        "Leucosolenia sp.",
+        "Grantia sp.",
+        "Spongilla sp."
+      ],
+      "correct": 2,
+      "explanation": "Spongilla has a leuconoid canal system, which is more advanced than the asconoid Leucosolenia and the syconoid Grantia."
+    },
+    {
+      "ref": "97",
+      "number": 59,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The organism known as Venus's flower basket is in the class",
+      "options": [
+        "Hexactinellida",
+        "Demospongiae",
+        "Calcarea"
+      ],
+      "correct": 0,
+      "explanation": "Venus's flower basket (Euplectella) is a glass sponge with six-rayed siliceous spicules, class Hexactinellida."
+    },
+    {
+      "ref": "98",
+      "number": 60,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The motile larva of Calcarea is called",
+      "options": [
+        "Gemmule",
+        "Amphiblastula",
+        "Parenchymella",
+        "Blastula"
+      ],
+      "correct": 1,
+      "explanation": "Calcareous sponges such as Sycon produce a hollow amphiblastula larva. Demosponges produce a solid parenchymella, and gemmules are asexual buds."
+    },
+    {
+      "ref": "99",
+      "number": 61,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "What level of organisation is found in members of the phylum Radiata (Cnidaria)?",
+      "options": [
+        "Cellular level",
+        "Tissue level",
+        "Organ level",
+        "Organ-system level"
+      ],
+      "correct": 1,
+      "explanation": "Cnidarian cells form true tissues (epidermis, gastrodermis, nerve net) but no true organs, so they are at the tissue level."
+    },
+    {
+      "ref": "100",
+      "number": 62,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following organisms is the most advanced?",
+      "options": [
+        "Hydra vulgaris",
+        "Aurelia aurita",
+        "Obelia sp.",
+        "Actinia equina"
+      ],
+      "correct": 3,
+      "explanation": "Actinia equina (beadlet sea anemone) is an anthozoan, the most advanced cnidarian class. Hydra and Obelia are hydrozoans and Aurelia is a scyphozoan."
+    },
+    {
+      "ref": "101",
+      "number": 63,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The Portuguese man o' war belongs to which class?",
+      "options": [
+        "Hydrozoa",
+        "Scyphozoa",
+        "Cubozoa",
+        "Anthozoa"
+      ],
+      "correct": 0,
+      "explanation": "Physalia, the Portuguese man o' war, is a colonial, polymorphic siphonophore in the class Hydrozoa."
+    },
+    {
+      "ref": "102",
+      "number": 64,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following ascending (least to most advanced) sequences of cnidarian classes is correct?",
+      "options": [
+        "Scyphozoa – Hydrozoa – Cubozoa – Anthozoa",
+        "Hydrozoa – Scyphozoa – Anthozoa – Cubozoa",
+        "Hydrozoa – Scyphozoa – Cubozoa – Anthozoa",
+        "Anthozoa – Cubozoa – Scyphozoa – Hydrozoa"
+      ],
+      "correct": 2,
+      "explanation": "Hydrozoa are the simplest, followed by Scyphozoa and Cubozoa; Anthozoa are the most advanced."
+    },
+    {
+      "ref": "103",
+      "number": 65,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following modes of locomotion is not found in Hydra vulgaris?",
+      "options": [
+        "Swimming",
+        "Looping",
+        "Floating",
+        "Jumping"
+      ],
+      "correct": 3,
+      "explanation": "Hydra moves by looping, somersaulting, gliding, floating and occasionally swimming. It does not jump."
+    },
+    {
+      "ref": "104",
+      "number": 66,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following cells is absent from the epidermis of Hydra vulgaris?",
+      "options": [
+        "Reproductive cells",
+        "Nutritive cells",
+        "Interstitial cells",
+        "Sensory cells"
+      ],
+      "correct": 1,
+      "explanation": "Nutritive-muscular cells are found in the gastrodermis, not the epidermis. The epidermis has musculo-epithelial, interstitial, sensory, cnidoblast and germ cells."
+    },
+    {
+      "ref": "105",
+      "number": 67,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The epidermal cells of Hydra are used for the following except",
+      "options": [
+        "Secretion",
+        "Digestion",
+        "Protection",
+        "Regeneration"
+      ],
+      "correct": 1,
+      "explanation": "Digestion is carried out by the gastrodermis lining the enteron. The epidermis protects, secretes (e.g. by the basal disc) and regenerates through interstitial cells."
+    },
+    {
+      "ref": "106",
+      "number": 68,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "One of the functions of the inner gastrodermal cells of Hydra is",
+      "options": [
+        "Digestion",
+        "Movement",
+        "Protection",
+        "Regeneration"
+      ],
+      "correct": 0,
+      "explanation": "Gastrodermal gland cells secrete enzymes and nutritive cells engulf food particles, so the gastrodermis is the digestive layer."
+    },
+    {
+      "ref": "107",
+      "number": 71,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The body plan of Hydra vulgaris is",
+      "options": [
+        "Asymmetrical",
+        "Bilaterally symmetrical",
+        "Radially symmetrical only",
+        "Diploblastic and radially symmetrical"
+      ],
+      "correct": 3,
+      "explanation": "Hydra has two cell layers (diploblastic) separated by mesoglea and is radially symmetrical around its oral–aboral axis."
+    },
+    {
+      "ref": "108",
+      "number": 72,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "A primitive nervous system (nerve net) is found in",
+      "options": [
+        "Hydra vulgaris",
+        "Entamoeba gingivalis",
+        "Leucosolenia",
+        "Hirudo medicinalis"
+      ],
+      "correct": 0,
+      "explanation": "Hydra has a diffuse nerve net, the most primitive true nervous system. Protozoa and sponges have none, and leeches have a centralised ventral nerve cord."
+    },
+    {
+      "ref": "109",
+      "number": 73,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The larval stage that gives rise to the medusa of Aurelia aurita is the",
+      "options": [
+        "Planula larva",
+        "Ephyra",
+        "Scyphistoma",
+        "Amphiblastula"
+      ],
+      "correct": 1,
+      "explanation": "The scyphistoma polyp strobilates to release small ephyra larvae, which grow into adult medusae."
+    },
+    {
+      "ref": "110",
+      "number": 74,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following is correctly matched?",
+      "options": [
+        "Hydrozoa – Thaumatoscyphus hexaradiatus",
+        "Cubozoa – Tripedalia cystophora",
+        "Anthozoa – Aurelia aurita",
+        "Scyphozoa – Actinia equina"
+      ],
+      "correct": 1,
+      "explanation": "Tripedalia cystophora is a box jellyfish (Cubozoa). Aurelia is a scyphozoan, Actinia an anthozoan, and Thaumatoscyphus a stalked jellyfish (Staurozoa/Scyphozoa)."
+    },
+    {
+      "ref": "111",
+      "number": 75,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The tentacles of Hydra vulgaris are used for",
+      "options": [
+        "Food capturing",
+        "Reproduction",
+        "Respiration",
+        "Excretion"
+      ],
+      "correct": 0,
+      "explanation": "The tentacles carry batteries of nematocysts that paralyse prey and pass it to the mouth."
+    },
+    {
+      "ref": "112",
+      "number": 76,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The cup-like extension of the perisarc enclosing the hydranth of Obelia sp. is the",
+      "options": [
+        "Hydrotheca",
+        "Gonotheca",
+        "Hypostome",
+        "Coenosarc"
+      ],
+      "correct": 0,
+      "explanation": "The perisarc around a feeding polyp (hydranth) forms the hydrotheca. Around a blastostyle it forms the gonotheca."
+    },
+    {
+      "ref": "113",
+      "number": 78,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The cylindrical, sessile form of Obelia is the",
+      "options": [
+        "Medusa",
+        "Polyp",
+        "Blastostyle",
+        "Hydrorhiza"
+      ],
+      "correct": 1,
+      "explanation": "The polyp is the cylindrical, attached (sessile) form. The medusa is the free-swimming, umbrella-shaped form."
+    },
+    {
+      "ref": "114",
+      "number": 79,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The asexually reproductive individual of Obelia is the",
+      "options": [
+        "Hydranth",
+        "Blastostyle",
+        "Statocyst",
+        "Hydrocaulus"
+      ],
+      "correct": 1,
+      "explanation": "The blastostyle (reproductive polyp) buds off medusae asexually, and the medusae then reproduce sexually. The hydranth is the feeding polyp. The source key chose 'hydranth'."
+    },
+    {
+      "ref": "115",
+      "number": 80,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The main difference between Actinia equina and Aurelia aurita is that",
+      "options": [
+        "The former is dominantly polyp while the latter is dominantly medusa",
+        "The former shows a reduced medusa while the latter shows a reduced polyp",
+        "The former has tentacles at the posterior end while the latter has them at the anterior end",
+        "The former has no sense organ while the latter has rhopalia as sense organs"
+      ],
+      "correct": 0,
+      "explanation": "Actinia (sea anemone) is an anthozoan that exists only as a polyp, while the medusa is the dominant stage in Aurelia (moon jellyfish)."
+    },
+    {
+      "ref": "116",
+      "number": 82,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The free-swimming, umbrella-shaped form of Obelia sp. is the",
+      "options": [
+        "Medusa",
+        "Polyp",
+        "Hydranth",
+        "Hydrorhiza"
+      ],
+      "correct": 0,
+      "explanation": "The medusa is the bell- or umbrella-shaped free-swimming sexual stage."
+    },
+    {
+      "ref": "117",
+      "number": 83,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The existence of individuals of a species in two or more different forms is called",
+      "options": [
+        "Metagenesis",
+        "Polymorphism",
+        "Strobilisation",
+        "Reproduction"
+      ],
+      "correct": 1,
+      "explanation": "Polymorphism is the existence of structurally and functionally different individuals in one species, e.g. polyps and medusae in Obelia."
+    },
+    {
+      "ref": "118",
+      "number": 84,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "A mature Obelia colony contains which two kinds of polyp individuals?",
+      "options": [
+        "Hydranth and blastostyle",
+        "Hydrotheca and gonotheca",
+        "Hypostome and cytostome",
+        "Hydrocaulus and coenosarc"
+      ],
+      "correct": 0,
+      "explanation": "An Obelia colony has feeding polyps (hydranths) and reproductive polyps (blastostyles). The hydrotheca and gonotheca are only their perisarc coverings."
+    },
+    {
+      "ref": "119",
+      "number": 85,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Metagenesis (alternation of polyp and medusa generations) occurs in all of the following except",
+      "options": [
+        "Obelia",
+        "Actinia equina",
+        "Aurelia aurita",
+        "Cyanea sp."
+      ],
+      "correct": 1,
+      "explanation": "Actinia is an anthozoan with no medusa stage, so it cannot alternate generations. Obelia, Aurelia and Cyanea all alternate polyp and medusa."
+    },
+    {
+      "ref": "120",
+      "number": 87,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "A true (complete) alimentary canal is seen in which of the following?",
+      "options": [
+        "Tapeworm",
+        "Roundworm",
+        "Hydra",
+        "Sea anemone"
+      ],
+      "correct": 1,
+      "explanation": "Nematodes (roundworms) have a complete gut with a separate mouth and anus. Cnidarians have a blind sac, and tapeworms have no gut at all."
+    },
+    {
+      "ref": "121",
+      "number": 88,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "All of the following are merits of metamerism except",
+      "options": [
+        "Increased burrowing efficiency",
+        "High movement efficiency",
+        "It helps in regeneration",
+        "It helps in respiration"
+      ],
+      "correct": 3,
+      "explanation": "Metameric segmentation allows segments to act separately for efficient movement and burrowing (via the hydrostatic skeleton) and aids regeneration. It has no specific role in respiration."
+    },
+    {
+      "ref": "122",
+      "number": 89,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which of the following organisms is a segmented worm?",
+      "options": [
+        "Taenia saginata",
+        "Taenia solium",
+        "Libyodrilus",
+        "Ascaris lumbricoides"
+      ],
+      "correct": 2,
+      "explanation": "Libyodrilus is a Nigerian earthworm, an annelid with true metameric segmentation. The tapeworms' proglottids are not true segments, and Ascaris is unsegmented."
+    },
+    {
+      "ref": "123",
+      "number": 90,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Libyodrilus possesses all the following characteristics except",
+      "options": [
+        "Triploblastic",
+        "Bilaterally symmetrical",
+        "Coelomate",
+        "Non-metameric body"
+      ],
+      "correct": 3,
+      "explanation": "Libyodrilus, an earthworm, is metamerically segmented. It is also triploblastic, bilaterally symmetrical and coelomate."
+    },
+    {
+      "ref": "124",
+      "number": 91,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The advancement of Libyodrilus over Planaria is the",
+      "options": [
+        "Presence of three body layers",
+        "Presence of a coelomic cavity",
+        "Ability to swim",
+        "Parasitic nature"
+      ],
+      "correct": 1,
+      "explanation": "Both are triploblastic, but Libyodrilus has a true coelom whereas Planaria is acoelomate."
+    },
+    {
+      "ref": "125",
+      "number": 92,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "All of the following are merits of the coelomic cavity in Libyodrilus except",
+      "options": [
+        "It serves as a hydrostatic skeleton",
+        "It aids excretion and osmoregulation",
+        "It aids reproduction",
+        "It is used for respiration"
+      ],
+      "correct": 3,
+      "explanation": "Coelomic fluid acts as a hydrostatic skeleton, carries wastes to the nephridia and holds developing gametes. Gas exchange takes place through the moist skin."
+    },
+    {
+      "ref": "126",
+      "number": 94,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Which of the following is correctly matched?",
+      "options": [
+        "Polychaeta : Taenia solium",
+        "Oligochaeta : Nereis diversicolor",
+        "Hirudinea : Libyodrilus",
+        "Cestoda : Taenia saginata"
+      ],
+      "correct": 3,
+      "explanation": "Taenia saginata is a tapeworm (Cestoda). Nereis is a polychaete, Libyodrilus an oligochaete, and Taenia solium another cestode."
+    },
+    {
+      "ref": "127",
+      "number": 95,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which of the following characteristics shows the advancement of the phylum Annelida?",
+      "options": [
+        "Metameric segmentation",
+        "Presence of a flat body",
+        "Possession of suckers",
+        "Possession of hooks"
+      ],
+      "correct": 0,
+      "explanation": "Annelids are the first animals with true metameric segmentation, which comes with a segmented coelom and efficient locomotion."
+    },
+    {
+      "ref": "128",
+      "number": 98,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Libyodrilus sp. possesses all of the following characteristics except",
+      "options": [
+        "Acoelomate",
+        "Triploblastic",
+        "Metamerism",
+        "Bilateral symmetry"
+      ],
+      "correct": 0,
+      "explanation": "Libyodrilus, an annelid, is a true coelomate."
+    },
+    {
+      "ref": "129",
+      "number": 99,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The mesodermal layer of Libyodrilus sp. splits into two layers, which are",
+      "options": [
+        "Hydranth and blastostyle",
+        "Somatic and reproductive",
+        "Splanchnic and somatic",
+        "Prostomium and peristomium"
+      ],
+      "correct": 2,
+      "explanation": "The mesoderm splits into an outer somatic (parietal) layer lining the body wall and an inner splanchnic (visceral) layer around the gut, with the coelom between them."
+    },
+    {
+      "ref": "130",
+      "number": 101,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The main function of the clitellum in Libyodrilus is",
+      "options": [
+        "Locomotion",
+        "Cocoon secretion",
+        "Respiration",
+        "Seminal fluid secretion"
+      ],
+      "correct": 1,
+      "explanation": "The glandular clitellum secretes the mucus and the cocoon in which the eggs are fertilised and develop."
+    },
+    {
+      "ref": "131",
+      "number": 102,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The larval stage of Nereis diversicolor is the",
+      "options": [
+        "Trochophore larva",
+        "Cercaria larva",
+        "Planula larva",
+        "Redia larva"
+      ],
+      "correct": 0,
+      "explanation": "Marine polychaetes such as Nereis develop through a ciliated trochophore larva."
+    },
+    {
+      "ref": "132",
+      "number": 104,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The dual function of the parapodia in Nereis diversicolor is",
+      "options": [
+        "Digestion and excretion",
+        "Excretion and locomotion",
+        "Respiration and locomotion",
+        "Respiration and digestion"
+      ],
+      "correct": 2,
+      "explanation": "Parapodia are flattened, vascular lateral lobes. They work as paddles for movement and as gills for gas exchange."
+    },
+    {
+      "ref": "133",
+      "number": 106,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The saliva of Hirudo medicinalis contains an anticoagulant called",
+      "options": [
+        "Heparin",
+        "Haemoglobin",
+        "Hirudin",
+        "Histamine"
+      ],
+      "correct": 2,
+      "explanation": "Leech saliva contains hirudin, which inhibits thrombin and so stops the host's blood from clotting while the leech feeds."
+    },
+    {
+      "ref": "134",
+      "number": 107,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The similar, repeated segments of Nereis diversicolor are called",
+      "options": [
+        "Mesenteries",
+        "Metameres",
+        "Proglottids",
+        "Strobila"
+      ],
+      "correct": 1,
+      "explanation": "Each repeated body segment of an annelid is a metamere (somite)."
+    },
+    {
+      "ref": "135",
+      "number": 108,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The number of segments in Hirudo medicinalis is",
+      "options": [
+        "100",
+        "33",
+        "125",
+        "150"
+      ],
+      "correct": 1,
+      "explanation": "The medicinal leech has a fixed number of 33 (some texts say 34) true segments, each subdivided externally into several annuli."
+    },
+    {
+      "ref": "136",
+      "number": 109,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which of the following organisms possesses suckers?",
+      "options": [
+        "Hirudo medicinalis",
+        "Libyodrilus",
+        "Nereis diversicolor",
+        "Lumbricus rubellus"
+      ],
+      "correct": 0,
+      "explanation": "Leeches have an anterior and a posterior sucker for attachment and feeding. Earthworms and Nereis have none."
+    },
+    {
+      "ref": "137",
+      "number": 110,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Which of the following organisms lives in a U-shaped burrow?",
+      "options": [
+        "Libyodrilus",
+        "Nereis diversicolor",
+        "Hirudo medicinalis",
+        "Lumbricus rubellus"
+      ],
+      "correct": 1,
+      "explanation": "The ragworm Nereis (Hediste) diversicolor lives in U- or J-shaped mucus-lined burrows in estuarine mud and pumps water through them. The source key chose Hirudo, a free-living leech that does not burrow."
+    },
+    {
+      "ref": "138",
+      "number": 112,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "All of the following are molluscs except",
+      "options": [
+        "Periwinkles",
+        "Limpets",
+        "Whelks",
+        "Copepods"
+      ],
+      "correct": 3,
+      "explanation": "Copepods are small crustaceans (Arthropoda). Periwinkles, limpets and whelks are gastropod molluscs."
+    },
+    {
+      "ref": "139",
+      "number": 113,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The phyla Mollusca and Annelida share which of the following features?",
+      "options": [
+        "Trochophore larva",
+        "Metameric segmentation",
+        "Planula larva",
+        "Veliger larva"
+      ],
+      "correct": 0,
+      "explanation": "Both phyla develop through a trochophore larva, which suggests they are related. Molluscs are not segmented, and the veliger is found only in molluscs."
+    },
+    {
+      "ref": "140",
+      "number": 114,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The heart of Archachatina marginata consists of",
+      "options": [
+        "Two auricles and one ventricle",
+        "Two auricles and two ventricles",
+        "One auricle and one ventricle",
+        "One auricle and two ventricles"
+      ],
+      "correct": 2,
+      "explanation": "Pulmonate snails have a two-chambered heart, with one auricle and one ventricle, inside the pericardium."
+    },
+    {
+      "ref": "141",
+      "number": 115,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following phyla is most closely related to Mollusca?",
+      "options": [
+        "Platyhelminthes",
+        "Annelida",
+        "Cnidaria",
+        "Nematoda"
+      ],
+      "correct": 1,
+      "explanation": "Molluscs and annelids are both coelomate protostomes with spiral cleavage and a trochophore larva (Lophotrochozoa)."
+    },
+    {
+      "ref": "142",
+      "number": 116,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which of the following is incorrectly matched?",
+      "options": [
+        "Gastropoda / Archachatina marginata",
+        "Polyplacophora / Neomenia spp.",
+        "Bivalvia / Aspatharia sinuata",
+        "Cephalopoda / cuttlefish"
+      ],
+      "correct": 1,
+      "explanation": "Neomenia is a worm-like aplacophoran (Solenogastres), not a chiton (Polyplacophora)."
+    },
+    {
+      "ref": "143",
+      "number": 117,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Aspatharia sinuata (freshwater mussel) possesses all of the following except",
+      "options": [
+        "Metameric segmentation",
+        "Triploblastic body",
+        "Coelom",
+        "Bilateral symmetry"
+      ],
+      "correct": 0,
+      "explanation": "Molluscs, including bivalves, are not metamerically segmented. They are triploblastic, coelomate and bilaterally symmetrical."
+    },
+    {
+      "ref": "144",
+      "number": 119,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The main function of the osphradium in molluscs is",
+      "options": [
+        "Locomotion",
+        "Chemoreception",
+        "Excretion",
+        "Respiration"
+      ],
+      "correct": 1,
+      "explanation": "The osphradium is a chemosensory patch near the gills that tests incoming water for sediment and chemicals."
+    },
+    {
+      "ref": "145",
+      "number": 120,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "All of the following larval stages are found in molluscs except",
+      "options": [
+        "Ephyra larva",
+        "Veliger larva",
+        "Trochophore larva",
+        "Glochidium larva"
+      ],
+      "correct": 0,
+      "explanation": "The ephyra is the larva of scyphozoan jellyfish. Molluscs have trochophore, veliger and (in freshwater mussels) glochidium larvae."
+    },
+    {
+      "ref": "146",
+      "number": 121,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The exclusive function of the radula is",
+      "options": [
+        "Excretion",
+        "Locomotion",
+        "Chemoreception",
+        "Feeding"
+      ],
+      "correct": 3,
+      "explanation": "The radula is a chitinous ribbon of teeth used for rasping food."
+    },
+    {
+      "ref": "147",
+      "number": 122,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The respiratory pigment of molluscs is",
+      "options": [
+        "Haemerythrin",
+        "Haemocyanin",
+        "Osphradium",
+        "Radula"
+      ],
+      "correct": 1,
+      "explanation": "Most molluscs carry oxygen with the copper-containing pigment haemocyanin. Haemerythrin is found in a few other worm phyla."
+    },
+    {
+      "ref": "148",
+      "number": 123,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "All of the following features are found in molluscs except",
+      "options": [
+        "Locomotion",
+        "Asexual reproduction",
+        "Sexual reproduction",
+        "Nutrition"
+      ],
+      "correct": 1,
+      "explanation": "Molluscs reproduce only sexually. None reproduces asexually by budding or fission."
+    },
+    {
+      "ref": "149",
+      "number": 124,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "All of the following are examples of the class Gastropoda except",
+      "options": [
+        "Periwinkles",
+        "Whelks",
+        "Limpets",
+        "Clams"
+      ],
+      "correct": 3,
+      "explanation": "Clams are bivalves. Periwinkles, whelks and limpets are gastropods."
+    },
+    {
+      "ref": "150",
+      "number": 125,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following organisms undergoes torsion?",
+      "options": [
+        "Archachatina marginata",
+        "Cuttlefish (Sepia)",
+        "Aspatharia sp.",
+        "Neopilina sp."
+      ],
+      "correct": 0,
+      "explanation": "Archachatina, the giant African land snail, is a gastropod, and torsion is characteristic of gastropods."
+    },
+    {
+      "ref": "151",
+      "number": 126,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "All of the following are suggested advantages of torsion in molluscs except",
+      "options": [
+        "It helps in reproduction",
+        "It protects the larva against predators by letting the head withdraw first",
+        "It enables the gills to be bathed with fresh water from in front",
+        "It helps in testing the incoming water"
+      ],
+      "correct": 0,
+      "explanation": "Torsion brings the mantle cavity forward. The head can then retract into the shell first, the gills receive clean water from in front, and the osphradium samples that water. It has no reproductive role."
+    },
+    {
+      "ref": "152",
+      "number": 129,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "All of the following are absent in Aspatharia sinuata except",
+      "options": [
+        "Head",
+        "Osphradium",
+        "Tentacles"
+      ],
+      "correct": 1,
+      "explanation": "Bivalves have no head and no tentacles, but they do have osphradia near the gills."
+    },
+    {
+      "ref": "153",
+      "number": 130,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "All of the following are absent in the cuttlefish (Sepia) except",
+      "options": [
+        "Larval stage",
+        "External fertilisation",
+        "Osphradium",
+        "Ctenidia"
+      ],
+      "correct": 3,
+      "explanation": "Sepia has a pair of ctenidia (gills) in the mantle cavity. It develops directly without a larva, fertilisation is internal, and it lacks an osphradium."
+    },
+    {
+      "ref": "154",
+      "number": 133,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "All of the following features are present in both Periplaneta americana and Nereis diversicolor except",
+      "options": [
+        "Chitinous cuticle (exoskeleton)",
+        "Triploblastic body",
+        "Bilateral symmetry",
+        "Metamerism"
+      ],
+      "correct": 0,
+      "explanation": "The cockroach has a chitinous exoskeleton, but Nereis has only a thin, collagenous cuticle. Both are triploblastic, bilaterally symmetrical and metameric."
+    },
+    {
+      "ref": "155",
+      "number": 134,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which of the following does not describe the arthropod cuticle?",
+      "options": [
+        "Stout",
+        "Non-living",
+        "Chitinous",
+        "Rigid exoskeleton secreted by the endodermis"
+      ],
+      "correct": 3,
+      "explanation": "The arthropod cuticle is a stout, non-living, chitinous exoskeleton secreted by the epidermis, not the endodermis."
+    },
+    {
+      "ref": "156",
+      "number": 135,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following arthropod subphyla is extinct?",
+      "options": [
+        "Uniramia",
+        "Chelicerata",
+        "Trilobita",
+        "Crustacea"
+      ],
+      "correct": 2,
+      "explanation": "Trilobites were marine arthropods that died out at the end of the Permian period."
+    },
+    {
+      "ref": "157",
+      "number": 137,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The respiratory organ of the spider is called",
+      "options": [
+        "Lungs",
+        "Gills",
+        "Book lungs",
+        "Kidneys"
+      ],
+      "correct": 2,
+      "explanation": "Spiders breathe through book lungs: stacks of thin, leaf-like plates in the abdomen (sometimes together with tracheae)."
+    },
+    {
+      "ref": "158",
+      "number": 139,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following organisms possesses swimmerets?",
+      "options": [
+        "Scorpion",
+        "Grasshopper",
+        "Crab",
+        "Housefly"
+      ],
+      "correct": 2,
+      "explanation": "Swimmerets (pleopods) are biramous abdominal appendages of crustaceans such as crabs, prawns and lobsters."
+    },
+    {
+      "ref": "159",
+      "number": 140,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The advancement of arthropods over other invertebrates is the possession of",
+      "options": [
+        "Jointed appendages and an exoskeleton",
+        "A triploblastic body",
+        "A coelomic body cavity",
+        "Metamerism"
+      ],
+      "correct": 0,
+      "explanation": "Annelids are also triploblastic, coelomate and metameric. Jointed appendages and a chitinous exoskeleton are new in arthropods."
+    },
+    {
+      "ref": "160",
+      "number": 141,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The exoskeleton of arthropods helps in the following except",
+      "options": [
+        "Production of the coelom",
+        "Protection against predators",
+        "Protection from water loss",
+        "Colonisation of terrestrial habitats"
+      ],
+      "correct": 0,
+      "explanation": "The exoskeleton protects the animal and reduces water loss, which allowed arthropods to colonise land. It has nothing to do with forming the coelom."
+    },
+    {
+      "ref": "161",
+      "number": 142,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The main difference between a millipede and a centipede is that",
+      "options": [
+        "The former is carnivorous while the latter is herbivorous",
+        "The former is venomous while the latter is not",
+        "The latter has one pair of legs on each segment while the former has two pairs on each segment",
+        "The latter has a head and trunk while the former has a cephalothorax and abdomen"
+      ],
+      "correct": 2,
+      "explanation": "Millipedes (Diplopoda) have two pairs of legs per apparent segment (diplosegments). Centipedes (Chilopoda) have one pair per segment and are the venomous carnivores."
+    },
+    {
+      "ref": "162",
+      "number": 143,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The spider belongs to which class?",
+      "options": [
+        "Diplopoda",
+        "Arachnida",
+        "Insecta",
+        "Chilopoda"
+      ],
+      "correct": 1,
+      "explanation": "Spiders are arachnids, with eight legs, chelicerae and two body regions."
+    },
+    {
+      "ref": "163",
+      "number": 144,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following organisms uses gills for respiration?",
+      "options": [
+        "Grasshopper",
+        "Crab",
+        "Spider",
+        "Millipede"
+      ],
+      "correct": 1,
+      "explanation": "Crabs are aquatic crustaceans that breathe with gills. Grasshoppers and millipedes use tracheae, and spiders use book lungs."
+    },
+    {
+      "ref": "164",
+      "number": 145,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following coelomates has jointed appendages?",
+      "options": [
+        "Archachatina marginata",
+        "Nereis diversicolor",
+        "Periplaneta americana",
+        "Hirudo medicinalis"
+      ],
+      "correct": 2,
+      "explanation": "Periplaneta, the cockroach, is an arthropod with jointed legs. The snail, ragworm and leech lack jointed appendages."
+    },
+    {
+      "ref": "165",
+      "number": 146,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The exoskeleton of arthropods is all of the following except",
+      "options": [
+        "A rigid exoskeleton secreted by the epidermis",
+        "Cellular",
+        "Non-living",
+        "Multilayered"
+      ],
+      "correct": 1,
+      "explanation": "The cuticle is a non-living, acellular, multilayered secretion of the epidermis."
+    },
+    {
+      "ref": "166",
+      "number": 147,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The periodic shedding of the outer cuticular layer is called",
+      "options": [
+        "Burrowing",
+        "Torsion",
+        "Moulting"
+      ],
+      "correct": 2,
+      "explanation": "Because the rigid cuticle cannot grow, arthropods shed it periodically by moulting (ecdysis)."
+    },
+    {
+      "ref": "167",
+      "number": 148,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "How many pairs of legs does a spider have?",
+      "options": [
+        "3 pairs",
+        "4 pairs",
+        "2 pairs",
+        "1 pair"
+      ],
+      "correct": 1,
+      "explanation": "Arachnids have four pairs of walking legs; insects have three."
+    },
+    {
+      "ref": "168",
+      "number": 149,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "All of the following features are observed in Echinodermata except",
+      "options": [
+        "Spiny skin",
+        "Triploblastic body",
+        "Metameric segmentation",
+        "Bilaterally symmetrical larvae"
+      ],
+      "correct": 2,
+      "explanation": "Echinoderms are spiny-skinned triploblastic coelomates with bilateral larvae and radially symmetrical adults. They are not segmented."
+    },
+    {
+      "ref": "169",
+      "number": 150,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "In evolutionary terms, which of the following organisms is most closely related to man?",
+      "options": [
+        "Libyodrilus",
+        "Asterias rubens",
+        "Periplaneta americana",
+        "Ascaris lumbricoides"
+      ],
+      "correct": 1,
+      "explanation": "Echinoderms such as Asterias are deuterostomes like chordates, sharing enterocoelous coelom formation, radial cleavage and a blastopore that becomes the anus."
+    },
+    {
+      "ref": "170",
+      "number": 151,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which of the following is incorrectly matched?",
+      "options": [
+        "Asteroidea / Asterias rubens",
+        "Ophiuroidea / Ophiothrix",
+        "Crinoidea / Antedon spp.",
+        "Echinoidea / Cucumaria sp."
+      ],
+      "correct": 3,
+      "explanation": "Cucumaria is a sea cucumber (Holothuroidea), not a sea urchin (Echinoidea)."
+    },
+    {
+      "ref": "171",
+      "number": 152,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The dual function of the tube feet in Asterias rubens is",
+      "options": [
+        "Respiration and locomotion",
+        "Locomotion and capturing food",
+        "Respiration and reproduction",
+        "Feeding and respiration"
+      ],
+      "correct": 1,
+      "explanation": "Starfish use their tube feet to move and to grip and pull open the shells of prey such as mussels."
+    },
+    {
+      "ref": "172",
+      "number": 153,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The larval stage of Asterias rubens is the",
+      "options": [
+        "Veliger larva",
+        "Brachiolaria larva",
+        "Trochophore larva",
+        "Planula larva"
+      ],
+      "correct": 1,
+      "explanation": "Starfish develop through a bipinnaria larva, which becomes a brachiolaria larva before metamorphosis. Brachiolaria is the only starfish larva listed."
+    },
+    {
+      "ref": "173",
+      "number": 154,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The endoskeletal plates of Asterias rubens are called",
+      "options": [
+        "Spicules",
+        "Ossicles",
+        "Cuticles",
+        "Auricles"
+      ],
+      "correct": 1,
+      "explanation": "The echinoderm endoskeleton is made of calcareous ossicles embedded in the dermis."
+    },
+    {
+      "ref": "174",
+      "number": 155,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The larval stage of Ophiuroidea is the",
+      "options": [
+        "Bipinnaria larva",
+        "Ophiopluteus larva",
+        "Echinopluteus larva",
+        "Veliger larva"
+      ],
+      "correct": 1,
+      "explanation": "Brittle stars (Ophiuroidea) have an ophiopluteus larva, and sea urchins have an echinopluteus."
+    },
+    {
+      "ref": "175",
+      "number": 156,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Aristotle's lantern is a structure found in which class?",
+      "options": [
+        "Asteroidea",
+        "Holothuroidea",
+        "Echinoidea",
+        "Ophiuroidea"
+      ],
+      "correct": 2,
+      "explanation": "Aristotle's lantern is the complex jaw apparatus of sea urchins (Echinoidea)."
+    },
+    {
+      "ref": "176",
+      "number": 157,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The larval stage of Crinoidea is the",
+      "options": [
+        "Vitellaria (doliolaria) larva",
+        "Echinopluteus larva",
+        "Ophiopluteus larva",
+        "Trochophore larva"
+      ],
+      "correct": 0,
+      "explanation": "Crinoids (sea lilies and feather stars) develop through a barrel-shaped, non-feeding vitellaria (doliolaria) larva."
+    },
+    {
+      "ref": "177",
+      "number": 158,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "All of the following organisms possess spines except",
+      "options": [
+        "Asterias rubens",
+        "Crinoids",
+        "Echinus esculentus",
+        "Ophiothrix"
+      ],
+      "correct": 1,
+      "explanation": "Crinoids have smooth, jointed arms with pinnules and no spines. Starfish, sea urchins and Ophiothrix (spiny brittle star) bear spines."
+    },
+    {
+      "ref": "178",
+      "number": 159,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following larval stages is absent in the phylum Echinodermata?",
+      "options": [
+        "Ophiopluteus larva",
+        "Bipinnaria larva",
+        "Echinopluteus larva",
+        "Glochidium larva"
+      ],
+      "correct": 3,
+      "explanation": "The glochidium is the larva of freshwater mussels (Mollusca: Bivalvia)."
+    },
+    {
+      "ref": "179",
+      "number": 1,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "A sponge can be distinguished from other animals by the presence of",
+      "options": [
+        "Hollow body",
+        "Coelenteron",
+        "Choanocytes",
+        "Dermal papillae"
+      ],
+      "correct": 2,
+      "explanation": "Choanocytes (collar cells) are unique to sponges among animals."
+    },
+    {
+      "ref": "180",
+      "number": 2,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Animals of the phylum Porifera are characterised by",
+      "options": [
+        "Diploblastic organisation",
+        "A canal system",
+        "A coelom",
+        "A coelenteron"
+      ],
+      "correct": 1,
+      "explanation": "Sponges have a water canal system (ostia, canals, spongocoel, osculum) through which water flows for feeding, respiration and excretion."
+    },
+    {
+      "ref": "181",
+      "number": 4,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Gemmules in sponges are helpful in",
+      "options": [
+        "Digestion",
+        "Sexual reproduction",
+        "Secretion of spicules",
+        "Survival in drought (unfavourable conditions)"
+      ],
+      "correct": 3,
+      "explanation": "Gemmules are resistant asexual buds of archaeocytes inside a protective coat. They survive drought or freezing and regenerate the sponge when conditions improve."
+    },
+    {
+      "ref": "182",
+      "number": 5,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Most sponges are",
+      "options": [
+        "Solitary",
+        "Colonial",
+        "Freshwater forms",
+        "Cold-water inhabitants"
+      ],
+      "correct": 1,
+      "explanation": "Most sponges grow as colonies or colonial masses; only a minority are solitary, and the great majority are marine."
+    },
+    {
+      "ref": "183",
+      "number": 6,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "In sponges, choanocytes are found",
+      "options": [
+        "On the external body surface",
+        "Lining the spongocoel (gastral cavity) or flagellated chambers",
+        "In the mesodermal layer",
+        "Between the outer and inner layers"
+      ],
+      "correct": 1,
+      "explanation": "Choanocytes form the inner lining (choanoderm) of the spongocoel or flagellated chambers, where they create water currents."
+    },
+    {
+      "ref": "184",
+      "number": 9,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Parazoa includes",
+      "options": [
+        "Cnidaria",
+        "Acnidaria",
+        "Porifera",
+        "None of these"
+      ],
+      "correct": 2,
+      "explanation": "Parazoa ('beside animals') contains the sponges (Porifera), which lack true tissues. All other animals are Eumetazoa."
+    },
+    {
+      "ref": "185",
+      "number": 10,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The most common method of asexual reproduction in sponges is",
+      "options": [
+        "Binary fission",
+        "Budding",
+        "Multiple fission",
+        "Sexual reproduction"
+      ],
+      "correct": 1,
+      "explanation": "Sponges commonly reproduce asexually by external budding, and also by gemmules and fragmentation. They do not undergo binary or multiple fission."
+    },
+    {
+      "ref": "186",
+      "number": 12,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which of these is a freshwater sponge?",
+      "options": [
+        "Scypha",
+        "Euspongia",
+        "Spongilla",
+        "Oscarella"
+      ],
+      "correct": 2,
+      "explanation": "Spongilla is the common freshwater sponge (family Spongillidae). The others are marine."
+    },
+    {
+      "ref": "187",
+      "number": 14,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The common bath sponge is",
+      "options": [
+        "Euplectella",
+        "Spongilla",
+        "Sycon",
+        "Euspongia"
+      ],
+      "correct": 3,
+      "explanation": "Euspongia (Spongia) is the bath sponge, with a soft spongin skeleton. Euplectella is Venus's flower basket."
+    },
+    {
+      "ref": "188",
+      "number": 15,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Digestion in sponges is",
+      "options": [
+        "Intracellular",
+        "Intercellular",
+        "Both intracellular and intercellular",
+        "Extracellular"
+      ],
+      "correct": 0,
+      "explanation": "Food particles are engulfed by choanocytes and amoebocytes and digested inside food vacuoles, so digestion is intracellular."
+    },
+    {
+      "ref": "189",
+      "number": 16,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Nematocysts are specialised structures found in members of the phylum",
+      "options": [
+        "Cnidaria",
+        "Porifera",
+        "Annelida",
+        "Mollusca"
+      ],
+      "correct": 0,
+      "explanation": "Nematocysts (stinging capsules made by cnidocytes) are the defining feature of Cnidaria."
+    },
+    {
+      "ref": "190",
+      "number": 18,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Hydra is placed in the phylum Cnidaria because it has",
+      "options": [
+        "Cnidoblasts",
+        "Tentacles",
+        "A hypostome",
+        "Interstitial cells"
+      ],
+      "correct": 0,
+      "explanation": "The phylum is named after the cnidoblasts (cnidocytes) that make nematocysts."
+    },
+    {
+      "ref": "191",
+      "number": 19,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The poisonous fluid in the nematocysts of Hydra is",
+      "options": [
+        "Toxin",
+        "Hypnotoxin",
+        "Venom",
+        "Haematin"
+      ],
+      "correct": 1,
+      "explanation": "The nematocyst capsule contains hypnotoxin, which paralyses the prey."
+    },
+    {
+      "ref": "192",
+      "number": 20,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Nematocysts are organs of",
+      "options": [
+        "Sensation",
+        "Reproduction",
+        "Defence and offence",
+        "Respiration"
+      ],
+      "correct": 2,
+      "explanation": "Nematocysts are discharged to paralyse prey (offence) and to deter predators (defence)."
+    },
+    {
+      "ref": "193",
+      "number": 21,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Hydra avoids self-fertilisation by being",
+      "options": [
+        "Protogynous",
+        "Hermaphrodite",
+        "Protandrous",
+        "Monoecious"
+      ],
+      "correct": 2,
+      "explanation": "In hermaphrodite Hydra, the testes mature before the ovaries (protandry), so its sperm cannot fertilise its own eggs."
+    },
+    {
+      "ref": "194",
+      "number": 22,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The planula larva is found in the life history of",
+      "options": [
+        "Hydrozoans",
+        "Anthozoans",
+        "Scyphozoans",
+        "All of the above"
+      ],
+      "correct": 3,
+      "explanation": "The ciliated planula is the typical larva of all cnidarian classes."
+    },
+    {
+      "ref": "195",
+      "number": 23,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Polymorphic cnidarians are mainly members of the class",
+      "options": [
+        "Hydrozoa",
+        "Scyphozoa",
+        "Actinozoa",
+        "None of these"
+      ],
+      "correct": 0,
+      "explanation": "Polymorphism is best developed in hydrozoans such as Obelia and the siphonophores (e.g. Physalia)."
+    },
+    {
+      "ref": "196",
+      "number": 24,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Coral-reef-forming coelenterates belong to the class",
+      "options": [
+        "Hydrozoa",
+        "Scyphozoa",
+        "Actinozoa (Anthozoa)",
+        "All of the above"
+      ],
+      "correct": 2,
+      "explanation": "Reef-building stony corals (Scleractinia) are anthozoans."
+    },
+    {
+      "ref": "197",
+      "number": 27,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Six septa (mesenteries in multiples of six) are characteristic of",
+      "options": [
+        "Aurelia",
+        "Hydra",
+        "Obelia",
+        "Sea anemone"
+      ],
+      "correct": 3,
+      "explanation": "Sea anemones (Hexacorallia) have mesenteries arranged in multiples of six. Hydra and Obelia have no septa. The source key chose Obelia."
+    },
+    {
+      "ref": "198",
+      "number": 28,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The sea anemone is a",
+      "options": [
+        "Diploblastic, radially symmetrical animal",
+        "Diploblastic, bilaterally symmetrical animal",
+        "Triploblastic, radially symmetrical animal",
+        "Triploblastic, bilaterally symmetrical animal"
+      ],
+      "correct": 0,
+      "explanation": "Like all cnidarians, the sea anemone is diploblastic and (bi)radially symmetrical."
+    },
+    {
+      "ref": "199",
+      "number": 29,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The most primitive invertebrate to possess musculo-epithelial cells and nerve cells is",
+      "options": [
+        "Sycon",
+        "Spongilla",
+        "Fasciola",
+        "Hydra"
+      ],
+      "correct": 3,
+      "explanation": "Sponges (Sycon, Spongilla) have no muscle or nerve cells. Hydra, a cnidarian, is the simplest animal with musculo-epithelial cells and a nerve net; Fasciola is more advanced."
+    },
+    {
+      "ref": "200",
+      "number": 31,
+      "topic": "Reproduction",
+      "difficulty": "easy",
+      "text": "Typically, the first stage in animal development after zygote formation is a solid ball of cells called the",
+      "options": [
+        "Blastula",
+        "Morula",
+        "Gastrula",
+        "Planula"
+      ],
+      "correct": 1,
+      "explanation": "Cleavage of the zygote first produces a solid ball of cells, the morula, which then hollows out to become the blastula."
+    },
+    {
+      "ref": "201",
+      "number": 32,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Other than the Radiata, eumetazoans are",
+      "options": [
+        "Ablastic (no tissue layers)",
+        "Triploblastic",
+        "Monoblastic",
+        "Diploblastic"
+      ],
+      "correct": 1,
+      "explanation": "Radiata (cnidarians and ctenophores) are diploblastic; all other eumetazoans (Bilateria) have three germ layers."
+    },
+    {
+      "ref": "202",
+      "number": 33,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The eumetazoan phylum sometimes called 'wheel animals' because of their feeding mechanism is",
+      "options": [
+        "Porifera",
+        "Rotifera",
+        "Nematoda",
+        "Anthozoa"
+      ],
+      "correct": 1,
+      "explanation": "Rotifers have a ciliated corona whose beating cilia look like a turning wheel."
+    },
+    {
+      "ref": "203",
+      "number": 36,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The nervous system of most flatworms is best described as",
+      "options": [
+        "A nerve net",
+        "A nerve ladder",
+        "A nerve cord",
+        "A nerve ring",
+        "Lacking"
+      ],
+      "correct": 1,
+      "explanation": "Flatworms have paired longitudinal nerve cords linked by transverse commissures, giving a ladder-like pattern."
+    },
+    {
+      "ref": "204",
+      "number": 37,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Digestion in cnidarians is",
+      "options": [
+        "Internal and extracellular",
+        "Internal and intracellular",
+        "Internal, extracellular and intracellular",
+        "External and intracellular",
+        "External, extracellular and intracellular"
+      ],
+      "correct": 2,
+      "explanation": "Enzymes from gland cells begin digestion extracellularly in the gastrovascular cavity, and nutritive cells finish it intracellularly in food vacuoles."
+    },
+    {
+      "ref": "205",
+      "number": 38,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The largest phylum of pseudocoelomates is",
+      "options": [
+        "Cycliophora",
+        "Platyhelminthes",
+        "Cestoda",
+        "Nematoda",
+        "Rotifera"
+      ],
+      "correct": 3,
+      "explanation": "Nematodes are by far the most species-rich pseudocoelomate phylum. Platyhelminthes are acoelomate and Cestoda is only a class."
+    },
+    {
+      "ref": "206",
+      "number": 39,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Cnidarian larvae are known as",
+      "options": [
+        "Planulae",
+        "Cercariae",
+        "Metacercariae",
+        "Polyps",
+        "Medusae"
+      ],
+      "correct": 0,
+      "explanation": "The free-swimming ciliated larva of cnidarians is the planula. Cercariae and metacercariae are fluke larvae."
+    },
+    {
+      "ref": "207",
+      "number": 40,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "hard",
+      "text": "Which of the following statements about nematocysts is incorrect?",
+      "options": [
+        "Stings from nematocysts may be fatal",
+        "The osmotic pressure in a nematocyst may exceed 100 atmospheres",
+        "Nematocysts turn inside out when fired",
+        "Nematocysts are used only by cnidarians",
+        "Nematocysts may occur on the body of cnidarians as well as on their tentacles"
+      ],
+      "correct": 3,
+      "explanation": "Some animals use nematocysts too: sea slugs (nudibranchs) store undischarged nematocysts from cnidarians they eat and use them for defence. The other statements are true."
+    },
+    {
+      "ref": "208",
+      "number": 41,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The parasite that infects people who eat undercooked pork is",
+      "options": [
+        "Clonorchis",
+        "Schistosoma",
+        "Trichinella",
+        "Caenorhabditis",
+        "Dugesia"
+      ],
+      "correct": 2,
+      "explanation": "Trichinella spiralis encysts in pig muscle and infects people who eat undercooked pork. Taenia solium is also pork-borne but is not listed."
+    },
+    {
+      "ref": "209",
+      "number": 42,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which of the following is characteristic of sponges?",
+      "options": [
+        "Symmetry",
+        "Sexual reproduction",
+        "Tissues",
+        "Organs",
+        "Adult mobility"
+      ],
+      "correct": 1,
+      "explanation": "Sponges reproduce sexually (and asexually). Most are asymmetrical, lack tissues and organs, and are sessile as adults."
+    },
+    {
+      "ref": "210",
+      "number": 43,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "In humans, the infective stage of the liver fluke is the",
+      "options": [
+        "Sporocyst",
+        "Redia",
+        "Miracidium",
+        "Metacercaria",
+        "Cercaria"
+      ],
+      "correct": 3,
+      "explanation": "People and livestock are infected by swallowing metacercariae encysted on water plants."
+    },
+    {
+      "ref": "211",
+      "number": 44,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which of the following is not a characteristic of cnidarians?",
+      "options": [
+        "Tissues",
+        "Symmetry",
+        "Sexual reproduction",
+        "Asexual reproduction",
+        "Organs"
+      ],
+      "correct": 4,
+      "explanation": "Cnidarians are at the tissue level of organisation and lack true organs. They have tissues, radial symmetry, and reproduce both sexually and asexually."
+    },
+    {
+      "ref": "212",
+      "number": 46,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Tapeworms attach to the digestive lining of the host by means of their",
+      "options": [
+        "Proglottids",
+        "Stylets",
+        "Osculum",
+        "Mastax",
+        "Scolex"
+      ],
+      "correct": 4,
+      "explanation": "The scolex (head) carries suckers, and in some species hooks, for attachment to the gut wall."
+    },
+    {
+      "ref": "213",
+      "number": 47,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Water taken in through the pores of sponges exits through the",
+      "options": [
+        "Mesoglea",
+        "Spicules",
+        "Osculum",
+        "Gastrovascular cavity",
+        "Coelenteron"
+      ],
+      "correct": 2,
+      "explanation": "Water leaves the sponge through the large opening called the osculum."
+    },
+    {
+      "ref": "214",
+      "number": 48,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The planulae of which group develop only into polyps?",
+      "options": [
+        "Hydrozoa",
+        "Ctenophora",
+        "Scyphozoa",
+        "Cnidaria",
+        "Anthozoa"
+      ],
+      "correct": 4,
+      "explanation": "Anthozoans have no medusa, so their planulae settle and develop only into polyps."
+    },
+    {
+      "ref": "215",
+      "number": 49,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The Scyphozoa are called jellyfish because of their",
+      "options": [
+        "Mesoderm",
+        "Mesoglea",
+        "Mesenchyme",
+        "Mesentery",
+        "Pectin"
+      ],
+      "correct": 1,
+      "explanation": "The thick, jelly-like mesoglea makes up most of the scyphozoan medusa's bulk."
+    },
+    {
+      "ref": "216",
+      "number": 50,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Which of the following has a one-way (through) digestive system?",
+      "options": [
+        "Ctenophorans",
+        "Flukes",
+        "Tapeworms",
+        "Free-living flatworms",
+        "Cnidarians"
+      ],
+      "correct": 0,
+      "explanation": "Ctenophores have anal pores through which wastes leave, giving a through gut. Flukes, free-living flatworms and cnidarians have blind guts, and tapeworms have no gut."
+    },
+    {
+      "ref": "217",
+      "number": 51,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "Of the eumetazoans listed below, which are generally considered the most primitive?",
+      "options": [
+        "Chordata",
+        "Rotifera",
+        "Onychophora",
+        "Ctenophora",
+        "Pogonophora"
+      ],
+      "correct": 3,
+      "explanation": "Ctenophores are diploblastic and radially symmetrical, so they are the most primitive of the eumetazoans listed."
+    },
+    {
+      "ref": "218",
+      "number": 52,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The phylum of the simplest animals to have a blood-filled circulatory system is",
+      "options": [
+        "Annelida",
+        "Nemertea",
+        "Arthropoda",
+        "Mollusca",
+        "Chordata"
+      ],
+      "correct": 1,
+      "explanation": "Ribbon worms (Nemertea) are acoelomates, yet they have a closed system of blood vessels, the simplest blood circulatory system."
+    },
+    {
+      "ref": "219",
+      "number": 53,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "Which of the following phyla was discovered most recently?",
+      "options": [
+        "Cycliophora",
+        "Cnidaria",
+        "Porifera",
+        "Nematoda",
+        "Platyhelminthes"
+      ],
+      "correct": 0,
+      "explanation": "Cycliophora was described in 1995 from Symbion pandora, which lives on lobster mouthparts."
+    },
+    {
+      "ref": "220",
+      "number": 54,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The phylum of the simplest animals to possess a complete digestive system (mouth and anus) is",
+      "options": [
+        "Nemertea",
+        "Rotifera",
+        "Onychophora",
+        "Ctenophora",
+        "Annelida"
+      ],
+      "correct": 0,
+      "explanation": "Nemerteans are acoelomate worms but have a complete gut with separate mouth and anus, and are treated as the simplest such animals."
+    },
+    {
+      "ref": "221",
+      "number": 55,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Sexually, most flatworms are",
+      "options": [
+        "Parthenogenetic",
+        "Asexual",
+        "Hermaphroditic",
+        "Amorphous"
+      ],
+      "correct": 2,
+      "explanation": "Most flatworms are hermaphrodites with both male and female reproductive organs in one individual."
+    },
+    {
+      "ref": "222",
+      "number": 56,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Animals with the simplest tissue level of organisation are",
+      "options": [
+        "Mesoblastic",
+        "Meroblastic",
+        "Monoblastic",
+        "Diploblastic",
+        "Triploblastic"
+      ],
+      "correct": 3,
+      "explanation": "The simplest animals with true tissues (cnidarians and ctenophores) are diploblastic, with two germ layers."
+    },
+    {
+      "ref": "223",
+      "number": 57,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which term is incorrectly defined?",
+      "options": [
+        "Planula – hollow, ciliated ball of cells",
+        "Proglottids – repeating units of the body of a tapeworm",
+        "Proboscis – a long muscular tube found in nemerteans",
+        "Flame cells – protonephridia found in flatworms",
+        "Mesentery – peritoneum forming a double layer that supports the gut"
+      ],
+      "correct": 0,
+      "explanation": "The planula is a solid ciliated larva, with ectoderm around an inner mass of endoderm cells. It is not hollow."
+    },
+    {
+      "ref": "224",
+      "number": 58,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "In vertebrates the blastopore becomes the anus, and cleavage is indeterminate. An invertebrate phylum sharing these characteristics is",
+      "options": [
+        "Arthropoda",
+        "Nematoda",
+        "Annelida",
+        "Mollusca",
+        "Echinodermata"
+      ],
+      "correct": 4,
+      "explanation": "These are deuterostome features. Echinoderms are deuterostomes like chordates; the other phyla are protostomes."
+    },
+    {
+      "ref": "225",
+      "number": 60,
+      "topic": "Reproduction",
+      "difficulty": "easy",
+      "text": "The outer covering (epidermis) and nervous system of eumetazoans develop from the",
+      "options": [
+        "Ectoderm",
+        "Endoderm",
+        "Mesoderm",
+        "Ectoderm and mesoderm",
+        "All three germ layers"
+      ],
+      "correct": 0,
+      "explanation": "Ectoderm gives rise to the epidermis and the nervous system."
+    },
+    {
+      "ref": "226",
+      "number": 61,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Which one of the following is not a member of the phylum Cnidaria?",
+      "options": [
+        "Jellyfish",
+        "Comb jelly",
+        "Hydra",
+        "Coral",
+        "Sea anemone"
+      ],
+      "correct": 1,
+      "explanation": "Comb jellies belong to the phylum Ctenophora. They have colloblasts instead of nematocysts."
+    },
+    {
+      "ref": "227",
+      "number": 63,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "A cnidocyte is a specialised cell used for",
+      "options": [
+        "Sensing light",
+        "Digesting food",
+        "Capturing food",
+        "Sensing movement",
+        "Circulating water"
+      ],
+      "correct": 2,
+      "explanation": "Cnidocytes fire nematocysts that sting and entangle prey, so they capture food (and defend the animal)."
+    },
+    {
+      "ref": "228",
+      "number": 64,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The key evolutionary advances of the solid (acoelomate) worms are bilateral symmetry and",
+      "options": [
+        "A coelom",
+        "Internal organs",
+        "A one-way digestive tract",
+        "A body cavity",
+        "A circulatory system"
+      ],
+      "correct": 1,
+      "explanation": "Flatworms are the simplest animals with bilateral symmetry and true organs from three germ layers. They lack a body cavity, a through gut and a circulatory system."
+    },
+    {
+      "ref": "229",
+      "number": 66,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The presence of collar cells in sponges suggests an evolutionary relationship between sponges and ciliates.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "Sponge collar cells closely resemble choanoflagellates, not ciliates, so the relationship they suggest is with choanoflagellates."
+    },
+    {
+      "ref": "230",
+      "number": 68,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "A jellyfish is an example of the medusa body form.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "The free-swimming, bell-shaped jellyfish is the medusa form. The attached cylindrical form is the polyp."
+    },
+    {
+      "ref": "231",
+      "number": 69,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Nematodes are animals with a body cavity between the endoderm and the mesoderm.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "The nematode pseudocoel lies between the endoderm (gut) and the mesoderm (body-wall muscle) and is not fully lined by mesoderm."
+    },
+    {
+      "ref": "232",
+      "number": 70,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Solid worms (flatworms) are pseudocoelomates.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "Flatworms are acoelomates: the space between the gut and body wall is filled with mesenchyme (parenchyma)."
+    },
+    {
+      "ref": "233",
+      "number": 71,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Metamerically segmented, bilaterally symmetrical animals bearing jointed appendages are characteristic of",
+      "options": [
+        "Helminthes",
+        "Annelida",
+        "Mollusca",
+        "Arthropoda"
+      ],
+      "correct": 3,
+      "explanation": "Jointed appendages together with metameric segmentation and bilateral symmetry define the Arthropoda."
+    },
+    {
+      "ref": "234",
+      "number": 72,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Pronounced cephalisation is a characteristic of",
+      "options": [
+        "Echinoderms",
+        "Annelida",
+        "Mollusca",
+        "Arthropoda"
+      ],
+      "correct": 3,
+      "explanation": "Arthropods have a well-defined head with a brain, compound eyes, antennae and mouthparts. Echinoderms lack a head, and cephalisation is weaker in annelids."
+    },
+    {
+      "ref": "235",
+      "number": 74,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Division of the body into head, thorax and abdomen is a characteristic of",
+      "options": [
+        "Insecta",
+        "Insecta and Arachnida",
+        "Insecta and Crustacea",
+        "Insecta and Myriapoda"
+      ],
+      "correct": 0,
+      "explanation": "Only insects have three tagmata (head, thorax, abdomen). Arachnids have a cephalothorax and abdomen, crustaceans usually a cephalothorax and abdomen, and myriapods a head and trunk."
+    },
+    {
+      "ref": "236",
+      "number": 75,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The most primitive arthropods belong to the group",
+      "options": [
+        "Arachnida",
+        "Insecta",
+        "Onychophora",
+        "Myriapoda"
+      ],
+      "correct": 2,
+      "explanation": "Onychophorans such as Peripatus, with soft bodies and unjointed legs, are regarded as a link between annelids and arthropods."
+    },
+    {
+      "ref": "237",
+      "number": 77,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The organs of taste in the cockroach are found in the",
+      "options": [
+        "Epipharynx only",
+        "Hypopharynx",
+        "Pharynx",
+        "Palps and epipharynx"
+      ],
+      "correct": 3,
+      "explanation": "The gustatory receptors of the cockroach are on the maxillary and labial palps and on the epipharynx."
+    },
+    {
+      "ref": "238",
+      "number": 78,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The distal (free) ends of the Malpighian tubules in the cockroach",
+      "options": [
+        "Open into the haemolymph",
+        "Open into the coelomic cavity",
+        "Float freely in the haemolymph",
+        "Are attached to the alimentary canal"
+      ],
+      "correct": 2,
+      "explanation": "Malpighian tubules are blind at their distal ends, which float in the haemolymph and absorb wastes. Their proximal ends open into the gut at the midgut–hindgut junction."
+    },
+    {
+      "ref": "239",
+      "number": 79,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Nitrogenous waste in the cockroach is mainly excreted as",
+      "options": [
+        "Urea",
+        "Uric acid",
+        "Ammonia",
+        "Urea and uric acid"
+      ],
+      "correct": 1,
+      "explanation": "Insects are uricotelic: uric acid is insoluble and is excreted with little water loss."
+    },
+    {
+      "ref": "240",
+      "number": 80,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "A feature common to the cockroach and the earthworm is",
+      "options": [
+        "Nephridia",
+        "Ommatidia",
+        "Cocoon formation",
+        "A ventral nerve cord"
+      ],
+      "correct": 3,
+      "explanation": "Both have a double, ganglionated, solid ventral nerve cord. Nephridia occur only in the earthworm and ommatidia only in the cockroach."
+    },
+    {
+      "ref": "241",
+      "number": 81,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Male and female cockroaches can be distinguished by their",
+      "options": [
+        "Size",
+        "Wings",
+        "Anal styles",
+        "Colour"
+      ],
+      "correct": 2,
+      "explanation": "Only male cockroaches have a pair of anal styles on the ninth abdominal segment."
+    },
+    {
+      "ref": "242",
+      "number": 82,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "True and complete metamorphosis is found in",
+      "options": [
+        "Silverfish",
+        "Grasshoppers",
+        "Cockroaches",
+        "Moths and mosquitoes"
+      ],
+      "correct": 3,
+      "explanation": "Moths and mosquitoes pass through egg, larva, pupa and adult. Grasshoppers and cockroaches have incomplete metamorphosis, and silverfish have none."
+    },
+    {
+      "ref": "243",
+      "number": 83,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Communication in bees by special body movements (dances) was discovered by",
+      "options": [
+        "T. H. Morgan",
+        "Karl von Frisch",
+        "Robert Koch",
+        "I. Pavlov"
+      ],
+      "correct": 1,
+      "explanation": "Karl von Frisch decoded the honeybee waggle dance and shared the 1973 Nobel Prize for it."
+    },
+    {
+      "ref": "244",
+      "number": 84,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The photosensitive part of an insect ommatidium is the",
+      "options": [
+        "Crystalline cone",
+        "Pigment cells",
+        "Rhabdome",
+        "Sensory neuron"
+      ],
+      "correct": 2,
+      "explanation": "The rhabdome, formed by the retinular cells, contains the visual pigment that absorbs light."
+    },
+    {
+      "ref": "245",
+      "number": 85,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The mouthparts of the housefly are of the",
+      "options": [
+        "Piercing and sucking type",
+        "Biting and chewing type",
+        "Sucking and sponging type",
+        "Biting, sucking and lapping type"
+      ],
+      "correct": 2,
+      "explanation": "The housefly's labellum works like a sponge, mopping up liquid food that is then sucked up."
+    },
+    {
+      "ref": "246",
+      "number": 87,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The locomotory organs of echinoderms are called",
+      "options": [
+        "Parapodia",
+        "Pseudopodia",
+        "Tube feet",
+        "Setae"
+      ],
+      "correct": 2,
+      "explanation": "Echinoderms move with hydraulic tube feet (podia) worked by the water vascular system."
+    },
+    {
+      "ref": "247",
+      "number": 88,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Echinoderms are related to chordates by their similar development of the",
+      "options": [
+        "Gut",
+        "Nervous system",
+        "Heart",
+        "Coelom"
+      ],
+      "correct": 3,
+      "explanation": "Both are deuterostomes whose coelom forms by enterocoely, budding off from the embryonic gut."
+    },
+    {
+      "ref": "248",
+      "number": 90,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Auricularia is the larva of",
+      "options": [
+        "Echinoidea",
+        "Asteroidea",
+        "Ophiuroidea",
+        "Holothuroidea"
+      ],
+      "correct": 3,
+      "explanation": "The auricularia is the larva of sea cucumbers (Holothuroidea)."
+    },
+    {
+      "ref": "249",
+      "number": 91,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The terrestrial species of Echinodermata is",
+      "options": [
+        "Brittle star",
+        "Starfish",
+        "Sea lily",
+        "None of these"
+      ],
+      "correct": 3,
+      "explanation": "All echinoderms are marine; there are no terrestrial (or freshwater) species."
+    },
+    {
+      "ref": "250",
+      "number": 92,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which of the following is regarded as a living fossil?",
+      "options": [
+        "Holothuria (sea cucumber)",
+        "Antedon (feather star)",
+        "Ophiothrix (brittle star)",
+        "Echinus (sea urchin)"
+      ],
+      "correct": 1,
+      "explanation": "Crinoids such as Antedon are the oldest surviving echinoderm class and have changed little since the Palaeozoic, so they are called living fossils."
+    },
+    {
+      "ref": "251",
+      "number": 93,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which of the following is not true of echinoderms?",
+      "options": [
+        "Exclusively marine habitat",
+        "Schizocoelic coelom",
+        "No excretory organs",
+        "Water vascular system"
+      ],
+      "correct": 1,
+      "explanation": "Echinoderms are enterocoelous deuterostomes; schizocoely is found in protostomes."
+    },
+    {
+      "ref": "252",
+      "number": 95,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Pedicellariae are modified",
+      "options": [
+        "Tube feet",
+        "Integumentary structures",
+        "Spines",
+        "Some other structures"
+      ],
+      "correct": 2,
+      "explanation": "Pedicellariae are small pincer-like structures derived from spines. They keep the surface clean and capture small prey."
+    },
+    {
+      "ref": "253",
+      "number": 96,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Starfishes are",
+      "options": [
+        "Herbivorous",
+        "Carnivorous",
+        "Filter feeders",
+        "Omnivorous"
+      ],
+      "correct": 1,
+      "explanation": "Starfish are predators, mainly of bivalves, which they pry open with their tube feet before everting the stomach."
+    },
+    {
+      "ref": "254",
+      "number": 97,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The larva that occurs in the development of the sea urchin is the",
+      "options": [
+        "Auricularia",
+        "Echinopluteus",
+        "Bipinnaria",
+        "Ophiopluteus"
+      ],
+      "correct": 1,
+      "explanation": "Sea urchins have an echinopluteus larva."
+    },
+    {
+      "ref": "255",
+      "number": 98,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The main difference between starfishes and brittle stars is in the",
+      "options": [
+        "Number of arms",
+        "Tube feet",
+        "Structure of the ambulacral groove",
+        "Pedicellariae"
+      ],
+      "correct": 2,
+      "explanation": "Starfish have open ambulacral grooves with suckered tube feet, whereas brittle stars have closed grooves covered by plates."
+    },
+    {
+      "ref": "256",
+      "number": 99,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "A sausage-shaped body form is characteristic of",
+      "options": [
+        "Echinoidea",
+        "Asteroidea",
+        "Ophiuroidea",
+        "Holothuroidea"
+      ],
+      "correct": 3,
+      "explanation": "Sea cucumbers (Holothuroidea) have elongated, sausage-shaped bodies with a reduced skeleton."
+    },
+    {
+      "ref": "257",
+      "number": 100,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The madreporite is associated with the",
+      "options": [
+        "Haemal system",
+        "Digestive system",
+        "Ambulacral (water vascular) system",
+        "Reproductive system"
+      ],
+      "correct": 2,
+      "explanation": "The madreporite is the sieve plate through which water enters the water vascular (ambulacral) system. The source key chose the haemal system."
+    },
+    {
+      "ref": "258",
+      "number": 101,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Which of the following phyla contains coelomate, unsegmented organisms?",
+      "options": [
+        "Annelida",
+        "Mollusca",
+        "Chordata",
+        "Arthropoda"
+      ],
+      "correct": 1,
+      "explanation": "Molluscs are coelomate but unsegmented. Annelids, arthropods and chordates all show segmentation."
+    },
+    {
+      "ref": "259",
+      "number": 102,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "A head, a muscular foot and a visceral mass: this combination of characters is diagnostic of",
+      "options": [
+        "Echinoderms",
+        "Arthropods",
+        "Molluscs",
+        "Annelids"
+      ],
+      "correct": 2,
+      "explanation": "The molluscan body plan consists of a head, a foot and a visceral mass covered by a mantle."
+    },
+    {
+      "ref": "260",
+      "number": 103,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "An internal shell is present in",
+      "options": [
+        "Pila",
+        "Sepia",
+        "Chiton",
+        "Lamellidens"
+      ],
+      "correct": 1,
+      "explanation": "The cuttlefish Sepia has an internal calcareous shell, the cuttlebone."
+    },
+    {
+      "ref": "261",
+      "number": 105,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The osphradium, which tests the purity of water, is found in",
+      "options": [
+        "Pila",
+        "Starfish",
+        "Housefly",
+        "Earthworm"
+      ],
+      "correct": 0,
+      "explanation": "Pila (apple snail) is a mollusc, and the osphradium is a molluscan chemoreceptor near the gill."
+    },
+    {
+      "ref": "262",
+      "number": 106,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The respiratory organs of a freshwater mussel are",
+      "options": [
+        "Book lungs",
+        "Pulmonary sacs",
+        "Gills (ctenidia)",
+        "Respiratory siphons"
+      ],
+      "correct": 2,
+      "explanation": "Bivalves breathe with large plate-like gills (ctenidia) in the mantle cavity."
+    },
+    {
+      "ref": "263",
+      "number": 107,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Sepia is commonly known as the",
+      "options": [
+        "Starfish",
+        "Jellyfish",
+        "Cuttlefish",
+        "Silverfish"
+      ],
+      "correct": 2,
+      "explanation": "Sepia is the cuttlefish, a cephalopod mollusc."
+    },
+    {
+      "ref": "264",
+      "number": 108,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Ink glands used as a means of escape from predators are present in",
+      "options": [
+        "Pila (Gastropoda)",
+        "Unio (Pelecypoda)",
+        "Sepia (Cephalopoda)",
+        "Dentalium (Scaphopoda)"
+      ],
+      "correct": 2,
+      "explanation": "Cephalopods such as Sepia release ink from an ink sac to confuse predators."
+    },
+    {
+      "ref": "265",
+      "number": 109,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Pearls of commercial value are produced by which genus?",
+      "options": [
+        "Pinctada",
+        "Unio",
+        "Anodonta",
+        "Ostrea"
+      ],
+      "correct": 0,
+      "explanation": "Pinctada, the pearl oyster, produces most commercial pearls. Ostrea is the edible oyster."
+    },
+    {
+      "ref": "266",
+      "number": 110,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "The 'mother-of-pearl' layer of a mollusc shell is the",
+      "options": [
+        "Prismatic layer",
+        "Periostracum",
+        "Nacre",
+        "Mantle"
+      ],
+      "correct": 2,
+      "explanation": "Nacre is the innermost iridescent shell layer (mother-of-pearl), and pearls are made of it."
+    },
+    {
+      "ref": "267",
+      "number": 111,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Which of the following produces a shell of great ornamental value?",
+      "options": [
+        "Pila",
+        "Nautilus",
+        "Unio",
+        "Ostrea"
+      ],
+      "correct": 1,
+      "explanation": "The chambered, pearly coiled shell of Nautilus is prized as an ornament."
+    },
+    {
+      "ref": "268",
+      "number": 112,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The largest invertebrate is",
+      "options": [
+        "Octopus",
+        "Loligo",
+        "Sepia",
+        "Architeuthis"
+      ],
+      "correct": 3,
+      "explanation": "Architeuthis, the giant squid, can reach over 12 m in length."
+    },
+    {
+      "ref": "269",
+      "number": 113,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The shipworm is",
+      "options": [
+        "An annelid",
+        "An echinoderm",
+        "A mollusc",
+        "A limbless amphibian"
+      ],
+      "correct": 2,
+      "explanation": "The shipworm (Teredo) is a wood-boring bivalve mollusc despite its worm-like shape."
+    },
+    {
+      "ref": "270",
+      "number": 114,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "'Devil fish' is the common name of",
+      "options": [
+        "Sepia",
+        "Loligo",
+        "Octopus",
+        "Teredo"
+      ],
+      "correct": 2,
+      "explanation": "The octopus is popularly called the devil fish."
+    },
+    {
+      "ref": "271",
+      "number": 115,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The most advanced molluscs belong to the class",
+      "options": [
+        "Cephalopoda",
+        "Gastropoda",
+        "Amphineura",
+        "Monoplacophora"
+      ],
+      "correct": 0,
+      "explanation": "Cephalopods have a closed circulation, a large brain and camera eyes, making them the most advanced molluscs. Monoplacophorans are among the most primitive. The source key chose Monoplacophora."
+    }
+  ],
+  "held": [
+    {
+      "ref": "h1",
+      "number": 12,
+      "text": "Which class out of the following lacks trophic ability?",
+      "options": [
+        "Sporozoa",
+        "Ciliophora",
+        "Rhizopoda",
+        "Euglenophyta"
+      ],
+      "reason": "Question wording is garbled ('trophic ability'), and the key (Ciliophora) cannot be reconciled with any clear meaning."
+    },
+    {
+      "ref": "h2",
+      "number": 19,
+      "text": "Sponges are in favour of",
+      "options": [
+        "Protogyny",
+        "Protandry",
+        "Both",
+        "None"
+      ],
+      "reason": "Not confident: textbooks differ on whether sponges are protandrous or protogynous (Sycon is often described as protogynous)."
+    },
+    {
+      "ref": "h3",
+      "number": 21,
+      "text": "Which of these is not a characteristic of Lamellibranchia?",
+      "options": [
+        "They are sedentary filter feeders",
+        "Absence of eyes",
+        "Absence of head",
+        "They are burrowers"
+      ],
+      "reason": "Ambiguous: the keyed answer (filter feeders) is in fact a lamellibranch trait, and some bivalves do have eyes; no clear single answer."
+    },
+    {
+      "ref": "h4",
+      "number": 30,
+      "text": "Which of these taxonomists was the first to create a logical arrangement (of organisms)?",
+      "options": [
+        "Charles Darwin",
+        "John Ray",
+        "Aristotle",
+        "Carl von Linné"
+      ],
+      "reason": "Ambiguous: Aristotle made the first classification, John Ray the first logical species-based one, and Linnaeus the hierarchical system; the intended answer is unclear."
+    },
+    {
+      "ref": "h5",
+      "number": 34,
+      "text": "Which animal does not have a mandible?",
+      "options": [
+        "Spider",
+        "Tick",
+        "Scorpion",
+        "Millipede"
+      ],
+      "reason": "Spider, tick and scorpion are all chelicerates without mandibles, so three options are correct."
+    },
+    {
+      "ref": "h6",
+      "number": 38,
+      "text": "Which is concerned with phylogenetic taxonomy?",
+      "options": [
+        "Internal features",
+        "External features",
+        "Everything concerning the organism",
+        "Nucleotide arrangement of organisms"
+      ],
+      "reason": "Ambiguous: phylogenetic taxonomy uses all evidence of evolutionary relationship, so 'everything' and 'nucleotide arrangement' are both defensible."
+    },
+    {
+      "ref": "h7",
+      "number": 39,
+      "text": "The correct order of taxa that shows inclusiveness is",
+      "options": [
+        "Superclass – class – subclass – infraclass",
+        "Infraclass – subclass – class – superclass",
+        "Infraclass – superclass – class – subclass",
+        "Infraclass – class – subclass – superclass"
+      ],
+      "reason": "Two options are correct: A (descending) and B (ascending) both list the taxa in the right order of inclusiveness."
+    },
+    {
+      "ref": "h8",
+      "number": 63,
+      "text": "A good classification system will encourage the following, except",
+      "options": [
+        "Being accepted by all zoologists",
+        "Will not consist of/classify all animals",
+        "Easy retrieval of information",
+        "Discovering all animals"
+      ],
+      "reason": "Garbled options: both B and D describe things a good system does not do, so there is no single clear answer."
+    },
+    {
+      "ref": "h9",
+      "number": 65,
+      "text": "Natural classification has the following characteristics except",
+      "options": [
+        "It has no imposed characteristics",
+        "It transcends human interpretation and judgement",
+        "It is based on evolutionary relationship"
+      ],
+      "reason": "Garbled: all three statements can describe natural classification, and the key (A) is not clearly defensible."
+    },
+    {
+      "ref": "h10",
+      "number": 47,
+      "text": "Which of these is incorrect about cephalopods?",
+      "options": [
+        "They are dioecious",
+        "Haemocoelic system is present",
+        "They excrete dissolved nitrogen",
+        "2–4 pairs of kidneys"
+      ],
+      "reason": "More than one statement is questionable: cephalopods have a closed system, and most have one pair of kidneys (Nautilus has two), so D is also doubtful."
+    },
+    {
+      "ref": "h11",
+      "number": 3,
+      "text": "Planaria sp. differentiates itself from other worms by having one of the following characteristics",
+      "options": [
+        "Possession of mouth at the posterior end",
+        "Possession of mouth at the anterior end",
+        "Possession of sense organ at the larva stage",
+        "It is parasitic in nature"
+      ],
+      "reason": "No option is accurate: the planarian mouth is on the ventral surface near the middle of the body, not at the posterior end."
+    },
+    {
+      "ref": "h12",
+      "number": 4,
+      "text": "All of the following subclasses are endoparasites except",
+      "options": [
+        "Digenea",
+        "Monogenea",
+        "Aspidogastrea",
+        "Turbellaria"
+      ],
+      "reason": "Two correct answers: Monogenea are ectoparasites and Turbellaria are free-living, so neither is endoparasitic."
+    },
+    {
+      "ref": "h13",
+      "number": 6,
+      "text": "All of the following are primary hosts of Gyrodactylus elegans except",
+      "options": [
+        "Pisces",
+        "Mammals",
+        "Amphibians",
+        "Aves"
+      ],
+      "reason": "Gyrodactylus parasitises fish only, so mammals, amphibians and birds are all 'not hosts': three correct options."
+    },
+    {
+      "ref": "h14",
+      "number": 19,
+      "text": "The scientific name of the leopard is",
+      "options": [
+        "panthera pardus",
+        "Panthera pardus",
+        "P Pardus",
+        "Panthera pardus"
+      ],
+      "reason": "The options differ only in capitalisation and italics, which are lost in plain text, so two options look identical."
+    },
+    {
+      "ref": "h15",
+      "number": 36,
+      "text": "Which of the organisms does not possess any locomotory organelle?",
+      "options": [
+        "Paranema sp.",
+        "Plasmodium falciparum",
+        "Toxoplasma gondii",
+        "Balantidium sp."
+      ],
+      "reason": "Two correct answers: Plasmodium and Toxoplasma are both apicomplexans with no locomotory organelles."
+    },
+    {
+      "ref": "h16",
+      "number": 53,
+      "text": "Leucosolenia choanocytes have the following characteristics except",
+      "options": [
+        "It is a respiratory organelle",
+        "It acts as a pump to bring water into the sponge",
+        "It is used for digestion",
+        "It is used for feeding"
+      ],
+      "reason": "Keyed answer (digestion) is doubtful, because choanocytes do carry out intracellular digestion; no clearly wrong option."
+    },
+    {
+      "ref": "h17",
+      "number": 54,
+      "text": "The three body layers of Leucosolenia sp. are",
+      "options": [
+        "Pinacocyte – mesenchyme – flagellated choanocyte",
+        "Pinacocyte – mesohyl – choanocyte",
+        "Porocyte – thesocyte – choanocyte",
+        "Pinacocyte – porocyte – choanocyte"
+      ],
+      "reason": "Two options are equivalent (mesenchyme and mesohyl are the same layer)."
+    },
+    {
+      "ref": "h18",
+      "number": 55,
+      "text": "The spicules of the bath sponge have how many rays?",
+      "options": [
+        "3–4 rays",
+        "1–4 rays",
+        "2–6 rays",
+        "1–3 rays"
+      ],
+      "reason": "The bath sponge (Spongia) has no spicules, only spongin fibres, so the premise is wrong."
+    },
+    {
+      "ref": "h19",
+      "number": 57,
+      "text": "Spicules in glass sponges are made up of",
+      "options": [
+        "Glass",
+        "Silica",
+        "Calcium trioxocarbonate(IV)",
+        "Silicon dioxide"
+      ],
+      "reason": "Two (arguably three) correct options: silica is silicon dioxide."
+    },
+    {
+      "ref": "h20",
+      "number": 81,
+      "text": "(Diagram of four organisms A, B, C, D) Arrange the organisms above in ascending order.",
+      "options": [
+        "A – B – C – D",
+        "B – C – D – A",
+        "D – C – A – B",
+        "D – C – B – A"
+      ],
+      "reason": "Requires a diagram that is not available."
+    },
+    {
+      "ref": "h21",
+      "number": 86,
+      "text": "The classes of the phylum Radiata are distinguished by their",
+      "options": [
+        "Epidermal cavity",
+        "Gastrovascular cavity",
+        "Endodermal layer",
+        "Choanocyte"
+      ],
+      "reason": "Not confident: cnidarian classes are mainly separated by the dominance of polyp vs medusa and other features; the keyed answer is doubtful."
+    },
+    {
+      "ref": "h22",
+      "number": 93,
+      "text": "The larval stage of Libyodrilus is called",
+      "options": [
+        "Planula larva",
+        "Trochophore larva",
+        "Amphiblastula larva",
+        "Stomoblastula larva"
+      ],
+      "reason": "Premise is wrong: earthworms (oligochaetes) have direct development with no larva, so no option is correct."
+    },
+    {
+      "ref": "h23",
+      "number": 96,
+      "text": "The splitting of the mesoderm layer in Nereis diversicolor is due to",
+      "options": [
+        "Presence of coelom",
+        "Metameric segmentation",
+        "Presence of cirri",
+        "Presence of chaetae"
+      ],
+      "reason": "Causation is reversed: splitting of the mesoderm forms the coelom, so no option is a correct cause."
+    },
+    {
+      "ref": "h24",
+      "number": 100,
+      "text": "(Diagram of four organisms A, B, C, D) Which of the following organisms is Actinia equina?",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "reason": "Requires a diagram that is not available."
+    },
+    {
+      "ref": "h25",
+      "number": 103,
+      "text": "All of the following organisms have a larval stage except",
+      "options": [
+        "Hirudo medicinalis",
+        "Archachatina marginata",
+        "Nereis diversicolor",
+        "Fasciola hepatica"
+      ],
+      "reason": "Two correct answers: both Hirudo (leech) and the land snail Archachatina have direct development with no free larva."
+    },
+    {
+      "ref": "h26",
+      "number": 105,
+      "text": "All of the following characteristics are present in Hirudo medicinalis except",
+      "options": [
+        "Possession of cocoon",
+        "Absence of parapodia and chaetae",
+        "It is a blood-sucking organism",
+        "It secretes hirudin"
+      ],
+      "reason": "All four statements are true of Hirudo (leeches do produce cocoons), so no option is correct."
+    },
+    {
+      "ref": "h27",
+      "number": 111,
+      "text": "All of the following classes are present in the phylum Mollusca except",
+      "options": [
+        "Chaetodermomorpha",
+        "Monoplacophora",
+        "Scaphora",
+        "Bivalvia"
+      ],
+      "reason": "Answer depends only on a spelling trick ('Scaphora' for Scaphopoda); not a fair test of content."
+    },
+    {
+      "ref": "h28",
+      "number": 118,
+      "text": "The mantle (cavity) of Archachatina marginata contains the following except",
+      "options": [
+        "Rhopalium",
+        "Ctenidia",
+        "Hypobranchial gland",
+        "Osphradium"
+      ],
+      "reason": "Two correct answers: the rhopalium is a cnidarian organ, and a pulmonate land snail also lacks ctenidia (gills)."
+    },
+    {
+      "ref": "h29",
+      "number": 131,
+      "text": "Which of the following classes shares the same features of the body wall as arthropods?",
+      "options": [
+        "Hirudinea",
+        "Polychaeta",
+        "Turbellaria",
+        "Oligochaeta"
+      ],
+      "reason": "Not confident of the intended answer: the keyed answer (Polychaeta) does not follow clearly from standard texts."
+    },
+    {
+      "ref": "h30",
+      "number": 132,
+      "text": "All of the following features are shared by arthropods and polychaetes except",
+      "options": [
+        "Segmentation with visible demarcation",
+        "Discrete muscular arrangement",
+        "Possession of visceral mass",
+        "Metamerism"
+      ],
+      "reason": "Not confident: the keyed answer (A) does not match standard descriptions; 'visceral mass' (a molluscan feature) looks more likely."
+    },
+    {
+      "ref": "h31",
+      "number": 136,
+      "text": "Which of the following subphyla possesses the highest number of appendages?",
+      "options": [
+        "Chelicerata",
+        "Crustacea",
+        "Trilobita",
+        "Uniramia"
+      ],
+      "reason": "Ambiguous: uniramians such as millipedes, and also trilobites, can have more appendages than crustaceans."
+    },
+    {
+      "ref": "h32",
+      "number": 138,
+      "text": "The body of organisms in the subphylum Chelicerata is divided into",
+      "options": [
+        "Prosoma and opisthosoma",
+        "Head, trunk and abdomen",
+        "Cephalothorax and abdomen",
+        "Head, thorax and pygidium"
+      ],
+      "reason": "Two correct options: prosoma and opisthosoma are the cephalothorax and abdomen."
+    },
+    {
+      "ref": "h33",
+      "number": 160,
+      "text": "(Diagram) Which part is used for respiration?",
+      "options": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "reason": "Requires a diagram that is not available."
+    },
+    {
+      "ref": "h34",
+      "number": 161,
+      "text": "(Diagram) Which part is the eye?",
+      "options": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "reason": "Requires a diagram that is not available."
+    },
+    {
+      "ref": "h35",
+      "number": 162,
+      "text": "(Diagram) Which part is called the parapodium?",
+      "options": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "reason": "Requires a diagram that is not available."
+    },
+    {
+      "ref": "h36",
+      "number": 69,
+      "text": "The main function of the cnidoblast in the epidermal layer of Hydra vulgaris is",
+      "options": [
+        "Defence and feeding",
+        "Secretion of nematocysts",
+        "Regeneration",
+        "Movement"
+      ],
+      "reason": "Ambiguous: the cnidoblast produces the nematocyst, which is used for defence and feeding; both A and B are defensible."
+    },
+    {
+      "ref": "h37",
+      "number": 77,
+      "text": "Which of the following is used for ingestion and egestion in Hydra vulgaris?",
+      "options": [
+        "Enteron",
+        "Ectoderm",
+        "Mesoderm",
+        "Endoderm"
+      ],
+      "reason": "No option is correct: Hydra ingests and egests through its mouth (hypostome); the enteron is the digestive cavity."
+    },
+    {
+      "ref": "h38",
+      "number": 127,
+      "text": "All of the following are present in Archachatina marginata except",
+      "options": [
+        "Tentacles",
+        "Eyes",
+        "Osphradia",
+        "Statocysts"
+      ],
+      "reason": "Not confident whether Archachatina (a stylommatophoran) has an osphradium; the source key cannot be verified."
+    },
+    {
+      "ref": "h39",
+      "number": 45,
+      "text": "Which one of the following characteristics is found in cnidarians?",
+      "options": [
+        "Organs",
+        "Respiratory system",
+        "Blood vessels",
+        "Specialized internal cavity",
+        "Nervous system"
+      ],
+      "reason": "Two correct options: cnidarians have both a gastrovascular cavity and a nerve net."
+    },
+    {
+      "ref": "h40",
+      "number": 59,
+      "text": "The sponges have all of the following characteristics except",
+      "options": [
+        "Highly specialized cells",
+        "Simple tissues",
+        "A gel-like matrix",
+        "Cell recognition",
+        "Complex multicellularity"
+      ],
+      "reason": "Ambiguous: sponges are said to lack true tissues, but whether they have 'highly specialized cells' and 'complex multicellularity' is contested, so the answer is not clear-cut."
+    },
+    {
+      "ref": "h41",
+      "number": 73,
+      "text": "A haemocoelic body cavity is a characteristic of",
+      "options": [
+        "Ascaris",
+        "Leech",
+        "Cockroach",
+        "Snails"
+      ],
+      "reason": "Two correct options: both cockroaches (arthropods) and snails (molluscs) have a haemocoel."
+    },
+    {
+      "ref": "h42",
+      "number": 86,
+      "text": "Which of the following systems is found in echinoderms?",
+      "options": [
+        "Nervous system",
+        "Excretory system",
+        "Respiratory system",
+        "System of internal skeleton"
+      ],
+      "reason": "Two correct options: echinoderms have both a nervous system and an endoskeleton."
+    },
+    {
+      "ref": "h43",
+      "number": 94,
+      "text": "Bipinnaria larva is found in the development of a",
+      "options": [
+        "Sea lily",
+        "Starfish",
+        "Sea cucumber",
+        "Sea star"
+      ],
+      "reason": "Two identical correct options: starfish and sea star are the same animal."
+    },
+    {
+      "ref": "h44",
+      "number": 104,
+      "text": "Identify the larva which is present only in members of gastropods",
+      "options": [
+        "Trochophore",
+        "Veliger",
+        "Glochidium",
+        "Muller's larva"
+      ],
+      "reason": "No option is correct: the veliger also occurs in bivalves, and none of the larvae is unique to gastropods."
+    }
+  ],
+  "quizzes": [
+    {
+      "ref": "t1",
+      "title": "Exam Practice · Test 1 (50 Qs)",
+      "timeLimitMin": 45,
+      "negativeMark": 0,
+      "questions": [
+        "160",
+        "229",
+        "51",
+        "101",
+        "13",
+        "10",
+        "67",
+        "169",
+        "199",
+        "94",
+        "70",
+        "131",
+        "66",
+        "96",
+        "173",
+        "72",
+        "208",
+        "219",
+        "213",
+        "248",
+        "21",
+        "134",
+        "84",
+        "256",
+        "109",
+        "23",
+        "225",
+        "156",
+        "122",
+        "121",
+        "127",
+        "200",
+        "63",
+        "202",
+        "33",
+        "125",
+        "65",
+        "64",
+        "166",
+        "36",
+        "175",
+        "139",
+        "151",
+        "154",
+        "194",
+        "71",
+        "197",
+        "93",
+        "62",
+        "25"
+      ]
+    },
+    {
+      "ref": "t2",
+      "title": "Exam Practice · Test 2 (50 Qs)",
+      "timeLimitMin": 45,
+      "negativeMark": 0,
+      "questions": [
+        "232",
+        "128",
+        "222",
+        "235",
+        "124",
+        "20",
+        "215",
+        "88",
+        "187",
+        "29",
+        "133",
+        "61",
+        "39",
+        "100",
+        "255",
+        "73",
+        "181",
+        "201",
+        "216",
+        "217",
+        "163",
+        "266",
+        "50",
+        "11",
+        "35",
+        "164",
+        "75",
+        "15",
+        "47",
+        "69",
+        "230",
+        "162",
+        "129",
+        "244",
+        "68",
+        "27",
+        "30",
+        "2",
+        "170",
+        "231",
+        "55",
+        "193",
+        "253",
+        "260",
+        "80",
+        "44",
+        "210",
+        "211",
+        "191",
+        "49"
+      ]
+    },
+    {
+      "ref": "t3",
+      "title": "Exam Practice · Test 3 (50 Qs)",
+      "timeLimitMin": 45,
+      "negativeMark": 0,
+      "questions": [
+        "56",
+        "104",
+        "218",
+        "198",
+        "146",
+        "76",
+        "54",
+        "45",
+        "41",
+        "136",
+        "207",
+        "185",
+        "126",
+        "271",
+        "148",
+        "114",
+        "269",
+        "58",
+        "178",
+        "264",
+        "4",
+        "262",
+        "132",
+        "214",
+        "79",
+        "161",
+        "221",
+        "99",
+        "57",
+        "172",
+        "137",
+        "153",
+        "179",
+        "52",
+        "24",
+        "53",
+        "152",
+        "205",
+        "7",
+        "43",
+        "233",
+        "135",
+        "60",
+        "6",
+        "203",
+        "195",
+        "111",
+        "238",
+        "180",
+        "234"
+      ]
+    },
+    {
+      "ref": "t4",
+      "title": "Exam Practice · Test 4 (50 Qs)",
+      "timeLimitMin": 45,
+      "negativeMark": 0,
+      "questions": [
+        "184",
+        "28",
+        "87",
+        "246",
+        "176",
+        "265",
+        "48",
+        "177",
+        "105",
+        "110",
+        "190",
+        "167",
+        "245",
+        "140",
+        "106",
+        "157",
+        "138",
+        "263",
+        "91",
+        "130",
+        "228",
+        "237",
+        "220",
+        "113",
+        "120",
+        "249",
+        "31",
+        "1",
+        "18",
+        "82",
+        "102",
+        "19",
+        "9",
+        "90",
+        "123",
+        "261",
+        "59",
+        "243",
+        "147",
+        "98",
+        "270",
+        "46",
+        "92",
+        "212",
+        "108",
+        "97",
+        "78",
+        "171",
+        "268",
+        "224"
+      ]
+    },
+    {
+      "ref": "t5",
+      "title": "Exam Practice · Test 5 (50 Qs)",
+      "timeLimitMin": 45,
+      "negativeMark": 0,
+      "questions": [
+        "115",
+        "86",
+        "226",
+        "150",
+        "189",
+        "34",
+        "188",
+        "192",
+        "250",
+        "155",
+        "149",
+        "236",
+        "77",
+        "32",
+        "241",
+        "159",
+        "95",
+        "118",
+        "16",
+        "17",
+        "112",
+        "12",
+        "81",
+        "267",
+        "186",
+        "103",
+        "14",
+        "8",
+        "227",
+        "107",
+        "209",
+        "247",
+        "144",
+        "42",
+        "183",
+        "258",
+        "259",
+        "158",
+        "116",
+        "251",
+        "141",
+        "74",
+        "254",
+        "3",
+        "38",
+        "252",
+        "240",
+        "239",
+        "165",
+        "119"
+      ]
+    },
+    {
+      "ref": "t6",
+      "title": "Exam Practice · Test 6 (21 Qs)",
+      "timeLimitMin": 19,
+      "negativeMark": 0,
+      "questions": [
+        "5",
+        "206",
+        "182",
+        "40",
+        "168",
+        "174",
+        "26",
+        "257",
+        "145",
+        "37",
+        "83",
+        "117",
+        "142",
+        "223",
+        "85",
+        "242",
+        "143",
+        "89",
+        "196",
+        "204",
+        "22"
+      ]
+    }
+  ]
+}

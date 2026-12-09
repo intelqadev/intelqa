@@ -1,0 +1,1083 @@
+{
+  "course": "PHY 115",
+  "courseTitle": "Mechanics & Properties of Matter",
+  "instructions": "Timed like the real CBT: 50 questions in 45 minutes. Every answer is explained after you submit.",
+  "notice": "1 new timed practice test, with 58 new past questions, every answer explained.",
+  "topics": [
+    "Motion",
+    "Properties of matter & fluids",
+    "Momentum & collisions",
+    "Rotation & oscillations",
+    "Work, energy & power",
+    "Units & measurement",
+    "Forces"
+  ],
+  "questions": [
+    {
+      "ref": "1",
+      "number": 2,
+      "topic": "Motion",
+      "difficulty": "medium",
+      "text": "A body is projected with an initial velocity of 135 m/s at an angle of 45° to the horizontal. What is the time taken to reach the maximum height? (Take g = 9.8 m/s²)",
+      "options": [
+        "7.8 s",
+        "9.74 s",
+        "9.81 s",
+        "6.78 s"
+      ],
+      "correct": 1,
+      "explanation": "t = u sin θ / g = 135 × 0.7071 / 9.8 ≈ 95.5 / 9.8 ≈ 9.74 s."
+    },
+    {
+      "ref": "2",
+      "number": 3,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "Which of the following represents the equation of continuity?",
+      "options": [
+        "A₁/V₁ = A₂/V₂",
+        "A₁V₁ = A₂V₂",
+        "A₁V₂ = A₂V₁",
+        "A₁/V₂ = A₂/V₁"
+      ],
+      "correct": 1,
+      "explanation": "For an incompressible fluid the volume flow rate is the same at every cross-section, so area × speed is constant: A₁V₁ = A₂V₂."
+    },
+    {
+      "ref": "3",
+      "number": 4,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "The contact angle for a liquid that rises in a capillary tube is",
+      "options": [
+        "0°",
+        "Acute",
+        "Obtuse",
+        "90°"
+      ],
+      "correct": 1,
+      "explanation": "A liquid rises in a capillary when it wets the glass, which means its contact angle is acute (less than 90°); liquids with obtuse angles, like mercury, are depressed."
+    },
+    {
+      "ref": "4",
+      "number": 5,
+      "topic": "Momentum & collisions",
+      "difficulty": "medium",
+      "text": "Which of these cannot be a unit of impulse?",
+      "options": [
+        "J s/m",
+        "N m⁻¹",
+        "N s",
+        "kg m s⁻¹"
+      ],
+      "correct": 1,
+      "explanation": "Impulse = force × time, with units N s = kg m s⁻¹; J s/m = (N m)s/m = N s as well. N m⁻¹ is force per length, not impulse."
+    },
+    {
+      "ref": "5",
+      "number": 6,
+      "topic": "Momentum & collisions",
+      "difficulty": "hard",
+      "text": "A body of mass 12.2 kg moving at 15.0 m/s collides with another body of mass 2.2 kg moving at 28.4 m/s in the same direction. If the collision is perfectly inelastic, how much kinetic energy is lost (converted to other forms) in the collision?",
+      "options": [
+        "180 J",
+        "169 J",
+        "167 J",
+        "160 J"
+      ],
+      "correct": 2,
+      "explanation": "Common velocity v = (12.2×15 + 2.2×28.4)/14.4 ≈ 17.05 m/s. KE before ≈ 1372.5 + 887.2 = 2259.7 J; KE after = ½ × 14.4 × 17.05² ≈ 2092.4 J, so about 167 J is lost."
+    },
+    {
+      "ref": "6",
+      "number": 7,
+      "topic": "Rotation & oscillations",
+      "difficulty": "easy",
+      "text": "A simple pendulum has its equilibrium position at Q and its maximum displacements at P and R. Which of these is NOT true?",
+      "options": [
+        "There is no potential energy at Q (taking Q as the reference level)",
+        "Potential energy is maximum at P and R",
+        "Potential energy is maximum at Q",
+        "Kinetic energy is maximum at Q"
+      ],
+      "correct": 2,
+      "explanation": "At the equilibrium position Q the bob is lowest and fastest, so kinetic energy is maximum and potential energy is minimum there; potential energy is maximum at the turning points P and R."
+    },
+    {
+      "ref": "7",
+      "number": 8,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "If the cross-sectional area of a pipe is A and the average speed of the fluid is V, the formula for the volume flow rate J is",
+      "options": [
+        "J = A/V",
+        "J = AV",
+        "J = AV²",
+        "J = A²/V"
+      ],
+      "correct": 1,
+      "explanation": "Volume flow rate is the volume passing per second: area × speed, J = AV (units m² × m/s = m³/s)."
+    },
+    {
+      "ref": "8",
+      "number": 9,
+      "topic": "Work, energy & power",
+      "difficulty": "medium",
+      "text": "Two masses, 1 g and 4 g, have the same kinetic energy. Calculate the ratio of their linear momenta.",
+      "options": [
+        "1 : 16",
+        "1 : 4",
+        "1 : 2",
+        "1 : 8"
+      ],
+      "correct": 2,
+      "explanation": "p = √(2mE), so with equal E, p₁/p₂ = √(m₁/m₂) = √(1/4) = 1/2."
+    },
+    {
+      "ref": "9",
+      "number": 10,
+      "topic": "Rotation & oscillations",
+      "difficulty": "easy",
+      "text": "Angular position is the",
+      "options": [
+        "angle of reference relative to a dynamic direction",
+        "angle of reference relative to a direction",
+        "angle of reference relative to a fixed direction",
+        "All the options are correct"
+      ],
+      "correct": 2,
+      "explanation": "Angular position is the angle a radial line makes with a fixed reference direction (such as the positive x-axis)."
+    },
+    {
+      "ref": "10",
+      "number": 12,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "If the moment of inertia of a body is I = Ma²/2, what is its radius of gyration?",
+      "options": [
+        "(a²/2)^½",
+        "a²/2",
+        "a/2",
+        "a/4"
+      ],
+      "correct": 0,
+      "explanation": "I = Mk², so k² = a²/2 and k = (a²/2)^½ = a/√2."
+    },
+    {
+      "ref": "11",
+      "number": 13,
+      "topic": "Momentum & collisions",
+      "difficulty": "easy",
+      "text": "Which of these is true for two objects undergoing an elastic collision?\nI. KE before = KE after\nII. Total momentum is conserved\nIII. The two objects bounce off and move with different velocities",
+      "options": [
+        "I & II",
+        "I & III",
+        "II & III",
+        "All of the above"
+      ],
+      "correct": 3,
+      "explanation": "In an elastic collision both kinetic energy and momentum are conserved, and the bodies separate after impact rather than moving together, so all three statements hold."
+    },
+    {
+      "ref": "12",
+      "number": 14,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "Stress leads to (causes)",
+      "options": [
+        "Strain and deformation",
+        "Strain and reformation",
+        "Strain and compression",
+        "Strain and extension"
+      ],
+      "correct": 0,
+      "explanation": "Applying stress to a body deforms it; the fractional deformation is the strain. Compression or extension are only particular kinds of deformation."
+    },
+    {
+      "ref": "13",
+      "number": 15,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "Dimensional analysis helps to",
+      "options": [
+        "reform equations",
+        "derive equations",
+        "all of the above",
+        "none of the above"
+      ],
+      "correct": 1,
+      "explanation": "Dimensions are used to derive the form of a physical relation (and to check equations for consistency)."
+    },
+    {
+      "ref": "14",
+      "number": 16,
+      "topic": "Motion",
+      "difficulty": "easy",
+      "text": "The formula for the maximum height of a projectile launched with speed u at angle α is",
+      "options": [
+        "2u sin α / g",
+        "u² sin 2α / g",
+        "u sin α / g",
+        "u² sin²α / 2g"
+      ],
+      "correct": 3,
+      "explanation": "At maximum height the vertical velocity is zero, so (u sin α)² = 2gH, giving H = u² sin²α / 2g."
+    },
+    {
+      "ref": "15",
+      "number": 18,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "The period of a simple pendulum is 2 s. If the length of the string is doubled, what is the new period?",
+      "options": [
+        "1.41 s",
+        "2.83 s",
+        "2.00 s",
+        "4.00 s"
+      ],
+      "correct": 1,
+      "explanation": "T = 2π√(L/g) ∝ √L, so doubling L multiplies T by √2: 2 × 1.414 ≈ 2.83 s."
+    },
+    {
+      "ref": "16",
+      "number": 19,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "Shear strain is given by (α is the angle of shear)",
+      "options": [
+        "tan α",
+        "sin α cos α",
+        "cos α sin α",
+        "cos α"
+      ],
+      "correct": 0,
+      "explanation": "Shear strain is the sideways displacement divided by the height of the layer, which equals tan α (≈ α for small angles)."
+    },
+    {
+      "ref": "17",
+      "number": 21,
+      "topic": "Motion",
+      "difficulty": "hard",
+      "text": "The velocity of a body changes from u = −3.2i + 6.0j m/s to v = 2.9i − 4.1j m/s in 5 s. Find the magnitude of its acceleration.",
+      "options": [
+        "0.68 m/s²",
+        "0.94 m/s²",
+        "2.36 m/s²",
+        "2.56 m/s²"
+      ],
+      "correct": 2,
+      "explanation": "a = (v − u)/t = (6.1i − 10.1j)/5 = 1.22i − 2.02j, so |a| = √(1.22² + 2.02²) = √5.57 ≈ 2.36 m/s²."
+    },
+    {
+      "ref": "18",
+      "number": 22,
+      "topic": "Work, energy & power",
+      "difficulty": "medium",
+      "text": "What is the potential energy at a point r if the force is F = −k/r²?",
+      "options": [
+        "k/r",
+        "−k/r",
+        "k/r²",
+        "−k/r²"
+      ],
+      "correct": 1,
+      "explanation": "F = −dU/dr, so U = −∫F dr = ∫k/r² dr = −k/r (taking U = 0 at infinity)."
+    },
+    {
+      "ref": "19",
+      "number": 23,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "A body moves in a circle of radius 0.02 m with a speed of 0.88 m/s. Calculate the frequency.",
+      "options": [
+        "44 Hz",
+        "7 Hz",
+        "5 Hz",
+        "22 Hz"
+      ],
+      "correct": 1,
+      "explanation": "ω = v/r = 0.88/0.02 = 44 rad/s, and f = ω/2π = 44/6.283 ≈ 7 Hz."
+    },
+    {
+      "ref": "20",
+      "number": 24,
+      "topic": "Motion",
+      "difficulty": "easy",
+      "text": "A body changes velocity from 15 m/s to 45 m/s in 5 s. Calculate the acceleration.",
+      "options": [
+        "15 m/s²",
+        "45 m/s²",
+        "6 m/s²",
+        "5 m/s²"
+      ],
+      "correct": 2,
+      "explanation": "a = (45 − 15)/5 = 6 m/s²."
+    },
+    {
+      "ref": "21",
+      "number": 26,
+      "topic": "Work, energy & power",
+      "difficulty": "easy",
+      "text": "A body of mass 50 g is dropped from the ceiling and reaches the floor in one second. What is its potential energy when it is at the floor (taking the floor as the reference level)?",
+      "options": [
+        "0 J",
+        "256 J",
+        "28 J",
+        "15 J"
+      ],
+      "correct": 0,
+      "explanation": "Potential energy mgh is measured from the floor, so at the floor h = 0 and the potential energy is 0 J; it has all been converted to kinetic energy."
+    },
+    {
+      "ref": "22",
+      "number": 27,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "Identify the equation: P₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂",
+      "options": [
+        "Poiseuille's equation",
+        "Bernoulli's equation",
+        "Torricelli's theorem",
+        "Continuity equation"
+      ],
+      "correct": 1,
+      "explanation": "This is Bernoulli's equation: pressure + kinetic energy per unit volume + potential energy per unit volume is constant along a streamline."
+    },
+    {
+      "ref": "23",
+      "number": 28,
+      "topic": "Forces",
+      "difficulty": "easy",
+      "text": "Which of the following is NOT a natural (fundamental) force?",
+      "options": [
+        "Radioactive (weak nuclear) force",
+        "Force between the nucleus and an electron",
+        "Centripetal and centrifugal force"
+      ],
+      "correct": 2,
+      "explanation": "The weak nuclear force and the electromagnetic nucleus–electron attraction are fundamental forces. Centripetal force is just the name for whichever net force points to the centre, and centrifugal force is a fictitious force."
+    },
+    {
+      "ref": "24",
+      "number": 29,
+      "topic": "Units & measurement",
+      "difficulty": "medium",
+      "text": "Which of these has the dimension MLT?",
+      "options": [
+        "Work",
+        "Pressure",
+        "Power",
+        "None"
+      ],
+      "correct": 3,
+      "explanation": "Work is ML²T⁻², pressure is ML⁻¹T⁻² and power is ML²T⁻³, so none of them is MLT."
+    },
+    {
+      "ref": "25",
+      "number": 30,
+      "topic": "Work, energy & power",
+      "difficulty": "medium",
+      "text": "A force of 25 N drags an object through a distance of 10 m against a frictional force of 7 N. Calculate the resultant (net) work done.",
+      "options": [
+        "180 J",
+        "250 J",
+        "70 J",
+        "36 J"
+      ],
+      "correct": 0,
+      "explanation": "Net force = 25 − 7 = 18 N, so net work = 18 × 10 = 180 J."
+    },
+    {
+      "ref": "26",
+      "number": 31,
+      "topic": "Forces",
+      "difficulty": "medium",
+      "text": "A force of 140 N is just enough to slide a 60 kg body along a horizontal surface. Calculate the coefficient of friction. (Take g = 9.8 m/s²)",
+      "options": [
+        "0.24",
+        "0.14",
+        "0.30",
+        "0.36"
+      ],
+      "correct": 0,
+      "explanation": "μ = F/(mg) = 140/(60 × 9.8) = 140/588 ≈ 0.24."
+    },
+    {
+      "ref": "27",
+      "number": 32,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "A mass of 50 g on a spring oscillates with a period of 1.7 s. Calculate the force constant of the spring.",
+      "options": [
+        "0.88 N/m",
+        "0.68 N/m",
+        "0.56 N/m",
+        "0.78 N/m"
+      ],
+      "correct": 1,
+      "explanation": "T = 2π√(m/k) gives k = 4π²m/T² = 39.48 × 0.05 / 2.89 ≈ 0.68 N/m."
+    },
+    {
+      "ref": "28",
+      "number": 33,
+      "topic": "Motion",
+      "difficulty": "easy",
+      "text": "What time does an object starting from rest take to reach a velocity of 60 m/s if its acceleration is 14 m/s²?",
+      "options": [
+        "3.29 s",
+        "4.26 s",
+        "4.29 s",
+        "3.33 s"
+      ],
+      "correct": 2,
+      "explanation": "t = v/a = 60/14 ≈ 4.29 s."
+    },
+    {
+      "ref": "29",
+      "number": 35,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "Which of the following is NOT a derived unit?",
+      "options": [
+        "Steradian",
+        "Radian",
+        "Ampere",
+        "Tesla"
+      ],
+      "correct": 2,
+      "explanation": "The ampere is an SI base unit. The radian and steradian are dimensionless derived units, and the tesla is derived (kg s⁻² A⁻¹)."
+    },
+    {
+      "ref": "30",
+      "number": 36,
+      "topic": "Rotation & oscillations",
+      "difficulty": "easy",
+      "text": "For a body in circular motion, the force that acts away from (opposite to) the centre of rotation is called",
+      "options": [
+        "centripetal force",
+        "centrifugal force",
+        "tension",
+        "gravitation"
+      ],
+      "correct": 1,
+      "explanation": "Centripetal force points towards the centre; the outward (apparent) force felt in the rotating frame is the centrifugal force."
+    },
+    {
+      "ref": "31",
+      "number": 37,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "medium",
+      "text": "A square wire frame of side L rests on the surface of a liquid of surface tension T. What force (in addition to its weight) is required to pull the frame out of the liquid?",
+      "options": [
+        "8TL",
+        "4TL",
+        "6TL",
+        "2TL"
+      ],
+      "correct": 0,
+      "explanation": "The liquid film pulls along the whole perimeter 4L on both its sides, so F = 2 × T × 4L = 8TL."
+    },
+    {
+      "ref": "32",
+      "number": 38,
+      "topic": "Momentum & collisions",
+      "difficulty": "medium",
+      "text": "A mass of 25 kg moving at 12 m/s splits into two masses, m₁ = 20 kg and m₂ = 5 kg. If m₁ moves on at 10 m/s in the same direction, find the velocity of m₂.",
+      "options": [
+        "20 m/s",
+        "15 m/s",
+        "12 m/s",
+        "10 m/s"
+      ],
+      "correct": 0,
+      "explanation": "Momentum is conserved: 25 × 12 = 20 × 10 + 5v₂, so 300 = 200 + 5v₂ and v₂ = 20 m/s."
+    },
+    {
+      "ref": "33",
+      "number": 39,
+      "topic": "Motion",
+      "difficulty": "easy",
+      "text": "A projectile is launched with speed V₀ at an angle α. What is the expression for the time of flight?",
+      "options": [
+        "T = 2V₀ sin α / g",
+        "T = V₀² sin α / 2g",
+        "T = V₀² sin α / g",
+        "T = V₀ sin 2α / g"
+      ],
+      "correct": 0,
+      "explanation": "Time to the top is V₀ sin α / g, and the flight is symmetric, so T = 2V₀ sin α / g."
+    },
+    {
+      "ref": "34",
+      "number": 40,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "A body of mass 50 g oscillates in SHM with an amplitude of 12 cm and angular frequency ω = 3.986 rad/s. Calculate its maximum velocity.",
+      "options": [
+        "0.48 m/s",
+        "0.12 m/s",
+        "0.38 m/s",
+        "0.26 m/s"
+      ],
+      "correct": 0,
+      "explanation": "v_max = Aω = 0.12 × 3.986 ≈ 0.48 m/s."
+    },
+    {
+      "ref": "35",
+      "number": 41,
+      "topic": "Work, energy & power",
+      "difficulty": "medium",
+      "text": "A mass of 0.02 kg falls from rest from the top of a cliff 40 m high to the ground below. What is its kinetic energy on reaching the ground? (Take g = 9.8 m/s²)",
+      "options": [
+        "7.74 J",
+        "7.84 J",
+        "7.66 J",
+        "7.60 J"
+      ],
+      "correct": 1,
+      "explanation": "All the potential energy becomes kinetic energy: KE = mgh = 0.02 × 9.8 × 40 = 7.84 J."
+    },
+    {
+      "ref": "36",
+      "number": 42,
+      "topic": "Momentum & collisions",
+      "difficulty": "easy",
+      "text": "Which of the following is NOT correct about collisions?",
+      "options": [
+        "For an inelastic collision, KE before = KE after",
+        "For an elastic collision, KE before = KE after",
+        "For an elastic collision, momentum is conserved",
+        "For an inelastic collision, momentum is conserved"
+      ],
+      "correct": 0,
+      "explanation": "Momentum is conserved in all collisions, but kinetic energy is conserved only in elastic ones; in an inelastic collision some KE is lost."
+    },
+    {
+      "ref": "37",
+      "number": 43,
+      "topic": "Momentum & collisions",
+      "difficulty": "easy",
+      "text": "What happens in an elastic collision?\nI. Momentum is conserved\nII. Kinetic energy is conserved\nIII. Momentum is increased\nIV. Kinetic energy is increased",
+      "options": [
+        "I & II",
+        "I & III",
+        "I, II & IV",
+        "All of the above"
+      ],
+      "correct": 0,
+      "explanation": "An elastic collision conserves both momentum and kinetic energy; neither quantity increases."
+    },
+    {
+      "ref": "38",
+      "number": 45,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "Which of the following types of motion are oscillatory?\n(i) a diving board when used by a diver\n(ii) the balance wheel of a wristwatch\n(iii) the turntable of a record player\n(iv) the centre of a ten kobo coin as it rolls down an inclined plane\n(v) the needle of a d.c. ammeter through which a low-frequency a.c. current is passed",
+      "options": [
+        "i and ii",
+        "i, ii and iii",
+        "ii, iii and iv",
+        "i, ii and v"
+      ],
+      "correct": 3,
+      "explanation": "The diving board, the balance wheel and the ammeter needle all move to and fro about a mean position. The turntable rotates and the rolling coin's centre moves in a straight line, so those are not oscillations."
+    },
+    {
+      "ref": "39",
+      "number": 46,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "The relationship between Young's modulus, stress and strain is",
+      "options": [
+        "Strain = Stress / Young's modulus",
+        "Strain = Young's modulus × Stress",
+        "Strain = Young's modulus / Stress",
+        "Stress = Strain / Young's modulus"
+      ],
+      "correct": 0,
+      "explanation": "Young's modulus E = stress/strain, so strain = stress/E."
+    },
+    {
+      "ref": "40",
+      "number": 47,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "A heavy object hung from a string is lowered into water until it is completely submerged. The object appears lighter because",
+      "options": [
+        "the density of water is less than that of the object",
+        "the pressure is low just below the water surface",
+        "the tension in the string neutralises part of the weight",
+        "it experiences an upthrust"
+      ],
+      "correct": 3,
+      "explanation": "By Archimedes' principle the water exerts an upthrust equal to the weight of water displaced, which reduces the apparent weight. (The source key gave A, but that only explains why it sinks, not why it seems lighter.)"
+    },
+    {
+      "ref": "41",
+      "number": 48,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "medium",
+      "text": "An 80 kg steel cylinder of height 2.0 m stands on an end of area 25 cm². What pressure does it exert on the floor? (Take g = 9.81 m/s²)",
+      "options": [
+        "3.1 × 10⁵ Pa",
+        "3.2 × 10⁻⁵ Pa",
+        "3.1 × 10⁴ Pa",
+        "3.2 × 10⁻⁴ Pa"
+      ],
+      "correct": 0,
+      "explanation": "P = mg/A = (80 × 9.81)/(25 × 10⁻⁴ m²) = 784.8/0.0025 ≈ 3.1 × 10⁵ Pa."
+    },
+    {
+      "ref": "42",
+      "number": 49,
+      "topic": "Units & measurement",
+      "difficulty": "medium",
+      "text": "The energy E of a body depends on its mass M and velocity V. If K is a dimensionless constant, which expression is correct?",
+      "options": [
+        "E = KMV²",
+        "E = KMV⁻²",
+        "E = KMV³",
+        "E = KMV⁻³"
+      ],
+      "correct": 0,
+      "explanation": "Energy has dimensions ML²T⁻², and MV² has dimensions M(LT⁻¹)² = ML²T⁻², so E = KMV²."
+    },
+    {
+      "ref": "43",
+      "number": 50,
+      "topic": "Rotation & oscillations",
+      "difficulty": "hard",
+      "text": "A 50 g mass vibrates in SHM at the end of a spring. The amplitude is 12 cm and the period is 1.7 s. Find the magnitude of its acceleration when x = 6 cm.",
+      "options": [
+        "0.82 m/s²",
+        "0.53 m/s²",
+        "1.42 m/s²",
+        "1.36 m/s²"
+      ],
+      "correct": 0,
+      "explanation": "ω = 2π/1.7 ≈ 3.70 rad/s, so a = ω²x = 13.66 × 0.06 ≈ 0.82 m/s²."
+    },
+    {
+      "ref": "44",
+      "number": 51,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "A pendulum bob swings through an arc of length 10 cm on a string of length (radius) 80 cm. Calculate the angle of oscillation.",
+      "options": [
+        "0.13°",
+        "7.2°",
+        "8.12°",
+        "6.25°"
+      ],
+      "correct": 1,
+      "explanation": "θ = s/r = 10/80 = 0.125 rad = 0.125 × 57.3° ≈ 7.2°."
+    },
+    {
+      "ref": "45",
+      "number": 52,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "A body moving in a circle of radius 30 cm reaches a speed of 15 m/s from rest in 8 s. What is its angular acceleration?",
+      "options": [
+        "1.88 rad/s²",
+        "6.25 rad/s²",
+        "2.36 rad/s²",
+        "7.36 rad/s²"
+      ],
+      "correct": 1,
+      "explanation": "Final ω = v/r = 15/0.3 = 50 rad/s, so α = 50/8 = 6.25 rad/s²."
+    },
+    {
+      "ref": "46",
+      "number": 53,
+      "topic": "Work, energy & power",
+      "difficulty": "medium",
+      "text": "A body of mass 12.5 g has its velocity increased from 10 m/s to 22.2 m/s. Calculate the work done.",
+      "options": [
+        "2.46 J",
+        "3.45 J",
+        "1.45 J",
+        "2.67 J"
+      ],
+      "correct": 0,
+      "explanation": "W = ΔKE = ½ × 0.0125 × (22.2² − 10²) = 0.00625 × 392.84 ≈ 2.46 J."
+    },
+    {
+      "ref": "47",
+      "number": 54,
+      "topic": "Momentum & collisions",
+      "difficulty": "hard",
+      "text": "A mass of 15.2 kg moving at 12 m/s collides with a mass of 12.2 kg moving at 20 m/s in the same direction. If the collision is perfectly inelastic, calculate the energy lost as heat and sound.",
+      "options": [
+        "217 J",
+        "225 J",
+        "210 J",
+        "180 J"
+      ],
+      "correct": 0,
+      "explanation": "Common velocity = (182.4 + 244)/27.4 ≈ 15.56 m/s. KE before = 1094.4 + 2440 = 3534.4 J; KE after = ½ × 27.4 × 15.56² ≈ 3317.7 J, so about 217 J is lost."
+    },
+    {
+      "ref": "48",
+      "number": 55,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "A body starts rotating from rest with an angular acceleration of 3.18 rad/s². What angle (in radians) does it turn through in 8 s?",
+      "options": [
+        "101.76 rad",
+        "203.52 rad",
+        "50.88 rad",
+        "25.44 rad"
+      ],
+      "correct": 0,
+      "explanation": "θ = ½αt² = ½ × 3.18 × 64 = 101.76 rad."
+    },
+    {
+      "ref": "49",
+      "number": 56,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "medium",
+      "text": "A spring is extended by 35 cm when a 400 g mass hangs from it. Calculate the spring constant. (Take g = 9.8 m/s²)",
+      "options": [
+        "11.2 N/m",
+        "10.7 N/m",
+        "5.6 N/m",
+        "8.8 N/m"
+      ],
+      "correct": 0,
+      "explanation": "k = F/e = mg/e = (0.4 × 9.8)/0.35 = 11.2 N/m."
+    },
+    {
+      "ref": "50",
+      "number": 58,
+      "topic": "Units & measurement",
+      "difficulty": "medium",
+      "text": "The period of a pendulum bob is given by T = m^x l^y g^z, where m is mass, l is length and g is acceleration due to gravity. Find x, y and z.",
+      "options": [
+        "0, ½, −½",
+        "½, 0, ½",
+        "0, 0, ½",
+        "½, −½, ½"
+      ],
+      "correct": 0,
+      "explanation": "Matching dimensions T = M^x L^y (LT⁻²)^z: M gives x = 0, T gives −2z = 1 so z = −½, and L gives y + z = 0 so y = ½."
+    },
+    {
+      "ref": "51",
+      "number": 59,
+      "topic": "Motion",
+      "difficulty": "medium",
+      "text": "A body is thrown with an initial velocity of 135 m/s at an angle of 45°. Calculate the maximum height attained. (Take g = 9.8 m/s²)",
+      "options": [
+        "464.9 m",
+        "135.6 m",
+        "67.5 m",
+        "270 m"
+      ],
+      "correct": 0,
+      "explanation": "H = u² sin²θ / 2g = 18225 × 0.5 / 19.6 ≈ 464.9 m."
+    },
+    {
+      "ref": "52",
+      "number": 60,
+      "topic": "Rotation & oscillations",
+      "difficulty": "medium",
+      "text": "A fan rotates at 900 rpm. If the distance from the centre to the tip of a blade is 20 cm, calculate the tangential velocity of the tip.",
+      "options": [
+        "18.85 m/s",
+        "171.89 m/s",
+        "180.00 m/s",
+        "30.00 m/s"
+      ],
+      "correct": 0,
+      "explanation": "900 rpm = 15 rev/s, so ω = 2π × 15 ≈ 94.25 rad/s and v = ωr = 94.25 × 0.2 ≈ 18.85 m/s."
+    },
+    {
+      "ref": "53",
+      "number": 62,
+      "topic": "Units & measurement",
+      "difficulty": "easy",
+      "text": "What is the unit of energy?",
+      "options": [
+        "Metre",
+        "Joule",
+        "Kilogram",
+        "Watt"
+      ],
+      "correct": 1,
+      "explanation": "Energy is measured in joules (1 J = 1 N m); the watt is the unit of power."
+    },
+    {
+      "ref": "54",
+      "number": 63,
+      "topic": "Rotation & oscillations",
+      "difficulty": "easy",
+      "text": "What is the definition of moment of inertia?",
+      "options": [
+        "The sum of the products of the mass of each particle and the square of its perpendicular distance from the axis of rotation",
+        "The product of the mass of a body and its acceleration",
+        "The product of the mass of a body and its velocity",
+        "The work done by a body per unit time"
+      ],
+      "correct": 0,
+      "explanation": "I = Σmr², summing mass × (perpendicular distance from the axis)² over all particles. The other options describe force, momentum and power."
+    },
+    {
+      "ref": "55",
+      "number": 65,
+      "topic": "Work, energy & power",
+      "difficulty": "medium",
+      "text": "How long will it take a 60 kg man to climb a height of 22 m if he expends energy at a rate of 0.25 kW? (Take g = 10 m/s²)",
+      "options": [
+        "5.3 s",
+        "34.5 s",
+        "41.6 s",
+        "52.8 s"
+      ],
+      "correct": 3,
+      "explanation": "Work = mgh = 60 × 10 × 22 = 13 200 J, and t = W/P = 13 200/250 = 52.8 s."
+    },
+    {
+      "ref": "56",
+      "number": 66,
+      "topic": "Motion",
+      "difficulty": "medium",
+      "text": "The velocity of a particle is given by v = 10 cm/s + (2 cm/s³)t². Find the change in velocity between t₁ = 2 s and t₂ = 5 s.",
+      "options": [
+        "54 cm/s",
+        "40 cm/s",
+        "24 cm/s",
+        "42 cm/s"
+      ],
+      "correct": 3,
+      "explanation": "v(5) = 10 + 50 = 60 cm/s and v(2) = 10 + 8 = 18 cm/s, so Δv = 42 cm/s."
+    },
+    {
+      "ref": "57",
+      "number": 70,
+      "topic": "Rotation & oscillations",
+      "difficulty": "easy",
+      "text": "The total kinetic energy of a body that rotates while its centre of mass moves (for example, a rolling body) is given by",
+      "options": [
+        "½mv²",
+        "½mv² + ½Iω²"
+      ],
+      "correct": 1,
+      "explanation": "Total KE = translational KE of the centre of mass (½mv²) plus rotational KE about it (½Iω²)."
+    },
+    {
+      "ref": "58",
+      "number": 72,
+      "topic": "Properties of matter & fluids",
+      "difficulty": "easy",
+      "text": "Which of the following is NOT a type of fluid flow?",
+      "options": [
+        "Compressible and incompressible flow",
+        "Steadfast and unreliable flow"
+      ],
+      "correct": 1,
+      "explanation": "Flows are classified as compressible/incompressible, steady/unsteady, laminar/turbulent and so on; 'steadfast and unreliable' is not a flow type."
+    }
+  ],
+  "held": [
+    {
+      "ref": "h1",
+      "number": 1,
+      "text": "A wind blowing in a small room and parlour blows out the cotton but does not remove the asbestos. The illustration obeys which principle?",
+      "options": [
+        "Archimedes' principle",
+        "Law of flotation",
+        "Bernoulli's equation",
+        "De novo principle"
+      ],
+      "reason": "The question is garbled and the situation it describes is unclear, so no option can be confirmed (source key: Bernoulli)."
+    },
+    {
+      "ref": "h2",
+      "number": 11,
+      "text": "A particle undergoes a change in position from P1 to P2. This is called",
+      "options": [
+        "Angular displacement",
+        "Angular acceleration",
+        "Distance",
+        "Velocity"
+      ],
+      "reason": "A change in position is a displacement, which is not an option. Source key 'Distance' is wrong, and 'angular displacement' only fits if the context was angular."
+    },
+    {
+      "ref": "h3",
+      "number": 17,
+      "text": "Convert 0.25 rev to degrees.",
+      "options": [
+        "13.25",
+        "14.33",
+        "12.47",
+        "11.23"
+      ],
+      "reason": "0.25 rev = 90°, which is not an option. The key (14.33) matches 0.25 rad, so the question text is likely wrong."
+    },
+    {
+      "ref": "h4",
+      "number": 20,
+      "text": "Which of the following is correct about inelastic collision? I. KE before = KE after; II. Objects move with a common velocity; III. Momentum is conserved; IV. Objects move at different velocities",
+      "options": [
+        "I and II",
+        "I and III",
+        "IV and III",
+        "II and III"
+      ],
+      "reason": "Both 'II and III' (perfectly inelastic) and 'IV and III' (general inelastic) can be defended, so two options are correct."
+    },
+    {
+      "ref": "h5",
+      "number": 25,
+      "text": "A person lifts a weight of 20 N through a height of 10 m. The efficiency is 40%. Calculate the work lost to friction.",
+      "options": [
+        "200 J",
+        "120 J",
+        "80 J",
+        "280 J"
+      ],
+      "reason": "Useful work is 200 J and input is 200/0.4 = 500 J, so 300 J is lost, which is not an option (source key 120 J)."
+    },
+    {
+      "ref": "h6",
+      "number": 34,
+      "text": "The tension of a wire of length 0.6 m is 1.5 N. Calculate the tension of a wire of length 0.4 m.",
+      "options": [
+        "3.38 N",
+        "4.38 N",
+        "2.36 N",
+        "1.38 N"
+      ],
+      "reason": "Missing information: the condition linking the two wires (e.g. same frequency) is not given. With the same frequency T ∝ L², giving 0.67 N, while the key (3.38 N) assumes T ∝ 1/L²."
+    },
+    {
+      "ref": "h7",
+      "number": 57,
+      "text": "Which of the following is correct about moment of inertia and mass? i. Moment of inertia is for a rotational rigid body while mass ...; ii. Unit of moment of inertia is kg m² while mass is kg; iii. Moment of inertia is constant while mass varies",
+      "options": [
+        "All are correct",
+        "i and ii",
+        "i and iii"
+      ],
+      "reason": "Statement i is cut off in the source."
+    },
+    {
+      "ref": "h8",
+      "number": 61,
+      "text": "A cube has a side of 2 cm and its density is 6600 g/cm³. What is its apparent mass when submerged in water? (Density of water = 1000 g/cm³)",
+      "options": [
+        "8 kg",
+        "13.2 kg",
+        "4 kg",
+        "6.6 kg"
+      ],
+      "reason": "The densities are wrong by a factor of 1000 and no option matches either reading: (6600 − 1000) × 8 g = 44.8 kg, or with 6.6 g/cm³ the result is 44.8 g."
+    },
+    {
+      "ref": "h9",
+      "number": 64,
+      "text": "A bicycle wheel has a diameter of 0.05 m, a mass of 0.80 kg and a moment of inertia about its axle of 4.0 × 10⁻² kg m². Determine the total kinetic energy of the wheel.",
+      "options": [
+        "87 J",
+        "78 J",
+        "39 J",
+        "48 J"
+      ],
+      "reason": "The wheel's speed is missing (the data is also inconsistent: I > MR²), so it cannot be solved."
+    },
+    {
+      "ref": "h10",
+      "number": 67,
+      "text": "A question on a body at the verge of sliding (the source only recalls it vaguely)",
+      "options": [
+        "Coefficient of static friction",
+        "Coefficient of kinetic friction",
+        "Frictional motion",
+        "Frictional force"
+      ],
+      "reason": "The question text was not recorded in the source."
+    },
+    {
+      "ref": "h11",
+      "number": 68,
+      "text": "A question about the forces acting on a body when it attains terminal velocity (source only partly recalled)",
+      "options": [
+        "Gravitational pull",
+        "Viscous drag, tension, weight"
+      ],
+      "reason": "The question and options are incomplete."
+    },
+    {
+      "ref": "h12",
+      "number": 69,
+      "text": "Which is true for centre of mass? I. At the geometric centre; II. (missing); III. No external force acts on it",
+      "options": [
+        "I & III",
+        "I & II"
+      ],
+      "reason": "Statement II and the other options are missing."
+    }
+  ],
+  "quizzes": [
+    {
+      "ref": "t1",
+      "title": "Exam Practice · Test 1 (50 Qs)",
+      "timeLimitMin": 45,
+      "negativeMark": 0,
+      "questions": [
+        "8",
+        "11",
+        "31",
+        "53",
+        "21",
+        "2",
+        "46",
+        "42",
+        "35",
+        "51",
+        "37",
+        "4",
+        "48",
+        "45",
+        "1",
+        "14",
+        "13",
+        "56",
+        "10",
+        "22",
+        "7",
+        "9",
+        "54",
+        "39",
+        "55",
+        "28",
+        "15",
+        "32",
+        "5",
+        "24",
+        "50",
+        "47",
+        "18",
+        "23",
+        "58",
+        "40",
+        "36",
+        "29",
+        "20",
+        "43",
+        "52",
+        "26",
+        "17",
+        "12",
+        "57",
+        "27",
+        "33",
+        "25",
+        "41",
+        "16"
+      ]
+    }
+  ]
+}

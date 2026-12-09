@@ -7,6 +7,7 @@
  *     --notify   tell each course's students, once per course: in their in-app inbox and as a web push
  *
  * Ids are derived from the set, course and question, so running it twice never makes copies.
+ * A quiz can also deal a question saved by another set for the same course: write it as "<set>:<ref>", e.g. "past-questions:12".
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -61,6 +62,22 @@ function idFor(name: string) {
   return h.toString("hex").replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, "$1-$2-$3-$4-$5");
 }
 
+/** The question refs another set holds for a course (held questions can't be dealt). */
+const sets = new Map<string, Set<string>>();
+function borrowable(set: string, course: string) {
+  const key = `${set}/${course}`;
+  if (!sets.has(key)) {
+    const dir = path.join("content", set);
+    const refs = new Set<string>();
+    for (const f of existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")) : []) {
+      const d = JSON.parse(readFileSync(path.join(dir, f), "utf8"));
+      if (d.course === course) for (const q of d.questions) refs.add(q.ref);
+    }
+    sets.set(key, refs);
+  }
+  return sets.get(key)!;
+}
+
 async function main() {
   const dir = process.argv[2];
   const flag = (f: string) => process.argv.includes(`--${f}`);
@@ -79,7 +96,10 @@ async function main() {
       if (q.image && !existsSync(path.join("public", q.image))) throw new Error(`${f} ${q.ref}: public${q.image} is missing`);
     }
     const dealt = d.quizzes.flatMap((x) => x.questions);
-    for (const ref of dealt) if (!refs.has(ref)) throw new Error(`${f}: a quiz uses missing question ${ref}`);
+    for (const ref of dealt) {
+      const [other, otherRef] = ref.includes(":") ? ref.split(":") : [];
+      if (other ? !borrowable(other, d.course).has(otherRef) : !refs.has(ref)) throw new Error(`${f}: a quiz uses missing question ${ref}`);
+    }
     if (new Set(dealt).size !== dealt.length) throw new Error(`${f}: a question is in two quizzes`);
     return d;
   });
@@ -97,11 +117,14 @@ async function main() {
   for (const d of files) {
     const [course] = await db.select().from(s.courses).where(and(eq(s.courses.institutionId, inst.id), eq(s.courses.code, d.course)));
     if (!course && !d.courseTitle) throw new Error(`${d.course} isn't in the catalogue and the file has no courseTitle`);
-    const questionId = (ref: string) => idFor(`${set}/${d.course}/question/${ref}`);
+    const questionId = (ref: string) => (ref.includes(":") ? idFor(`${ref.split(":")[0]}/${d.course}/question/${ref.split(":")[1]}`) : idFor(`${set}/${d.course}/question/${ref}`));
     const quizId = (ref: string) => idFor(`${set}/${d.course}/quiz/${ref}`);
     const ids = d.questions.map((q) => questionId(q.ref));
     const existing = await db.$count(s.questions, inArray(s.questions.id, ids));
-    console.log(`${d.course}${course ? "" : " (new course)"}: ${d.questions.length} questions (${existing} already saved), ${d.quizzes.length} quizzes, ${d.held.length} held for review`);
+    const borrowed = [...new Set(d.quizzes.flatMap((x) => x.questions).filter((r) => r.includes(":")))];
+    const borrowedSaved = borrowed.length ? await db.$count(s.questions, inArray(s.questions.id, borrowed.map(questionId))) : 0;
+    console.log(`${d.course}${course ? "" : " (new course)"}: ${d.questions.length} questions (${existing} already saved), ${d.quizzes.length} quizzes, ${d.held.length} held for review${borrowed.length ? `, ${borrowed.length} questions dealt from other sets` : ""}`);
+    if (borrowedSaved < borrowed.length) throw new Error(`${d.course}: ${borrowed.length - borrowedSaved} questions dealt from other sets aren't saved yet: import those sets first`);
     if (!flag("write")) continue;
 
     const courseId = await db.transaction(async (tx) => {

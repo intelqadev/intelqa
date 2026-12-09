@@ -1,0 +1,1464 @@
+{
+  "course": "ZOO 116",
+  "courseTitle": "Invertebrate Zoology",
+  "instructions": "Timed like the real CBT: 50 questions in 45 minutes. Every answer is explained after you submit.",
+  "notice": "1 new timed practice test, with 61 new past questions, every answer explained.",
+  "topics": [
+    "Classification & diversity",
+    "Protozoa, sponges & cnidarians",
+    "Worms & annelids",
+    "Molluscs, arthropods & echinoderms",
+    "Cells & biomolecules"
+  ],
+  "questions": [
+    {
+      "ref": "1",
+      "number": 1,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Which of these is common to all invertebrates?",
+      "options": [
+        "Budding",
+        "Undergoing gametogenesis",
+        "Presence of ctenidia",
+        "Lack of a vertebral column"
+      ],
+      "correct": 3,
+      "explanation": "Invertebrates are defined by having no backbone (vertebral column)."
+    },
+    {
+      "ref": "2",
+      "number": 4,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "Which of these kingdoms is prokaryotic?",
+      "options": [
+        "Protista",
+        "Monera",
+        "Fungi",
+        "Animalia"
+      ],
+      "correct": 1,
+      "explanation": "Monera (bacteria and cyanobacteria) is the prokaryotic kingdom; all the others are eukaryotic."
+    },
+    {
+      "ref": "3",
+      "number": 5,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The gametes produced in a scyphomedusa are ____ in origin.",
+      "options": [
+        "Ectodermal",
+        "Mesodermal",
+        "Gastrodermal (endodermal)",
+        "Ectodermal and gastrodermal"
+      ],
+      "correct": 2,
+      "explanation": "Scyphozoan gonads develop in the gastrodermis of the gastric pouches, so the gametes are endodermal (gastrodermal). Hydrozoan gametes are ectodermal."
+    },
+    {
+      "ref": "4",
+      "number": 7,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The excretory system of nematodes consists of",
+      "options": [
+        "Flame cells",
+        "Renette cells",
+        "Nephridia",
+        "Malpighian tubules"
+      ],
+      "correct": 1,
+      "explanation": "Nematodes excrete through glandular renette cells and/or an H-shaped canal system. Flame cells belong to flatworms."
+    },
+    {
+      "ref": "5",
+      "number": 8,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The phylum Porifera belongs to the branch of metazoans called",
+      "options": [
+        "Eumetazoa",
+        "Placozoa",
+        "Mesozoa",
+        "Parazoa"
+      ],
+      "correct": 3,
+      "explanation": "Sponges lack true tissues and are placed in Parazoa, separate from the Eumetazoa."
+    },
+    {
+      "ref": "6",
+      "number": 13,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "The grouping of organisms into hierarchical levels or taxa is called",
+      "options": [
+        "Classification",
+        "Taxation",
+        "Nomenclature",
+        "Taxon"
+      ],
+      "correct": 0,
+      "explanation": "Classification arranges organisms into a hierarchy of taxa. Nomenclature is the naming of them."
+    },
+    {
+      "ref": "7",
+      "number": 14,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The class of actinopods found in fresh water is",
+      "options": [
+        "Acantharea",
+        "Heliozoa",
+        "Polycystinea",
+        "Phaeodarea"
+      ],
+      "correct": 1,
+      "explanation": "Heliozoans ('sun animalcules') are mostly freshwater. Acantharea, Polycystinea and Phaeodarea are marine radiolarians."
+    },
+    {
+      "ref": "8",
+      "number": 15,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "All but one are examples of nematodes. Which is not?",
+      "options": [
+        "Enterobius",
+        "Onchocerca",
+        "Ascaris",
+        "Wuchereria",
+        "None (all are nematodes)"
+      ],
+      "correct": 4,
+      "explanation": "Enterobius (pinworm), Onchocerca, Ascaris and Wuchereria are all nematodes."
+    },
+    {
+      "ref": "9",
+      "number": 16,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "There is no generally accepted classification of the protozoa.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "Protozoa are a diverse, polyphyletic assemblage, and several competing classification schemes exist."
+    },
+    {
+      "ref": "10",
+      "number": 17,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Pleurobrachia is an example of",
+      "options": [
+        "Hemichordata",
+        "Chaetognatha",
+        "Cnidaria",
+        "Ctenophora"
+      ],
+      "correct": 3,
+      "explanation": "Pleurobrachia (sea gooseberry) is a comb jelly in phylum Ctenophora."
+    },
+    {
+      "ref": "11",
+      "number": 18,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "Which of these is an unnatural (artificial) group of organisms?",
+      "options": [
+        "Species",
+        "Protists",
+        "Insecta",
+        "Nematodes"
+      ],
+      "correct": 1,
+      "explanation": "Protists are a catch-all of unrelated unicellular eukaryotes, not a single lineage, so they form an unnatural (polyphyletic) group."
+    },
+    {
+      "ref": "12",
+      "number": 20,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "All but one of the following were considered in proposing the five-kingdom system. Which was not?",
+      "options": [
+        "Mode of nutrition",
+        "Common ancestry (phylogeny)",
+        "Mode of excretion",
+        "Cellular composition"
+      ],
+      "correct": 2,
+      "explanation": "Whittaker used cell structure, body organisation, mode of nutrition, reproduction and phylogenetic relationships. Excretion was not a criterion."
+    },
+    {
+      "ref": "13",
+      "number": 21,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Reproduction through gemmule formation is",
+      "options": [
+        "Asexual",
+        "Sexual",
+        "Both",
+        "Hermaphroditic"
+      ],
+      "correct": 0,
+      "explanation": "Gemmules are internal buds formed from archaeocytes without gametes, so this is asexual reproduction."
+    },
+    {
+      "ref": "14",
+      "number": 26,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The mesenteries of which class bear cnidocytes and gonads?",
+      "options": [
+        "Anthozoa",
+        "Scyphozoa",
+        "Hydrozoa",
+        "Cubozoa"
+      ],
+      "correct": 0,
+      "explanation": "Only anthozoans have true mesenteries (septa); their free edges carry gonads and cnidocyte-laden mesenterial filaments."
+    },
+    {
+      "ref": "15",
+      "number": 29,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The surface of Euglena is covered by a",
+      "options": [
+        "Mucilage",
+        "Basal body",
+        "Cell membrane",
+        "Pellicle"
+      ],
+      "correct": 3,
+      "explanation": "Euglena is bounded by a flexible proteinaceous pellicle of interlocking strips under the cell membrane, which allows euglenoid movement. The source key chose 'cell membrane'."
+    },
+    {
+      "ref": "16",
+      "number": 30,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The infective form of Fasciola gigantica (for the final host) is the",
+      "options": [
+        "Metacercaria",
+        "Cercaria",
+        "Redia",
+        "Sporocyst",
+        "Miracidium"
+      ],
+      "correct": 0,
+      "explanation": "Livestock and humans are infected by eating vegetation carrying encysted metacercariae."
+    },
+    {
+      "ref": "17",
+      "number": 34,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The cell mouth of Euglena is called the ____ and it is located ____.",
+      "options": [
+        "Cytochrome, anteriorly",
+        "Cytosome, posteriorly",
+        "Cytostome, anteriorly",
+        "Stigma, anteriorly"
+      ],
+      "correct": 2,
+      "explanation": "Euglena has a cytostome at the anterior end, leading into the reservoir. The stigma is the eyespot."
+    },
+    {
+      "ref": "18",
+      "number": 35,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Monogeneans feed on",
+      "options": [
+        "Detritus",
+        "Blood",
+        "Epithelial cells",
+        "Blood and epithelial cells",
+        "None"
+      ],
+      "correct": 3,
+      "explanation": "Monogenean ectoparasites of fish graze on host epithelium and mucus, and some feed on blood from the gills."
+    },
+    {
+      "ref": "19",
+      "number": 36,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "The most natural taxonomic group is the",
+      "options": [
+        "Kingdom",
+        "Species",
+        "Phylum"
+      ],
+      "correct": 1,
+      "explanation": "The species is a natural unit of interbreeding individuals; higher taxa are human-defined groupings."
+    },
+    {
+      "ref": "20",
+      "number": 37,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The larval stage of ctenophores is the",
+      "options": [
+        "Planula",
+        "Amphiblastula",
+        "Cydippid",
+        "Trochophore"
+      ],
+      "correct": 2,
+      "explanation": "Ctenophores develop through a cydippid larva."
+    },
+    {
+      "ref": "21",
+      "number": 40,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Sycon belongs to which class?",
+      "options": [
+        "Demospongiae",
+        "Calcarea",
+        "Hexactinellida",
+        "Sclerospongiae"
+      ],
+      "correct": 1,
+      "explanation": "Sycon has calcareous spicules, class Calcarea."
+    },
+    {
+      "ref": "22",
+      "number": 41,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "The two grades of eumetazoans are",
+      "options": [
+        "Radiata and Bilateria",
+        "Cnidaria and Ctenophora",
+        "Protostomes and deuterostomes",
+        "Vertebrates and invertebrates"
+      ],
+      "correct": 0,
+      "explanation": "Eumetazoa are split by symmetry into Radiata (radial, diploblastic) and Bilateria (bilateral, triploblastic)."
+    },
+    {
+      "ref": "23",
+      "number": 42,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which form produces gametes in Hydrozoa?",
+      "options": [
+        "Polyps",
+        "Hydromedusae",
+        "Polyploids",
+        "Scyphomedusae"
+      ],
+      "correct": 1,
+      "explanation": "In hydrozoans such as Obelia, the medusa is the sexual stage that produces gametes."
+    },
+    {
+      "ref": "24",
+      "number": 43,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The infective form of Wuchereria (transmitted by mosquitoes) is the",
+      "options": [
+        "2nd-stage larva",
+        "3rd-stage larva",
+        "4th-stage larva",
+        "1st-stage larva"
+      ],
+      "correct": 1,
+      "explanation": "Microfilariae develop in the mosquito into third-stage (L3) larvae, which are injected into humans during a bite."
+    },
+    {
+      "ref": "25",
+      "number": 45,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Which of the following is NOT acoelomate?",
+      "options": [
+        "Gnathostomulida",
+        "Nemertea",
+        "Platyhelminthes",
+        "Nematoda"
+      ],
+      "correct": 3,
+      "explanation": "Nematodes are pseudocoelomates; gnathostomulids, nemerteans and flatworms are acoelomates."
+    },
+    {
+      "ref": "26",
+      "number": 47,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "A sponge species was observed to have four-rayed siliceous spicules. What class does it belong to?",
+      "options": [
+        "Hexactinellida",
+        "Calcarea",
+        "Demospongiae",
+        "Sclerospongiae"
+      ],
+      "correct": 2,
+      "explanation": "Demosponges have siliceous spicules that are one- to four-rayed (never six-rayed). Hexactinellids have six-rayed silica spicules, and Calcarea have calcareous ones."
+    },
+    {
+      "ref": "27",
+      "number": 49,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following is not a function of archaeocytes?",
+      "options": [
+        "Intracellular digestion",
+        "Food storage",
+        "Elimination of wastes",
+        "Differentiation into gametes",
+        "None (all are functions)"
+      ],
+      "correct": 4,
+      "explanation": "Archaeocytes are totipotent amoebocytes: they digest food, store it, remove wastes, and can become gametes or other cell types."
+    },
+    {
+      "ref": "28",
+      "number": 52,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Fertilisation in Hemichordata is",
+      "options": [
+        "Internal",
+        "Intracellular",
+        "External",
+        "Extracellular"
+      ],
+      "correct": 2,
+      "explanation": "Acorn worms (enteropneusts) release eggs and sperm into the sea, where fertilisation takes place externally."
+    },
+    {
+      "ref": "29",
+      "number": 53,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of these serves as an anchor for Paramecium while feeding?",
+      "options": [
+        "Trichocysts",
+        "Cilia",
+        "Oral groove",
+        "Cytostome"
+      ],
+      "correct": 0,
+      "explanation": "Discharged trichocysts can anchor Paramecium to a surface while it feeds, as well as serving in defence."
+    },
+    {
+      "ref": "30",
+      "number": 54,
+      "topic": "Classification & diversity",
+      "difficulty": "medium",
+      "text": "Tetrodotoxin is used by chaetognaths (arrow worms) to",
+      "options": [
+        "Subdue predators",
+        "Subdue prey",
+        "Sense direction",
+        "Subdue both predators and prey"
+      ],
+      "correct": 1,
+      "explanation": "Arrow worms produce tetrodotoxin (via symbiotic bacteria) to paralyse the prey they seize with their grasping spines."
+    },
+    {
+      "ref": "31",
+      "number": 56,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Amoeba belongs to the order",
+      "options": [
+        "Ameba",
+        "Amoeba",
+        "Amoebida",
+        "Lobosea"
+      ],
+      "correct": 2,
+      "explanation": "Amoeba is placed in the order Amoebida. Lobosea is a class, and the other two are genus spellings."
+    },
+    {
+      "ref": "32",
+      "number": 58,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Protozoans are",
+      "options": [
+        "Complete organisms",
+        "Incomplete organisms",
+        "Can be both",
+        "The feature is never considered"
+      ],
+      "correct": 0,
+      "explanation": "Each protozoan is a single cell that carries out all life functions, so it is a complete organism."
+    },
+    {
+      "ref": "33",
+      "number": 59,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Rotifers are the only group of animals that undergo eutely (cell constancy).",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "Eutely, a fixed number of cells in the adult, also occurs in nematodes (e.g. Caenorhabditis), so rotifers are not the only group."
+    },
+    {
+      "ref": "34",
+      "number": 60,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The avoidance reaction in ciliates is carried out when they",
+      "options": [
+        "Come in contact with another individual of their species",
+        "Come in contact with obstacles",
+        "Come in contact with harmful substances in the water",
+        "Cannot see because of high turbidity",
+        "Come in contact with obstacles or harmful substances"
+      ],
+      "correct": 4,
+      "explanation": "Paramecium reverses its cilia, turns and swims off again when it bumps into an obstacle or meets an unfavourable chemical."
+    },
+    {
+      "ref": "35",
+      "number": 61,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Parasomal sacs in ciliates are sites of",
+      "options": [
+        "Pinocytosis",
+        "Phagocytosis",
+        "Exocytosis",
+        "None"
+      ],
+      "correct": 0,
+      "explanation": "Parasomal sacs are small pits beside the ciliary bases that take in fluid by pinocytosis."
+    },
+    {
+      "ref": "36",
+      "number": 62,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "How many microtubules are there in the axoneme of a flagellum?",
+      "options": [
+        "22",
+        "11",
+        "20",
+        "18"
+      ],
+      "correct": 2,
+      "explanation": "The axoneme has a 9 + 2 arrangement: nine outer doublets (18 microtubules) and two central singlets, 20 in total."
+    },
+    {
+      "ref": "37",
+      "number": 64,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "In a cell, protoplasm is differentiated into",
+      "options": [
+        "Organs",
+        "Organelles",
+        "Cells",
+        "Cytoplasm"
+      ],
+      "correct": 1,
+      "explanation": "Within a cell, protoplasm is organised into organelles that carry out particular functions."
+    },
+    {
+      "ref": "38",
+      "number": 65,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Asexual reproduction in sea anemones is by",
+      "options": [
+        "Longitudinal fission",
+        "Transverse fission",
+        "Budding",
+        "It does not exist in sea anemones"
+      ],
+      "correct": 0,
+      "explanation": "Sea anemones commonly divide by longitudinal fission (and by pedal laceration)."
+    },
+    {
+      "ref": "39",
+      "number": 66,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The anterior ciliated crown of rotifers is called the",
+      "options": [
+        "Mastax",
+        "Lorica",
+        "Trophi",
+        "Corona",
+        "None"
+      ],
+      "correct": 3,
+      "explanation": "The corona is the ciliated crown used for feeding and locomotion. The mastax is the muscular pharynx and the lorica the body covering."
+    },
+    {
+      "ref": "40",
+      "number": 67,
+      "topic": "Classification & diversity",
+      "difficulty": "easy",
+      "text": "The five-kingdom system of classification was proposed in",
+      "options": [
+        "1983",
+        "1959",
+        "1969",
+        "1893"
+      ],
+      "correct": 2,
+      "explanation": "R. H. Whittaker proposed the five-kingdom system in 1969."
+    },
+    {
+      "ref": "41",
+      "number": 69,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Atoke and epitoke are found in",
+      "options": [
+        "Polychaeta",
+        "Oligochaeta",
+        "Hirudinea",
+        "None"
+      ],
+      "correct": 0,
+      "explanation": "Some polychaetes (e.g. the palolo worm) form a sexual epitoke from the posterior body; the anterior asexual part is the atoke."
+    },
+    {
+      "ref": "42",
+      "number": 70,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "In Amoeba, dissolved organic materials are taken in by",
+      "options": [
+        "Phagocytosis",
+        "Simple diffusion",
+        "Pinocytosis",
+        "Exocytosis",
+        "Facilitated diffusion"
+      ],
+      "correct": 2,
+      "explanation": "Pinocytosis ('cell drinking') takes in dissolved substances in small fluid-filled vesicles. Phagocytosis is for solid particles."
+    },
+    {
+      "ref": "43",
+      "number": 71,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "Parasitic annelids belong to the class",
+      "options": [
+        "Polychaeta",
+        "Oligochaeta",
+        "Hirudinea",
+        "Cestoda"
+      ],
+      "correct": 2,
+      "explanation": "Leeches (Hirudinea) include blood-sucking ectoparasites. Cestoda are flatworms."
+    },
+    {
+      "ref": "44",
+      "number": 72,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The gametes produced in a hydromedusa are",
+      "options": [
+        "Ectodermal",
+        "Endodermal",
+        "Mesodermal",
+        "Ectodermal and endodermal"
+      ],
+      "correct": 0,
+      "explanation": "Hydrozoan gonads form from interstitial cells in the epidermis, so the gametes are ectodermal in origin."
+    },
+    {
+      "ref": "45",
+      "number": 73,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "The adult form of Suctoria possesses which of the following features?",
+      "options": [
+        "Suctorial tentacles",
+        "Colonial lifestyle",
+        "Numerous cilia",
+        "None of the above"
+      ],
+      "correct": 0,
+      "explanation": "Adult suctorians lose their cilia and capture prey with suctorial tentacles. Only the swarmer larvae are ciliated."
+    },
+    {
+      "ref": "46",
+      "number": 74,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The alternate form of the hydromedusa is the",
+      "options": [
+        "Scyphomedusa",
+        "Polyploid form",
+        "None",
+        "Polypoid form"
+      ],
+      "correct": 3,
+      "explanation": "In hydrozoan alternation of generations, the medusa alternates with the polyp (polypoid) form."
+    },
+    {
+      "ref": "47",
+      "number": 75,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of the following possesses a rigid pellicle?",
+      "options": [
+        "Euglena",
+        "Amoeba",
+        "Paramecium",
+        "None"
+      ],
+      "correct": 2,
+      "explanation": "Paramecium has a firm, fixed-shape pellicle. Euglena's pellicle is flexible (euglenoid movement), and Amoeba has none."
+    },
+    {
+      "ref": "48",
+      "number": 77,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of these is the most highly organised?",
+      "options": [
+        "P. caudatum",
+        "A. proteus",
+        "E. viridis",
+        "Chlamydomonas"
+      ],
+      "correct": 0,
+      "explanation": "Paramecium has the most complex organisation among those listed: a pellicle, cilia, an oral groove, two kinds of nuclei, contractile vacuoles and trichocysts."
+    },
+    {
+      "ref": "49",
+      "number": 80,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Euglena are ____ dwellers.",
+      "options": [
+        "Salt-water",
+        "Estuarine",
+        "Freshwater",
+        "Terrestrial"
+      ],
+      "correct": 2,
+      "explanation": "Euglena viridis lives mainly in fresh water, especially stagnant water rich in organic matter."
+    },
+    {
+      "ref": "50",
+      "number": 81,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "medium",
+      "text": "Most onychophorans are",
+      "options": [
+        "Viviparous",
+        "Oviparous",
+        "Ovoviviparous",
+        "None"
+      ],
+      "correct": 0,
+      "explanation": "Most velvet worms (Onychophora) bear live young nourished through a placenta-like structure; a few species lay eggs."
+    },
+    {
+      "ref": "51",
+      "number": 82,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "The jelly-like matrix between the layers of cnidarians is called the",
+      "options": [
+        "Gastrovascular cavity",
+        "Velum",
+        "Mesoglea",
+        "None"
+      ],
+      "correct": 2,
+      "explanation": "The mesoglea is the gelatinous layer between the epidermis and gastrodermis."
+    },
+    {
+      "ref": "52",
+      "number": 84,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "Fertilisation in rotifers is",
+      "options": [
+        "Internal",
+        "External",
+        "Both",
+        "Intracellular"
+      ],
+      "correct": 0,
+      "explanation": "Male rotifers inject sperm into the female (often by hypodermic impregnation), so fertilisation is internal."
+    },
+    {
+      "ref": "53",
+      "number": 85,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "easy",
+      "text": "Longitudinal binary fission is not found in",
+      "options": [
+        "P. caudatum",
+        "E. viridis",
+        "Elphidium",
+        "None"
+      ],
+      "correct": 0,
+      "explanation": "Paramecium divides by transverse binary fission, whereas flagellates such as Euglena divide longitudinally."
+    },
+    {
+      "ref": "54",
+      "number": 87,
+      "topic": "Worms & annelids",
+      "difficulty": "easy",
+      "text": "The dorsal wall of the intestine of oligochaetes is folded inward to form a structure called the",
+      "options": [
+        "Gynaecophoric groove",
+        "Tylosole",
+        "Typhlosole",
+        "Chloragogen"
+      ],
+      "correct": 2,
+      "explanation": "The typhlosole is an inward fold of the earthworm's intestinal wall that increases the absorptive surface."
+    },
+    {
+      "ref": "55",
+      "number": 90,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The microtubular core of a cilium or flagellum is the",
+      "options": [
+        "Axoneme",
+        "Anoxeme",
+        "Kinetosome",
+        "Axomene"
+      ],
+      "correct": 0,
+      "explanation": "The axoneme is the 9 + 2 microtubule core of a cilium or flagellum. The kinetosome is the basal body it grows from."
+    },
+    {
+      "ref": "56",
+      "number": 91,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Acorn worms are also known as",
+      "options": [
+        "Chaetognatha",
+        "Hemichordata",
+        "Mollusca",
+        "Annelida"
+      ],
+      "correct": 1,
+      "explanation": "Acorn worms (Enteropneusta) belong to the phylum Hemichordata."
+    },
+    {
+      "ref": "57",
+      "number": 92,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "Fertilisation in insects is internal.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "Male insects transfer sperm into the female's reproductive tract, so fertilisation is internal."
+    },
+    {
+      "ref": "58",
+      "number": 93,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which structure coordinates the beating of the cilia (comb rows) in comb jellies?",
+      "options": [
+        "Ocelli",
+        "Stomodeum",
+        "Statocyst",
+        "Colloblasts"
+      ],
+      "correct": 2,
+      "explanation": "The aboral statocyst (apical organ) controls and coordinates the beating of the comb plates."
+    },
+    {
+      "ref": "59",
+      "number": 96,
+      "topic": "Molluscs, arthropods & echinoderms",
+      "difficulty": "easy",
+      "text": "The veliger larva is peculiar to the phylum",
+      "options": [
+        "Mollusca",
+        "Chaetognatha",
+        "Annelida"
+      ],
+      "correct": 0,
+      "explanation": "The veliger, with its ciliated velum, is a larva found only in molluscs (gastropods and bivalves)."
+    },
+    {
+      "ref": "60",
+      "number": 98,
+      "topic": "Worms & annelids",
+      "difficulty": "medium",
+      "text": "The 3rd and 4th juvenile (larval) stages of Ascaris are formed",
+      "options": [
+        "In the lungs",
+        "In the blood",
+        "In the faeces",
+        "On the grass"
+      ],
+      "correct": 0,
+      "explanation": "Ascaris larvae migrate through the liver to the lungs, where they moult to L3 and L4 before being coughed up and swallowed."
+    },
+    {
+      "ref": "61",
+      "number": 100,
+      "topic": "Protozoa, sponges & cnidarians",
+      "difficulty": "medium",
+      "text": "Which of these is not a colonial (zooid-forming) flagellate?",
+      "options": [
+        "Pandorina",
+        "Amoeba",
+        "Gonium",
+        "Eudorina"
+      ],
+      "correct": 1,
+      "explanation": "Pandorina, Gonium and Eudorina are colonial volvocine flagellates made of zooids. Amoeba is a solitary rhizopod."
+    }
+  ],
+  "held": [
+    {
+      "ref": "h1",
+      "number": 2,
+      "text": "The excretory pore of P. caudatum is",
+      "options": [
+        "Cytopharynx",
+        "Cytostome",
+        "Cytopyge",
+        "Cytoanus"
+      ],
+      "reason": "Ambiguous: the cytopyge is the egestion (anal) pore; excretion is via contractile vacuole pores, which are not offered."
+    },
+    {
+      "ref": "h2",
+      "number": 3,
+      "text": "How many muscular chambers are there in the heart of insects?",
+      "options": [
+        "8",
+        "3",
+        "4",
+        "6"
+      ],
+      "reason": "Chamber number varies (the cockroach has 13); the keyed 6 cannot be verified."
+    },
+    {
+      "ref": "h3",
+      "number": 6,
+      "text": "Which of these is correct?",
+      "options": [
+        "Amoeba has a (fixed) body shape",
+        "Amoeba does not have a body shape",
+        "Both",
+        "None"
+      ],
+      "reason": "Key (A) conflicts with the standard teaching that Amoeba has no fixed shape; the question wording is unclear."
+    },
+    {
+      "ref": "h4",
+      "number": 9,
+      "text": "____ is the pore through which cestodes shed eggs continuously.",
+      "options": [
+        "Gynaecophoric",
+        "Gonopore",
+        "Gonospore",
+        "Gynaecophoric (canal)"
+      ],
+      "reason": "Options are garbled and duplicated; eggs leave via the uterine pore or detached proglottids, so no clear answer."
+    },
+    {
+      "ref": "h5",
+      "number": 10,
+      "text": "A single straight tube (gut) is found in",
+      "options": [
+        "Insects",
+        "Rotifers",
+        "Cnidarians",
+        "Myriapods"
+      ],
+      "reason": "Garbled question; the intended structure is unclear and the key (insects) cannot be verified."
+    },
+    {
+      "ref": "h6",
+      "number": 11,
+      "text": "Which class of phylum Annelida does not live in marine habitats?",
+      "options": [
+        "Hirudinea",
+        "Polychaeta",
+        "Oligochaeta",
+        "None"
+      ],
+      "reason": "Ambiguous: both leeches and oligochaetes include a few marine species; the key (Hirudinea) is doubtful."
+    },
+    {
+      "ref": "h7",
+      "number": 12,
+      "text": "The wave movement of Paramecium is described as",
+      "options": [
+        "Cyclosis",
+        "Spiral path",
+        "Undulating movement",
+        "Unidirectional movement"
+      ],
+      "reason": "Ambiguous wording: Paramecium swims in a spiral path, driven by metachronal waves of its cilia."
+    },
+    {
+      "ref": "h8",
+      "number": 19,
+      "text": "In protists, asexual division is",
+      "options": [
+        "Indefinite",
+        "Definite",
+        "Coupled",
+        "Not sure"
+      ],
+      "reason": "Unclear question and option set; cannot be answered reliably."
+    },
+    {
+      "ref": "h9",
+      "number": 22,
+      "text": "____ are the first form of animal life on earth.",
+      "options": [
+        "Amoeba",
+        "Flagellates",
+        "Protozoans",
+        "None"
+      ],
+      "reason": "Not verifiable: the key (protozoans) is a textbook generalisation, and flagellates are also argued; ambiguous."
+    },
+    {
+      "ref": "h10",
+      "number": 23,
+      "text": "Which of the following is similar between onychophores and trilobitomorphs?",
+      "options": [
+        "Soft body",
+        "Head and trunk body division",
+        "Numerous jointed appendages",
+        "Possession of annulated antennae"
+      ],
+      "reason": "Not confident of the intended answer; onychophoran legs are unjointed and the key cannot be verified."
+    },
+    {
+      "ref": "h11",
+      "number": 24,
+      "text": "____ is the father of classification.",
+      "options": [
+        "Carl Limnaeus",
+        "Carolus Limnaeus",
+        "Carl Linnaeus",
+        "Carolus Linnaeus"
+      ],
+      "reason": "Options differ only by spelling, and both 'Carl Linnaeus' and 'Carolus Linnaeus' are correct."
+    },
+    {
+      "ref": "h12",
+      "number": 25,
+      "text": "Which of these (sponge classes) has 16 families?",
+      "options": [
+        "Calcarea",
+        "Hexactinellida",
+        "Demospongiae",
+        "Sclerospongiae"
+      ],
+      "reason": "Lecture-specific count that cannot be verified."
+    },
+    {
+      "ref": "h13",
+      "number": 27,
+      "text": "Which of these is NOT a feature of protists?",
+      "options": [
+        "Having minute size",
+        "More complex organisation than a multicellular animal's cell",
+        "Absence of tissue",
+        "None of the above"
+      ],
+      "reason": "Ambiguous: whether B is 'true' depends on interpretation; key is 'none'."
+    },
+    {
+      "ref": "h14",
+      "number": 28,
+      "text": "The eyes of chaetognaths are not used for",
+      "options": [
+        "Sensing motion",
+        "Sensing direction",
+        "Seeing (forming images)",
+        "Light intensity",
+        "B and C"
+      ],
+      "reason": "Not confident of the lecture's intended answer; options overlap."
+    },
+    {
+      "ref": "h15",
+      "number": 31,
+      "text": "____ and ____ coined the word 'invertebrate' in the year ____.",
+      "options": [
+        "Linnaeus and Lamarck, 1793",
+        "Linnaeus and Lamarck, 1793 (duplicate spelling)",
+        "Wallace and Darwin, 1893",
+        "Linnaeus and Lamarck, 1893"
+      ],
+      "reason": "Premise is wrong: Lamarck alone coined 'invertebrate' (c. 1793–1801); options also differ only by spelling."
+    },
+    {
+      "ref": "h16",
+      "number": 32,
+      "text": "Which of these undergoes reciprocal insemination?",
+      "options": [
+        "Trematoda",
+        "Turbellaria",
+        "Monogenea",
+        "Cestoda"
+      ],
+      "reason": "Ambiguous: reciprocal copulation is well known in turbellarians and also in monogeneans; key (Monogenea) cannot be confirmed."
+    },
+    {
+      "ref": "h17",
+      "number": 33,
+      "text": "The digestive tract of nematodes consists of",
+      "options": [
+        "Mouth, intestine and anus",
+        "Stomodeum, intestine and proctodeum",
+        "Foregut, midgut and hindgut",
+        "Pharynx, intestine and cytopyge"
+      ],
+      "reason": "Three options describe the same tract in different terms (A, B and C)."
+    },
+    {
+      "ref": "h18",
+      "number": 38,
+      "text": "Chaetognatha and Hemichordata are ____ and ____ respectively.",
+      "options": [
+        "Protostomes and deuterostomes",
+        "Deuterostomes and protostomes",
+        "Both deuterostomes",
+        "Both protostomes"
+      ],
+      "reason": "Chaetognath affinity is disputed (traditionally deuterostomes, now often protostomes); answer depends on the text used."
+    },
+    {
+      "ref": "h19",
+      "number": 39,
+      "text": "Which of these is used by chaetognaths to sense prey?",
+      "options": [
+        "Eyes",
+        "Tetrodotoxin",
+        "Cilia",
+        "Grasping spines"
+      ],
+      "reason": "Not confident: chaetognaths detect prey vibrations with ciliary fence receptors, but the lecture's intended answer is unclear."
+    },
+    {
+      "ref": "h20",
+      "number": 44,
+      "text": "The class of Hemichordata that depends on other organisms for survival is",
+      "options": [
+        "Pleurobranchia",
+        "Enteropneusta",
+        "Acorn worms",
+        "Pterobranchia"
+      ],
+      "reason": "Unclear what 'depends on other organisms' means; options mix taxa and common names; key (Pterobranchia) cannot be verified."
+    },
+    {
+      "ref": "h21",
+      "number": 46,
+      "text": "All but one do not have an ornamental cuticle.",
+      "options": [
+        "Rotifers",
+        "Annelids",
+        "Nematoda",
+        "Platyhelminthes"
+      ],
+      "reason": "Double-negative wording and unverifiable lecture detail."
+    },
+    {
+      "ref": "h22",
+      "number": 48,
+      "text": "Multiple fission is known as",
+      "options": [
+        "Sporogony",
+        "Schizogony",
+        "Both",
+        "None"
+      ],
+      "reason": "Ambiguous: both schizogony and sporogony are forms of multiple fission."
+    },
+    {
+      "ref": "h23",
+      "number": 50,
+      "text": "The percentage of arrow worms in the planktonic part of the marine habitat is",
+      "options": [
+        "50%",
+        "20%",
+        "30%",
+        "25%"
+      ],
+      "reason": "Lecture-specific figure that cannot be verified."
+    },
+    {
+      "ref": "h24",
+      "number": 51,
+      "text": "Which of these pseudopodia is thin and usually branching?",
+      "options": [
+        "Lobopodia",
+        "Filopodia",
+        "Reticulopodia",
+        "Axopodia"
+      ],
+      "reason": "Ambiguous: reticulopodia are the classic branching type, while filopodia are thin and only sometimes branched."
+    },
+    {
+      "ref": "h25",
+      "number": 55,
+      "text": "Marine actinopods are called",
+      "options": [
+        "Radiolarians",
+        "Arcella",
+        "Elphidium",
+        "Polycystinea",
+        "Heliozoa"
+      ],
+      "reason": "Two acceptable options: Polycystinea are themselves radiolarians."
+    },
+    {
+      "ref": "h26",
+      "number": 57,
+      "text": "On a cellular basis, the two recognised subkingdoms are",
+      "options": [
+        "Prokaryota and Eukaryota",
+        "Protozoa and Metazoa",
+        "Diploblast and triploblast",
+        "Protostomia and deuterostomia"
+      ],
+      "reason": "Ambiguous: Prokaryota/Eukaryota and Protozoa/Metazoa are both cell-based divisions in different schemes."
+    },
+    {
+      "ref": "h27",
+      "number": 63,
+      "text": "The mesoglea of a scyphomedusa contains",
+      "options": [
+        "(It is) acellular",
+        "Amoeboid cells",
+        "Mesenchymal cells",
+        "Amoeboid and mesenchymal cells"
+      ],
+      "reason": "Options overlap (amoeboid cells are mesenchymal), and the key cannot be verified."
+    },
+    {
+      "ref": "h28",
+      "number": 68,
+      "text": "Unlike the hydromedusa, the scyphomedusa lacks a",
+      "options": [
+        "Valium (acraspedote)",
+        "Velium (acraspedote)",
+        "Short tentacles",
+        "B and C",
+        "Velum (acraspedote)"
+      ],
+      "reason": "Options differ by spelling (velum/velium/valium); not a fair content question."
+    },
+    {
+      "ref": "h29",
+      "number": 76,
+      "text": "Ctenophores are ____ while cnidarians are ____.",
+      "options": [
+        "Both triploblastic",
+        "Both diploblastic",
+        "Triploblastic, diploblastic",
+        "Diploblastic, triploblastic"
+      ],
+      "reason": "Ctenophore germ layers are debated (often called diploblastic, sometimes triploblastic); key depends on the text."
+    },
+    {
+      "ref": "h30",
+      "number": 78,
+      "text": "Which (rotifer) class has an almost equal number of males and females?",
+      "options": [
+        "Monogononta",
+        "Seisonidea",
+        "Bdelloidea",
+        "Ploima"
+      ],
+      "reason": "Lecture detail; not confident enough to verify the key (Seisonidea)."
+    },
+    {
+      "ref": "h31",
+      "number": 79,
+      "text": "____ is digenetic and ovoviviparous.",
+      "options": [
+        "Wuchereria",
+        "Necator",
+        "Ascaris",
+        "Onchocerca"
+      ],
+      "reason": "Two correct options: Wuchereria and Onchocerca are both vector-borne (digenetic) and ovoviviparous."
+    },
+    {
+      "ref": "h32",
+      "number": 83,
+      "text": "Which of these is not a function of the apical complex?",
+      "options": [
+        "Locomotion",
+        "Attachment",
+        "Feeding",
+        "Penetration",
+        "None"
+      ],
+      "reason": "Ambiguous: the apical complex is for attachment and penetration (and sometimes feeding); 'locomotion' and the key 'none' are both arguable."
+    },
+    {
+      "ref": "h33",
+      "number": 86,
+      "text": "____ maintains internal hydrostatic pressure in nematodes.",
+      "options": [
+        "Longitudinal muscles",
+        "Circular muscles",
+        "Cuticle",
+        "None"
+      ],
+      "reason": "Ambiguous: the high pseudocoel pressure is generated by longitudinal muscles against the resistant cuticle; key (cuticle) is debatable."
+    },
+    {
+      "ref": "h34",
+      "number": 88,
+      "text": "How many times does the rhabditiform larva moult to form the infective filariform larva?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "reason": "Lecture detail (hookworm/Strongyloides moult count) that varies by source; key cannot be verified."
+    },
+    {
+      "ref": "h35",
+      "number": 89,
+      "text": "The second most diverse group of animals is",
+      "options": [
+        "Insects",
+        "Nematoda",
+        "Insecta",
+        "Nematodes"
+      ],
+      "reason": "Options duplicate each other (Nematoda/Nematodes), so two options are equally correct."
+    },
+    {
+      "ref": "h36",
+      "number": 94,
+      "text": "Which of the following has bi-flagellated sperm?",
+      "options": [
+        "Nematodes",
+        "Apicomplexa",
+        "Rotifers",
+        "Platyhelminthes"
+      ],
+      "reason": "Ambiguous: flatworm sperm are typically biflagellate, and nematode sperm are amoeboid; the key (Apicomplexa) is doubtful."
+    },
+    {
+      "ref": "h37",
+      "number": 95,
+      "text": "Which of these is not found in phylum Rotifera?",
+      "options": [
+        "Diploid female",
+        "Amictic female",
+        "Amictic male",
+        "Mictic male"
+      ],
+      "reason": "Terms are not standard ('mictic male' is also not a usual term), so more than one option can be argued."
+    },
+    {
+      "ref": "h38",
+      "number": 97,
+      "text": "Opalinata",
+      "options": [
+        "Are all parasitic",
+        "Have monomorphic nuclei",
+        "Have dimorphic nuclei",
+        "Are found in the rectum of frogs and toads",
+        "Have many nuclei"
+      ],
+      "reason": "Several statements are true of opalinids (monomorphic nuclei, many nuclei, frog rectum); key (dimorphic nuclei) is wrong."
+    },
+    {
+      "ref": "h39",
+      "number": 99,
+      "text": "All but one is correct about mitotic division in Euglena.",
+      "options": [
+        "Typical spindle formation",
+        "Appearance of microtubules",
+        "Replication of chromatin",
+        "Division of cytoplasm"
+      ],
+      "reason": "Wording is unclear ('all but one is correct'), and Euglena's intranuclear mitosis makes A and B both debatable."
+    }
+  ],
+  "quizzes": [
+    {
+      "ref": "t1",
+      "title": "Exam Practice · Test 1 (50 Qs)",
+      "timeLimitMin": 45,
+      "negativeMark": 0,
+      "questions": [
+        "7",
+        "60",
+        "41",
+        "59",
+        "50",
+        "42",
+        "23",
+        "12",
+        "21",
+        "10",
+        "43",
+        "29",
+        "19",
+        "54",
+        "28",
+        "47",
+        "57",
+        "30",
+        "55",
+        "2",
+        "53",
+        "8",
+        "16",
+        "1",
+        "33",
+        "46",
+        "5",
+        "44",
+        "6",
+        "52",
+        "11",
+        "24",
+        "56",
+        "39",
+        "4",
+        "36",
+        "3",
+        "22",
+        "51",
+        "31",
+        "40",
+        "49",
+        "9",
+        "61",
+        "37",
+        "34",
+        "45",
+        "38",
+        "25",
+        "18"
+      ]
+    }
+  ]
+}

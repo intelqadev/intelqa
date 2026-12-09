@@ -1,0 +1,808 @@
+{
+  "course": "PHY 125",
+  "courseTitle": "Heat, Sound & Optics",
+  "instructions": "Timed like the real CBT: 50 questions in 45 minutes. Every answer is explained after you submit.",
+  "notice": "1 new timed practice test, with 46 new past questions, every answer explained.",
+  "topics": [
+    "Waves, sound & optics",
+    "Heat & thermodynamics"
+  ],
+  "questions": [
+    {
+      "ref": "1",
+      "number": 1,
+      "topic": "Waves, sound & optics",
+      "difficulty": "medium",
+      "text": "A man cannot see clearly beyond 80 cm. What is the power of the lens he should use?",
+      "options": [
+        "−1.3 D",
+        "1.3 D",
+        "2.8 D",
+        "−2.8 D"
+      ],
+      "correct": 0,
+      "explanation": "He is short-sighted, so he needs a diverging lens with f = −80 cm = −0.8 m: P = 1/f = −1.25 ≈ −1.3 D."
+    },
+    {
+      "ref": "2",
+      "number": 2,
+      "topic": "Waves, sound & optics",
+      "difficulty": "medium",
+      "text": "A long-sighted boy has his near point at 75 cm. What is the power of the lens he needs to see an object at 25 cm clearly?",
+      "options": [
+        "2.7 D",
+        "−2.7 D",
+        "5.3 D",
+        "−5.3 D"
+      ],
+      "correct": 0,
+      "explanation": "The lens must form a virtual image at 75 cm of an object at 25 cm: 1/f = 1/25 − 1/75 = 2/75, so f = 37.5 cm (converging) and P = 1/0.375 ≈ +2.7 D."
+    },
+    {
+      "ref": "3",
+      "number": 3,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "Near-sightedness is also called",
+      "options": [
+        "Myopia",
+        "Hyperopia",
+        "Astigmatism",
+        "Presbyopia"
+      ],
+      "correct": 0,
+      "explanation": "Myopia (short-sightedness) is the inability to see distant objects clearly."
+    },
+    {
+      "ref": "4",
+      "number": 4,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "Long-sightedness is also called",
+      "options": [
+        "Myopia",
+        "Hyperopia",
+        "Astigmatism",
+        "Presbyopia"
+      ],
+      "correct": 1,
+      "explanation": "Hyperopia (hypermetropia) is the inability to see near objects clearly."
+    },
+    {
+      "ref": "5",
+      "number": 5,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "Convert 3727 °C to kelvin.",
+      "options": [
+        "3727 K",
+        "4000 K",
+        "3000 K",
+        "4727 K"
+      ],
+      "correct": 1,
+      "explanation": "T(K) = θ(°C) + 273 = 3727 + 273 = 4000 K."
+    },
+    {
+      "ref": "6",
+      "number": 6,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "Convert 60 °C to Fahrenheit.",
+      "options": [
+        "60 °F",
+        "140 °F",
+        "333 °F",
+        "110 °F"
+      ],
+      "correct": 1,
+      "explanation": "°F = 9/5 × 60 + 32 = 108 + 32 = 140 °F."
+    },
+    {
+      "ref": "7",
+      "number": 7,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "Another name for a concave lens is",
+      "options": [
+        "Convex lens",
+        "Converging lens",
+        "Diverging lens",
+        "None of the above"
+      ],
+      "correct": 2,
+      "explanation": "A concave lens spreads parallel rays outwards, so it is a diverging lens."
+    },
+    {
+      "ref": "8",
+      "number": 8,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "Convert 40 °C to Fahrenheit.",
+      "options": [
+        "60 °F",
+        "104 °F",
+        "333 °F",
+        "110 °F"
+      ],
+      "correct": 1,
+      "explanation": "°F = 9/5 × 40 + 32 = 72 + 32 = 104 °F."
+    },
+    {
+      "ref": "9",
+      "number": 9,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "medium",
+      "text": "Convert 112 K to Fahrenheit.",
+      "options": [
+        "−257.8 °F",
+        "−140 °F",
+        "257.8 °F",
+        "140 °F"
+      ],
+      "correct": 0,
+      "explanation": "112 K = 112 − 273 = −161 °C, and −161 × 9/5 + 32 = −289.8 + 32 = −257.8 °F."
+    },
+    {
+      "ref": "10",
+      "number": 10,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "medium",
+      "text": "In a closed (isolated) system,",
+      "options": [
+        "entropy increases for reversible and increases for irreversible processes",
+        "entropy increases for irreversible and decreases for reversible processes",
+        "entropy increases for irreversible and is constant for reversible processes",
+        "none of the above"
+      ],
+      "correct": 2,
+      "explanation": "By the second law, the entropy of an isolated system stays constant in a reversible process and increases in an irreversible one; it never decreases."
+    },
+    {
+      "ref": "11",
+      "number": 11,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "A constant-volume gas thermometer measures temperature through",
+      "options": [
+        "e.m.f.",
+        "Resistivity",
+        "Pressure change of a gas",
+        "Volume change of a liquid"
+      ],
+      "correct": 2,
+      "explanation": "At constant volume the gas pressure is proportional to absolute temperature, so the thermometric property is the gas pressure."
+    },
+    {
+      "ref": "12",
+      "number": 12,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "Convert 98.6 °F to Celsius.",
+      "options": [
+        "98.6 °C",
+        "37 °C",
+        "33 °C",
+        "100 °C"
+      ],
+      "correct": 1,
+      "explanation": "°C = 5/9 × (98.6 − 32) = 5/9 × 66.6 = 37 °C."
+    },
+    {
+      "ref": "13",
+      "number": 13,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "Which thermometer is best for reading rapid changes in temperature?",
+      "options": [
+        "Mercury thermometer",
+        "Resistance thermometer",
+        "Thermocouple thermometer",
+        "Constant-volume gas thermometer"
+      ],
+      "correct": 2,
+      "explanation": "A thermocouple junction is tiny with very small heat capacity, so it responds quickly to temperature changes."
+    },
+    {
+      "ref": "14",
+      "number": 14,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "Convert 4727 °C to kelvin.",
+      "options": [
+        "5727 K",
+        "5000 K",
+        "4000 K",
+        "4727 K"
+      ],
+      "correct": 1,
+      "explanation": "T = 4727 + 273 = 5000 K."
+    },
+    {
+      "ref": "15",
+      "number": 15,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "medium",
+      "text": "A system absorbs 1600 J of heat and the surroundings do 2800 J of work on the system. Calculate the change in internal energy.",
+      "options": [
+        "+4400 J",
+        "−4400 J",
+        "−1200 J",
+        "+1200 J"
+      ],
+      "correct": 0,
+      "explanation": "ΔU = Q + W(on system) = 1600 + 2800 = +4400 J."
+    },
+    {
+      "ref": "16",
+      "number": 16,
+      "topic": "Waves, sound & optics",
+      "difficulty": "medium",
+      "text": "A man clapping his hands finds that the echo of each clap from a wall coincides with his next clap. If he is 160 m from the wall and the speed of sound is 320 m/s, find the clapping frequency.",
+      "options": [
+        "4 Hz",
+        "2 Hz",
+        "1 Hz",
+        "8 Hz"
+      ],
+      "correct": 2,
+      "explanation": "The echo travels 2 × 160 = 320 m, taking 320/320 = 1 s, so claps are 1 s apart: f = 1 Hz."
+    },
+    {
+      "ref": "17",
+      "number": 17,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "medium",
+      "text": "Which of the following is NOT true about an adiabatic process?\ni. dQ = 0\nii. dU = −dW (W = work done by the system)\niii. dU = dW (W = work done on the system)\niv. dQ = dW",
+      "options": [
+        "i",
+        "i & ii",
+        "ii & iii",
+        "iv"
+      ],
+      "correct": 3,
+      "explanation": "In an adiabatic process no heat is exchanged (dQ = 0), so the change in internal energy equals the work done on the system (or minus the work done by it). dQ = dW is not a property of adiabatic processes."
+    },
+    {
+      "ref": "18",
+      "number": 18,
+      "topic": "Waves, sound & optics",
+      "difficulty": "medium",
+      "text": "A boy standing some distance from a cliff hears the echo of his shout after 0.5 s. If the speed of sound is 340 m/s, how far is he from the cliff?",
+      "options": [
+        "85 m",
+        "170 m",
+        "340 m",
+        "160 m"
+      ],
+      "correct": 0,
+      "explanation": "The sound travels to the cliff and back: 2d = 340 × 0.5 = 170 m, so d = 85 m."
+    },
+    {
+      "ref": "19",
+      "number": 19,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "The average translational kinetic energy of a gas molecule depends on",
+      "options": [
+        "temperature only",
+        "pressure only",
+        "temperature and number of moles",
+        "temperature and pressure"
+      ],
+      "correct": 0,
+      "explanation": "Average translational KE per molecule = (3/2)kT, which depends only on the absolute temperature."
+    },
+    {
+      "ref": "20",
+      "number": 20,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "medium",
+      "text": "A polythene polymer has a molar mass of 2 × 10³ kg/kmol. How many molecules are there in 3 g of it? (N_A = 6.02 × 10²⁶ per kmol)",
+      "options": [
+        "9.03 × 10²⁰",
+        "6.02 × 10²⁶",
+        "3.01 × 10²⁰",
+        "9.03 × 10²⁶"
+      ],
+      "correct": 0,
+      "explanation": "3 g = 3 × 10⁻³ kg = 1.5 × 10⁻⁶ kmol, and N = 1.5 × 10⁻⁶ × 6.02 × 10²⁶ = 9.03 × 10²⁰."
+    },
+    {
+      "ref": "21",
+      "number": 21,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "In the first-law equation dQ = dU + W, the term W means",
+      "options": [
+        "work is done on the system",
+        "work is done by the system against the surroundings",
+        "all of the above",
+        "none of the above"
+      ],
+      "correct": 1,
+      "explanation": "In this form, heat supplied goes into raising internal energy plus the work the system does on (against) its surroundings."
+    },
+    {
+      "ref": "22",
+      "number": 22,
+      "topic": "Waves, sound & optics",
+      "difficulty": "medium",
+      "text": "An achromatic doublet is made of lenses of focal lengths 10 cm and −6 cm in contact. Calculate the power of the combination.",
+      "options": [
+        "−3.5 D",
+        "2.5 D",
+        "3.5 D",
+        "−6.67 D"
+      ],
+      "correct": 3,
+      "explanation": "P = 1/0.10 + 1/(−0.06) = 10 − 16.67 = −6.67 D."
+    },
+    {
+      "ref": "23",
+      "number": 23,
+      "topic": "Waves, sound & optics",
+      "difficulty": "hard",
+      "text": "A siren of frequency 200 Hz moves away from a listener at 45 m/s while the listener moves towards the siren at 15 m/s. Find the apparent frequency. (Speed of sound = 340 m/s)",
+      "options": [
+        "184.4 Hz",
+        "137.4 Hz",
+        "220.3 Hz",
+        "240.7 Hz"
+      ],
+      "correct": 0,
+      "explanation": "f' = f(v + v_L)/(v + v_S) = 200 × (340 + 15)/(340 + 45) = 200 × 355/385 ≈ 184.4 Hz."
+    },
+    {
+      "ref": "24",
+      "number": 24,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "Find the power of a diverging lens of focal length 40 cm.",
+      "options": [
+        "2.5 D",
+        "−2.5 D",
+        "5.0 D",
+        "0.025 D"
+      ],
+      "correct": 1,
+      "explanation": "A diverging lens has negative focal length: P = 1/(−0.40 m) = −2.5 D."
+    },
+    {
+      "ref": "25",
+      "number": 25,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "Find the power of a converging lens of focal length 20 cm.",
+      "options": [
+        "5 D",
+        "0.2 D",
+        "−5 D",
+        "0.05 D"
+      ],
+      "correct": 0,
+      "explanation": "P = 1/f = 1/0.20 m = +5 D."
+    },
+    {
+      "ref": "26",
+      "number": 26,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "The dioptre is equivalent to which unit?",
+      "options": [
+        "m",
+        "m⁻¹",
+        "s",
+        "s⁻¹"
+      ],
+      "correct": 1,
+      "explanation": "Power = 1/focal length in metres, so 1 dioptre = 1 m⁻¹."
+    },
+    {
+      "ref": "27",
+      "number": 27,
+      "topic": "Waves, sound & optics",
+      "difficulty": "medium",
+      "text": "What is the maximum magnification obtainable from a converging lens of focal length 10 cm used as a magnifying glass? (Near point = 25 cm)",
+      "options": [
+        "2.5",
+        "1.5",
+        "3.5",
+        "0.5"
+      ],
+      "correct": 2,
+      "explanation": "Maximum angular magnification (image at the near point) is M = 1 + D/f = 1 + 25/10 = 3.5."
+    },
+    {
+      "ref": "28",
+      "number": 29,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "medium",
+      "text": "A system does 2800 J of work on its surroundings while absorbing 1600 J of heat. Find the change in internal energy.",
+      "options": [
+        "+4400 J",
+        "−4400 J",
+        "−1200 J",
+        "+1200 J"
+      ],
+      "correct": 2,
+      "explanation": "ΔU = Q − W(by system) = 1600 − 2800 = −1200 J."
+    },
+    {
+      "ref": "29",
+      "number": 30,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "Loudness of a sound depends on",
+      "options": [
+        "amplitude",
+        "frequency",
+        "pitch",
+        "wavelength"
+      ],
+      "correct": 0,
+      "explanation": "Loudness depends on intensity, which increases with the amplitude of the wave."
+    },
+    {
+      "ref": "30",
+      "number": 31,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "Convert 110 °F to °C.",
+      "options": [
+        "43.3 °C",
+        "110 °C",
+        "383 °C",
+        "190 °C"
+      ],
+      "correct": 0,
+      "explanation": "°C = 5/9 × (110 − 32) = 5/9 × 78 ≈ 43.3 °C."
+    },
+    {
+      "ref": "31",
+      "number": 34,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "Pitch depends on",
+      "options": [
+        "wavelength",
+        "frequency",
+        "amplitude",
+        "none of the above"
+      ],
+      "correct": 1,
+      "explanation": "Pitch is how high or low a note sounds, which is determined by its frequency."
+    },
+    {
+      "ref": "32",
+      "number": 35,
+      "topic": "Waves, sound & optics",
+      "difficulty": "hard",
+      "text": "Using the real-is-positive sign convention, which of the following statements about mirrors are NOT true?\n1. The focal length of a concave mirror is positive.\n2. The focal length of a convex mirror is negative.\n3. All real objects are always upright.\n4. Real images have negative values.\n5. Virtual images have positive values.",
+      "options": [
+        "1, 2, 3",
+        "2, 3, 5",
+        "3, 4, 5",
+        "1, 3, 4"
+      ],
+      "correct": 2,
+      "explanation": "Under real-is-positive, concave mirrors have positive f and convex mirrors negative f (1 and 2 true), real images are positive and virtual images negative, so 4 and 5 are false, and 3 is not a valid rule."
+    },
+    {
+      "ref": "33",
+      "number": 36,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "What is polarisation?",
+      "options": [
+        "Restricting the vibrations of a transverse wave, especially light, wholly or partially to one direction",
+        "The spreading of a wave as it passes through a narrow aperture or across an edge, usually with interference",
+        "The change in direction of a wave caused by travelling at different speeds in different media",
+        "Light bouncing off an object"
+      ],
+      "correct": 0,
+      "explanation": "Polarisation confines the vibrations of a transverse wave to one plane. The other options describe diffraction, refraction and reflection."
+    },
+    {
+      "ref": "34",
+      "number": 37,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "What is the far point of the eye?",
+      "options": [
+        "The farthest point at which an object can be placed and still be focused on the retina within the eye's accommodation",
+        "The closest point at which an object can be placed and still be focused on the retina",
+        "The point at which no image of any object can be formed on the retina",
+        "None of the above"
+      ],
+      "correct": 0,
+      "explanation": "The far point is the farthest distance the relaxed eye can focus (infinity for a normal eye)."
+    },
+    {
+      "ref": "35",
+      "number": 38,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "What is the near point of the eye?",
+      "options": [
+        "The farthest point at which an object can be placed and still be focused on the retina within the eye's accommodation",
+        "The closest point at which an object can be placed and still be focused on the retina, within the eye's accommodation range",
+        "The point at which no image of any object can be formed on the retina",
+        "None of the above"
+      ],
+      "correct": 1,
+      "explanation": "The near point is the closest distance at which the fully accommodated eye can still focus (about 25 cm for a normal eye)."
+    },
+    {
+      "ref": "36",
+      "number": 39,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "Which of the following states the second law of thermodynamics?",
+      "options": [
+        "All irreversible processes increase the entropy of the universe",
+        "All irreversible processes decrease the entropy of the universe",
+        "All reversible processes increase the entropy of the universe",
+        "All of the above"
+      ],
+      "correct": 0,
+      "explanation": "The second law says the total entropy of the universe increases in every irreversible process (and stays constant in reversible ones)."
+    },
+    {
+      "ref": "37",
+      "number": 40,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "The far point of the normal human eye is at",
+      "options": [
+        "25 cm",
+        "infinity",
+        "100 cm",
+        "30 cm"
+      ],
+      "correct": 1,
+      "explanation": "A normal relaxed eye can focus parallel rays from very distant objects, so its far point is at infinity."
+    },
+    {
+      "ref": "38",
+      "number": 41,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "The near point of the normal human eye is at",
+      "options": [
+        "25 cm",
+        "infinity",
+        "100 cm",
+        "30 cm"
+      ],
+      "correct": 0,
+      "explanation": "The least distance of distinct vision for a normal eye is about 25 cm."
+    },
+    {
+      "ref": "39",
+      "number": 42,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "What is accommodation?",
+      "options": [
+        "The process of adjusting the focal length of the eye's lens to focus images properly on the retina",
+        "The closest point at which an object can still be focused on the retina",
+        "The farthest point at which an object can still be focused on the retina",
+        "The distance between the image formed and the object"
+      ],
+      "correct": 0,
+      "explanation": "Accommodation is the eye's ciliary muscles changing the shape, and so the focal length, of the lens to focus objects at different distances."
+    },
+    {
+      "ref": "40",
+      "number": 43,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "Which of the following states the first law of thermodynamics?",
+      "options": [
+        "Energy can neither be created nor destroyed but can be transformed from one form to another",
+        "If two systems are each in thermal equilibrium with a third, they are in thermal equilibrium with each other",
+        "All irreversible processes increase the entropy of the universe",
+        "None of the above"
+      ],
+      "correct": 0,
+      "explanation": "The first law is conservation of energy (ΔU = Q − W). Option B is the zeroth law and option C is the second law."
+    },
+    {
+      "ref": "41",
+      "number": 44,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "easy",
+      "text": "What is meant by the sensitivity of a thermometer?",
+      "options": [
+        "The material used to make the thermometer",
+        "The smallest temperature change that can be detected or measured",
+        "The difference between the ice point and the steam point",
+        "None of the above"
+      ],
+      "correct": 1,
+      "explanation": "A sensitive thermometer shows a large reading change for a small temperature change, so it can detect very small temperature changes."
+    },
+    {
+      "ref": "42",
+      "number": 45,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "medium",
+      "text": "Two identical vessels contain gases at the same temperature and pressure. Which statement is correct?",
+      "options": [
+        "They have the same number of molecules",
+        "They have the same mass",
+        "They have the same root mean square speed",
+        "All of the above"
+      ],
+      "correct": 0,
+      "explanation": "By Avogadro's law, equal volumes at the same temperature and pressure contain equal numbers of molecules. Mass and r.m.s. speed depend on which gas it is."
+    },
+    {
+      "ref": "43",
+      "number": 46,
+      "topic": "Heat & thermodynamics",
+      "difficulty": "hard",
+      "text": "100 L of a gas is at a pressure of 15 mmHg. When the temperature changes from 20 °C to 25 °C, the volume changes to 80 L. Calculate the new pressure.",
+      "options": [
+        "19 mmHg",
+        "26 mmHg",
+        "17 mmHg",
+        "15 mmHg"
+      ],
+      "correct": 0,
+      "explanation": "P₂ = P₁V₁T₂/(V₂T₁) = 15 × 100 × 298/(80 × 293) ≈ 19.1 mmHg."
+    },
+    {
+      "ref": "44",
+      "number": 47,
+      "topic": "Waves, sound & optics",
+      "difficulty": "hard",
+      "text": "Each face of a double convex lens has a radius of 20.0 cm and the glass has refractive index 1.50. What is its focal length when immersed in carbon disulphide (n = 1.63)?",
+      "options": [
+        "+125 cm",
+        "−125 cm",
+        "+10 cm",
+        "−10 cm"
+      ],
+      "correct": 1,
+      "explanation": "1/f = (1.50/1.63 − 1)(1/20 + 1/20) = (−0.0798)(0.1) ≈ −0.00798 cm⁻¹, so f ≈ −125 cm; the lens becomes diverging in the denser liquid."
+    },
+    {
+      "ref": "45",
+      "number": 48,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "What is a wave?",
+      "options": [
+        "A disturbance that transfers energy and causes temporary displacement of the particles of a medium",
+        "The number of cycles completed in one second",
+        "The distance between two successive crests or troughs",
+        "None of the above"
+      ],
+      "correct": 0,
+      "explanation": "A wave carries energy from place to place through a disturbance, while the particles of the medium only oscillate about their positions. B defines frequency and C defines wavelength."
+    },
+    {
+      "ref": "46",
+      "number": 50,
+      "topic": "Waves, sound & optics",
+      "difficulty": "easy",
+      "text": "Why can't longitudinal waves be polarised?",
+      "options": [
+        "Their particles vibrate in the same direction as the wave travels",
+        "Their particles vibrate perpendicular to the direction of the wave",
+        "Their particles vibrate opposite to the direction of the wave",
+        "None of the above"
+      ],
+      "correct": 0,
+      "explanation": "Polarisation restricts vibrations to one plane perpendicular to travel. Longitudinal vibrations are along the direction of travel, so there is nothing to restrict."
+    }
+  ],
+  "held": [
+    {
+      "ref": "h1",
+      "number": 28,
+      "text": "What is the distance of a thunderstorm if a man hears the thunder 2 s after the lightning? (Speed of sound = 340 m/s, c = 3 × 10⁸ m/s)",
+      "options": [
+        "340 m",
+        "3 × 10⁸ m",
+        "1.5 × 10⁸ m",
+        "170 m"
+      ],
+      "reason": "Distance = 340 × 2 = 680 m (light time is negligible), which is not an option (source key 340 m)."
+    },
+    {
+      "ref": "h2",
+      "number": 32,
+      "text": "When travelling in air, radio waves, infrared rays and X-rays have what factor in common?",
+      "options": [
+        "Frequency",
+        "Velocity",
+        "Wavelength",
+        "Speed"
+      ],
+      "reason": "'Velocity' and 'Speed' are both correct (all travel at about c), so two options are right."
+    },
+    {
+      "ref": "h3",
+      "number": 33,
+      "text": "Which of the following is true of the visible spectrum?",
+      "options": [
+        "It has wave property",
+        "It has dual nature property",
+        "It has particles property",
+        "None of the following"
+      ],
+      "reason": "Light shows wave and particle behaviour, so A, B and C are all defensible (source key A)."
+    },
+    {
+      "ref": "h4",
+      "number": 49,
+      "text": "Two convex lenses of focal lengths 10 cm and 20 cm are placed 20 cm apart. An object is placed 15 cm to the left of the first. Calculate the magnification.",
+      "options": [
+        "1.67",
+        "4",
+        "4.5",
+        "4.7"
+      ],
+      "reason": "The first lens forms an image 30 cm away, which is a virtual object 10 cm beyond lens 2, giving m₂ = 0.67 and total m = −2 × 0.67 ≈ −1.33. No option matches. The key (4) wrongly treats it as a real object."
+    }
+  ],
+  "quizzes": [
+    {
+      "ref": "t1",
+      "title": "Exam Practice · Test 1 (46 Qs)",
+      "timeLimitMin": 41,
+      "negativeMark": 0,
+      "questions": [
+        "23",
+        "20",
+        "17",
+        "28",
+        "26",
+        "8",
+        "44",
+        "29",
+        "15",
+        "41",
+        "30",
+        "43",
+        "35",
+        "4",
+        "32",
+        "9",
+        "13",
+        "42",
+        "24",
+        "7",
+        "11",
+        "12",
+        "39",
+        "1",
+        "34",
+        "37",
+        "31",
+        "33",
+        "18",
+        "14",
+        "21",
+        "3",
+        "25",
+        "38",
+        "5",
+        "19",
+        "16",
+        "45",
+        "22",
+        "10",
+        "6",
+        "40",
+        "27",
+        "36",
+        "2",
+        "46"
+      ]
+    }
+  ]
+}

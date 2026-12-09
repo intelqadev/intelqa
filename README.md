@@ -88,7 +88,7 @@ The same paper (course, session, semester, type) can't be uploaded twice; delete
 
 - `npx tsx scripts/import-quizzes.ts content/ca-2025-2026` checks the files and shows what would be added to the database in `.env.local`.
 - Add `--write` to save, `--update` to overwrite what an earlier run added, `--notify` to tell each course's students once (inbox plus a web push when the VAPID keys are set; the file's `notice` is the message). Running it twice never makes copies or repeat notifications.
-- Sets: `ca-2025-2026` (2025/2026 CA) and `past-questions` (earlier CA, CBT and exam papers for BIO 101, CHM 107, GST 111 and MTH 101). Unclear source questions sit in each file's `held` list and are saved as flagged drafts for an admin.
+- Sets: `ca-2025-2026` (2025/2026 CA), `past-questions` (earlier CA, CBT and exam papers for BIO 101, CHM 107, GST 111 and MTH 101) and `exam-prep` (timed 50-question, 45-minute tests: new courses CHM 115, PHY 115, PHY 125, PHY 191, PLB 101, ZLY 101, ZLY 103, ZOO 114 and ZOO 116, plus BIO 101, CHM 101, GST 111, MTH 101 and PHY 101). Import `exam-prep` after the other two: some of its tests deal questions they saved (written `<set>:<ref>` in a quiz). Unclear source questions sit in each file's `held` list and are saved as flagged drafts for an admin.
 
 ## Production setup
 

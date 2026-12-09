@@ -1,0 +1,547 @@
+{
+  "course": "CHM 115",
+  "courseTitle": "Inorganic & Analytical Chemistry",
+  "instructions": "Timed like the real CBT: 50 questions in 45 minutes. Every answer is explained after you submit.",
+  "notice": "1 new timed practice test, with 30 new past questions, every answer explained.",
+  "topics": [
+    "Complexometric titration (EDTA)",
+    "Precipitation titration & solubility",
+    "Errors, statistics & significant figures",
+    "Acid–base titration & indicators",
+    "Redox reactions & oxidation numbers",
+    "Gravimetric analysis",
+    "Analytical methods & laboratory practice"
+  ],
+  "questions": [
+    {
+      "ref": "1",
+      "number": 1,
+      "topic": "Complexometric titration (EDTA)",
+      "difficulty": "easy",
+      "text": "Which of the following is not a bidentate ligand?",
+      "options": [
+        "Thiocyanato",
+        "Ethylenediamine",
+        "Oxalato",
+        "Glycinato"
+      ],
+      "correct": 0,
+      "explanation": "Thiocyanate (SCN-) binds through one atom (S or N) and so is monodentate; ethylenediamine, oxalate and glycinate each bind through two donor atoms. (The source key gave ethylenediamine, which is the classic bidentate ligand.)"
+    },
+    {
+      "ref": "2",
+      "number": 2,
+      "topic": "Precipitation titration & solubility",
+      "difficulty": "hard",
+      "text": "A 1.963 g sample of an alloy is dissolved in nitric acid and diluted to volume in a 100 ml volumetric flask. Titrating a 25 ml portion with 0.1078 M KSCN requires 27.19 ml to reach the end point. Calculate the % w/w of silver in the alloy. (Ag = 107.87)",
+      "options": [
+        "84.4%",
+        "64.4%",
+        "25.6%",
+        "32.3%"
+      ],
+      "correct": 1,
+      "explanation": "n(Ag+) in 25 ml = 0.1078 × 0.02719 = 2.931 × 10^-3 mol, so 1.172 × 10^-2 mol in 100 ml = 1.265 g Ag; 1.265/1.963 × 100 = 64.4%."
+    },
+    {
+      "ref": "3",
+      "number": 3,
+      "topic": "Complexometric titration (EDTA)",
+      "difficulty": "easy",
+      "text": "Which of the following is the odd one out?",
+      "options": [
+        "Lewis base",
+        "Electrophile",
+        "Nucleophile",
+        "Ligand"
+      ],
+      "correct": 1,
+      "explanation": "Lewis bases, nucleophiles and ligands all donate electron pairs; an electrophile accepts electron pairs."
+    },
+    {
+      "ref": "4",
+      "number": 4,
+      "topic": "Precipitation titration & solubility",
+      "difficulty": "hard",
+      "text": "The % w/w of Ag in an alloy sample of unknown mass was found to be 64.4%. The sample was dissolved in nitric acid and diluted to 100 ml; a 25 ml portion required 27.19 ml of 0.1078 M KSCN. Calculate the mass of the sample in mg. (Ag = 107.87)",
+      "options": [
+        "196 mg",
+        "1960 mg",
+        "1096 mg",
+        "1.96 mg"
+      ],
+      "correct": 1,
+      "explanation": "Ag in 100 ml = 4 × 0.1078 × 0.02719 mol = 0.01172 mol = 1265 mg; sample mass = 1265/0.644 ≈ 1960 mg."
+    },
+    {
+      "ref": "5",
+      "number": 5,
+      "topic": "Errors, statistics & significant figures",
+      "difficulty": "easy",
+      "text": "An experimental error whose source cannot be traced is known as",
+      "options": [
+        "Definite error",
+        "Indeterminate (random) error",
+        "Determinate error",
+        "Systematic error"
+      ],
+      "correct": 1,
+      "explanation": "Indeterminate (random) errors have no identifiable cause; determinate (systematic) errors can be traced and corrected."
+    },
+    {
+      "ref": "6",
+      "number": 6,
+      "topic": "Acid–base titration & indicators",
+      "difficulty": "easy",
+      "text": "During a typical acid–base titration, what colour does methyl orange have in a basic medium?",
+      "options": [
+        "Red",
+        "Orange",
+        "Yellow"
+      ],
+      "correct": 2,
+      "explanation": "Methyl orange is red below about pH 3.1 and yellow above about pH 4.4, so it is yellow in base."
+    },
+    {
+      "ref": "7",
+      "number": 7,
+      "topic": "Complexometric titration (EDTA)",
+      "difficulty": "easy",
+      "text": "What is oxine?",
+      "options": [
+        "2-hydroquinone",
+        "2-hydroxoquinone",
+        "4-hydroxoquinone",
+        "8-hydroxyquinoline"
+      ],
+      "correct": 3,
+      "explanation": "Oxine is the common name of 8-hydroxyquinoline, a chelating reagent for metal ions."
+    },
+    {
+      "ref": "8",
+      "number": 8,
+      "topic": "Acid–base titration & indicators",
+      "difficulty": "easy",
+      "text": "Which indicator(s) can be used for the titration of a weak acid with a weak base?",
+      "options": [
+        "Methyl orange and phenolphthalein",
+        "Methyl red and methyl orange",
+        "Phenolphthalein and methyl red",
+        "No suitable indicator"
+      ],
+      "correct": 3,
+      "explanation": "A weak acid–weak base titration has no sharp pH jump at the equivalence point, so no simple indicator gives a clear end point."
+    },
+    {
+      "ref": "9",
+      "number": 9,
+      "topic": "Errors, statistics & significant figures",
+      "difficulty": "easy",
+      "text": "Random errors are",
+      "options": [
+        "Avoidable",
+        "Unavoidable",
+        "Intentional",
+        "Deliberate"
+      ],
+      "correct": 1,
+      "explanation": "Random errors come from uncontrollable fluctuations; they can be reduced by repeating measurements but never eliminated."
+    },
+    {
+      "ref": "10",
+      "number": 10,
+      "topic": "Redox reactions & oxidation numbers",
+      "difficulty": "medium",
+      "text": "Which pair of compounds has the same oxidation state for their common element?",
+      "options": [
+        "SO3 and H2SO4",
+        "K2Cr2O7 and Cr(OH)3",
+        "CO and CO2",
+        "FeO and Fe2O3"
+      ],
+      "correct": 0,
+      "explanation": "Sulphur is +6 in both SO3 and H2SO4. Cr is +6 and +3, C is +2 and +4, and Fe is +2 and +3 in the other pairs."
+    },
+    {
+      "ref": "11",
+      "number": 11,
+      "topic": "Precipitation titration & solubility",
+      "difficulty": "easy",
+      "text": "The titrant most commonly used in precipitation titrations is",
+      "options": [
+        "AgNO3",
+        "KSCN",
+        "FeSCN",
+        "AgCl"
+      ],
+      "correct": 0,
+      "explanation": "Argentometric titrations with silver nitrate are the most common precipitation titrations, e.g. for halides."
+    },
+    {
+      "ref": "12",
+      "number": 12,
+      "topic": "Precipitation titration & solubility",
+      "difficulty": "easy",
+      "text": "In precipitation titration, the titration of chloride using an adsorption indicator is called",
+      "options": [
+        "Volhard's method",
+        "Potentiometric method",
+        "Fajans' method",
+        "Mohr's method"
+      ],
+      "correct": 2,
+      "explanation": "Fajans' method uses adsorption indicators such as dichlorofluorescein, which change colour when adsorbed on the AgCl precipitate."
+    },
+    {
+      "ref": "13",
+      "number": 13,
+      "topic": "Redox reactions & oxidation numbers",
+      "difficulty": "easy",
+      "text": "The indicator commonly used for potassium permanganate titrations is a",
+      "options": [
+        "Redox indicator",
+        "Self-indicator",
+        "Starch indicator",
+        "Couple indicator"
+      ],
+      "correct": 1,
+      "explanation": "The intense purple MnO4^- is decolourised as it reacts, so the first lasting pink tint marks the end point: KMnO4 is its own indicator."
+    },
+    {
+      "ref": "14",
+      "number": 14,
+      "topic": "Acid–base titration & indicators",
+      "difficulty": "easy",
+      "text": "The choice of a suitable indicator for an acid–base titration depends on",
+      "options": [
+        "The basicity of the acid and base",
+        "The molarity of the acid and base",
+        "The molality of the acid and base",
+        "The strength of the acid and base"
+      ],
+      "correct": 3,
+      "explanation": "The strengths of the acid and base set the pH at the equivalence point, and the indicator must change colour in that pH range."
+    },
+    {
+      "ref": "15",
+      "number": 15,
+      "topic": "Redox reactions & oxidation numbers",
+      "difficulty": "easy",
+      "text": "Which indicator is used in redox titrations with K2Cr2O7?",
+      "options": [
+        "KMnO4",
+        "Diphenylamine",
+        "Starch",
+        "Triphenylamine"
+      ],
+      "correct": 1,
+      "explanation": "Dichromate is not self-indicating, so a redox indicator such as diphenylamine (or its sulphonate) is used."
+    },
+    {
+      "ref": "16",
+      "number": 16,
+      "topic": "Redox reactions & oxidation numbers",
+      "difficulty": "easy",
+      "text": "Reduction is",
+      "options": [
+        "An increase in valency and gain of electrons",
+        "A decrease in valency and gain of electrons",
+        "An increase in valency and loss of electrons",
+        "A decrease in valency and loss of electrons"
+      ],
+      "correct": 1,
+      "explanation": "Reduction is the gain of electrons, which lowers the oxidation state (valency)."
+    },
+    {
+      "ref": "17",
+      "number": 17,
+      "topic": "Precipitation titration & solubility",
+      "difficulty": "medium",
+      "text": "Mohr's method is not used in an acidic medium because",
+      "options": [
+        "The chromate ion is protonated to chromic acid (hydrogen chromate/dichromate)",
+        "The brown colour of silver hydroxide interferes with the reaction"
+      ],
+      "correct": 0,
+      "explanation": "In acid, CrO4^2- is converted to HCrO4^-/Cr2O7^2-, so too little chromate remains to form red Ag2CrO4 at the end point. Silver hydroxide/oxide is a problem in strongly basic solution, not acidic."
+    },
+    {
+      "ref": "18",
+      "number": 18,
+      "topic": "Complexometric titration (EDTA)",
+      "difficulty": "hard",
+      "text": "Nickel(II) sulphate is determined by complexometric titration with which ion, using iodide (AgI turbidity) as the indicator?",
+      "options": [
+        "Cl^-",
+        "F^-",
+        "CN^-",
+        "SCN^-"
+      ],
+      "correct": 2,
+      "explanation": "Ni2+ is titrated with cyanide to form Ni(CN)4^2-; a little AgNO3 with KI is added and the AgI turbidity marks the end point (Liebig–Denigès type titration)."
+    },
+    {
+      "ref": "19",
+      "number": 19,
+      "topic": "Acid–base titration & indicators",
+      "difficulty": "easy",
+      "text": "What is the colour of methyl orange at a pH of 12?",
+      "options": [
+        "Red",
+        "Yellow",
+        "Orange",
+        "Blue"
+      ],
+      "correct": 1,
+      "explanation": "Above about pH 4.4 methyl orange is in its yellow (basic) form."
+    },
+    {
+      "ref": "20",
+      "number": 21,
+      "topic": "Complexometric titration (EDTA)",
+      "difficulty": "easy",
+      "text": "EDTA is",
+      "options": [
+        "Hexadentate",
+        "Tridentate",
+        "Bidentate"
+      ],
+      "correct": 0,
+      "explanation": "Fully deprotonated EDTA binds a metal through two N atoms and four carboxylate O atoms: six donor sites."
+    },
+    {
+      "ref": "21",
+      "number": 22,
+      "topic": "Gravimetric analysis",
+      "difficulty": "easy",
+      "text": "Which of the following is not a type of gravimetric analysis?",
+      "options": [
+        "Electronic gravimetry",
+        "Volatilisation gravimetry",
+        "Particulate gravimetry",
+        "Precipitation gravimetry"
+      ],
+      "correct": 0,
+      "explanation": "The recognised types are precipitation, volatilisation, particulate and electrogravimetry; \"electronic gravimetry\" does not exist."
+    },
+    {
+      "ref": "22",
+      "number": 23,
+      "topic": "Complexometric titration (EDTA)",
+      "difficulty": "easy",
+      "text": "Which of these is bidentate?",
+      "options": [
+        "Ammine",
+        "Oxalato"
+      ],
+      "correct": 1,
+      "explanation": "Oxalate (C2O4^2-) binds through two oxygen atoms; ammine (NH3) has one donor atom."
+    },
+    {
+      "ref": "23",
+      "number": 24,
+      "topic": "Redox reactions & oxidation numbers",
+      "difficulty": "medium",
+      "text": "What are the real (valency) and the calculated oxidation number of carbon in H2C2O4 respectively?",
+      "options": [
+        "+4 and +3",
+        "+2 and +3"
+      ],
+      "correct": 0,
+      "explanation": "Carbon forms four bonds (valency 4), but the oxidation-number calculation 2(+1) + 2C + 4(−2) = 0 gives C = +3."
+    },
+    {
+      "ref": "24",
+      "number": 25,
+      "topic": "Acid–base titration & indicators",
+      "difficulty": "medium",
+      "text": "Which of the following indicators has a yellow colour at a pH of 10?",
+      "options": [
+        "Bromocresol green",
+        "Phenol red",
+        "Thymol blue",
+        "Alizarin yellow"
+      ],
+      "correct": 3,
+      "explanation": "Alizarin yellow R changes from yellow to red at about pH 10.1–12, so it is yellow at pH 10. At pH 10 bromocresol green is blue, phenol red is red and thymol blue is blue."
+    },
+    {
+      "ref": "25",
+      "number": 26,
+      "topic": "Redox reactions & oxidation numbers",
+      "difficulty": "easy",
+      "text": "Which of these types of chemical reaction is NOT a redox reaction?",
+      "options": [
+        "Decomposition",
+        "Single replacement",
+        "Double replacement",
+        "Combustion"
+      ],
+      "correct": 2,
+      "explanation": "In double replacement (metathesis) the ions swap partners without any change in oxidation numbers."
+    },
+    {
+      "ref": "26",
+      "number": 29,
+      "topic": "Errors, statistics & significant figures",
+      "difficulty": "medium",
+      "text": "The following measurements were obtained for a metal bar: 4.012 g, 4.022 g, 4.019 g, 4.011 g, 4.017 g, 4.018 g and 4.024 g. Calculate the mean.",
+      "options": [
+        "4.0175 g",
+        "4.018 g",
+        "4.01757 g",
+        "4.017 g"
+      ],
+      "correct": 1,
+      "explanation": "The sum is 28.123 g, so the mean is 28.123/7 = 4.01757 g, which rounds to 4.018 g (the data have three decimal places)."
+    },
+    {
+      "ref": "27",
+      "number": 30,
+      "topic": "Analytical methods & laboratory practice",
+      "difficulty": "medium",
+      "text": "A sample of water has a mass of 234.9 g at 25 °C. What is its volume in cubic metres, given that the density of water at 25 °C is 0.99707 g/ml?",
+      "options": [
+        "235.590 m^3",
+        "236.6 m^3",
+        "0.0002356 m^3",
+        "0.0023559 m^3"
+      ],
+      "correct": 2,
+      "explanation": "V = 234.9/0.99707 = 235.6 ml = 235.6 × 10^-6 m^3 = 2.356 × 10^-4 m^3."
+    },
+    {
+      "ref": "28",
+      "number": 32,
+      "topic": "Analytical methods & laboratory practice",
+      "difficulty": "medium",
+      "text": "An oxide of X has a molecular mass of 110 and contains 29.1% oxygen. If the atomic mass of X is 39, the compound is",
+      "options": [
+        "X2O2",
+        "XO2",
+        "X2O",
+        "XO"
+      ],
+      "correct": 0,
+      "explanation": "Mass of O = 0.291 × 110 = 32 (2 O atoms); mass of X = 78 = 2 × 39 (2 X atoms), so the compound is X2O2."
+    },
+    {
+      "ref": "29",
+      "number": 33,
+      "topic": "Precipitation titration & solubility",
+      "difficulty": "medium",
+      "text": "In the titration of Br^-, which titrant(s) can be used?",
+      "options": [
+        "AgNO3",
+        "AgNO3 and KSCN",
+        "KSCN",
+        "AgNO3 directly, or AgNO3 with KSCN back-titration"
+      ],
+      "correct": 3,
+      "explanation": "Bromide can be titrated directly with AgNO3 (Mohr/Fajans) or by adding excess AgNO3 and back-titrating with KSCN (Volhard), so both routes are used."
+    },
+    {
+      "ref": "30",
+      "number": 34,
+      "topic": "Gravimetric analysis",
+      "difficulty": "easy",
+      "text": "The moisture content of a substance can be found gravimetrically by",
+      "options": [
+        "Volatilisation",
+        "Precipitation",
+        "Electrogravimetry",
+        "Particulate gravimetry"
+      ],
+      "correct": 0,
+      "explanation": "Heating the sample drives off water; the mass lost (volatilisation gravimetry) gives the moisture content."
+    }
+  ],
+  "held": [
+    {
+      "ref": "h1",
+      "number": 20,
+      "text": "What forms the secondary layer in Fajans' precipitation?",
+      "options": [
+        "Dichlorofluorescein",
+        "Silver dichlorofluoresceinate",
+        "Chloride ion"
+      ],
+      "reason": "Depends on the stage: before equivalence, the primary layer is Cl- and the counter-layer is a cation; after equivalence, the indicator anion forms the secondary layer on Ag+. None of the options is cleanly right (source key: chloride ion, which is actually the primary layer before equivalence)."
+    },
+    {
+      "ref": "h2",
+      "number": 27,
+      "text": "Which of the following methods is used in a basic medium?",
+      "options": [
+        "Mohr's",
+        "Volhard's",
+        "Fajans'"
+      ],
+      "reason": "Mohr's method works in neutral to slightly basic solution (pH 6.5–10) and Fajans' method's pH depends on the indicator, so the answer is ambiguous (source key: Fajans')."
+    },
+    {
+      "ref": "h3",
+      "number": 28,
+      "text": "An immediate example of a redox reaction is",
+      "options": [
+        "Displacement",
+        "Double decomposition",
+        "Electrolysis",
+        "Neutralisation"
+      ],
+      "reason": "Both displacement and electrolysis are redox processes; ambiguous (source key: electrolysis)."
+    },
+    {
+      "ref": "h4",
+      "number": 31,
+      "text": "In a reaction where KMnO4 produces MnSO4, what are the oxidation number of Mn in KMnO4 and the equivalent weight?",
+      "options": [
+        "7 and 55",
+        "7 and 22",
+        "5 and 55",
+        "5 and 22"
+      ],
+      "reason": "Mn is +7 and gains 5 electrons, so the equivalent weight of KMnO4 is 158/5 = 31.6 (or 11 for Mn); no option gives a correct equivalent weight (source key: 7 and 55)."
+    }
+  ],
+  "quizzes": [
+    {
+      "ref": "t1",
+      "title": "Exam Practice · Test 1 (30 Qs)",
+      "timeLimitMin": 27,
+      "negativeMark": 0,
+      "questions": [
+        "23",
+        "25",
+        "13",
+        "19",
+        "4",
+        "15",
+        "18",
+        "9",
+        "24",
+        "29",
+        "22",
+        "1",
+        "11",
+        "12",
+        "17",
+        "30",
+        "20",
+        "27",
+        "16",
+        "7",
+        "2",
+        "26",
+        "10",
+        "3",
+        "28",
+        "6",
+        "8",
+        "5",
+        "21",
+        "14"
+      ]
+    }
+  ]
+}

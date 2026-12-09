@@ -1,0 +1,1087 @@
+{
+  "course": "ZOO 114",
+  "courseTitle": "Cell Biology & Genetics",
+  "instructions": "Timed like the real CBT: 50 questions in 45 minutes. Every answer is explained after you submit.",
+  "notice": "1 new timed practice test, with 56 new past questions, every answer explained.",
+  "topics": [
+    "Cells & biomolecules",
+    "Reproduction",
+    "Genetics & inheritance",
+    "Respiration & plant physiology",
+    "Chromosomes & cell division"
+  ],
+  "questions": [
+    {
+      "ref": "1",
+      "number": 1,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Plant and fish fats (liquid at room temperature) are referred to as",
+      "options": [
+        "Oils",
+        "Butter",
+        "All",
+        "Margarine"
+      ],
+      "correct": 0,
+      "explanation": "Fats that are liquid at room temperature, rich in unsaturated fatty acids, are called oils."
+    },
+    {
+      "ref": "2",
+      "number": 2,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "During embryonic development, the production of different cell types is achieved through",
+      "options": [
+        "Complexity",
+        "Selective gene expression",
+        "Selective allele expression",
+        "Cell movement"
+      ],
+      "correct": 1,
+      "explanation": "All cells carry the same genome; they differentiate by switching different sets of genes on or off (differential gene expression)."
+    },
+    {
+      "ref": "3",
+      "number": 3,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "During fertilisation, the sperm finally binds and fuses with the egg's",
+      "options": [
+        "Zona pellucida",
+        "Granulosa cells",
+        "Nuclear membrane",
+        "Plasma membrane"
+      ],
+      "correct": 3,
+      "explanation": "The sperm first binds the zona pellucida (acrosome reaction), then binds and fuses with the egg's plasma membrane."
+    },
+    {
+      "ref": "4",
+      "number": 4,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The silk fibre secreted by spiders is a",
+      "options": [
+        "Structural polysaccharide",
+        "Structural protein",
+        "Storage protein",
+        "Storage polysaccharide"
+      ],
+      "correct": 1,
+      "explanation": "Spider silk is made of fibrous structural proteins (spidroins)."
+    },
+    {
+      "ref": "5",
+      "number": 5,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "The adrenal cortex arises from the",
+      "options": [
+        "Ectoderm",
+        "Endoderm",
+        "Mesoderm",
+        "None"
+      ],
+      "correct": 2,
+      "explanation": "The adrenal cortex develops from intermediate (coelomic) mesoderm. The adrenal medulla comes from neural crest (ectoderm)."
+    },
+    {
+      "ref": "6",
+      "number": 7,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Positively charged amino acids are",
+      "options": [
+        "Non-polar",
+        "Polar uncharged",
+        "Acidic",
+        "Basic"
+      ],
+      "correct": 3,
+      "explanation": "Lysine, arginine and histidine carry positively charged side chains and are called basic amino acids."
+    },
+    {
+      "ref": "7",
+      "number": 8,
+      "topic": "Cells & biomolecules",
+      "difficulty": "hard",
+      "text": "The environment created inside a chaperonin (e.g. GroEL cage) during protein folding is ____ in nature.",
+      "options": [
+        "Basic",
+        "Hydrophilic",
+        "Hydrophobic",
+        "Acidic"
+      ],
+      "correct": 1,
+      "explanation": "When folding is in progress, the inner wall of the GroEL–GroES chamber is hydrophilic, so exposed hydrophobic patches of the protein are encouraged to bury themselves."
+    },
+    {
+      "ref": "8",
+      "number": 9,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "The process by which cells become arranged into different layers (as in gastrulation) is",
+      "options": [
+        "Cell movement",
+        "Cell interaction",
+        "Cell proliferation",
+        "Cell specialisation"
+      ],
+      "correct": 0,
+      "explanation": "Germ layers form during gastrulation by morphogenetic cell movements: invagination, involution and epiboly."
+    },
+    {
+      "ref": "9",
+      "number": 10,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The process by which a protein that has lost its structure regains it is called",
+      "options": [
+        "Stabilisation",
+        "Denaturation",
+        "Renaturation",
+        "Dissolution"
+      ],
+      "correct": 2,
+      "explanation": "Renaturation is the refolding of a denatured protein into its native, functional shape."
+    },
+    {
+      "ref": "10",
+      "number": 11,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The DNA of prokaryotes is bound to histone proteins.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "explanation": "Bacterial DNA is not packaged with histones; it is organised by other nucleoid-associated proteins."
+    },
+    {
+      "ref": "11",
+      "number": 13,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The cell theory was formulated in",
+      "options": [
+        "1893",
+        "1839",
+        "1969",
+        "1939"
+      ],
+      "correct": 1,
+      "explanation": "Schleiden (1838) and Schwann (1839) formulated the cell theory."
+    },
+    {
+      "ref": "12",
+      "number": 14,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "The amino acid with the one-letter code R is",
+      "options": [
+        "Aspartic acid",
+        "Asparagine",
+        "Arginine",
+        "Side chain"
+      ],
+      "correct": 2,
+      "explanation": "R is arginine. Aspartic acid is D and asparagine is N."
+    },
+    {
+      "ref": "13",
+      "number": 15,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Which cells are structurally simple but biochemically diverse?",
+      "options": [
+        "Eukaryotic",
+        "Prokaryotic",
+        "Both",
+        "None"
+      ],
+      "correct": 1,
+      "explanation": "Prokaryotes have a simple structure but use an enormous range of metabolic pathways and energy sources."
+    },
+    {
+      "ref": "14",
+      "number": 16,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The major function of fat is",
+      "options": [
+        "Lubrication",
+        "Energy storage",
+        "Transduction",
+        "Preventing heat loss"
+      ],
+      "correct": 1,
+      "explanation": "Fats (triglycerides) are mainly long-term energy stores, giving about 9 kcal per gram."
+    },
+    {
+      "ref": "15",
+      "number": 17,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The chlorophyll of prokaryotes (e.g. cyanobacteria) is",
+      "options": [
+        "Contained within the nucleus",
+        "Surrounded by a tonoplast",
+        "Not contained within chloroplasts",
+        "Performing a different function from that of eukaryotes"
+      ],
+      "correct": 2,
+      "explanation": "Prokaryotes have no chloroplasts; their chlorophyll sits on thylakoid membranes free in the cytoplasm."
+    },
+    {
+      "ref": "16",
+      "number": 18,
+      "topic": "Genetics & inheritance",
+      "difficulty": "medium",
+      "text": "The stages of protein synthesis (transcription and translation) are coupled in",
+      "options": [
+        "Prokaryotes",
+        "Eukaryotes",
+        "Both",
+        "None"
+      ],
+      "correct": 0,
+      "explanation": "Prokaryotes have no nuclear envelope, so ribosomes start translating mRNA while it is still being transcribed."
+    },
+    {
+      "ref": "17",
+      "number": 19,
+      "topic": "Genetics & inheritance",
+      "difficulty": "easy",
+      "text": "Which of these is used for a test cross?",
+      "options": [
+        "Homozygous dominant",
+        "Homozygous recessive",
+        "Heterozygous dominant",
+        "Heterozygous recessive"
+      ],
+      "correct": 1,
+      "explanation": "In a test cross, an individual showing the dominant phenotype is crossed with a homozygous recessive to reveal its genotype."
+    },
+    {
+      "ref": "18",
+      "number": 20,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "The notochord is formed from",
+      "options": [
+        "Ventral mesoderm",
+        "Dorsal mesoderm",
+        "Lateral ectoderm",
+        "Dorsal ectoderm",
+        "Dorsal endoderm"
+      ],
+      "correct": 1,
+      "explanation": "The notochord develops from the chordamesoderm, along the dorsal midline of the mesoderm."
+    },
+    {
+      "ref": "19",
+      "number": 22,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "Under the electron microscope, the tripartite structure of the plasma membrane appears as",
+      "options": [
+        "Dark–light–dark",
+        "Light–dark–light",
+        "Light–light–dark",
+        "Dark–light–light"
+      ],
+      "correct": 0,
+      "explanation": "The unit membrane looks like two dark (electron-dense) lines, the protein/phospholipid heads, either side of a light hydrophobic core."
+    },
+    {
+      "ref": "20",
+      "number": 24,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "ATP synthase is also known as",
+      "options": [
+        "Complex V",
+        "Complex IV",
+        "Complex III",
+        "Complex II"
+      ],
+      "correct": 0,
+      "explanation": "In the mitochondrial respiratory chain, ATP synthase is complex V. Complex IV is cytochrome c oxidase."
+    },
+    {
+      "ref": "21",
+      "number": 25,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "The signal sent by the mesoderm (notochord) to the overlying ectoderm induces the formation of the",
+      "options": [
+        "Neural tube",
+        "Neural crest",
+        "Neural plate",
+        "Notochord",
+        "Neural canal"
+      ],
+      "correct": 2,
+      "explanation": "Neural induction by the chordamesoderm turns the overlying ectoderm into the thickened neural plate, which later folds into the neural tube."
+    },
+    {
+      "ref": "22",
+      "number": 26,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "easy",
+      "text": "The site of the electron transport chain in mitochondria is the",
+      "options": [
+        "Intermembrane space",
+        "Outer membrane",
+        "Inner membrane",
+        "Matrix"
+      ],
+      "correct": 2,
+      "explanation": "The ETC complexes are embedded in the inner mitochondrial membrane (on the cristae)."
+    },
+    {
+      "ref": "23",
+      "number": 27,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "The pineal body arises from which germ layer?",
+      "options": [
+        "Ectoderm",
+        "Endoderm",
+        "Mesoderm",
+        "Neural crest"
+      ],
+      "correct": 0,
+      "explanation": "The pineal gland is an outgrowth of the diencephalon roof, so it comes from neural-tube ectoderm."
+    },
+    {
+      "ref": "24",
+      "number": 29,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "hard",
+      "text": "The enzyme in step 6 of the glycolytic pathway is",
+      "options": [
+        "Phosphofructokinase",
+        "Triose phosphate isomerase",
+        "Glyceraldehyde-3-phosphate kinase",
+        "Glyceraldehyde-3-phosphate dehydrogenase"
+      ],
+      "correct": 3,
+      "explanation": "Step 6 oxidises and phosphorylates glyceraldehyde-3-phosphate to 1,3-bisphosphoglycerate, catalysed by G3P dehydrogenase. PFK is step 3 and TPI step 5."
+    },
+    {
+      "ref": "25",
+      "number": 31,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "The cell wall of prokaryotic (bacterial) cells is made up of",
+      "options": [
+        "Proteins (peptides)",
+        "Cellulose",
+        "Polysaccharides",
+        "Proteins and polysaccharides",
+        "All of the above"
+      ],
+      "correct": 3,
+      "explanation": "The bacterial wall is peptidoglycan: polysaccharide chains cross-linked by short peptides. It contains no cellulose."
+    },
+    {
+      "ref": "26",
+      "number": 34,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Which of these does not have its own DNA?",
+      "options": [
+        "Chloroplast",
+        "Chlorophyll",
+        "Mitochondrion",
+        "Nucleus"
+      ],
+      "correct": 1,
+      "explanation": "Chlorophyll is a pigment molecule, not an organelle. Chloroplasts, mitochondria and the nucleus all contain DNA."
+    },
+    {
+      "ref": "27",
+      "number": 35,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "The rate of cell division during cleavage is ____ that during gastrulation.",
+      "options": [
+        "Higher than",
+        "Less than",
+        "Equal to",
+        "None"
+      ],
+      "correct": 0,
+      "explanation": "Cleavage consists of rapid successive divisions with no growth phase. During gastrulation, division slows as cells move."
+    },
+    {
+      "ref": "28",
+      "number": 36,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The fusion of vesicles with the plasma membrane to release their contents is",
+      "options": [
+        "Endocytosis",
+        "Pinocytosis",
+        "Phagocytosis",
+        "Exocytosis"
+      ],
+      "correct": 3,
+      "explanation": "In exocytosis, secretory vesicles fuse with the plasma membrane and empty their contents outside the cell."
+    },
+    {
+      "ref": "29",
+      "number": 37,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Aquaporin is a",
+      "options": [
+        "Carrier protein",
+        "Channel protein",
+        "None",
+        "Both"
+      ],
+      "correct": 1,
+      "explanation": "Aquaporins form water-selective pores (channels) through the membrane."
+    },
+    {
+      "ref": "30",
+      "number": 38,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "In chordates, the organs that start to take shape first are the",
+      "options": [
+        "Neural tube and neural crest",
+        "Neural tube and neural plate",
+        "Neural tube and brain",
+        "Neural tube and notochord"
+      ],
+      "correct": 3,
+      "explanation": "The notochord and neural tube are the first organ rudiments to form (neurulation)."
+    },
+    {
+      "ref": "31",
+      "number": 39,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "The common name for the fatty acid C18:2 ω6 is",
+      "options": [
+        "Omega-6 fatty acid",
+        "Omega-6,8 fatty acid",
+        "Omega-2,6 fatty acid",
+        "Omega-3 fatty acid"
+      ],
+      "correct": 0,
+      "explanation": "C18:2 ω6 (linoleic acid) has its first double bond six carbons from the methyl end, making it an omega-6 fatty acid."
+    },
+    {
+      "ref": "32",
+      "number": 40,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "The mechanisms of membrane transport are",
+      "options": [
+        "Channel and carrier",
+        "Active, passive and bulk transport",
+        "Channel and passive",
+        "All of the above"
+      ],
+      "correct": 1,
+      "explanation": "Substances cross membranes by passive transport, active transport, or bulk transport (endo/exocytosis); channels and carriers are just the proteins involved."
+    },
+    {
+      "ref": "33",
+      "number": 43,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "Which of these is needed for glycolysis to proceed?",
+      "options": [
+        "NADH",
+        "FAD",
+        "NAD+",
+        "O2"
+      ],
+      "correct": 2,
+      "explanation": "Step 6 needs NAD+ to accept electrons. Without its regeneration (by respiration or fermentation), glycolysis stops. O2 is not required."
+    },
+    {
+      "ref": "34",
+      "number": 44,
+      "topic": "Chromosomes & cell division",
+      "difficulty": "easy",
+      "text": "The primary constriction of a chromosome is the",
+      "options": [
+        "Centrosome",
+        "Centromere",
+        "Satellite",
+        "None"
+      ],
+      "correct": 1,
+      "explanation": "The centromere is the primary constriction where the sister chromatids are joined and the kinetochore forms."
+    },
+    {
+      "ref": "35",
+      "number": 45,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "The acrosome reaction starts when the sperm",
+      "options": [
+        "Binds and fuses with the zona pellucida",
+        "Binds to the zona pellucida",
+        "Binds to the plasma membrane",
+        "Binds to granulosa cells"
+      ],
+      "correct": 1,
+      "explanation": "Binding of sperm to ZP3 on the zona pellucida triggers the acrosome reaction. The sperm does not fuse with the zona."
+    },
+    {
+      "ref": "36",
+      "number": 46,
+      "topic": "Genetics & inheritance",
+      "difficulty": "easy",
+      "text": "The genetic code exhibits degeneracy.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "Most amino acids are coded by more than one codon (61 sense codons for 20 amino acids), so the code is degenerate."
+    },
+    {
+      "ref": "37",
+      "number": 49,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "Which cells have compact genomes (little non-coding DNA)?",
+      "options": [
+        "Prokaryotic cells",
+        "Eukaryotic cells",
+        "Both",
+        "None"
+      ],
+      "correct": 0,
+      "explanation": "Prokaryotic genomes are densely packed with genes and have few introns or repeats."
+    },
+    {
+      "ref": "38",
+      "number": 50,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Which structure serves as the microtubule-organising centre in animal cells?",
+      "options": [
+        "Nucleus",
+        "Cytoplasm",
+        "Centrosome",
+        "Centrioles"
+      ],
+      "correct": 2,
+      "explanation": "The centrosome (a pair of centrioles in pericentriolar material) is the main MTOC of animal cells."
+    },
+    {
+      "ref": "39",
+      "number": 51,
+      "topic": "Cells & biomolecules",
+      "difficulty": "medium",
+      "text": "Which of these is temporarily inactive in protein synthesis?",
+      "options": [
+        "Single ribosome (monosome)",
+        "Polyribosome",
+        "Attached ribosome",
+        "Free ribosome"
+      ],
+      "correct": 0,
+      "explanation": "Ribosomes translate actively as polyribosomes on mRNA. Single, unattached ribosomes are temporarily inactive."
+    },
+    {
+      "ref": "40",
+      "number": 52,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Which of these is NOT characteristic of prokaryotic cells?",
+      "options": [
+        "Diploid genome",
+        "Single chromosome",
+        "A nucleoid not bounded by a membrane",
+        "Small (70S) ribosomes"
+      ],
+      "correct": 0,
+      "explanation": "Prokaryotes are typically haploid, with a single circular chromosome in a nucleoid and 70S ribosomes."
+    },
+    {
+      "ref": "41",
+      "number": 53,
+      "topic": "Reproduction",
+      "difficulty": "medium",
+      "text": "The cortical reaction is brought about by",
+      "options": [
+        "Endocytosis",
+        "Receptor mediation",
+        "Pinocytosis",
+        "Exocytosis"
+      ],
+      "correct": 3,
+      "explanation": "Cortical granules fuse with the egg plasma membrane and release their enzymes by exocytosis, which hardens the zona and blocks polyspermy."
+    },
+    {
+      "ref": "42",
+      "number": 54,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "The two main components of the plasma membrane are",
+      "options": [
+        "The phospholipid bilayer only",
+        "Phospholipids and proteins",
+        "Phospholipids and carrier proteins",
+        "Phospholipids and channel proteins"
+      ],
+      "correct": 1,
+      "explanation": "The fluid mosaic membrane is built of a phospholipid bilayer with embedded and peripheral proteins."
+    },
+    {
+      "ref": "43",
+      "number": 55,
+      "topic": "Reproduction",
+      "difficulty": "easy",
+      "text": "The first stage of embryonic development is",
+      "options": [
+        "Formation of gametes",
+        "Gastrulation",
+        "Fertilisation",
+        "Cleavage"
+      ],
+      "correct": 2,
+      "explanation": "Development begins with fertilisation, which forms the zygote; cleavage and gastrulation follow."
+    },
+    {
+      "ref": "44",
+      "number": 56,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Which cells support and nourish neurons?",
+      "options": [
+        "Glial cells",
+        "Memory cells",
+        "Nerve cells",
+        "Sertoli cells"
+      ],
+      "correct": 0,
+      "explanation": "Glial (neuroglia) cells support, insulate and nourish neurons. Sertoli cells nourish developing sperm."
+    },
+    {
+      "ref": "45",
+      "number": 57,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Which of these is made up of similar cells (the simplest level of organisation above the cell)?",
+      "options": [
+        "Tissue",
+        "Organ",
+        "Organ system",
+        "Organism"
+      ],
+      "correct": 0,
+      "explanation": "A tissue is a group of similar cells performing a common function."
+    },
+    {
+      "ref": "46",
+      "number": 60,
+      "topic": "Cells & biomolecules",
+      "difficulty": "easy",
+      "text": "Which tissue is the most abundant in the body?",
+      "options": [
+        "Epithelial",
+        "Connective",
+        "Nervous",
+        "Muscular"
+      ],
+      "correct": 1,
+      "explanation": "Connective tissue (including bone, blood, cartilage and adipose tissue) is the most abundant and widely distributed tissue."
+    },
+    {
+      "ref": "47",
+      "number": 61,
+      "topic": "Genetics & inheritance",
+      "difficulty": "easy",
+      "text": "Maturation (processing) of mRNA takes place in the",
+      "options": [
+        "Cytoplasm",
+        "Nucleus",
+        "ER",
+        "Nucleolus"
+      ],
+      "correct": 1,
+      "explanation": "Capping, splicing and polyadenylation of pre-mRNA take place in the nucleus before export."
+    },
+    {
+      "ref": "48",
+      "number": 62,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "During the recovery phase, lactic acid in the liver is converted to",
+      "options": [
+        "Glucose",
+        "Pyruvate",
+        "Acetaldehyde",
+        "Lactate"
+      ],
+      "correct": 0,
+      "explanation": "In the Cori cycle, the liver converts lactate back to glucose by gluconeogenesis."
+    },
+    {
+      "ref": "49",
+      "number": 63,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "During the Krebs cycle, the acetyl group of acetyl CoA is",
+      "options": [
+        "Reduced",
+        "Oxidised",
+        "Both",
+        "None"
+      ],
+      "correct": 1,
+      "explanation": "The acetyl group is completely oxidised to 2 CO2, and its electrons pass to NAD+ and FAD."
+    },
+    {
+      "ref": "50",
+      "number": 64,
+      "topic": "Genetics & inheritance",
+      "difficulty": "hard",
+      "text": "What are the anticodons for the DNA template sequence 3'–ATCCGTACTA–5'?",
+      "options": [
+        "3'–AUCCGUACUA–5'",
+        "3'–UAGGCAUGAU–5'",
+        "5'–UAGGCAUGAU–3'",
+        "5'–AUCCGUACUA–3'"
+      ],
+      "correct": 0,
+      "explanation": "The mRNA is complementary to the template: 5'–UAGGCAUGAU–3'. tRNA anticodons pair with the mRNA, so they read 3'–AUCCGUACUA–5' (the template sequence with U for T)."
+    },
+    {
+      "ref": "51",
+      "number": 65,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "The final electron acceptor in the electron transport chain is",
+      "options": [
+        "FMN",
+        "Cytochrome c",
+        "Oxygen",
+        "Ubiquinone"
+      ],
+      "correct": 2,
+      "explanation": "Electrons pass from complex IV to molecular oxygen, which is reduced to water."
+    },
+    {
+      "ref": "52",
+      "number": 66,
+      "topic": "Genetics & inheritance",
+      "difficulty": "medium",
+      "text": "How many important binding sites does a tRNA molecule have?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "None"
+      ],
+      "correct": 0,
+      "explanation": "A tRNA has an amino-acid attachment site (the 3' CCA end) and an anticodon that binds the mRNA codon."
+    },
+    {
+      "ref": "53",
+      "number": 67,
+      "topic": "Respiration & plant physiology",
+      "difficulty": "medium",
+      "text": "What is the net ATP produced by the glycolytic pathway from 2 molecules of glucose?",
+      "options": [
+        "72",
+        "76",
+        "8",
+        "4",
+        "2"
+      ],
+      "correct": 3,
+      "explanation": "Glycolysis gives a net 2 ATP per glucose (4 made minus 2 used), so 2 glucose give 2 × 2 = 4 ATP."
+    },
+    {
+      "ref": "54",
+      "number": 68,
+      "topic": "Genetics & inheritance",
+      "difficulty": "easy",
+      "text": "Genes get shuffled during",
+      "options": [
+        "Fertilisation",
+        "Gamete formation",
+        "Budding",
+        "Reproduction"
+      ],
+      "correct": 1,
+      "explanation": "Crossing over and independent assortment during meiosis (gamete formation) reshuffle genes."
+    },
+    {
+      "ref": "55",
+      "number": 69,
+      "topic": "Genetics & inheritance",
+      "difficulty": "easy",
+      "text": "The direct product of translation is a",
+      "options": [
+        "Protein",
+        "Peptide",
+        "Polypeptide",
+        "None"
+      ],
+      "correct": 2,
+      "explanation": "Ribosomes join amino acids into a polypeptide chain, which then folds (sometimes with other chains) into a functional protein."
+    },
+    {
+      "ref": "56",
+      "number": 70,
+      "topic": "Chromosomes & cell division",
+      "difficulty": "medium",
+      "text": "Which type of chromosome is not found in humans?",
+      "options": [
+        "Submetacentric",
+        "Metacentric",
+        "Telocentric",
+        "Acrocentric"
+      ],
+      "correct": 2,
+      "explanation": "Human chromosomes are metacentric, submetacentric or acrocentric. Telocentric chromosomes (centromere at the very end) do not occur in humans."
+    }
+  ],
+  "held": [
+    {
+      "ref": "h1",
+      "number": 6,
+      "text": "Embryonic development does not include the study of",
+      "options": [
+        "Gametogenesis",
+        "Fertilisation",
+        "Organogenesis",
+        "Larval stage",
+        "A and D"
+      ],
+      "reason": "Unclear scope: whether gametogenesis and larval stages belong to embryonic development depends on the definition used."
+    },
+    {
+      "ref": "h2",
+      "number": 12,
+      "text": "____ are thought of as the workhorses of life.",
+      "options": [
+        "Enzymes",
+        "Proteins",
+        "Hormones",
+        "Neurotransmitters"
+      ],
+      "reason": "Two defensible options: proteins are usually called the workhorses of the cell, and enzymes (keyed) are a subset of proteins."
+    },
+    {
+      "ref": "h3",
+      "number": 21,
+      "text": "The DNA bases that code for the start codon are",
+      "options": [
+        "AUG",
+        "TAC",
+        "ATG",
+        "UAC"
+      ],
+      "reason": "Ambiguous: ATG on the coding strand and TAC on the template strand both 'code' for AUG; the key (AUG) is RNA, not DNA."
+    },
+    {
+      "ref": "h4",
+      "number": 23,
+      "text": "____ refers to mere judgement of what is good and bad or harmful.",
+      "options": [
+        "Bioethics",
+        "Ethics",
+        "Ethical matters",
+        "None"
+      ],
+      "reason": "Wording is vague; 'ethics' and the keyed 'ethical matters' are not clearly distinguishable."
+    },
+    {
+      "ref": "h5",
+      "number": 28,
+      "text": "The bond between the 5' carbon of the pentose sugar and the phosphate group is a ____ bond.",
+      "options": [
+        "Phosphodiester",
+        "Ester",
+        "Glycosidic",
+        "Covalent"
+      ],
+      "reason": "Ambiguous: it is a phosphoester bond (part of a phosphodiester linkage), and it is also covalent; several options are defensible."
+    },
+    {
+      "ref": "h6",
+      "number": 30,
+      "text": "Skull bones and the peripheral nervous system arise from ____ and ____ respectively.",
+      "options": [
+        "Neural crest and neural crest",
+        "Ectoderm and neural crest",
+        "Ectoderm and neural tube",
+        "Mesoderm and neural crest",
+        "Mesoderm and neural tube"
+      ],
+      "reason": "Ambiguous: facial skull bones come from neural crest but the rest of the skull from mesoderm, so A and D are both arguable."
+    },
+    {
+      "ref": "h7",
+      "number": 32,
+      "text": "Which of these shows no increase in mass during cell division?",
+      "options": [
+        "Blastula",
+        "Gastrula",
+        "Blastomere",
+        "Morula"
+      ],
+      "reason": "Ill-posed: cleavage as a whole involves no growth; the key (blastomere) is not clearly better than morula/blastula."
+    },
+    {
+      "ref": "h8",
+      "number": 33,
+      "text": "Germ cells are from",
+      "options": [
+        "Ectoderm",
+        "Mesoderm",
+        "Endoderm",
+        "None"
+      ],
+      "reason": "Debated: primordial germ cells arise separately (epiblast/extra-embryonic), and the keyed ectoderm is doubtful."
+    },
+    {
+      "ref": "h9",
+      "number": 41,
+      "text": "All the organs and tissues of the excretory system arise from mesoderm except",
+      "options": [
+        "Sweat gland",
+        "Bladder",
+        "Lungs",
+        "A and B"
+      ],
+      "reason": "Ambiguous lecture framing: sweat glands are ectodermal and the bladder lining endodermal, and lungs are not excretory organs proper."
+    },
+    {
+      "ref": "h10",
+      "number": 42,
+      "text": "Which of these is odd?",
+      "options": [
+        "Epithelial cells",
+        "Muscle cells",
+        "Red blood cells",
+        "Neurons"
+      ],
+      "reason": "No criterion given; several options could be 'odd' (e.g. RBCs lack a nucleus)."
+    },
+    {
+      "ref": "h11",
+      "number": 47,
+      "text": "Receptor proteins cluster together in a region called",
+      "options": [
+        "Mediated pit",
+        "Receptor binding site",
+        "Cadet pit",
+        "Cated pit"
+      ],
+      "reason": "The correct term (coated pit) appears only in misspelled forms; options are unusable."
+    },
+    {
+      "ref": "h12",
+      "number": 48,
+      "text": "Which of these is not found in plants?",
+      "options": [
+        "Lysosome",
+        "Mitochondrion",
+        "Nucleolus",
+        "A and C"
+      ],
+      "reason": "Debatable: plants have lysosome-like vacuoles, and the key (lysosome) is not universally accepted."
+    },
+    {
+      "ref": "h13",
+      "number": 58,
+      "text": "Which of these is odd?",
+      "options": [
+        "Simple squamous",
+        "Stratified squamous",
+        "Simple columnar",
+        "Stratified columnar"
+      ],
+      "reason": "No criterion given; more than one epithelium could be the 'odd one'."
+    },
+    {
+      "ref": "h14",
+      "number": 59,
+      "text": "Capacitation lasts about",
+      "options": [
+        "2 hours",
+        "5.5 hours",
+        "10 hours",
+        "72 hours"
+      ],
+      "reason": "Duration varies by species and source; key (5.5 h) cannot be verified."
+    }
+  ],
+  "quizzes": [
+    {
+      "ref": "t1",
+      "title": "Exam Practice · Test 1 (50 Qs)",
+      "timeLimitMin": 45,
+      "negativeMark": 0,
+      "questions": [
+        "56",
+        "38",
+        "40",
+        "2",
+        "5",
+        "37",
+        "46",
+        "32",
+        "21",
+        "53",
+        "8",
+        "12",
+        "45",
+        "44",
+        "48",
+        "54",
+        "52",
+        "31",
+        "20",
+        "23",
+        "17",
+        "13",
+        "3",
+        "43",
+        "51",
+        "30",
+        "33",
+        "15",
+        "42",
+        "16",
+        "24",
+        "47",
+        "41",
+        "11",
+        "10",
+        "22",
+        "50",
+        "49",
+        "14",
+        "25",
+        "27",
+        "6",
+        "35",
+        "29",
+        "55",
+        "19",
+        "18",
+        "26",
+        "36",
+        "34"
+      ]
+    }
+  ]
+}
