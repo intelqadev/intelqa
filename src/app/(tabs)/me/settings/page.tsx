@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
@@ -39,6 +39,14 @@ function applyTheme(t: Theme) {
 
 /** D21: Data saver and the data-used figure are for students on small bundles. */
 export default function Settings() {
+  return (
+    <Suspense>
+      <SettingsScreen />
+    </Suspense>
+  );
+}
+
+function SettingsScreen() {
   const { me, signOut, setMe } = useAuth();
   const router = useRouter();
   const downloads = useDownloads();
@@ -51,7 +59,8 @@ export default function Settings() {
     }
   });
   const [nameOpen, setNameOpen] = useState(false);
-  const [coursesOpen, setCoursesOpen] = useState(false);
+  // Home's "Add or remove" link opens the courses sheet straight away.
+  const [coursesOpen, setCoursesOpen] = useState(useSearchParams().has("courses"));
   const [usage, setUsage] = useState<number | null>(null);
 
   useEffect(() => {
@@ -250,26 +259,88 @@ function NameSheet({ open, me, onClose, onSaved }: { open: boolean; me: Me; onCl
   );
 }
 
+type CatalogCourse = { id: string; code: string; title: string; papers: number; quizzes: number };
+
+/** Your courses, with remove buttons, and a search to add more (a few at a time; the server holds the limit). */
 function CoursesSheet({ open, me, onClose, onSaved }: { open: boolean; me: Me; onClose: () => void; onSaved: (m: Me) => void }) {
-  const { data } = useApi<{ courses: { id: string; code: string; title: string; papers: number; quizzes: number }[] }>(open && me.institution ? `/catalog/courses?institutionId=${me.institution.id}` : null);
-  const [sel, setSel] = useState<Set<string>>(() => new Set(me.courses.map((c) => c.id)));
-  const [busy, setBusy] = useState(false);
+  const [q, setQ] = useState("");
+  const [query, setQuery] = useState("");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    const t = setTimeout(() => setQuery(q.trim()), 250);
+    return () => clearTimeout(t);
+  }, [q]);
+  const searching = query.length >= 2;
+  const { data: levelList } = useApi<{ courses: CatalogCourse[] }>(open && !searching && me.institution ? `/catalog/courses?institutionId=${me.institution.id}` : null);
+  const { data: found, loading } = useApi<{ courses: CatalogCourse[] }>(open && searching ? `/catalog/search-courses?q=${encodeURIComponent(query)}` : null);
+  const mine = new Set(me.courses.map((c) => c.id));
+  const results = (searching ? found?.courses : levelList?.courses)?.filter((c) => !mine.has(c.id));
+  const max = me.addedCourses?.max ?? 3;
+  const left = Math.max(0, max - (me.addedCourses?.used ?? 0));
+
+  async function run(id: string, call: () => Promise<Me>) {
+    setBusy(id);
+    setErr(null);
+    try {
+      onSaved(await call());
+    } catch (e) {
+      setErr((e as ApiError).message);
+    } finally {
+      setBusy(null);
+    }
+  }
+
   return (
     <Sheet open={open} onClose={onClose} label="Courses">
-      <strong className="font-display text-[22px]">This semester&apos;s courses</strong>
+      <strong className="font-display text-[22px]">Your courses</strong>
       <div className="flex flex-col gap-1.5">
-        {data?.courses.map((c) => {
-          const on = sel.has(c.id);
-          return (
-            <button key={c.id} role="checkbox" aria-checked={on} onClick={() => { const s = new Set(sel); if (on) s.delete(c.id); else s.add(c.id); setSel(s); }} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-left ${on ? "border-2 border-accent bg-accent-tint" : "border-[1.5px] border-line"}`}>
-              <span className={`flex h-5 w-5 items-center justify-center rounded-md ${on ? "bg-accent" : "border-2 border-line"}`}>{on && <Icon name="check" size={13} color="var(--on-accent)" weight={3} />}</span>
-              <span className="flex flex-1 flex-col"><span className="font-mono text-[13px] font-bold">{c.code}</span><span className="text-xs text-ink2">{c.title}</span></span>
-              <span className="text-right text-xs text-ink3">{contentLine(c)}</span>
-            </button>
-          );
-        })}
+        {me.courses.map((c) => (
+          <div key={c.id} className="flex items-center gap-3 rounded-xl border-[1.5px] border-line px-3 py-2.5">
+            <span className="flex flex-1 flex-col">
+              <span className="font-mono text-[13px] font-bold">{c.code}{c.added && <span className="ml-2 rounded-md bg-accent-tint px-1.5 py-0.5 font-sans text-[11px] font-semibold text-accent-text">Added</span>}</span>
+              <span className="text-xs text-ink2">{c.title}</span>
+            </span>
+            {me.courses.length > 1 && (
+              <button aria-label={`Remove ${c.code}`} disabled={!!busy} onClick={() => run(c.id, () => api<Me>(`/me/courses/${c.id}`, { method: "DELETE" }))} className="flex h-9 w-9 items-center justify-center rounded-lg disabled:opacity-40">
+                <Icon name="close" size={16} color="var(--ink3)" />
+              </button>
+            )}
+          </div>
+        ))}
       </div>
-      <Button full disabled={!sel.size} loading={busy} onClick={async () => { setBusy(true); onSaved(await api<Me>("/me/profile", { method: "PATCH", body: { courseIds: [...sel] } })); setBusy(false); onClose(); }}>Save {sel.size} course{sel.size === 1 ? "" : "s"}</Button>
+
+      <div className="flex flex-col gap-1 pt-2">
+        <strong className="text-[15px]">Add a course</strong>
+        <span className="text-xs text-ink3">
+          {left > 0
+            ? `You can add ${left} more course${left === 1 ? "" : "s"} from anywhere in your school.`
+            : `You've added ${max} courses. Remove one you added to make room for another.`}
+        </span>
+      </div>
+      <label className="flex h-12 items-center gap-2.5 rounded-[14px] border-2 border-line bg-surface px-3.5 focus-within:border-accent">
+        <Icon name="search" size={18} color="var(--ink3)" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by code or title, e.g. ZLY 103" className="flex-1 bg-transparent text-[15px] outline-none" />
+        {q && <button aria-label="Clear" onClick={() => setQ("")}><Icon name="close" size={16} color="var(--ink3)" /></button>}
+      </label>
+      {err && <span role="alert" className="text-[13px] text-bad-text">{err}</span>}
+      <div className="flex flex-col gap-1.5">
+        {!searching && results?.length ? <span className="label">At your level</span> : null}
+        {results?.map((c) => (
+          <div key={c.id} className="flex items-center gap-3 rounded-xl border-[1.5px] border-line px-3 py-2.5">
+            <span className="flex flex-1 flex-col">
+              <span className="font-mono text-[13px] font-bold">{c.code}</span>
+              <span className="text-xs text-ink2">{c.title}</span>
+              {contentLine(c) && <span className="text-[11px] text-ink3">{contentLine(c)}</span>}
+            </span>
+            <Button kind="tonal" size="sm" icon="plus" disabled={left === 0 || (!!busy && busy !== c.id)} loading={busy === c.id} onClick={() => run(c.id, () => api<Me>("/me/courses", { method: "POST", body: { courseId: c.id } }))}>
+              Add
+            </Button>
+          </div>
+        ))}
+        {searching && !loading && found && !results?.length && <span className="py-2 text-sm text-ink2">No other courses match “{query}”.</span>}
+      </div>
+      <Button full onClick={onClose}>Done</Button>
     </Sheet>
   );
 }

@@ -1,0 +1,1 @@
+ALTER TABLE "user_courses" ADD COLUMN "added_later" boolean DEFAULT false NOT NULL;

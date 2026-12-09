@@ -127,6 +127,8 @@ export const userCourses = pgTable(
   {
     userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
     courseId: uuid("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
+    /** Added after setup; counts towards MAX_ADDED_COURSES. */
+    addedLater: boolean("added_later").notNull().default(false),
   },
   (t) => [primaryKey({ columns: [t.userId, t.courseId] })],
 );

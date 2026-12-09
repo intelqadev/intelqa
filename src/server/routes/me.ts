@@ -7,7 +7,7 @@ import { addDays, lagosDate, lagosWeekStart, nextLagosMidnight } from "../lib/ti
 import { courseRank } from "../services/leaderboard";
 import { askRemaining, askUsedToday } from "../services/ask";
 import { publicImageUrl } from "../lib/storage";
-import { BADGES, levelFor, streakMultiplier } from "@/shared/game";
+import { BADGES, MAX_ADDED_COURSES, levelFor, streakMultiplier } from "@/shared/game";
 import type { AppEnv, User } from "../types";
 import { studentQuizzes } from "./quizzes";
 
@@ -41,7 +41,7 @@ async function profile(user: User) {
   const [inst] = user.institutionId ? await db.select().from(institutions).where(eq(institutions.id, user.institutionId)) : [];
   const [dept] = user.departmentId ? await db.select().from(departments).where(eq(departments.id, user.departmentId)) : [];
   const myCourses = await db
-    .select({ id: courses.id, code: courses.code, title: courses.title, status: courses.status, papers: sql<number>`(select count(*)::int from papers p where p.course_id = courses.id and p.status = 'published')` })
+    .select({ id: courses.id, code: courses.code, title: courses.title, status: courses.status, papers: sql<number>`(select count(*)::int from papers p where p.course_id = courses.id and p.status = 'published')`, added: userCourses.addedLater })
     .from(userCourses)
     .innerJoin(courses, eq(courses.id, userCourses.courseId))
     .where(eq(userCourses.userId, user.id))
@@ -78,6 +78,7 @@ async function profile(user: User) {
     institution: inst ? { id: inst.id, name: inst.name, shortCode: inst.shortCode } : null,
     department: dept ? { id: dept.id, name: dept.name } : null,
     courses: myCourses,
+    addedCourses: { used: myCourses.filter((c) => c.added).length, max: MAX_ADDED_COURSES },
     streak,
     xp: { total: streak.totalXp, level: levelFor(streak.totalXp) },
     badges: BADGES.map((b) => ({ ...b, earned: earnedKeys.has(b.key) })),
@@ -156,7 +157,14 @@ meRoutes.patch("/profile", async (c) => {
     }
   }
 
-  if (body.courseIds) {
+  if (body.courseIds && user.onboarded) {
+    // After setup the list can only shrink here; new courses go through POST /me/courses, which holds the limit.
+    const keep = new Set(body.courseIds);
+    const mine = await db.select({ id: userCourses.courseId }).from(userCourses).where(eq(userCourses.userId, user.id));
+    if (keep.size === 0 || [...keep].some((id) => !mine.some((m) => m.id === id))) fail(422, "Add new courses one at a time from Settings › Courses");
+    const drop = mine.filter((m) => !keep.has(m.id)).map((m) => m.id);
+    if (drop.length) await db.delete(userCourses).where(and(eq(userCourses.userId, user.id), inArray(userCourses.courseId, drop)));
+  } else if (body.courseIds) {
     await db.delete(userCourses).where(eq(userCourses.userId, user.id));
     if (body.courseIds.length) {
       await db.insert(userCourses).values(body.courseIds.map((courseId) => ({ userId: user.id, courseId }))).onConflictDoNothing();
@@ -170,6 +178,34 @@ meRoutes.patch("/profile", async (c) => {
     ? await db.update(users).set(patch).where(eq(users.id, user.id)).returning()
     : [user];
   return c.json(await profile(updated));
+});
+
+/** POST /me/courses — add a course after setup. At most MAX_ADDED_COURSES added courses at a time. */
+meRoutes.post("/courses", async (c) => {
+  const user = c.get("user");
+  const { courseId } = parse(z.object({ courseId: z.string().uuid() }), await c.req.json());
+  if (!user.onboarded) fail(409, "Finish setup first");
+  const [course] = await db.select({ id: courses.id, institutionId: courses.institutionId }).from(courses).where(eq(courses.id, courseId));
+  if (!course || course.institutionId !== user.institutionId) fail(404, "Course not found");
+  await db.transaction(async (tx) => {
+    // Lock the student's rows so two quick taps can't both slip under the limit.
+    const mine = await tx.select().from(userCourses).where(eq(userCourses.userId, user.id)).for("update");
+    if (mine.some((m) => m.courseId === courseId)) return;
+    if (mine.filter((m) => m.addedLater).length >= MAX_ADDED_COURSES) {
+      fail(422, `You can add up to ${MAX_ADDED_COURSES} courses. Remove one you added to make room.`);
+    }
+    await tx.insert(userCourses).values({ userId: user.id, courseId, addedLater: true }).onConflictDoNothing();
+  });
+  return c.json(await profile(user), 201);
+});
+
+/** DELETE /me/courses/:id — drop a course. Dropping one you added frees its slot. */
+meRoutes.delete("/courses/:id", async (c) => {
+  const user = c.get("user");
+  const mine = await db.$count(userCourses, eq(userCourses.userId, user.id));
+  if (mine <= 1) fail(422, "Keep at least one course");
+  await db.delete(userCourses).where(and(eq(userCourses.userId, user.id), eq(userCourses.courseId, c.req.param("id"))));
+  return c.json(await profile(user));
 });
 
 /** DELETE /me/name-change — cancel a pending name change. */

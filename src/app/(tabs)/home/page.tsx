@@ -209,10 +209,10 @@ export default function HomePage() {
 
         <div className="flex items-center justify-between pt-1">
           <span className="label">{offline ? "On this phone" : "Your courses"}</span>
-          {!offline && <Link href="/me/settings" className="text-[13px] font-semibold text-accent-text">Edit</Link>}
+          {!offline && <Link href="/me/settings?courses" className="text-[13px] font-semibold text-accent-text">Add or remove</Link>}
         </div>
         <Card className="flex flex-col">
-          {visibleCourses.length === 0 && <span className="p-6 text-sm text-ink2">{offline ? "No courses saved on this phone yet. Download one from its course page next time you're online." : "Add your courses in Settings."}</span>}
+          {visibleCourses.length === 0 && <span className="p-6 text-sm text-ink2">{offline ? "No courses saved on this phone yet. Download one from its course page next time you're online." : "Add your courses in Settings › Courses."}</span>}
           {visibleCourses.map((c, i) => {
             const saved = downloads.has(c.id);
             const dim = offline && !saved;

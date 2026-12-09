@@ -34,7 +34,9 @@ export type Me = {
   inviteCode: string | null;
   institution: { id: string; name: string; shortCode: string } | null;
   department: { id: string; name: string } | null;
-  courses: { id: string; code: string; title: string; status: string; /** Published papers. */ papers: number }[];
+  courses: { id: string; code: string; title: string; status: string; /** Published papers. */ papers: number; /** Added after setup. */ added?: boolean }[];
+  /** Courses added after setup, and the limit. Older cached profiles may not have it. */
+  addedCourses?: { used: number; max: number };
   streak: Streak;
   xp: { total: number; level: Level };
   badges: { key: string; name: string; sub: string; glyph: string; earned: boolean }[];

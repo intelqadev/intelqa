@@ -88,9 +88,18 @@ catalogRoutes.get("/search-courses", async (c) => {
   const q = c.req.query("q")?.trim() ?? "";
   if (!user.institutionId || q.length < 2) return c.json({ courses: [] });
   const rows = await db
-    .select({ id: courses.id, code: courses.code, title: courses.title, status: courses.status })
+    .select({
+      id: courses.id,
+      code: courses.code,
+      title: courses.title,
+      status: courses.status,
+      papers: sql<number>`(select count(*)::int from papers p where p.course_id = courses.id and p.status = 'published')`,
+      quizzes: liveQuizCount,
+    })
     .from(courses)
-    .where(and(eq(courses.institutionId, user.institutionId), sql`(${courses.code} ilike ${"%" + q + "%"} or ${courses.title} ilike ${"%" + q + "%"})`))
+    // Spaces are optional in a search: "zly103" finds ZLY 103.
+    .where(and(eq(courses.institutionId, user.institutionId), sql`(replace(${courses.code}, ' ', '') ilike ${"%" + q.replace(/\s+/g, "") + "%"} or ${courses.title} ilike ${"%" + q + "%"})`))
+    .orderBy(asc(courses.code))
     .limit(20);
   return c.json({ courses: rows });
 });

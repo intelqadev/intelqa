@@ -89,4 +89,7 @@ export const QUIZ_MAX_QUESTIONS = 50;
 export const QUIZ_MIN_QUESTIONS = 5;
 export const QUIZ_MAX_MINUTES = 120;
 
+/** Courses a student can add after setup, at any one time. Removing one frees its slot. */
+export const MAX_ADDED_COURSES = 3;
+
 export const LETTERS = ["A", "B", "C", "D", "E"] as const;

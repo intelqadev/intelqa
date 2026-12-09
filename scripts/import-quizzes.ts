@@ -156,9 +156,10 @@ async function main() {
         status: "approved" as const,
         sourceNumber: q.number,
       }));
-      const insert = tx.insert(s.questions).values(rows);
       const x = (c: string) => sql.raw(`excluded.${c}`);
-      await (flag("update")
+      // A file can deal only questions other sets saved, so it may have none of its own.
+      const insert = rows.length ? tx.insert(s.questions).values(rows) : null;
+      if (insert) await (flag("update")
         ? insert.onConflictDoUpdate({
             target: s.questions.id,
             set: {
