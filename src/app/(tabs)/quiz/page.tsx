@@ -5,6 +5,7 @@ import { useApi } from "@/lib/use-api";
 import { useOnline } from "@/lib/use-online";
 import { startOnline } from "@/lib/start";
 import type { ApiError } from "@/lib/api";
+import { isPremiumError } from "@/lib/premium";
 import type { StudentQuiz } from "@/lib/types";
 import { AppBar, Banner, EmptyState, Skeleton } from "@/components/ui/kit";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -56,7 +57,7 @@ function Quiz() {
     try {
       router.push(await startOnline({ mode: "quiz", quizId: q.id }));
     } catch (e) {
-      setErr((e as ApiError).message);
+      if (!isPremiumError(e)) setErr((e as ApiError).message);
       setBusy(false);
     }
   }
@@ -116,6 +117,8 @@ function Quiz() {
         <div className="px-5 pt-3 pb-6">
           {q.openAttemptId ? (
             <ButtonLink href={`/session?id=${q.openAttemptId}`} full>Resume quiz</ButtonLink>
+          ) : q.locked ? (
+            <ButtonLink href="/me/premium" icon="lock" full>Open with Premium</ButtonLink>
           ) : (
             <Button full loading={busy} disabled={!online} onClick={start}>{q.sittings ? "Sit it again" : "Start quiz"}</Button>
           )}

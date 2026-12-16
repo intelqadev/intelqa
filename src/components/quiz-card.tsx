@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { StudentQuiz } from "@/lib/types";
 import { Icon } from "@/components/ui/icon";
+import { PremiumTag } from "@/components/premium";
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
@@ -31,6 +32,8 @@ export function QuizCard({ q, showCourse = true }: { q: StudentQuiz; showCourse?
       </span>
       {q.openAttemptId ? (
         <span className="rounded-md bg-flag-tint px-1.5 py-0.5 font-mono text-[11px] font-bold text-flag-text">RESUME</span>
+      ) : q.locked && q.status === "live" ? (
+        <PremiumTag />
       ) : !q.sittings && q.status === "live" ? (
         <span className="rounded-md bg-accent-tint px-1.5 py-0.5 font-mono text-[11px] font-bold text-accent-text">NEW</span>
       ) : null}

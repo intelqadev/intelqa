@@ -21,6 +21,11 @@ export function lagosWeekStart(at: Date = new Date()): Date {
   return new Date(local.getTime() - LAGOS_OFFSET_MS);
 }
 
+/** Lagos midnight today as a UTC instant. */
+export function startOfLagosDay(at: Date = new Date()): Date {
+  return new Date(`${lagosDate(at)}T00:00:00+01:00`);
+}
+
 /** Next Lagos midnight as a UTC instant. */
 export function nextLagosMidnight(at: Date = new Date()): Date {
   const local = new Date(at.getTime() + LAGOS_OFFSET_MS);

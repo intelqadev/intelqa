@@ -11,6 +11,7 @@ import { odb } from "@/lib/offline";
 import { takeInvite } from "@/lib/invite";
 import { useToast } from "./ui/kit";
 import { PasswordGate } from "./auth-form";
+import { PremiumSheet } from "./premium";
 
 /**
  * Registers the service worker (production, or NEXT_PUBLIC_SW_DEV=1 for testing) and shows
@@ -55,7 +56,7 @@ function ServiceWorker() {
     };
   }, []);
 
-  const busy = /^\/(session|play|ask)/.test(path);
+  const busy = /^\/(session|play|ask|study)/.test(path);
   if (!waiting || busy) return null;
   return (
     <div className="fixed inset-x-0 bottom-24 z-30 flex justify-center px-3.5" role="status">
@@ -128,6 +129,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <NeedsPassword>{children}</NeedsPassword>
       <Suspense fallback={null}>
         <ServiceWorker />
+        <PremiumSheet />
       </Suspense>
       <SyncWatcher />
       <InviteClaimer />

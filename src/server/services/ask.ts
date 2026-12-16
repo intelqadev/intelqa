@@ -1,28 +1,24 @@
 import type Anthropic from "@anthropic-ai/sdk";
-import { and, asc, eq, gte, sql } from "drizzle-orm";
+import { and, asc, eq, gte } from "drizzle-orm";
 import { db, schema } from "../db/client";
 import { env } from "../env";
 import { claude, MODEL } from "../lib/claude";
-import { lagosDate } from "../lib/time";
-import { LETTERS } from "@/shared/game";
+import { startOfLagosDay } from "../lib/time";
+import { FREE, LETTERS } from "@/shared/game";
+import type { User } from "../types";
+import { accessOf } from "./premium";
 
 const { askMessages, questions, courses } = schema;
 
-/** Lagos midnight today as a UTC instant. */
-function startOfLagosDay() {
-  return new Date(`${lagosDate()}T00:00:00+01:00`);
-}
-
-export async function askUsedToday(userId: string): Promise<number> {
-  const [{ n }] = await db
-    .select({ n: sql<number>`count(*)::int` })
-    .from(askMessages)
-    .where(and(eq(askMessages.userId, userId), eq(askMessages.role, "assistant"), gte(askMessages.createdAt, startOfLagosDay())));
-  return n;
-}
-
-export function askRemaining(used: number) {
-  return Math.max(0, env.ASK_DAILY_LIMIT - used);
+/** Questions left: a few a day with Premium, or a fixed number to try it on a free account. */
+export async function askAllowance(user: User) {
+  const trial = !(await accessOf(user)).full;
+  const used = await db.$count(
+    askMessages,
+    and(eq(askMessages.userId, user.id), eq(askMessages.role, "assistant"), trial ? undefined : gte(askMessages.createdAt, startOfLagosDay())),
+  );
+  const limit = trial ? FREE.asks : env.ASK_DAILY_LIMIT;
+  return { used, limit, remaining: Math.max(0, limit - used), trial };
 }
 
 export async function askHistory(userId: string, questionId: string) {

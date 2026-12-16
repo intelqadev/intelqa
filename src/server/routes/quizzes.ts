@@ -4,6 +4,7 @@ import { db, schema } from "../db/client";
 import { fail } from "../lib/http";
 import { percentOf } from "../services/scoring";
 import { effectiveStatus } from "../services/quizzes";
+import { accessOf, freeQuizIds } from "../services/premium";
 import type { AppEnv } from "../types";
 
 const { quizzes, courses, attempts, userCourses } = schema;
@@ -44,6 +45,9 @@ export async function studentQuizzes(userId: string, onlyCourse?: string) {
     .orderBy(desc(attempts.startedAt));
 
   const now = new Date();
+  // What the server will refuse to start, so the app can say so up front.
+  const { full } = await accessOf({ id: userId, role: u?.role ?? "student" });
+  const free = full ? null : await freeQuizIds([...new Set(rows.map((r) => r.q.courseId))]);
   return rows
     .map(({ q, code, courseTitle }) => {
       const mineHere = sat.filter((a) => a.quizId === q.id);
@@ -65,6 +69,7 @@ export async function studentQuizzes(userId: string, onlyCourse?: string) {
         best,
         lastAttemptId: done[0]?.id ?? null,
         openAttemptId: open?.id ?? null,
+        locked: !!free && !free.has(q.id),
       };
     })
     .filter((q) => q.status === "live" || q.sittings > 0);

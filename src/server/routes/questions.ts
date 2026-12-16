@@ -3,9 +3,8 @@ import { streamText } from "hono/streaming";
 import { z } from "zod";
 import { and, eq, sql } from "drizzle-orm";
 import { db, schema } from "../db/client";
-import { env } from "../env";
 import { fail, parse } from "../lib/http";
-import { askHistory, askRemaining, askUsedToday, streamAsk } from "../services/ask";
+import { askAllowance, askHistory, streamAsk } from "../services/ask";
 import type { AppEnv } from "../types";
 
 const { questions, questionReports, courses, topics } = schema;
@@ -76,8 +75,7 @@ questionRoutes.get("/:id/ask", async (c) => {
     .leftJoin(topics, eq(topics.id, questions.topicId))
     .where(eq(questions.id, id));
   if (!q) fail(404, "Question not found");
-  const used = await askUsedToday(user.id);
-  return c.json({ question: q, messages: await askHistory(user.id, id), used, remaining: askRemaining(used), limit: env.ASK_DAILY_LIMIT });
+  return c.json({ question: q, messages: await askHistory(user.id, id), ...(await askAllowance(user)) });
 });
 
 /**
@@ -91,7 +89,9 @@ questionRoutes.post("/:id/ask", async (c) => {
     await c.req.json(),
   );
   await assertAnswerSeen(user.id, c.req.param("id"));
-  if (askRemaining(await askUsedToday(user.id)) <= 0) fail(429, "You've used today's questions. Ask opens again at midnight.");
+  const left = await askAllowance(user);
+  if (left.remaining <= 0 && left.trial) fail(402, "You've used your free question. Premium gives you more every day.");
+  if (left.remaining <= 0) fail(429, "You've used today's questions. Ask opens again at midnight.");
 
   return streamText(c, async (stream) => {
     try {

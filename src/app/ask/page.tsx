@@ -10,7 +10,7 @@ import { startOnline } from "@/lib/start";
 import { Gate } from "@/components/gate";
 import { KeyedBySearch } from "@/components/keyed";
 import { AppBar, Banner, EmptyState, Screen } from "@/components/ui/kit";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { MathText } from "@/components/ui/math-text";
 import { LETTERS } from "@/shared/game";
@@ -30,6 +30,7 @@ type AskData = {
   used: number;
   remaining: number;
   limit: number;
+  trial?: boolean;
 };
 
 /** C16: the first suggestion names the student's own pick when it's short enough to quote. */
@@ -104,7 +105,7 @@ function Ask() {
       });
       if (!res.ok || !res.body) {
         const j = await res.json().catch(() => ({}));
-        if (res.status === 429) setLimitHit(true);
+        if (res.status === 429 || res.status === 402) setLimitHit(true);
         return fail(j.error ?? "The reply didn't come through. This one didn't count toward your limit.");
       }
       const reader = res.body.getReader();
@@ -129,7 +130,7 @@ function Ask() {
 
   const q = data?.question;
   const title = num ? `Ask about Q${num}` : "Ask about this question";
-  const left = remaining == null ? null : `${remaining} of ${data?.limit ?? 5} left today`;
+  const left = remaining == null ? null : data?.trial ? `${remaining} free question${remaining === 1 ? "" : "s"}` : `${remaining} of ${data?.limit ?? 5} left today`;
   const sub = [q?.courseCode, left].filter(Boolean).join(" · ");
 
   // C19: Ask needs a server. Offer to keep the question until the phone is back online.
@@ -231,7 +232,13 @@ function Ask() {
         {messages.length > 0 && <span className="py-1 text-center text-[11px] text-ink3">AI answers can be wrong. The checked explanation is the one to trust.</span>}
         <div ref={bottom} />
       </main>
-      {remaining === 0 ? (
+      {remaining === 0 && data?.trial ? (
+        <div className="mx-3 my-3.5 flex flex-col gap-2.5 rounded-[18px] bg-raised p-4">
+          <strong className="text-[15px]">That was your free question</strong>
+          <span className="text-sm leading-snug text-ink2">Premium lets you ask about any question, every day.</span>
+          <ButtonLink href="/me/premium" size="md" full>See Premium</ButtonLink>
+        </div>
+      ) : remaining === 0 ? (
         <div className="mx-3 my-3.5 flex flex-col gap-2.5 rounded-[18px] bg-raised p-4">
           <div className="flex items-center gap-2.5"><Icon name="clock" size={20} /><strong className="text-[15px]">You&apos;ve used today&apos;s {data?.limit ?? 5} questions</strong></div>
           <span className="text-sm leading-snug text-ink2">Ask opens again at midnight. Until then, the checked explanation and topic practice are still there.</span>

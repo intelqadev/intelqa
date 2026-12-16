@@ -77,6 +77,7 @@ export default function Me() {
         </div>
 
         <Card className="flex flex-col rounded-[18px]">
+          {me.premium && <MenuRow href="/me/premium" glyph="star" label="Premium" value={me.premium.until ? `Until ${new Date(me.premium.until).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Lagos" })}` : me.premium.full ? undefined : "Free plan"} />}
           <MenuRow href="/me/week" glyph="share" label="Your week card" />
           <MenuRow href="/me/notifications" glyph="bell" label="Notifications" value={me?.unread ? String(me.unread) : undefined} />
           <MenuRow href="/me/bookmarks" glyph="bookmark" label="Bookmarks" />

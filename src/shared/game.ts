@@ -93,3 +93,18 @@ export const QUIZ_MAX_MINUTES = 120;
 export const MAX_ADDED_COURSES = 3;
 
 export const LETTERS = ["A", "B", "C", "D", "E"] as const;
+
+/**
+ * What a free student gets once the limits are switched on (Admin › Premium). Also free: the daily
+ * quiz with explanations, the first quiz in each course with explanations, boards, streaks and challenges.
+ */
+export const FREE = {
+  drillsPerDay: 3,
+  /** Ask questions in total, not per day. */
+  asks: 1,
+  /** Topics shown on a result, weakest first. */
+  resultTopics: 3,
+} as const;
+
+/** Suggested price for a new semester; each semester's own price is set in Admin › Premium. */
+export const PREMIUM_PRICE_NAIRA = 3500;

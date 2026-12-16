@@ -232,5 +232,67 @@ await call(STUDENT, "PATCH", "/me/profile", { notifyStreak: true });
   check("closed test can't be sat", late.status === 410);
 }
 
+// Flashcards: typed cards in, admin review, publish, study, grade (limits are off on a fresh database)
+{
+  const mine = (await call(CONTENT, "GET", "/admin/my-courses")).json.courses;
+  const cid = mine.find((c) => c.code === "GST 111").id;
+  const deckForm = (text) => {
+    const fd = new FormData();
+    fd.append("courseId", cid);
+    fd.append("title", "Smoke deck");
+    if (text) fd.append("files", new Blob([text], { type: "text/plain" }), "cards.txt");
+    return fd;
+  };
+  const make = async (text) => {
+    const res = await fetch(BASE + "/admin/cards", { method: "POST", headers: { "x-dev-user": CONTENT }, body: deckForm(text) });
+    return (await res.json()).id;
+  };
+  const settled = async (id) => {
+    for (let i = 0; i < 60; i++) {
+      const v = (await call(CONTENT, "GET", `/admin/cards/${id}`)).json;
+      if (v.deck.status !== "processing") return v;
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+  };
+  if ((await call(CONTENT, "GET", "/admin/uploads/config")).json.extractor === "local") {
+    const bad = await settled(await make("Just some lecture notes with no cards in them."));
+    check("notes without an API key fail with a reason", bad.deck.status === "failed" && /ANTHROPIC_API_KEY/.test(bad.deck.error));
+    await call(CONTENT, "DELETE", `/admin/cards/${bad.deck.id}`);
+  }
+  const id = await make("What is a noun? :: A naming word\nWhat is a noun? :: A repeat\nA [[verb]] is a doing word\nQ: What joins clauses?\nA: A conjunction\nnot a card");
+  const deck = await settled(id);
+  check("deck made from typed cards, repeats dropped", deck.deck.status === "in_review" && deck.cards.length >= 3, `${deck.cards.length} cards`);
+  const noGap = await call(CONTENT, "POST", `/admin/cards/${id}/cards`, { kind: "cloze", front: "No gap here" });
+  check("a gap card needs a gap", noGap.status === 422);
+  const hidden = (await call(STUDENT, "GET", "/cards")).json;
+  check("unpublished decks stay hidden", !hidden.courses.some((c) => c.id === cid));
+  const published = await call(CONTENT, "POST", `/admin/cards/${id}/publish`);
+  check("publish tells the course's students", published.status === 200 && published.json.told > 0, `${published.json.told} told`);
+  await call(CONTENT, "POST", `/admin/cards/${id}/unpublish`);
+  const re = await call(CONTENT, "POST", `/admin/cards/${id}/publish`);
+  check("publishing again tells nobody", re.json.told === 0);
+  const remake = await call(CONTENT, "POST", `/admin/cards/${id}/retry`);
+  check("a published deck can't be remade", remake.status === 409);
+
+  const s1 = (await call(STUDENT, "GET", `/cards/session?course=${cid}`)).json;
+  check("study session", s1.cards.length === deck.cards.length && s1.cards.every((k) => k.state === null));
+  const [a, b] = s1.cards;
+  const g1 = await call(STUDENT, "POST", `/cards/${a.id}/grade`, { grade: "good", reviews: 0 });
+  const g2 = await call(STUDENT, "POST", `/cards/${a.id}/grade`, { grade: "good", reviews: 0 });
+  check("a resent grade counts once", g1.json.state.reviews === 1 && g2.json.state.reviews === 1 && g2.json.state.intervalDays === 1);
+  const g3 = await call(STUDENT, "POST", `/cards/${b.id}/grade`, { grade: "again", reviews: 0 });
+  const g4 = await call(STUDENT, "POST", `/cards/${b.id}/grade`, { grade: "easy", reviews: 1 });
+  check("forgot, then easy", g3.json.state.intervalDays === 0 && g4.json.state.intervalDays === 4 && g4.json.state.reviews === 2);
+  const s2 = (await call(STUDENT, "GET", `/cards/session?course=${cid}`)).json;
+  check("graded cards leave today's queue", s2.cards.length === s1.cards.length - 2 && !!s2.nextDueAt);
+  const line = (await call(STUDENT, "GET", "/cards")).json.courses.find((c) => c.id === cid);
+  check("course card counts", line.seen === 2 && line.due === 0 && line.fresh === s2.cards.length, JSON.stringify(line));
+  const nope = await call(STUDENT, "GET", `/admin/cards/${id}`);
+  check("students can't open the admin deck", nope.status === 403);
+  await call(CONTENT, "POST", `/admin/cards/${id}/unpublish`);
+  const gone = await call(CONTENT, "DELETE", `/admin/cards/${id}`);
+  check("delete a deck", gone.status === 200);
+}
+
 console.log(failures ? `\n${failures} check(s) failed` : "\nAll checks passed");
 process.exit(failures ? 1 : 0);

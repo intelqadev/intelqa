@@ -20,6 +20,10 @@ import { adminQuestionRoutes } from "./routes/admin/questions";
 import { adminInsightRoutes } from "./routes/admin/insights";
 import { superRoutes } from "./routes/admin/super";
 import { runDaily, runEvening, runMorning } from "./jobs/daily";
+import { paystackWebhook, premiumRoutes } from "./routes/premium";
+import { cardRoutes } from "./routes/cards";
+import { adminCardRoutes } from "./routes/admin/cards";
+import { adminPremiumRoutes } from "./routes/admin/premium";
 import { fileRoutes } from "./routes/files";
 import type { AppEnv } from "./types";
 
@@ -44,6 +48,8 @@ app.route("/public/challenges", publicChallengeRoutes);
 app.route("/auth", authRoutes);
 // Local storage driver only: question images are public, upload scans need a signed link.
 app.route("/files", fileRoutes);
+// Checked by Paystack's signature, not a sign-in.
+app.route("/webhooks/paystack", paystackWebhook);
 
 /** Daily cron: called by pg_cron, a GitHub Action, or Vercel Cron with the shared secret. */
 const daily = async (c: Context<AppEnv>) => {
@@ -86,6 +92,10 @@ app.use("/challenges/*", auth);
 app.use("/challenges", auth);
 app.use("/quizzes/*", auth);
 app.use("/quizzes", auth);
+app.use("/cards/*", auth);
+app.use("/cards", auth);
+app.use("/premium/*", auth);
+app.use("/premium", auth);
 app.use("/admin/*", auth, requireAdmin);
 
 app.route("/catalog", catalogRoutes);
@@ -96,18 +106,22 @@ app.route("/me", meRoutes);
 app.route("/questions", questionRoutes);
 app.route("/challenges", challengeRoutes);
 app.route("/quizzes", quizRoutes);
+app.route("/cards", cardRoutes);
+app.route("/premium", premiumRoutes);
 
 /* Admin */
 app.route("/admin/uploads", adminUploadRoutes);
 app.route("/admin/papers", adminPaperRoutes);
 app.route("/admin/questions", adminQuestionRoutes);
 app.route("/admin/quizzes", adminQuizRoutes);
+app.route("/admin/cards", adminCardRoutes);
 app.route("/admin", adminInsightRoutes);
 
 /* Super admin */
-for (const p of ["/admin/catalogue", "/admin/institutions/*", "/admin/institutions", "/admin/faculties", "/admin/departments", "/admin/courses/*", "/admin/courses", "/admin/topics/*", "/admin/admins/*", "/admin/admins", "/admin/invites/*", "/admin/moderation/*", "/admin/students/*"]) {
+for (const p of ["/admin/catalogue", "/admin/institutions/*", "/admin/institutions", "/admin/faculties", "/admin/departments", "/admin/courses/*", "/admin/courses", "/admin/topics/*", "/admin/admins/*", "/admin/admins", "/admin/invites/*", "/admin/moderation/*", "/admin/students/*", "/admin/premium/*", "/admin/premium"]) {
   app.use(p, requireSuper);
 }
+app.route("/admin/premium", adminPremiumRoutes);
 app.route("/admin", superRoutes);
 
 export type AppType = typeof app;

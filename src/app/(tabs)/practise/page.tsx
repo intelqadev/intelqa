@@ -9,11 +9,12 @@ import type { StudentQuiz } from "@/lib/types";
 import { QuizCard } from "@/components/quiz-card";
 import { AppBar, Banner, Card } from "@/components/ui/kit";
 import { Icon } from "@/components/ui/icon";
+import { PremiumTag } from "@/components/premium";
 
 /** One course's quizzes: the next one to sit, and the rest on tap. */
 function CourseQuizzes({ list }: { list: StudentQuiz[] }) {
   const [open, setOpen] = useState(false);
-  const next = list.find((q) => q.openAttemptId) ?? list.find((q) => !q.sittings) ?? list[0];
+  const next = list.find((q) => q.openAttemptId) ?? list.find((q) => !q.sittings && !q.locked) ?? list.find((q) => !q.sittings) ?? list[0];
   const done = list.filter((q) => q.sittings).length;
   return (
     <div className="flex flex-col gap-2.5">
@@ -53,6 +54,14 @@ export default function Practise() {
             {byCourse.map((list) => <CourseQuizzes key={list[0].course.id} list={list} />)}
           </section>
         )}
+        <Link href="/cards" className="flex items-center gap-4 rounded-[20px] border border-line bg-surface px-5 py-5 transition-colors hover:border-ink3">
+          <span className="flex h-12 w-12 flex-none items-center justify-center rounded-[14px] bg-highlighter"><Icon name="layers" size={24} color="#15132B" /></span>
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <strong className="text-[16px]">Flashcards</strong>
+            <span className="text-[13px] text-ink2">Core concepts from your course materials</span>
+          </span>
+          {me?.premium?.full === false ? <PremiumTag /> : <Icon name="chevR" size={18} color="var(--ink3)" />}
+        </Link>
         <span className="label pt-1">Courses</span>
         <Card className="flex flex-col">
           {courses.map((c, i) => {

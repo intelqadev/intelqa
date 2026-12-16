@@ -5,7 +5,8 @@ import { db, schema } from "../db/client";
 import { fail, parse } from "../lib/http";
 import { addDays, lagosDate, lagosWeekStart, nextLagosMidnight } from "../lib/time";
 import { courseRank } from "../services/leaderboard";
-import { askRemaining, askUsedToday } from "../services/ask";
+import { askAllowance } from "../services/ask";
+import { premiumSummary } from "../services/premium";
 import { publicImageUrl } from "../lib/storage";
 import { BADGES, MAX_ADDED_COURSES, levelFor, streakMultiplier } from "@/shared/game";
 import type { AppEnv, User } from "../types";
@@ -49,7 +50,6 @@ async function profile(user: User) {
   const streak = await streakOf(user.id);
   const earned = await db.select().from(badgesEarned).where(eq(badgesEarned.userId, user.id));
   const earnedKeys = new Set(earned.map((b) => b.badgeKey));
-  const used = await askUsedToday(user.id);
   const unread = await db.$count(notifications, and(eq(notifications.userId, user.id), isNull(notifications.readAt)));
   // E13: which courses' sessions were held for fair-play review, to name them on the Ranks screen.
   const heldIn = user.hiddenFromBoards
@@ -82,7 +82,8 @@ async function profile(user: User) {
     streak,
     xp: { total: streak.totalXp, level: levelFor(streak.totalXp) },
     badges: BADGES.map((b) => ({ ...b, earned: earnedKeys.has(b.key) })),
-    ask: { used, remaining: askRemaining(used) },
+    ask: await askAllowance(user),
+    premium: await premiumSummary(user),
     notify: { streak: user.notifyStreak, papers: user.notifyPapers, daily: user.notifyDaily },
     unread,
   };
@@ -296,8 +297,8 @@ meRoutes.get("/home", async (c) => {
     resume,
     daily,
     // The next quiz to sit in each course: newest first, one per course, up to three.
-    quizzes: liveQuizzes.filter((q) => !q.sittings).filter((q, i, all) => all.findIndex((x) => x.course.id === q.course.id) === i).slice(0, 3),
-    quizzesLeft: liveQuizzes.filter((q) => !q.sittings).length,
+    quizzes: liveQuizzes.filter((q) => !q.sittings && !q.locked).filter((q, i, all) => all.findIndex((x) => x.course.id === q.course.id) === i).slice(0, 3),
+    quizzesLeft: liveQuizzes.filter((q) => !q.sittings && !q.locked).length,
     courses: courseCards,
     firstTime: streak.questionsAnswered === 0,
   });

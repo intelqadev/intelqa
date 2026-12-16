@@ -4,6 +4,7 @@ import { useAuth } from "@/lib/auth";
 import { useDownloads } from "@/lib/use-downloads";
 import { useOnline } from "@/lib/use-online";
 import { downloadCourse } from "@/lib/start";
+import { askForPremium, isPremiumError } from "@/lib/premium";
 import { odb } from "@/lib/offline";
 import { AppBar, Banner, Card, Sheet } from "@/components/ui/kit";
 import { Button } from "@/components/ui/button";
@@ -27,7 +28,8 @@ export default function Downloads() {
       await downloadCourse(id);
       await reload();
     } catch (e) {
-      setFailed((e as Error).name === "QuotaExceededError" ? "storage" : "network");
+      if (isPremiumError(e)) askForPremium((e as Error).message);
+      else setFailed((e as Error).name === "QuotaExceededError" ? "storage" : "network");
     } finally {
       setBusy(null);
     }

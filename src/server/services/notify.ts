@@ -5,7 +5,7 @@ import { env } from "../env";
 
 const { notifications, pushSubscriptions, users } = schema;
 
-export type Kind = "streak" | "paper" | "score_corrected" | "challenge" | "rank" | "name" | "daily";
+export type Kind = "streak" | "paper" | "score_corrected" | "challenge" | "rank" | "name" | "daily" | "premium";
 export type Message = { kind: Kind; title: string; body: string; url?: string };
 
 let configured: boolean | null = null;

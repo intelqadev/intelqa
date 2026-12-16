@@ -4,9 +4,10 @@ import { fail } from "../lib/http";
 import { sample, shuffle } from "../lib/random";
 import { lagosDate } from "../lib/time";
 import { publicImageUrl } from "../lib/storage";
-import { DAILY_SIZE, DAILY_TIME_SEC, DRILL_SIZES, type Mode } from "@/shared/game";
+import { DAILY_SIZE, DAILY_TIME_SEC, DRILL_SIZES, FREE, type Mode } from "@/shared/game";
 import type { User } from "../types";
 import { effectiveStatus, liveQuizQuestionIds } from "./quizzes";
+import { accessOf, drillsLeftToday, freeQuizIds } from "./premium";
 
 const { questions, papers, paperQuestions, attempts, attemptAnswers, dailyChallenges, challenges, courses } = schema;
 type Question = typeof questions.$inferSelect;
@@ -85,15 +86,22 @@ export async function startAttempt(user: User, input: StartInput) {
   let challengeId: string | null = null;
   let quizId: string | null = null;
   let shuffleQuestions = true;
+  const { full } = await accessOf(user);
 
   switch (input.mode) {
     case "exam":
     case "challenge": {
+      if (input.mode === "exam" && !full) fail(402, "Full exam simulations are part of Premium.");
       let pid = input.paperId;
       if (input.mode === "challenge") {
         const [ch] = await db.select().from(challenges).where(eq(challenges.code, input.challengeCode ?? ""));
         if (!ch) fail(404, "This challenge doesn't exist");
         if (ch.expiresAt < new Date()) fail(410, "This challenge has ended");
+        if (!full) {
+          // Free students get one go at a friend's challenge, or the link would be a full paper on repeat.
+          if (ch.creatorId === user.id) fail(402, "Sitting your own challenge again is part of Premium.");
+          if (await db.$count(attempts, and(eq(attempts.userId, user.id), eq(attempts.challengeId, ch.id)))) fail(402, "You've had your go at this challenge. Premium lets you sit the paper again.");
+        }
         pid = ch.paperId;
         challengeId = ch.id;
       }
@@ -110,6 +118,7 @@ export async function startAttempt(user: User, input: StartInput) {
       const [quiz] = await db.select().from(schema.quizzes).where(eq(schema.quizzes.id, input.quizId ?? ""));
       if (!quiz || quiz.status === "draft") fail(404, "This quiz isn't available");
       if (effectiveStatus(quiz) === "closed") fail(410, "This quiz has closed");
+      if (!full && !(await freeQuizIds([quiz.courseId])).has(quiz.id)) fail(402, "The first quiz in each course is free. Premium opens the rest.");
       courseId = quiz.courseId;
       quizId = quiz.id;
       questionIds = await liveQuizQuestionIds(quiz);
@@ -119,6 +128,7 @@ export async function startAttempt(user: User, input: StartInput) {
     }
     case "drill": {
       if (!courseId) fail(422, "courseId is required");
+      if (!full && !(await drillsLeftToday(user.id))) fail(402, `You've done today's ${FREE.drillsPerDay} free drills. Come back tomorrow, or go unlimited with Premium.`);
       const size = input.size ?? 10;
       let pool = (
         await db.select({ id: questions.id, topicId: questions.topicId }).from(questions)
@@ -138,6 +148,7 @@ export async function startAttempt(user: User, input: StartInput) {
       break;
     }
     case "topic": {
+      if (!full) fail(402, "Topic practice is part of Premium.");
       if (!input.topicId) fail(422, "topicId is required");
       // Topic practice may include AI-suggested keys that aren't verified yet; they're labelled in review.
       const pool = await db.select({ id: questions.id, courseId: questions.courseId }).from(questions)
@@ -151,6 +162,7 @@ export async function startAttempt(user: User, input: StartInput) {
       break;
     }
     case "retry": {
+      if (!full) fail(402, "Retrying your mistakes is part of Premium.");
       if (!courseId) fail(422, "courseId is required");
       questionIds = sample(await mistakeIds(user.id, courseId), 20);
       if (!questionIds.length) fail(404, "Nothing to retry yet");
@@ -253,6 +265,11 @@ export function toReviewQuestion(q: Question) {
     topicId: q.topicId,
     difficulty: q.difficulty,
   };
+}
+
+/** The same question with its teaching taken out, for a session whose explanations are Premium. The key stays. */
+export function withoutExplanation(q: ReturnType<typeof toReviewQuestion>) {
+  return { ...q, explanation: null, trap: null, workedSteps: null };
 }
 
 export async function loadQuestions(ids: string[]) {

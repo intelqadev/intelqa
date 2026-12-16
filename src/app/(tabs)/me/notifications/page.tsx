@@ -14,6 +14,7 @@ const GLYPH: Record<string, [Glyph, string, string]> = {
   paper: ["file", "bg-accent-tint", "var(--accent-text)"],
   score_corrected: ["shield", "bg-ok-tint", "var(--ok-text)"],
   challenge: ["trophy", "bg-accent-tint", "var(--accent-text)"],
+  premium: ["star", "bg-hl-tint", "var(--ink)"],
   rank: ["board", "bg-raised", "var(--ink2)"],
   name: ["profile", "bg-raised", "var(--ink2)"],
 };

@@ -248,8 +248,8 @@ export async function runQueuedDownloads() {
         writeQueue(readQueue().filter((x) => x !== id));
         done++;
       } catch (e) {
-        // A course that no longer exists stays out of the queue; a network failure waits for the next 'online'.
-        if (e instanceof ApiError && e.status === 404) writeQueue(readQueue().filter((x) => x !== id));
+        // A course that no longer exists, or needs Premium, leaves the queue; a network failure waits for the next 'online'.
+        if (e instanceof ApiError && (e.status === 404 || e.status === 402)) writeQueue(readQueue().filter((x) => x !== id));
         else break;
       }
     }

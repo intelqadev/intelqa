@@ -5,6 +5,7 @@ import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { setNext } from "@/lib/next-url";
 import { startOnline } from "@/lib/start";
+import { isPremiumError } from "@/lib/premium";
 import { Avatar, Card, EmptyState, Screen, fmtClock } from "@/components/ui/kit";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
@@ -79,7 +80,7 @@ function ChallengePage() {
     try {
       router.push(await startOnline({ mode: "challenge", challengeCode: code }));
     } catch (e) {
-      setErr((e as ApiError).message);
+      if (!isPremiumError(e)) setErr((e as ApiError).message);
       setBusy(false);
     }
   }

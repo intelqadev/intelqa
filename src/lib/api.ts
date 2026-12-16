@@ -1,5 +1,6 @@
 "use client";
 import { supabase } from "./supabase";
+import { PREMIUM_EVENT } from "./premium-event";
 
 export class ApiError extends Error {
   constructor(
@@ -41,6 +42,8 @@ export async function api<T = unknown>(path: string, init: Init = {}): Promise<T
   const data = text ? safeJson(text) : null;
   if (!res.ok) {
     const message = (data && typeof data === "object" && "error" in data && String((data as { error: unknown }).error)) || `Request failed (${res.status})`;
+    // Something the student tapped needs Premium: say so, wherever they are. Screens that only load data show their own lock.
+    if (res.status === 402 && init.method && init.method !== "GET") window.dispatchEvent(new CustomEvent(PREMIUM_EVENT, { detail: message }));
     throw new ApiError(res.status, message);
   }
   return data as T;

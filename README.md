@@ -122,7 +122,26 @@ Monument-style: giant condensed uppercase headlines (Big Shoulders), editorial s
 - **Fair play**: under 3 s/question at 90%+ accuracy is held off the board for a super admin to review (XP still counts).
 - **Offline**: a downloaded course (answers included) can be sat with no connection. Results queue on the phone, are re-graded on sync, earn XP, and never move course-score boards.
 - **Answer keys**: nothing goes live until a person approves each question; AI-suggested keys stay out of exam mode until verified; 3 reports auto-hide a question; changing a live key re-marks every past attempt.
-- **Ask** only opens for questions whose answer the student has already seen, at 5 per day; a failed reply doesn't count.
+- **Ask** only opens for questions whose answer the student has already seen, at 5 per day (one in total on the free plan); a failed reply doesn't count.
+
+- **The database is closed to the public Supabase key**: every table has row-level security on with no policies (see the top of `schema.ts`), so only this server can read or write it.
+
+## Free and Premium
+
+Everything that decides who gets what is in `src/server/services/premium.ts`; the free amounts are `FREE` in `src/shared/game.ts`. A locked feature answers **402**, and the app opens the Premium sheet with the reason.
+
+- **Free**: the daily quiz, the first published quiz in each course (both with explanations), 3 drills a day, 1 Ask question, boards, streaks, one go at each friend challenge. Other sessions still show the score and right answers, without explanations, and the three weakest topics.
+- **Premium**: every quiz, exam simulation, topic practice, retry, all explanations, offline downloads, 5 Asks a day, flashcards.
+- **Until launch everyone has everything.** Admin › Premium (super admins): add a semester with a price and last day, put it on sale, then **Turn limits on**. Turning them off opens everything again.
+- **Payments**: one Paystack payment per semester, no renewals. The return page, the webhook (`/api/webhooks/paystack`) and the admin's "Check again" all ask Paystack for the facts, and one payment gives Premium once. Super admins can also give it by hand (bank transfer, course rep) or end it early; refunds are made in Paystack.
+- Admins always have full access. Papers already downloaded stay on the phone after Premium ends.
+- Checks: `scripts/premium-cases.ts` (local database, fake Paystack).
+
+## Flashcards
+
+Admin › Flashcards › New deck: upload a note or handout (about 80 typed pages at most, so a chapter at a time). Claude writes cards on its core concepts, an admin reads and fixes them, and publishing tells the course's students once. This needs `ANTHROPIC_API_KEY`; without it, upload cards typed one per line (`question :: answer`, tab-separated, or a sentence with `[[hidden words]]`) or write them by hand.
+
+Students grade each card Forgot, Hard, Good or Easy. Cards return after growing gaps (at most 60 days), with up to 20 new ones per course per day. The rules are in `src/shared/cards.ts`. Cards need a connection, and don't earn XP or streak days.
 
 ## Practice tests
 

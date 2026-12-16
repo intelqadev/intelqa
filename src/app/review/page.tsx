@@ -7,6 +7,8 @@ import { useOnline } from "@/lib/use-online";
 import { odb, useAskLater } from "@/lib/offline";
 import { bundleQuestions } from "@/lib/grade-local";
 import { startOnline } from "@/lib/start";
+import { askForPremium } from "@/lib/premium";
+import { PremiumTag } from "@/components/premium";
 import type { ReviewItem } from "@/lib/types";
 import { Gate } from "@/components/gate";
 import { KeyedBySearch } from "@/components/keyed";
@@ -33,7 +35,7 @@ export default function ReviewPage() {
 
 /** Loads review items online, or builds them from the downloaded course for offline sessions. */
 function useItems(id: string | null, clientId: string | null) {
-  const online = useApi<{ total: number; items: ReviewItem[] }>(id ? `/attempts/${id}/review?filter=all` : null);
+  const online = useApi<{ total: number; locked?: boolean; items: ReviewItem[] }>(id ? `/attempts/${id}/review?filter=all` : null);
   const [offline, setOffline] = useState<{ total: number; items: ReviewItem[] } | null>(null);
   const [title, setTitle] = useState("");
   useEffect(() => {
@@ -53,7 +55,7 @@ function useItems(id: string | null, clientId: string | null) {
       });
     })();
   }, [clientId]);
-  return { data: clientId ? offline : online.data, title };
+  return { data: clientId ? offline : online.data, locked: !clientId && !!online.data?.locked, title };
 }
 
 function Review() {
@@ -61,7 +63,7 @@ function Review() {
   const id = sp.get("id");
   const clientId = sp.get("c");
   const router = useRouter();
-  const { data, title } = useItems(id, clientId);
+  const { data, locked, title } = useItems(id, clientId);
   const [filter, setFilter] = useState<Filter>((sp.get("filter") as Filter) || "missed");
   const [open, setOpen] = useState<number | null>(null);
   // C19: questions saved for Ask while offline get bookmarked here once the phone reconnects.
@@ -81,6 +83,7 @@ function Review() {
         index={open}
         total={list.length}
         offline={!!clientId}
+        locked={locked}
         onIndex={setOpen}
         onBack={() => setOpen(null)}
         onBookmark={(qid, on) => {
@@ -102,7 +105,7 @@ function Review() {
       {list.length === 0 && filter === "missed" ? (
         <>
           <div className="flex-1">
-            <EmptyState glyph="check" tone="ok" title="Nothing to fix">You got all {data.total} right. You can still read the explanations to check your reasoning.</EmptyState>
+            <EmptyState glyph="check" tone="ok" title="Nothing to fix">You got all {data.total} right. {locked ? "You can still look back over the questions." : "You can still read the explanations to check your reasoning."}</EmptyState>
           </div>
           <div className="px-[22px] pb-5"><Button full kind="outline" onClick={() => setFilter("all")}>Show all {data.total}</Button></div>
         </>
@@ -132,9 +135,9 @@ function Review() {
 }
 
 function Detail({
-  items, index, total, offline, onIndex, onBack, onBookmark,
+  items, index, total, offline, locked, onIndex, onBack, onBookmark,
 }: {
-  items: ReviewItem[]; index: number; total: number; offline: boolean; onIndex: (n: number) => void; onBack: () => void; onBookmark: (qid: string, on: boolean) => void;
+  items: ReviewItem[]; index: number; total: number; offline: boolean; locked: boolean; onIndex: (n: number) => void; onBack: () => void; onBookmark: (qid: string, on: boolean) => void;
 }) {
   const router = useRouter();
   const online = useOnline();
@@ -190,7 +193,15 @@ function Detail({
           <Option key={n} letter={LETTERS[n]} text={o} state={state(n)} tag={!q.answerVerified && n === q.correctOption ? (it.chosen === n ? "YOUR ANSWER · LIKELY CORRECT" : "LIKELY CORRECT") : undefined} />
         ))}
 
-        <div className="flex flex-col gap-2.5 rounded-[18px] border border-line bg-surface p-3.5">
+        {locked ? (
+          <button onClick={() => askForPremium("Explanations for this session are part of Premium.")} className="flex items-center gap-3 rounded-[18px] border border-line bg-surface p-4 text-left">
+            <span className="flex flex-1 flex-col gap-0.5">
+              <strong className="text-[15px]">Why is it {keyLetter}?</strong>
+              <span className="text-[13px] text-ink2">See the explanation for every answer</span>
+            </span>
+            <PremiumTag />
+          </button>
+        ) : <div className="flex flex-col gap-2.5 rounded-[18px] border border-line bg-surface p-3.5">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] font-bold tracking-wide text-ink3">{q.workedSteps?.length ? "WORKING" : q.answerVerified ? `WHY ${keyLetter}` : "SUGGESTED EXPLANATION"}</span>
             {q.answerVerified && <span className="flex items-center gap-1 text-[11px] text-ok-text"><Icon name="shield" size={12} />Checked by a tutor</span>}
@@ -207,7 +218,7 @@ function Detail({
               <strong>{it.chosen != null ? `Why not ${LETTERS[it.chosen]}?` : "The trap:"}</strong> <MathText text={q.trap} />
             </span>
           )}
-        </div>
+        </div>}
 
         {q.topicId && !offline && (
           <div className="flex flex-wrap items-center gap-2">

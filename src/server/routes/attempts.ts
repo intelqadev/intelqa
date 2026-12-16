@@ -4,10 +4,11 @@ import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { db, schema } from "../db/client";
 import { fail, parse } from "../lib/http";
 import { DEADLINE_GRACE_SEC, gradeAttempt, percentOf } from "../services/scoring";
-import { courseOf, loadQuestions, startAttempt, toReviewQuestion, toSessionQuestion } from "../services/sessions";
+import { courseOf, loadQuestions, startAttempt, toReviewQuestion, toSessionQuestion, withoutExplanation } from "../services/sessions";
 import { courseBoard, courseRank } from "../services/leaderboard";
 import { notify } from "../services/notify";
-import { MODES } from "@/shared/game";
+import { accessOf, explanationsOpen } from "../services/premium";
+import { FREE, MODES } from "@/shared/game";
 import type { AppEnv } from "../types";
 
 const { attempts, attemptAnswers, questions, topics, papers, bookmarks } = schema;
@@ -265,6 +266,9 @@ attemptRoutes.get("/:id/result", async (c) => {
     rankedAttempts = stat?.rankedAttempts ?? 0;
   }
 
+  const topicsByScore = [...breakdown.values()].sort((x, y) => x.correct / x.total - y.correct / y.total);
+  const shown = (await accessOf(user)).full ? topicsByScore : topicsByScore.slice(0, FREE.resultTopics);
+
   return c.json({
     id: a.id,
     mode: a.mode,
@@ -286,7 +290,9 @@ attemptRoutes.get("/:id/result", async (c) => {
     offline: a.offline,
     rank,
     rankedAttempts,
-    breakdown: [...breakdown.values()].sort((x, y) => x.correct / x.total - y.correct / y.total),
+    breakdown: shown,
+    /** Topics held back on a free account. */
+    topicsHidden: topicsByScore.length - shown.length,
   });
 });
 
@@ -306,6 +312,7 @@ attemptRoutes.get("/:id/review", async (c) => {
   const topicRows = await db.select().from(topics).where(eq(topics.courseId, a.courseId));
   const topicName = new Map(topicRows.map((t) => [t.id, t.name]));
 
+  const open = await explanationsOpen(user, a);
   const items = a.questionIds
     .map((qid, i) => {
       const ans = byQ.get(qid);
@@ -317,12 +324,12 @@ attemptRoutes.get("/:id/review", async (c) => {
         flagged: ans?.flagged ?? false,
         bookmarked: marked.has(qid),
         topicName: topicName.get(q.topicId ?? "") ?? null,
-        question: toReviewQuestion(q),
+        question: open ? toReviewQuestion(q) : withoutExplanation(toReviewQuestion(q)),
       };
     })
     .filter((it) => (filter === "all" ? true : filter === "flagged" ? it.flagged : !it.correct));
 
-  return c.json({ total: a.questionIds.length, filter, items });
+  return c.json({ total: a.questionIds.length, filter, locked: !open, items });
 });
 
 const SyncBody = z.object({

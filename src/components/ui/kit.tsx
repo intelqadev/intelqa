@@ -56,7 +56,7 @@ export function AppBar({
 
 const TABS: { href: string; name: string; glyph: Glyph; match: RegExp }[] = [
   { href: "/home", name: "Home", glyph: "home", match: /^\/(home|daily)/ },
-  { href: "/practise", name: "Practise", glyph: "play", match: /^\/(practise|course|quiz)/ },
+  { href: "/practise", name: "Practise", glyph: "play", match: /^\/(practise|course|quiz|cards)/ },
   { href: "/ranks", name: "Ranks", glyph: "board", match: /^\/ranks/ },
   { href: "/me", name: "Me", glyph: "profile", match: /^\/me/ },
 ];

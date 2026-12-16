@@ -40,7 +40,10 @@ export type Me = {
   streak: Streak;
   xp: { total: number; level: Level };
   badges: { key: string; name: string; sub: string; glyph: string; earned: boolean }[];
-  ask: { used: number; remaining: number };
+  /** `trial`: a free account's questions, which don't refill each day. */
+  ask: { used: number; remaining: number; limit?: number; trial?: boolean };
+  /** Older cached profiles may not have it; treat that as everything open. */
+  premium?: { full: boolean; until: string | null; limitsOn: boolean; /** Free drills left today; null when unlimited. */ drillsLeft: number | null };
   notify: { streak: boolean; papers: boolean; daily: boolean };
   unread: number;
 };
@@ -84,7 +87,12 @@ export type StudentQuiz = {
   best: number | null;
   lastAttemptId: string | null;
   openAttemptId: string | null;
+  /** Needs Premium to start. */
+  locked?: boolean;
 };
+
+/** A course with flashcards, and what's waiting in it today. */
+export type CardCourse = { id: string; code: string; title: string; decks: number; cards: number; seen: number; due: number; fresh: number };
 
 export type CoursePage = {
   course: { id: string; code: string; title: string; optionCount: number; negativeMark: number; status: string };
@@ -182,6 +190,8 @@ export type Result = {
   rank: { position: number; total: number; ahead: { name: string; gap: number } | null } | null;
   rankedAttempts: number;
   breakdown: { topicId: string | null; name: string; correct: number; total: number }[];
+  /** Topics a free account doesn't see. */
+  topicsHidden?: number;
 };
 
 export type ReviewItem = {

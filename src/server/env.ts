@@ -49,6 +49,11 @@ const schema = z.object({
     .optional()
     .transform((v) => v === "1" || v === "true"),
 
+  /** Paystack secret key (sk_test_… or sk_live_…). Without it Premium can't be bought, only given by a super admin. */
+  PAYSTACK_SECRET_KEY: z.string().optional().transform((v) => v || undefined),
+  /** Public address of the app, where Paystack sends students back. Defaults to the address they came from. */
+  APP_URL: z.string().optional().transform((v) => v?.replace(/\/+$/, "") || undefined),
+
   ASK_DAILY_LIMIT: z.coerce.number().int().positive().default(5),
 });
 

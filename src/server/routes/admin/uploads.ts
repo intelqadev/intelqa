@@ -6,7 +6,8 @@ import { env } from "../../env";
 import { fail, parse } from "../../lib/http";
 import { docxText } from "../../services/docx-text";
 import { detectPaper } from "../../services/detect-paper";
-import { getObject, putObject, signedUrl } from "../../lib/storage";
+import { getObject, signedUrl } from "../../lib/storage";
+import { checkFiles, formFiles, store } from "../../lib/upload-files";
 import { startExtraction } from "../../services/extraction";
 import { adminCourseIds, assertCourseAccess } from "../../middleware/admin";
 import type { AppEnv } from "../../types";
@@ -14,52 +15,6 @@ import type { AppEnv } from "../../types";
 const { uploads, courses, papers, users } = schema;
 
 export const adminUploadRoutes = new Hono<AppEnv>();
-
-const MAX_TOTAL_BYTES = 40 * 1024 * 1024;
-const ACCEPTED = new Set([
-  "application/pdf",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "text/plain",
-]);
-
-const BY_EXT: Record<string, string> = {
-  pdf: "application/pdf",
-  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", txt: "text/plain",
-};
-
-/** Browsers sometimes send DOCX/TXT with an empty or generic type; fall back to the extension. */
-function mimeOf(f: File) {
-  const t = f.type.split(";")[0].trim();
-  if (t && t !== "application/octet-stream") return t;
-  return BY_EXT[f.name.split(".").pop()?.toLowerCase() ?? ""] ?? t;
-}
-
-function checkFiles(files: File[]) {
-  if (!files.length) fail(422, "Add at least one file");
-  let total = 0;
-  for (const f of files) {
-    total += f.size;
-    if (/heic|heif/i.test(f.type) || /\.hei[cf]$/i.test(f.name)) fail(422, `${f.name}: iPhone HEIC photos aren't supported. Set the camera to "Most Compatible" or export as JPG.`);
-    if (!ACCEPTED.has(mimeOf(f))) fail(422, `${f.name}: use PDF, DOCX, TXT, JPG or PNG`);
-    if (env.extractor === "local" && mimeOf(f).startsWith("image/")) fail(422, `${f.name}: photos need AI reading. Add ANTHROPIC_API_KEY to .env.local, or upload the typed DOCX/PDF.`);
-  }
-  if (total > MAX_TOTAL_BYTES) fail(422, "Uploads are limited to 40 MB in total");
-}
-
-async function store(uploadId: string, files: File[], prefix: string) {
-  return Promise.all(
-    files.map(async (f, i) => {
-      const safe = f.name.replace(/[^\w.\-]+/g, "_");
-      const path = `${uploadId}/${prefix}-${String(i + 1).padStart(2, "0")}-${safe}`;
-      await putObject(env.STORAGE_BUCKET_UPLOADS, path, await f.arrayBuffer(), mimeOf(f));
-      return { path, mime: mimeOf(f), name: f.name };
-    }),
-  );
-}
 
 const Fields = z.object({
   courseId: z.string().uuid(),
@@ -78,8 +33,7 @@ adminUploadRoutes.post("/", async (c) => {
   const fields = parse(Fields, body);
   await assertCourseAccess(user, fields.courseId);
 
-  const raw = body["files"] ?? body["files[]"];
-  const files = (Array.isArray(raw) ? raw : [raw]).filter((f): f is File => f instanceof File);
+  const files = formFiles(body);
   checkFiles(files);
   const key = body["answerKey"] instanceof File ? (body["answerKey"] as File) : null;
   if (key) checkFiles([key]);
@@ -191,8 +145,7 @@ adminUploadRoutes.post("/:id/pages", async (c) => {
   if (!u) fail(404, "Upload not found");
   await assertCourseAccess(c.get("user"), u.courseId);
   const body = await c.req.parseBody({ all: true });
-  const raw = body["files"] ?? body["files[]"];
-  const files = (Array.isArray(raw) ? raw : [raw]).filter((f): f is File => f instanceof File);
+  const files = formFiles(body);
   checkFiles(files);
   const replace = String(body["replace"] ?? "").split(",").map((n) => Number(n.trim()) - 1).filter((n) => n >= 0);
   const stored = await store(u.id, files, `re${Date.now()}`);

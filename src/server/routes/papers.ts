@@ -3,11 +3,14 @@ import { and, asc, eq } from "drizzle-orm";
 import { db, schema } from "../db/client";
 import { fail } from "../lib/http";
 import { liveQuestion, toReviewQuestion } from "../services/sessions";
+import { requirePremium } from "../services/premium";
 import type { AppEnv } from "../types";
 
 const { papers, paperQuestions, questions, courses, topics } = schema;
 
 export const paperRoutes = new Hono<AppEnv>();
+
+const SAVE_OFFLINE = "Saving papers for offline is part of Premium.";
 
 /** GET /papers?course= — published papers for a course. */
 paperRoutes.get("/", async (c) => {
@@ -58,6 +61,7 @@ async function paperBundle(paperId: string) {
  * Offline attempts are re-graded on sync and never count toward course-score boards.
  */
 paperRoutes.get("/:id/offline", async (c) => {
+  await requirePremium(c.get("user"), SAVE_OFFLINE);
   const bundle = await paperBundle(c.req.param("id"));
   if (!bundle) fail(404, "Paper not found");
   // A known length lets the phone show "108 of 168 KB" while saving for offline (E02).
@@ -71,6 +75,7 @@ paperRoutes.get("/:id/offline", async (c) => {
 
 /** GET /papers/course/:courseId/offline — every published paper plus the topic list, in one download. */
 paperRoutes.get("/course/:courseId/offline", async (c) => {
+  await requirePremium(c.get("user"), SAVE_OFFLINE);
   const courseId = c.req.param("courseId");
   const [course] = await db.select().from(courses).where(eq(courses.id, courseId));
   if (!course) fail(404, "Course not found");

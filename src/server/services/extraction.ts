@@ -89,12 +89,12 @@ const Enrichment = z.object({
 
 /* ───────────── Inputs ───────────── */
 
-type Input =
+export type Input =
   | { kind: "image"; page: number; block: Anthropic.ImageBlockParam }
   | { kind: "pdf"; block: Anthropic.DocumentBlockParam; bytes: Buffer }
   | { kind: "text"; page: number; text: string };
 
-async function toInputs(files: { path: string; mime: string; name: string }[]): Promise<Input[]> {
+export async function toInputs(files: { path: string; mime: string; name: string }[]): Promise<Input[]> {
   const out: Input[] = [];
   let page = 1;
   for (const f of files) {
@@ -138,12 +138,12 @@ In text input, **double asterisks** mean bold or underlined in the original docu
 Write mathematical notation as LaTeX between $...$.
 Skip headers, instructions and anything that isn't a numbered question.`;
 
-async function runParse<T extends z.ZodType>(schemaDef: T, system: string, content: Anthropic.ContentBlockParam[]) {
+export async function runParse<T extends z.ZodType>(schemaDef: T, system: string, content: Anthropic.ContentBlockParam[], effort: "medium" | "high" = "high") {
   const stream = claude().messages.stream({
     model: MODEL,
     max_tokens: 64000,
     system,
-    output_config: { effort: "high", format: zodOutputFormat(schemaDef) },
+    output_config: { effort, format: zodOutputFormat(schemaDef) },
     messages: [{ role: "user", content }],
   });
   const msg = await stream.finalMessage();
@@ -175,7 +175,7 @@ async function extractInput(input: Input, optionCount: number) {
 }
 
 /** Run async jobs with a small concurrency limit so a 10-page upload doesn't hit rate limits. */
-async function pool<T, R>(items: T[], limit: number, fn: (t: T, i: number) => Promise<R>): Promise<PromiseSettledResult<R>[]> {
+export async function pool<T, R>(items: T[], limit: number, fn: (t: T, i: number) => Promise<R>): Promise<PromiseSettledResult<R>[]> {
   const results: PromiseSettledResult<R>[] = new Array(items.length);
   let next = 0;
   await Promise.all(
@@ -201,12 +201,12 @@ const letterToIndex = (l: string | null | undefined) => {
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
-const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+export const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 /* ───────────── Built-in parser (no API key) ───────────── */
 
 /** Text of each PDF page, or [] for a scanned PDF with no text layer. */
-async function pdfPages(bytes: Buffer): Promise<string[]> {
+export async function pdfPages(bytes: Buffer): Promise<string[]> {
   const { extractText, getDocumentProxy } = await import("unpdf");
   const pdf = await getDocumentProxy(new Uint8Array(bytes));
   const { text } = await extractText(pdf, { mergePages: false });

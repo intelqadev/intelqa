@@ -8,6 +8,8 @@ import { odb, type OfflineAttempt } from "@/lib/offline";
 import { bundleQuestions, gradeLocally } from "@/lib/grade-local";
 import { useInstall } from "@/lib/install";
 import { startOnline } from "@/lib/start";
+import { askForPremium } from "@/lib/premium";
+import { PremiumTag } from "@/components/premium";
 import type { GradeResult, Result } from "@/lib/types";
 import { Gate } from "@/components/gate";
 import { KeyedBySearch } from "@/components/keyed";
@@ -266,6 +268,11 @@ function OnlineResult({ id }: { id: string }) {
                 );
               })}
             </div>
+            {!!r.topicsHidden && (
+              <button onClick={() => askForPremium("See how you did on every topic with Premium.")} className="flex items-center justify-between gap-3 py-1 text-left text-sm text-ink2">
+                {r.topicsHidden} more topic{r.topicsHidden === 1 ? "" : "s"}<PremiumTag />
+              </button>
+            )}
           </>
         )}
       </main>

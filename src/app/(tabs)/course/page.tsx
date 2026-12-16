@@ -2,16 +2,19 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useRef, useState } from "react";
 import { ApiError } from "@/lib/api";
+import { askForPremium, isPremiumError } from "@/lib/premium";
+import { PremiumTag } from "@/components/premium";
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
 import { useOnline } from "@/lib/use-online";
 import { useDownloads } from "@/lib/use-downloads";
 import { QuizCard } from "@/components/quiz-card";
 import { downloadCourse, isQueued, queueDownload, startOffline, startOnline, type DownloadProgress, type StartBody } from "@/lib/start";
-import type { CoursePage, Home, StudentQuiz } from "@/lib/types";
+import type { CardCourse, CoursePage, Home, StudentQuiz } from "@/lib/types";
 import { AppBar, Banner, Bar, Card, EmptyState, Pill, Sheet, Skeleton, fmtClock } from "@/components/ui/kit";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon, Spinner, type Glyph } from "@/components/ui/icon";
+import { FREE } from "@/shared/game";
 
 export default function CoursePageRoute() {
   return (
@@ -36,6 +39,9 @@ function Course() {
   const { data, error, loading } = useApi<CoursePage>(id ? `/catalog/courses/${id}` : null);
   const bundle = downloads.courses?.find((c) => c.courseId === id);
   const { data: tests } = useApi<{ quizzes: StudentQuiz[] }>(id && online ? `/quizzes?course=${id}` : null);
+  const { data: flash } = useApi<{ locked: boolean; courses: CardCourse[] }>(id && online ? "/cards" : null);
+  const cards = flash?.courses.find((c) => c.id === id);
+  const free = me?.premium?.full === false;
   // E05: offline, the saved home screen still knows this course's code and download size.
   const { data: home } = useApi<Home>(!online && !bundle ? "/me/home" : null);
   const homeCourse = home?.courses.find((c) => c.id === id);
@@ -63,7 +69,8 @@ function Course() {
     } catch (e) {
       const p = last as DownloadProgress | null;
       const saved = p?.papers.filter((x) => x.status === "done").length ?? 0;
-      if ((e as Error).name === "AbortError") setDlResult({ kind: "cancelled", saved, total: p?.papers.length ?? 0 });
+      if (isPremiumError(e)) askForPremium((e as ApiError).message);
+      else if ((e as Error).name === "AbortError") setDlResult({ kind: "cancelled", saved, total: p?.papers.length ?? 0 });
       else setDlResult({ kind: "failed", message: `${(e as Error).message}${saved ? ` ${saved} paper${saved === 1 ? " is" : "s are"} saved.` : ""}` });
     } finally {
       abortRef.current = null;
@@ -78,7 +85,7 @@ function Course() {
     try {
       router.push(!online && bundle && offline ? await startOffline(bundle, offline) : await startOnline(body));
     } catch (e) {
-      setErr((e as ApiError).message);
+      if (!isPremiumError(e)) setErr((e as ApiError).message);
       setBusy(false);
     }
   }
@@ -143,17 +150,19 @@ function Course() {
     );
   }
 
-  const modes: { glyph: Glyph; title: string; sub: string; ranked?: boolean; onClick: () => void; disabled?: boolean }[] = [
-    ...(papers.length ? [{ glyph: "timer" as const, title: "Exam simulation", sub: "Full paper, real time limit", ranked: true, onClick: () => setExamPaper(papers[0]) }] : []),
-    { glyph: "bolt", title: "Quick drill", sub: "10 or 20 random, short timer", ranked: true, onClick: () => setDrillOpen(true) },
-    { glyph: "list", title: "Topic practice", sub: "Untimed, feedback after each answer", onClick: () => router.push(`/course?id=${id}&view=topics`) },
+  const modes: { glyph: Glyph; title: string; sub: string; ranked?: boolean; premium?: boolean; onClick: () => void; disabled?: boolean }[] = [
+    ...(papers.length ? [{ glyph: "timer" as const, title: "Exam simulation", sub: "Full paper, real time limit", ranked: true, premium: true, onClick: () => setExamPaper(papers[0]) }] : []),
+    { glyph: "bolt", title: "Quick drill", sub: free ? `10 or 20 random · ${FREE.drillsPerDay} free a day` : "10 or 20 random, short timer", ranked: true, onClick: () => setDrillOpen(true) },
+    { glyph: "list", title: "Topic practice", sub: "Untimed, feedback after each answer", premium: true, onClick: () => router.push(`/course?id=${id}&view=topics`) },
     {
       glyph: "refresh",
+      premium: true,
       title: "Retry mistakes",
       sub: data.mistakes ? `${data.mistakes} question${data.mistakes === 1 ? "" : "s"} you got wrong` : "Nothing to retry yet",
       onClick: () => (data.mistakes ? go({ mode: "retry", courseId: id }) : router.push(`/course?id=${id}&view=retry`)),
       disabled: !online,
     },
+    ...(cards ? [{ glyph: "layers" as const, title: "Flashcards", sub: free ? `${cards.cards} cards on the core concepts` : [cards.due ? `${cards.due} to review` : null, cards.fresh ? `${cards.fresh} new` : null].filter(Boolean).join(" · ") || "Done for today", premium: true, onClick: () => router.push(`/study?course=${id}`) }] : []),
   ];
 
   return (
@@ -210,6 +219,7 @@ function Course() {
                 <strong className="text-[15px]">{m.title}</strong>
                 <span className="text-xs text-ink2">{m.sub}</span>
               </span>
+              {m.premium && free && <PremiumTag />}
               {m.ranked && <Icon name="board" size={16} color="var(--ink3)" label="Counts for rank" />}
             </button>
           ))}

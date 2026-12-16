@@ -1,5 +1,5 @@
 import {
-  pgTable,
+  pgTable as basePgTable,
   pgEnum,
   uuid,
   text,
@@ -14,6 +14,13 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
+/**
+ * Every table has row-level security on and no policies. The server connects as the table owner, which
+ * bypasses it; Supabase's public Data API (anyone holding the app's anon key) sees nothing.
+ * Always define tables with this, never drizzle's own pgTable.
+ */
+const pgTable = ((...args: Parameters<typeof basePgTable>) => basePgTable(...args).enableRLS()) as unknown as typeof basePgTable;
+
 /* ───────────────────────── Enums ───────────────────────── */
 
 export const roleEnum = pgEnum("role", ["student", "content_admin", "super_admin"]);
@@ -27,6 +34,9 @@ export const modeEnum = pgEnum("attempt_mode", ["exam", "drill", "topic", "retry
 export const reviewStatusEnum = pgEnum("review_status", ["none", "pending", "allowed", "rejected"]);
 export const reportReasonEnum = pgEnum("report_reason", ["wrong_key", "unclear_explanation", "typo", "other"]);
 export const quizStatusEnum = pgEnum("quiz_status", ["draft", "live", "closed"]);
+export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "failed"]);
+export const grantSourceEnum = pgEnum("grant_source", ["paystack", "admin"]);
+export const cardKindEnum = pgEnum("card_kind", ["basic", "cloze"]);
 export const reportStatusEnum = pgEnum("report_status", ["open", "resolved", "dismissed"]);
 
 const id = () => uuid("id").primaryKey().defaultRandom();
@@ -483,7 +493,7 @@ export const notifications = pgTable(
   {
     id: id(),
     userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-    kind: text("kind").$type<"streak" | "paper" | "score_corrected" | "challenge" | "rank" | "name" | "daily">().notNull(),
+    kind: text("kind").$type<"streak" | "paper" | "score_corrected" | "challenge" | "rank" | "name" | "daily" | "premium">().notNull(),
     title: text("title").notNull(),
     body: text("body").notNull(),
     url: text("url"),
@@ -503,4 +513,127 @@ export const rankSnapshots = pgTable(
     rank: integer("rank").notNull(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.courseId, t.weekStart] })],
+);
+
+/* ───────────────────────── Premium ───────────────────────── */
+
+/** One row (id 1). Until limitsOn is true, every student has every feature. */
+export const premiumSettings = pgTable("premium_settings", {
+  id: integer("id").primaryKey().default(1),
+  limitsOn: boolean("limits_on").notNull().default(false),
+  updatedBy: uuid("updated_by").references(() => users.id, { onDelete: "set null" }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** A semester students can pay for. Access runs to the end of endsOn, Lagos time, whenever they pay. */
+export const premiumPlans = pgTable("premium_plans", {
+  id: id(),
+  name: text("name").notNull(), // 2026/2027 first semester
+  priceNaira: integer("price_naira").notNull(),
+  endsOn: date("ends_on").notNull(),
+  onSale: boolean("on_sale").notNull().default(false),
+  createdAt: createdAt(),
+});
+
+/** A checkout. The row is written before the student leaves for Paystack, so a payment can always be traced. */
+export const payments = pgTable(
+  "payments",
+  {
+    id: id(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    planId: uuid("plan_id").notNull().references(() => premiumPlans.id),
+    /** Ours, sent to Paystack and echoed back by it. */
+    reference: text("reference").notNull().unique(),
+    /** The price when checkout opened; a later price change doesn't affect it. */
+    amountNaira: integer("amount_naira").notNull(),
+    status: paymentStatusEnum("status").notNull().default("pending"),
+    channel: text("channel"),
+    note: text("note"),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("payments_user_idx").on(t.userId)],
+);
+
+/** Who has Premium, until when, and why. A student has Premium while any unrevoked grant is in date. */
+export const premiumGrants = pgTable(
+  "premium_grants",
+  {
+    id: id(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    planId: uuid("plan_id").references(() => premiumPlans.id),
+    source: grantSourceEnum("source").notNull(),
+    /** Unique, so one payment can never give Premium twice. */
+    paymentId: uuid("payment_id").unique().references(() => payments.id),
+    until: timestamp("until", { withTimezone: true }).notNull(),
+    note: text("note"),
+    grantedBy: uuid("granted_by").references(() => users.id, { onDelete: "set null" }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("grants_user_idx").on(t.userId, t.until)],
+);
+
+/* ───────────────────────── Flashcards ───────────────────────── */
+
+/** One course material (lecture note, handout) and the cards made from it. */
+export const cardDecks = pgTable(
+  "card_decks",
+  {
+    id: id(),
+    courseId: uuid("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    /** Empty when the admin writes the cards by hand. */
+    files: jsonb("files").$type<{ path: string; mime: string; name: string }[]>().notNull().default([]),
+    status: uploadStatusEnum("status").notNull().default("processing"),
+    progress: jsonb("progress").$type<{ step: number; total: number; label: string }>(),
+    log: jsonb("log").$type<string[]>().notNull().default([]),
+    error: text("error"),
+    /** First time it went live; students are told once. */
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdBy: uuid("created_by").notNull().references(() => users.id),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("decks_course_idx").on(t.courseId, t.status)],
+);
+
+export const cards = pgTable(
+  "cards",
+  {
+    id: id(),
+    deckId: uuid("deck_id").notNull().references(() => cardDecks.id, { onDelete: "cascade" }),
+    kind: cardKindEnum("kind").notNull().default("basic"),
+    /** The question, or for a cloze card the sentence with the hidden part in [[double brackets]]. */
+    front: text("front").notNull(),
+    /** The answer. On a cloze card, an optional extra line shown with it. */
+    back: text("back").notNull().default(""),
+    /** The core concept the card tests. */
+    concept: text("concept"),
+    sourcePage: integer("source_page"),
+    position: integer("position").notNull().default(0),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("cards_deck_idx").on(t.deckId, t.position)],
+);
+
+/** Where one student is with one card. No row = not seen yet. Rules: src/shared/cards.ts. */
+export const cardProgress = pgTable(
+  "card_progress",
+  {
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    cardId: uuid("card_id").notNull().references(() => cards.id, { onDelete: "cascade" }),
+    ease: real("ease").notNull(),
+    /** 0 while the card is still being learned in today's session. */
+    intervalDays: integer("interval_days").notNull(),
+    reviews: integer("reviews").notNull(),
+    lapses: integer("lapses").notNull(),
+    dueAt: timestamp("due_at", { withTimezone: true }).notNull(),
+    lastGrade: text("last_grade").$type<"again" | "hard" | "good" | "easy">().notNull(),
+    /** Lagos date first seen; counts towards the day's new cards. */
+    startedOn: date("started_on").notNull(),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.cardId] }), index("card_progress_due_idx").on(t.userId, t.dueAt)],
 );
