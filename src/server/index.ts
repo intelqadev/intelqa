@@ -25,6 +25,14 @@ import { cardRoutes } from "./routes/cards";
 import { adminCardRoutes } from "./routes/admin/cards";
 import { adminPremiumRoutes } from "./routes/admin/premium";
 import { fileRoutes } from "./routes/files";
+import { publicRoutes } from "./routes/public";
+import { partnerRoutes } from "./routes/partner";
+import { adminStudentRoutes } from "./routes/admin/students";
+import { adminCommissionRoutes, adminPartnerRoutes } from "./routes/admin/partners";
+import { adminDiscountRoutes } from "./routes/admin/discounts";
+import { adminReviewRoutes } from "./routes/admin/review";
+import { adminCatalogueRoutes } from "./routes/admin/catalogue";
+import { adminBookingRoutes } from "./routes/admin/bookings";
 import type { AppEnv } from "./types";
 
 /**
@@ -45,6 +53,8 @@ app.notFound((c) => c.json({ error: "Not found" }, 404));
 /* Public */
 app.get("/health", (c) => c.json({ ok: true, time: new Date() }));
 app.route("/public/challenges", publicChallengeRoutes);
+// Link pages (/r, /d, /invite, /join) and the site's booking form, before anyone signs in.
+app.route("/public", publicRoutes);
 app.route("/auth", authRoutes);
 // Local storage driver only: question images are public, upload scans need a signed link.
 app.route("/files", fileRoutes);
@@ -96,6 +106,8 @@ app.use("/cards/*", auth);
 app.use("/cards", auth);
 app.use("/premium/*", auth);
 app.use("/premium", auth);
+// Partner dashboards: signed in here, membership checked per route (accept needs none).
+app.use("/partner/*", auth);
 app.use("/admin/*", auth, requireAdmin);
 
 app.route("/catalog", catalogRoutes);
@@ -108,6 +120,7 @@ app.route("/challenges", challengeRoutes);
 app.route("/quizzes", quizRoutes);
 app.route("/cards", cardRoutes);
 app.route("/premium", premiumRoutes);
+app.route("/partner", partnerRoutes);
 
 /* Admin */
 app.route("/admin/uploads", adminUploadRoutes);
@@ -116,12 +129,20 @@ app.route("/admin/questions", adminQuestionRoutes);
 app.route("/admin/quizzes", adminQuizRoutes);
 app.route("/admin/cards", adminCardRoutes);
 app.route("/admin", adminInsightRoutes);
+app.route("/admin", adminReviewRoutes);
 
 /* Super admin */
-for (const p of ["/admin/catalogue", "/admin/institutions/*", "/admin/institutions", "/admin/faculties", "/admin/departments", "/admin/courses/*", "/admin/courses", "/admin/topics/*", "/admin/admins/*", "/admin/admins", "/admin/invites/*", "/admin/moderation/*", "/admin/students/*", "/admin/premium/*", "/admin/premium"]) {
+for (const p of ["/admin/catalogue", "/admin/institutions/*", "/admin/institutions", "/admin/faculties", "/admin/departments", "/admin/courses/*", "/admin/courses", "/admin/topics/*", "/admin/admins/*", "/admin/admins", "/admin/invites/*", "/admin/moderation/*", "/admin/students/*", "/admin/students", "/admin/premium/*", "/admin/premium",
+  "/admin/catalogue/*", "/admin/partners", "/admin/partners/*", "/admin/commissions/*", "/admin/discounts", "/admin/discounts/*", "/admin/bookings", "/admin/bookings/*"]) {
   app.use(p, requireSuper);
 }
 app.route("/admin/premium", adminPremiumRoutes);
+app.route("/admin/students", adminStudentRoutes);
+app.route("/admin/partners", adminPartnerRoutes);
+app.route("/admin/commissions", adminCommissionRoutes);
+app.route("/admin/discounts", adminDiscountRoutes);
+app.route("/admin/catalogue", adminCatalogueRoutes);
+app.route("/admin/bookings", adminBookingRoutes);
 app.route("/admin", superRoutes);
 
 export type AppType = typeof app;

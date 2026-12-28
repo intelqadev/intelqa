@@ -1,15 +1,26 @@
 "use client";
 import { useState } from "react";
-import { api, ApiError } from "@/lib/api";
+import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
 import { Gate } from "@/components/gate";
-import { Field, Header, ago, inputCls, useMyCourses } from "@/components/admin/kit";
-import { Dialog } from "@/components/ui/kit";
+import { Cell, ErrorLine, Header, Hero, LoadError, Option, Page, Panel, Row, Table, TableSkeleton, errText, inputCls, useMyCourses, when } from "@/components/admin/kit";
+import { useBodies } from "@/components/admin/catalogue-bits";
+import { Avatar, Dialog, useToast } from "@/components/ui/kit";
 import { Button } from "@/components/ui/button";
+import { Check } from "@/components/ui/form";
 
-type Admin = { id: string; name: string | null; phone: string | null; email: string | null; role: "content_admin" | "super_admin"; courses: { id: string; code: string }[]; lastActive: string | null };
-type Invite = { id: string; contact: string; role: string; courseIds: string[]; createdAt: string };
+type Admin = {
+  id: string;
+  name: string | null;
+  phone: string | null;
+  email: string | null;
+  role: "content_admin" | "super_admin";
+  courses: { id: string; code: string }[];
+  lastActive: string | null;
+  stages?: string[];
+};
+type Invite = { id: string; contact: string; role: string; courseIds: string[]; createdAt: string; stages?: string[] };
 
 export default function AdminsPage() {
   return (
@@ -19,82 +30,161 @@ export default function AdminsPage() {
   );
 }
 
-/** G03: three roles only. Content admins are limited to the courses listed. */
+/** K44: three roles only. Content admins are limited to what they look after. */
 function Admins() {
   const { me } = useAuth();
-  const { data, reload } = useApi<{ admins: Admin[]; invites: Invite[] }>("/admin/admins");
+  const { data, error, reload } = useApi<{ admins: Admin[]; invites: Invite[] }>("/admin/admins");
   const { data: courses } = useMyCourses();
   const [open, setOpen] = useState(false);
-  const code = (id: string) => courses?.courses.find((c) => c.id === id)?.code ?? "?";
-  const ROLE = { super_admin: ["bg-chip", "text-on-chip", "SUPER"], content_admin: ["bg-accent-tint", "text-accent-text", "CONTENT"] } as const;
+  const [remove, setRemove] = useState<Admin | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const toast = useToast();
+  const code = (id: string) => courses?.courses.find((c) => c.id === id)?.code ?? "a course";
+  const looksAfter = (role: string, codes: string[], stages?: string[]) =>
+    role === "super_admin" ? "Everything" : [...(stages ?? []).map((s) => `${s}, all levels`), ...codes].join(", ") || "Nothing yet";
+
+  async function run(key: string, fn: () => Promise<unknown>, ok?: string) {
+    setBusy(key);
+    setErr(null);
+    try {
+      await fn();
+      if (ok) toast.show(ok);
+      reload();
+    } catch (e) {
+      setErr(errText(e));
+    } finally {
+      setBusy(null);
+    }
+  }
 
   return (
     <>
-      <Header title="Admins"><Button size="md" icon="plus" onClick={() => setOpen(true)}>Invite admin</Button></Header>
-      <main className="px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
-        <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
-          <div className="min-w-[760px]">
-            <div className="grid grid-cols-[2fr_1.2fr_2fr_1fr_120px] gap-5 border-b border-line px-6 py-4 font-mono text-[11px] tracking-wider text-ink3"><span>NAME</span><span>ROLE</span><span>COURSES</span><span>LAST UPLOAD</span><span /></div>
-            {data?.admins.map((a) => (
-              <div key={a.id} className="grid grid-cols-[2fr_1.2fr_2fr_1fr_120px] items-center gap-5 border-b border-line2 px-6 py-4 text-sm">
-                <div className="flex flex-col"><strong>{a.name ?? "Not set up yet"}</strong><span className="text-xs text-ink3">{a.email ?? a.phone}</span></div>
-                <span className={`justify-self-start rounded-md px-2 py-1 font-mono text-[11px] font-bold ${ROLE[a.role][0]} ${ROLE[a.role][1]}`}>{ROLE[a.role][2]}</span>
-                <span className="text-[13px] text-ink2">{a.role === "super_admin" ? "All" : a.courses.map((c) => c.code).join(", ") || "None"}</span>
-                <span className="text-[13px] text-ink2">{a.lastActive ? ago(a.lastActive) : "—"}</span>
-                {a.id !== me?.id ? (
-                  <Button kind="dangerGhost" size="sm" onClick={async () => { if (confirm(`Remove ${a.name ?? "this admin"}'s admin access?`)) { await api(`/admin/admins/${a.id}`, { method: "PATCH", body: { role: "student", courseIds: [] } }); reload(); } }}>Remove</Button>
-                ) : <span />}
-              </div>
-            ))}
-            {data?.invites.map((i) => (
-              <div key={i.id} className="grid grid-cols-[2fr_1.2fr_2fr_1fr_120px] items-center gap-5 border-b border-line2 px-6 py-4 text-sm last:border-0">
-                <div className="flex flex-col"><strong className="font-mono">{i.contact}</strong><span className="text-xs text-ink3">Invite sent {ago(i.createdAt)}</span></div>
-                <span className="justify-self-start rounded-md bg-flag-tint px-2 py-1 font-mono text-[11px] font-bold text-flag-text">INVITED</span>
-                <span className="text-[13px] text-ink2">{i.role === "super_admin" ? "All" : i.courseIds.map(code).join(", ")}</span>
-                <span className="text-[13px] text-ink2">—</span>
-                <Button kind="ghost" size="sm" onClick={async () => { await api(`/admin/invites/${i.id}`, { method: "DELETE" }); reload(); }}>Cancel</Button>
-              </div>
-            ))}
-          </div>
+      <Header title="Admins">
+        <Button size="md" className="h-12" icon="plus" onClick={() => setOpen(true)}>Invite admin</Button>
+      </Header>
+      <Page>
+        {err && <ErrorLine>{err}</ErrorLine>}
+        {error && !data ? (
+          <LoadError onRetry={reload} />
+        ) : !data ? (
+          <TableSkeleton rows={4} />
+        ) : (
+          <>
+            <Table cols={[{ label: "Name" }, { label: "Role" }, { label: "Looks after" }, { label: "Latest upload" }, { label: <span className="sr-only">Remove</span> }]}>
+              {data.admins.map((a) => (
+                <Row key={a.id}>
+                  <Cell strong>{a.name ?? a.email ?? a.phone}</Cell>
+                  <Cell>{a.role === "super_admin" ? "Super admin" : "Content admin"}</Cell>
+                  <Cell>{looksAfter(a.role, a.courses.map((c) => c.code), a.stages)}</Cell>
+                  <Cell>{a.lastActive ? when(a.lastActive, false) : "–"}</Cell>
+                  <Cell align="right">
+                    {a.id !== me?.id && (
+                      <button type="button" onClick={() => setRemove(a)} className="h-11 rounded-[10px] px-3 text-[14px] font-bold text-ink hover:bg-raised">Remove</button>
+                    )}
+                  </Cell>
+                </Row>
+              ))}
+            </Table>
+            {!!data.invites.length && (
+              <Panel title="Invited, not signed in yet">
+                <ul className="flex flex-col">
+                  {data.invites.map((i) => (
+                    <li key={i.id} className="flex items-center gap-3 border-b border-line py-3 last:border-b-0">
+                      <Avatar name={i.contact.replace(/@.*/, "").replace(/[._]/g, " ")} size={40} />
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <strong className="truncate text-[16px]">{i.contact}</strong>
+                        <span className="text-[14px] text-ink2">
+                          {i.role === "super_admin" ? "Super admin" : "Content admin"}, {looksAfter(i.role, i.courseIds.map(code), i.stages)}
+                        </span>
+                      </span>
+                      <Button kind="quiet" size="sm" className="h-11" loading={busy === i.id} onClick={() => run(i.id, () => api(`/admin/invites/${i.id}`, { method: "DELETE" }), "Invite cancelled")}>Cancel invite</Button>
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            )}
+            {data.admins.length <= 1 && !data.invites.length && (
+              <Hero glyph="users" title="Just you so far" action={<Button size="md" className="h-12" onClick={() => setOpen(true)}>Invite admin</Button>}>
+                Invite course reps and tutors to upload and check papers for the courses they know.
+              </Hero>
+            )}
+          </>
+        )}
+      </Page>
+      {open && <InviteDialog onClose={() => setOpen(false)} onDone={() => { setOpen(false); toast.show("Invite sent", "Their role starts when they first sign in."); reload(); }} />}
+      <Dialog open={!!remove} onClose={() => setRemove(null)} label="Remove admin">
+        <h2 className="font-display text-[26px] leading-tight font-extrabold tracking-[-0.02em]">Remove {remove?.name ?? "this admin"}?</h2>
+        <p className="text-[16px] leading-relaxed text-ink2">They go back to being a student. What they uploaded stays.</p>
+        <div className="flex items-center gap-2">
+          <Button kind="danger" size="md" className="h-12" loading={busy === "remove"} onClick={() => { const a = remove!; setRemove(null); run("remove", () => api(`/admin/admins/${a.id}`, { method: "PATCH", body: { role: "student", courseIds: [] } }), "Admin removed"); }}>Remove</Button>
+          <Button kind="quiet" size="md" className="h-12" onClick={() => setRemove(null)}>Keep</Button>
         </div>
-      </main>
-      {open && <InviteDialog onClose={() => setOpen(false)} onDone={() => { setOpen(false); reload(); }} />}
+      </Dialog>
+      {toast.node}
     </>
   );
 }
 
+/** K45 */
 function InviteDialog({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
   const { data: courses } = useMyCourses();
+  const { data: bodies } = useBodies();
   const [contact, setContact] = useState("");
   const [role, setRole] = useState<"content_admin" | "super_admin">("content_admin");
   const [sel, setSel] = useState<string[]>([]);
+  const [stages, setStages] = useState<string[]>([]);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const bodyIds = new Set(bodies?.bodies.flatMap((b) => b.stages.flatMap((s) => s.papers.map((p) => p.id))) ?? []);
+  // Professional papers are picked as a whole body ("ICAN, all levels"); the rest one course at a time.
+  const single = (courses?.courses ?? []).filter((c) => !bodyIds.has(c.id));
+  const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+  const none = role === "content_admin" && !sel.length && !stages.length;
+
+  async function send() {
+    setBusy(true);
+    setErr(null);
+    try {
+      const fromBodies = (bodies?.bodies ?? []).filter((b) => stages.includes(b.shortCode)).flatMap((b) => b.stages.flatMap((s) => s.papers.map((p) => p.id)));
+      await api("/admin/admins/invite", { method: "POST", body: { contact: contact.trim(), role, courseIds: role === "super_admin" ? [] : [...sel, ...fromBodies], stages: role === "super_admin" ? [] : stages } });
+      onDone();
+    } catch (e) {
+      setErr(errText(e));
+      setBusy(false);
+    }
+  }
+
   return (
     <Dialog open onClose={onClose} label="Invite an admin">
-      <strong className="font-display text-2xl">Invite an admin</strong>
-      <Field label="Phone or email" hint="They sign in with the usual one-time code; the role applies on first sign-in.">
-        <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder="+234 806 221 0934" className={inputCls} />
-      </Field>
-      <div className="flex flex-col gap-1.5" role="radiogroup" aria-label="Role">
-        {([["content_admin", "Content admin", "Upload, review and publish for chosen courses. Sees per-question stats."], ["super_admin", "Super admin", "Everything, including catalogue, admins, moderation and bans."]] as const).map(([k, t, d]) => (
-          <button key={k} role="radio" aria-checked={role === k} onClick={() => setRole(k)} className={`flex gap-3 rounded-xl p-4 text-left ${role === k ? "border-2 border-accent bg-accent-tint" : "border-[1.5px] border-line"}`}>
-            <span className={`mt-px h-5 w-5 flex-none rounded-full ${role === k ? "border-[6px] border-accent" : "border-2 border-line"}`} />
-            <span className="flex flex-col gap-0.5"><strong className="text-sm">{t}</strong><span className="text-[12.5px] text-ink2">{d}</span></span>
-          </button>
-        ))}
+      <h2 className="font-display text-[26px] leading-tight font-extrabold tracking-[-0.02em]">Invite an admin</h2>
+      <label className="flex flex-col gap-2">
+        <span className="text-[14px] font-bold">Email or phone</span>
+        <input value={contact} onChange={(e) => setContact(e.target.value)} className={inputCls} autoFocus autoComplete="off" />
+      </label>
+      <div className="flex flex-col gap-2">
+        <span className="text-[14px] font-bold">Role</span>
+        <div className="grid grid-cols-2 gap-2.5">
+          <Option title="Content admin" sub="Chosen courses only" chosen={role === "content_admin"} onClick={() => setRole("content_admin")} />
+          <Option title="Super admin" sub="Everything" chosen={role === "super_admin"} onClick={() => setRole("super_admin")} />
+        </div>
       </div>
       {role === "content_admin" && (
-        <Field label="Courses">
-          <select multiple value={sel} onChange={(e) => setSel(Array.from(e.target.selectedOptions).map((o) => o.value))} className={`${inputCls} h-28 py-1 font-mono`}>
-            {courses?.courses.map((c) => <option key={c.id} value={c.id}>{c.institution} · {c.code}</option>)}
-          </select>
-        </Field>
+        <div className="flex flex-col gap-1">
+          <span className="text-[14px] font-bold">What they look after</span>
+          <div className="flex max-h-[240px] flex-col divide-y divide-line overflow-y-auto">
+            {single.map((c) => <Check key={c.id} title={c.code} sub={c.institution} on={sel.includes(c.id)} onChange={() => setSel(toggle(sel, c.id))} />)}
+            {bodies?.bodies.filter((b) => b.status === "live").map((b) => {
+              const n = b.stages.reduce((s, st) => s + st.papers.length, 0);
+              return <Check key={b.id} title={`${b.shortCode}, all levels`} sub={n ? `${n} papers` : undefined} on={stages.includes(b.shortCode)} onChange={() => setStages(toggle(stages, b.shortCode))} />;
+            })}
+          </div>
+        </div>
       )}
-      {err && <span className="text-sm text-bad-text">{err}</span>}
-      <div className="flex justify-end gap-2.5">
-        <Button kind="outline" size="md" onClick={onClose}>Cancel</Button>
-        <Button size="md" loading={busy} disabled={contact.trim().length < 5} onClick={async () => { setBusy(true); setErr(null); try { await api("/admin/admins/invite", { method: "POST", body: { contact, role, courseIds: sel } }); onDone(); } catch (e) { setErr((e as ApiError).message); setBusy(false); } }}>Send invite</Button>
+      {err && <span className="text-[14px] font-semibold text-bad-text" role="alert">{err}</span>}
+      <div className="flex items-center gap-2">
+        <Button size="md" className="h-12" loading={busy} working="Sending" disabled={contact.trim().length < 5 || none} onClick={send}>Send invite</Button>
+        <Button kind="quiet" size="md" className="h-12" onClick={onClose}>Cancel</Button>
       </div>
     </Dialog>
   );

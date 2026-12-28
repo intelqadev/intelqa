@@ -1,13 +1,14 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ReviewQuestion, SessionQuestion } from "@/lib/types";
 import { useOnline } from "@/lib/use-online";
-import { Banner, Bar, Dialog, Pill, Sheet, fmtClock } from "@/components/ui/kit";
+import { Banner, Pill, Tag, fmtClock } from "@/components/ui/kit";
 import { Button } from "@/components/ui/button";
-import { Icon, Spinner } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/icon";
 import { Option, type OptionState } from "@/components/ui/option";
 import { MathText } from "@/components/ui/math-text";
-import { LETTERS, MODES, type Mode } from "@/shared/game";
+import { Modal, ModalText, ModalTitle, NavyButton, QuietButton, StatePage, plural } from "@/components/practice/ui";
+import { LETTERS, type Mode } from "@/shared/game";
 
 export type Answer = { choice: number | null; flagged: boolean; timeSpentMs: number };
 
@@ -16,7 +17,9 @@ export type Feedback = { correct: boolean; question: ReviewQuestion; xp: number 
 /** Everything the runner needs from either an online session or an offline one. */
 export type Driver = {
   mode: Mode;
+  /** Short name for the phone header: "MTH 101", or the topic ("Indices"). */
   title: string;
+  /** Longer name for the desktop bar and messages: "MTH 101, 2023 exam". */
   subtitle: string;
   questions: SessionQuestion[];
   initial: Record<string, Answer>;
@@ -42,6 +45,15 @@ export function dataSaverOn() {
   }
 }
 
+/** What the session is called in messages: "exam", "quiz", "drill". */
+function noun(mode: Mode) {
+  return mode === "exam" || mode === "challenge" ? "exam" : mode === "quiz" ? "quiz" : mode === "daily" ? "challenge" : "answers";
+}
+
+function penaltyWords(neg: number) {
+  return neg === 0.25 ? "a quarter mark" : neg === 0.5 ? "half a mark" : neg === 1 ? "a mark" : `${neg} marks`;
+}
+
 export function Runner({ d, onDone }: { d: Driver; onDone: (url: string) => void }) {
   const online = useOnline();
   const [i, setI] = useState(() => {
@@ -55,10 +67,9 @@ export function Runner({ d, onDone }: { d: Driver; onDone: (url: string) => void
   const [leaveOpen, setLeaveOpen] = useState(false);
   const [phase, setPhase] = useState<"answering" | "timesup" | "grading" | "error">("answering");
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [lowDismissed, setLowDismissed] = useState(false);
   const [feedback, setFeedback] = useState<Record<string, Feedback>>({});
   const [checking, setChecking] = useState(false);
-  const [savedFlash, setSavedFlash] = useState(false);
+  const [checkErr, setCheckErr] = useState<string | null>(null);
   const enteredAt = useRef(0);
   const vibrated = useRef(false);
   const submitting = useRef(false);
@@ -67,12 +78,12 @@ export function Runner({ d, onDone }: { d: Driver; onDone: (url: string) => void
   const q = d.questions[Math.min(i, d.questions.length - 1)];
   const a = answers[q.id] ?? { choice: null, flagged: false, timeSpentMs: 0 };
   const total = d.questions.length;
-  const answeredCount = Object.values(answers).filter((x) => x.choice != null).length;
+  const answeredCount = Object.entries(answers).filter(([id, x]) => x.choice != null && d.questions.some((y) => y.id === id)).length;
   const flaggedNums = d.questions.map((x, n) => (answers[x.id]?.flagged ? n + 1 : 0)).filter(Boolean);
   const unansweredNums = d.questions.map((x, n) => (answers[x.id]?.choice == null ? n + 1 : 0)).filter(Boolean);
   const left = d.deadline ? Math.max(0, (d.deadline - now) / 1000) : null;
   const low = left != null && left <= 300;
-  const isDrill = d.mode === "drill" || d.mode === "daily";
+  const instant = d.instantFeedback;
 
   useEffect(() => {
     enteredAt.current = Date.now();
@@ -83,6 +94,7 @@ export function Runner({ d, onDone }: { d: Driver; onDone: (url: string) => void
       if (submitting.current) return;
       submitting.current = true;
       setSubmitOpen(false);
+      setNavOpen(false);
       setPhase(auto ? "timesup" : "grading");
       try {
         const url = await d.submit(auto);
@@ -128,7 +140,6 @@ export function Runner({ d, onDone }: { d: Driver; onDone: (url: string) => void
       d.save(qid, next);
       return { ...prev, [qid]: next };
     });
-    setSavedFlash(true);
   }
 
   function go(n: number) {
@@ -139,18 +150,22 @@ export function Runner({ d, onDone }: { d: Driver; onDone: (url: string) => void
       setAnswers((p) => ({ ...p, [q.id]: next }));
       d.save(q.id, next);
     }
-    setSavedFlash(false);
+    setCheckErr(null);
     setI(Math.max(0, Math.min(total - 1, n)));
+    window.scrollTo({ top: 0 });
   }
 
   async function pick(key: number) {
-    if (d.instantFeedback) {
+    if (instant) {
       if (feedback[q.id] || checking) return;
       update(q.id, { choice: key });
       setChecking(true);
+      setCheckErr(null);
       try {
         const f = await d.check!(q.id, key);
         setFeedback((p) => ({ ...p, [q.id]: f }));
+      } catch (e) {
+        setCheckErr((e as Error).message || "We could not check that answer. Try again.");
       } finally {
         setChecking(false);
       }
@@ -159,342 +174,405 @@ export function Runner({ d, onDone }: { d: Driver; onDone: (url: string) => void
     update(q.id, { choice: key });
   }
 
+  // A timed session keeps running while away, so say so before leaving.
+  const leave = () => (d.deadline ? setLeaveOpen(true) : d.onLeave());
+
+  // E10: the clock reached zero.
+  if (phase === "timesup") {
+    return (
+      <Frame>
+        <StatePage glyph="stopwatch" title="Time is up">
+          <p>{answeredCount} of {total} answered. We are submitting your {noun(d.mode)} now.</p>
+          <span className="mt-5 block h-2.5 overflow-hidden rounded-full bg-raised2" aria-hidden>
+            <span className="block h-full w-2/3 rounded-full bg-ink motion-safe:animate-pulse" />
+          </span>
+        </StatePage>
+      </Frame>
+    );
+  }
+  // F1 loading
+  if (phase === "grading") {
+    return (
+      <Frame>
+        <StatePage spinner title={d.mode === "exam" || d.mode === "challenge" ? "Marking your exam" : d.mode === "quiz" ? "Marking your quiz" : "Marking your answers"}>
+          This takes a few seconds. Your answers are already saved.
+        </StatePage>
+      </Frame>
+    );
+  }
+  // F1 error: graded nothing yet, but every answer is on the phone.
+  if (phase === "error") {
+    const net = !online || !submitError || /connection|network|fetch/i.test(submitError);
+    return (
+      <Frame>
+        <StatePage
+          head={<SessionBar title={d.subtitle} onClose={d.onLeave} />}
+          glyph={net ? "offline" : "alert"}
+          title={net ? `Your ${noun(d.mode) === "answers" ? "answers are" : `${noun(d.mode)} is`} saved, not sent` : "We could not send it"}
+          actions={
+            <>
+              <Button full className="lg:w-auto lg:flex-none" onClick={() => doSubmit(false)}>Try now</Button>
+              <QuietButton onClick={d.onLeave}>Go to Home</QuietButton>
+            </>
+          }
+        >
+          {net
+            ? `All ${answeredCount} answers are on this phone. We keep trying, and send it with the time you finished. Do not clear your browser before then.`
+            : `${submitError} Your ${answeredCount} answers are still saved on this phone.`}
+        </StatePage>
+      </Frame>
+    );
+  }
+
   const fb = feedback[q.id];
-  // B19: name the option they picked in the trap heading, as review does.
-  const pickedText = a.choice == null ? null : (q.options.find((o) => o.key === a.choice)?.text ?? fb?.question.options[a.choice] ?? null);
+  const pickedLetter = a.choice == null ? null : LETTERS[q.options.findIndex((o) => o.key === a.choice)];
   const optionState = (key: number): OptionState => {
     if (fb) {
       const correctKey = fb.question.correctOption;
-      if (key === correctKey) return a.choice === key ? "picked" : "correct";
+      if (key === correctKey) return a.choice === key ? "picked" : a.choice == null ? "blank" : "correct";
       if (key === a.choice) return "wrong";
       return "dim";
     }
+    if (checking) return a.choice === key ? "selected" : "locked";
     return a.choice === key ? "selected" : "default";
   };
+  // After marking, only the right answer and a wrong pick stay (E13, E14).
+  const shown = fb ? q.options.filter((o) => o.key === fb.question.correctOption || o.key === a.choice) : q.options;
+  const short = q.text.length <= 60 && !q.text.includes("\n");
+  const progress = instant ? ((i + (fb ? 1 : 0)) / total) * 100 : (answeredCount / total) * 100;
+  const last = i >= total - 1;
 
-  // B15: full-screen takeover at 0:00.
-  if (phase === "timesup") {
-    return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-bad px-8 text-center text-white">
-        <span className="font-mono text-[64px] font-bold">00:00</span>
-        <strong className="font-display text-[32px]">Time&apos;s up</strong>
-        <span className="text-base">Submitting your {answeredCount} answer{answeredCount === 1 ? "" : "s"}…</span>
-        <div className="h-1 w-[140px] overflow-hidden rounded bg-white/30"><div className="h-full w-2/3 animate-pulse bg-white" /></div>
-      </div>
-    );
+  async function pickRetry(choice: number) {
+    setChecking(true);
+    setCheckErr(null);
+    try {
+      const f = await d.check!(q.id, choice);
+      setFeedback((p) => ({ ...p, [q.id]: f }));
+    } catch (e) {
+      setCheckErr((e as Error).message || "We could not check that answer. Try again.");
+    } finally {
+      setChecking(false);
+    }
   }
-  // B16
-  if (phase === "grading") {
-    return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-5 px-8 text-center">
-        <Spinner size={56} color="var(--accent)" />
-        <strong className="font-display text-2xl">Marking your paper</strong>
-        <span className="text-sm text-ink2">{d.offline ? "Checking against the answer key on this phone" : "Checking your score and updating the leaderboard"}</span>
+  const questionBlock = (
+    <>
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[17px] text-ink3">Question {i + 1} of {total}</span>
+        {a.flagged && !instant && <Tag tone="warn">Flagged</Tag>}
       </div>
-    );
-  }
-  // B17
-  if (phase === "error") {
-    return (
-      <div className="flex min-h-dvh flex-col justify-between pb-5">
-        <div className="flex flex-col items-center gap-3.5 px-7 pt-20 text-center">
-          <span className="flex h-[76px] w-[76px] items-center justify-center rounded-3xl bg-flag-tint"><Icon name="cloud" size={38} color="var(--flag-text)" /></span>
-          <strong className="font-display text-[26px] leading-tight">Couldn&apos;t reach the server</strong>
-          <p className="text-[15px] leading-relaxed text-ink2">
-            Your {answeredCount} answers are saved on this phone. We&apos;ll submit them automatically when you&apos;re back online.
-            {submitError && !/connection/i.test(submitError) ? ` (${submitError})` : ""}
-          </p>
-        </div>
-        <div className="flex flex-col gap-2 px-[22px]">
-          <Button full icon="refresh" onClick={() => doSubmit(false)}>Try again</Button>
-          <Button full kind="ghost" onClick={d.onLeave}>Go home</Button>
-        </div>
-      </div>
-    );
-  }
-
-  const progressPct = (answeredCount / total) * 100;
-
-  return (
-    <div className="flex min-h-dvh flex-col">
-      {/* Header: close, title, timer, navigator */}
-      <div className="flex items-center gap-1.5 px-2.5 pt-1">
-        <button aria-label="Leave" onClick={() => (d.deadline && MODES[d.mode].ranked ? setLeaveOpen(true) : d.onLeave())} className="flex h-11 w-11 items-center justify-center">
-          <Icon name="close" size={22} />
-        </button>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate font-mono text-[11px] text-ink3">{d.subtitle}</span>
-          <span className="truncate text-[13px] font-semibold">{d.title}</span>
-        </div>
-        {left != null ? (
-          <span
-            className={`flex items-center gap-1.5 rounded-full py-1.5 pr-3 pl-2.5 font-mono text-[15px] font-bold tabular ${low ? "bg-bad text-white" : "bg-chip text-on-chip"}`}
-            role="timer"
-            aria-label={`${Math.floor(left / 60)} minutes left`}
-          >
-            <Icon name="timer" size={16} color={low ? "#FFFFFF" : "#FFD43B"} weight={2.2} />
-            {fmtClock(left)}
-          </span>
-        ) : (
-          <span className="px-2.5 font-mono text-[13px] font-bold">{i + 1} / {total}</span>
-        )}
-        {!d.instantFeedback && (
-          <button aria-label="Question navigator" onClick={() => setNavOpen(true)} className="flex h-11 w-11 items-center justify-center">
-            <Icon name="grid" size={22} />
-          </button>
-        )}
-      </div>
-
-      {isDrill && total <= 20 ? (
-        <div className="flex gap-1.5 px-[18px] pt-2.5" aria-hidden>
-          {d.questions.map((x, n) => (
-            <span key={x.id} className="h-1.5 flex-1 rounded" style={{ background: n === i ? "var(--ink)" : answers[x.id]?.choice != null ? "var(--accent)" : "var(--raised)" }} />
-          ))}
-        </div>
-      ) : !d.instantFeedback ? (
-        <div className="px-4 pt-1.5"><Bar pct={progressPct} height={4} /></div>
-      ) : null}
-
-      {low && !lowDismissed && (
-        <div className="px-3.5 pt-2">
-          <Banner tone="bad" icon="clock" action={<button className="font-bold" onClick={() => { setLowDismissed(true); setNavOpen(true); }}>Show</button>}>
-            <strong>5 minutes left.</strong> {unansweredNums.length} unanswered{flaggedNums.length ? `, ${flaggedNums.length} flagged` : ""}.
-          </Banner>
-        </div>
-      )}
-      {!online && !d.offline && (
-        <div className="px-3.5 pt-2"><Banner icon="offline">No network. Your answers are saved on this phone. Keep going.</Banner></div>
-      )}
-
-      <main className="flex flex-1 flex-col gap-3.5 px-5 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs font-bold tracking-wide text-accent-text">QUESTION {i + 1} OF {total}</span>
-          {a.flagged ? (
-            <span className="flex items-center gap-1 rounded-md bg-flag-tint px-2 py-1 font-mono text-[11px] font-bold text-flag-text"><Icon name="flag" size={12} weight={2.4} />FLAGGED</span>
-          ) : d.negativeMark > 0 ? (
-            <span className="rounded-md bg-bad-tint px-2 py-1 font-mono text-[11px] font-bold text-bad-text">WRONG = −{d.negativeMark}</span>
-          ) : savedFlash && a.choice != null && !d.instantFeedback ? (
-            <span className="flex items-center gap-1 text-xs text-ok-text"><Icon name="check" size={14} weight={2.6} />Saved</span>
-          ) : !d.instantFeedback ? (
-            <span className="text-xs text-ink3">{answeredCount} answered</span>
-          ) : null}
-        </div>
-
-        <p className="text-lg leading-relaxed font-medium" style={{ textWrap: "pretty" }}>
-          <MathText text={q.text} />
-        </p>
-
-        {q.imageUrl && <Figure key={q.id} url={q.imageUrl} alt={q.imageAlt} bytes={q.imageBytes} />}
-
-        <div className={`flex flex-col gap-2.5 ${q.options.length === 5 && q.options.every((o) => o.text.length < 14) ? "grid grid-cols-2" : ""}`} role="radiogroup" aria-label="Options">
-          {q.options.map((o, n) => (
-            <Option key={o.key} letter={LETTERS[n]} text={o.text} state={optionState(o.key)} tag={fb ? undefined : null} onClick={() => pick(o.key)} disabled={!!fb || checking} />
-          ))}
-        </div>
-
-        {d.negativeMark > 0 && a.choice != null && !d.instantFeedback && (
-          <button onClick={() => update(q.id, { choice: null })} className="flex items-center gap-1.5 self-center p-1 text-sm font-semibold text-accent-text">
-            <Icon name="close" size={16} />Clear answer
-          </button>
-        )}
-
-        {fb && (
-          <div className="flex flex-col gap-2 rounded-[18px] border border-line bg-surface p-3.5">
-            <div className="flex items-center justify-between">
-              <strong className={`text-[15px] ${fb.correct ? "text-ok-text" : "text-ink"}`}>{fb.correct ? "Nice. That's right." : a.choice == null ? "Skipped" : "Not quite."}</strong>
-              {fb.xp > 0 && <span className="flex items-center gap-1 rounded-full bg-highlighter px-2.5 py-1 font-mono text-xs font-bold text-exam-ink">+{fb.xp} XP</span>}
-            </div>
-            {fb.question.explanation && <span className="text-sm leading-relaxed text-ink2"><MathText text={fb.question.explanation} /></span>}
-            {fb.question.workedSteps?.length ? (
-              <ol className="flex flex-col gap-1.5 text-sm">
-                {fb.question.workedSteps.map((s, n) => (
-                  <li key={n} className="flex gap-3"><span className="font-mono text-xs font-bold text-accent-text">{n + 1}</span><MathText text={s} /></li>
-                ))}
-              </ol>
-            ) : null}
-            {!fb.correct && fb.question.trap && (
-              <span className="border-t border-line2 pt-2 text-[13px] leading-snug text-bad-text"><strong>{pickedText != null ? <>Why not &ldquo;<MathText text={pickedText} />&rdquo;?</> : "The trap:"}</strong> <MathText text={fb.question.trap} /></span>
-            )}
-            {!fb.question.answerVerified && <span className="text-xs text-flag-text">This answer key hasn&apos;t been checked by a tutor yet.</span>}
-          </div>
-        )}
-      </main>
-
-      {/* Bottom bar in the thumb zone */}
-      <div className="sticky bottom-0 flex gap-2 border-t border-line bg-surface px-3.5 pt-2.5" style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}>
-        {d.instantFeedback ? (
-          <>
-            {fb && !fb.correct && d.onAsk && online && (
-              <Button kind="tonal" icon="sparkle" onClick={() => d.onAsk!(q.id, a.choice)}>Ask</Button>
-            )}
-            {i < total - 1 ? (
-              <Button full iconRight="chevR" disabled={!fb} onClick={() => go(i + 1)}>Next question</Button>
-            ) : (
-              <Button full disabled={!fb} onClick={() => doSubmit(false)}>Finish</Button>
-            )}
-          </>
-        ) : (
-          <>
-            <Button kind="outline" size="md" icon="back" disabled={i === 0} onClick={() => go(i - 1)}>Prev</Button>
-            {a.flagged ? (
-              <button onClick={() => update(q.id, { flagged: false })} className="flex h-11 items-center gap-2 rounded-xl border-[1.5px] border-flag bg-flag-tint px-3.5 text-[15px] font-semibold text-flag-text" aria-pressed>
-                <Icon name="flag" size={18} fill="var(--flag)" />Flagged
-              </button>
-            ) : (
-              <Button kind="outline" size="md" icon="flag" onClick={() => update(q.id, { flagged: true })}>Flag</Button>
-            )}
-            {i < total - 1 ? (
-              <Button size="md" full iconRight="chevR" onClick={() => go(i + 1)}>Next</Button>
-            ) : (
-              <Button size="md" full onClick={() => setSubmitOpen(true)}>Submit</Button>
-            )}
-          </>
-        )}
-      </div>
-
-      {/* B07 navigator */}
-      <Navigator
-        open={navOpen}
-        onClose={() => setNavOpen(false)}
-        questions={d.questions}
-        answers={answers}
-        current={i}
-        left={left}
-        onJump={(n) => { go(n); setNavOpen(false); }}
-        onSubmit={() => { setNavOpen(false); setSubmitOpen(true); }}
-      />
-
-      {/* B13 / B14 */}
-      {unansweredNums.length ? (
-        <Sheet open={submitOpen} onClose={() => setSubmitOpen(false)} label="Submit">
-          <strong className="font-display text-2xl leading-tight">{unansweredNums.length} question{unansweredNums.length === 1 ? "" : "s"} unanswered. Submit anyway?</strong>
-          <NumList title="Unanswered" nums={unansweredNums} onPick={(n) => { setSubmitOpen(false); go(n - 1); }} />
-          {flaggedNums.length > 0 && <NumList title="Flagged" nums={flaggedNums} flagged onPick={(n) => { setSubmitOpen(false); go(n - 1); }} />}
-          {left != null && <span className="text-sm text-ink2">You still have <strong className="font-mono text-ink">{fmtClock(left)}</strong>.</span>}
-          <Button full onClick={() => { setSubmitOpen(false); go(unansweredNums[0] - 1); }}>Go to question {unansweredNums[0]}</Button>
-          <Button full kind="outline" onClick={() => doSubmit(false)}>Submit anyway</Button>
-        </Sheet>
-      ) : (
-        <Dialog open={submitOpen} onClose={() => setSubmitOpen(false)} label="Submit">
-          <span className="flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-ok-tint"><Icon name="check" size={28} color="var(--ok-text)" weight={2.6} /></span>
-          <strong className="font-display text-[22px]">All {total} answered</strong>
-          <span className="text-[15px] leading-relaxed text-ink2">
-            {left != null ? `You have ${fmtClock(left)} left` : "Nice"}
-            {flaggedNums.length ? ` and ${flaggedNums.length} flagged question${flaggedNums.length === 1 ? "" : "s"} to look at again` : ""}. Once you submit, answers are locked.
-          </span>
-          <div className="flex gap-2 pt-1">
-            <Button kind="outline" full onClick={() => setSubmitOpen(false)}>Check again</Button>
-            <Button full onClick={() => doSubmit(false)}>Submit</Button>
-          </div>
-        </Dialog>
-      )}
-
-      {/* B10 */}
-      <Dialog open={leaveOpen} onClose={() => setLeaveOpen(false)} label="Leave the exam">
-        <strong className="font-display text-[22px]">Leave the exam?</strong>
-        <span className="text-[15px] leading-relaxed text-ink2">
-          Your {answeredCount} answers are saved. The timer keeps running while you&apos;re away{left != null ? `, so you'll have about ${Math.max(0, Math.round(left / 60))} minutes left if you come back now` : ""}.
-        </span>
-        <div className="flex flex-col gap-2 pt-1">
-          <Button full onClick={() => setLeaveOpen(false)}>Keep going</Button>
-          <Button full kind="outline" onClick={d.onLeave}>Leave for now</Button>
-        </div>
-      </Dialog>
-    </div>
-  );
-}
-
-function NumList({ title, nums, flagged, onPick }: { title: string; nums: number[]; flagged?: boolean; onPick: (n: number) => void }) {
-  return (
-    <div className="flex flex-col gap-2">
-      <span className="text-[13px] font-semibold text-ink2">{title}</span>
-      <div className="flex flex-wrap gap-1.5">
-        {nums.slice(0, 24).map((n) => (
-          <button key={n} onClick={() => onPick(n)} className={`flex h-10 w-11 items-center justify-center rounded-[10px] font-mono text-sm font-bold ${flagged ? "border-[1.5px] border-flag bg-flag-tint text-flag-text" : "border-[1.5px] border-line"}`}>
-            {n}
-          </button>
-        ))}
-        {nums.length > 24 && <span className="self-center text-sm text-ink3">+{nums.length - 24} more</span>}
-      </div>
-    </div>
-  );
-}
-
-function Navigator({
-  open, onClose, questions, answers, current, left, onJump, onSubmit,
-}: {
-  open: boolean; onClose: () => void; questions: SessionQuestion[]; answers: Record<string, Answer>; current: number; left: number | null; onJump: (n: number) => void; onSubmit: () => void;
-}) {
-  const [filter, setFilter] = useState<"all" | "open" | "flagged">("all");
-  const tiles = useMemo(
-    () => questions.map((q, n) => ({ n, answered: answers[q.id]?.choice != null, flagged: !!answers[q.id]?.flagged })),
-    [questions, answers],
-  );
-  const shown = tiles.filter((t) => (filter === "open" ? !t.answered : filter === "flagged" ? t.flagged : true));
-  const openCount = tiles.filter((t) => !t.answered).length;
-  const flagCount = tiles.filter((t) => t.flagged).length;
-  return (
-    <Sheet open={open} onClose={onClose} label="Questions">
-      <div className="flex items-center justify-between">
-        <strong className="font-display text-[22px]">Questions</strong>
-        {left != null && <span className="font-mono text-sm font-bold">{fmtClock(left)}</span>}
-      </div>
-      <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
-        <Pill on={filter === "all"} onClick={() => setFilter("all")}>All {tiles.length}</Pill>
-        <Pill on={filter === "open"} onClick={() => setFilter("open")}>Unanswered {openCount}</Pill>
-        <Pill on={filter === "flagged"} tone={filter === "flagged" ? undefined : "flag"} onClick={() => setFilter("flagged")}>Flagged {flagCount}</Pill>
-      </div>
-      <div className="grid grid-cols-7 gap-1.5">
-        {shown.map((t) => {
-          const cur = t.n === current;
-          const cls = t.flagged ? "bg-flag-tint text-flag-text border-[1.5px] border-flag" : t.answered ? "bg-accent text-on-accent" : "bg-surface border-[1.5px] border-line";
-          return (
-            <button
-              key={t.n}
-              onClick={() => onJump(t.n)}
-              aria-label={`Question ${t.n + 1}${t.answered ? ", answered" : ""}${t.flagged ? ", flagged" : ""}`}
-              className={`relative flex h-[42px] items-center justify-center rounded-[10px] font-mono text-[13px] font-bold ${cls}`}
-              style={cur ? { border: "2px solid var(--ink)", boxShadow: "0 0 0 3px var(--accent-tint)" } : undefined}
-            >
-              {t.n + 1}
-              {t.flagged && <span className="absolute top-[3px] right-[3px] h-[7px] w-[7px] rounded-full bg-flag" />}
-            </button>
-          );
+      <h1 className={short ? "font-display text-[34px] leading-[1.12]" : "text-[22px] leading-snug font-bold"} style={{ textWrap: "pretty" }}>
+        <MathText text={q.text} />
+      </h1>
+      {q.imageUrl && <Figure key={q.id} url={q.imageUrl} alt={q.imageAlt} bytes={q.imageBytes} />}
+      <div className="flex flex-col gap-3" role="radiogroup" aria-label="Options">
+        {shown.map((o) => {
+          const n = q.options.indexOf(o);
+          return <Option key={o.key} letter={LETTERS[n]} text={o.text} state={optionState(o.key)} onClick={fb ? undefined : () => pick(o.key)} disabled={checking} />;
         })}
       </div>
-      <div className="flex flex-wrap gap-3.5 text-xs text-ink2">
-        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-accent" />Answered</span>
-        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded border-[1.5px] border-line" />Not yet</span>
-        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded border-[1.5px] border-flag bg-flag-tint" />Flagged</span>
-        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded border-2 border-ink" />Current</span>
+      {checkErr && <Banner tone="bad" icon="alert" action={<button type="button" className="font-bold" onClick={() => a.choice != null && pickRetry(a.choice)}>Retry</button>}>{checkErr}</Banner>}
+      {!instant && a.choice != null && (
+        <QuietButton className="self-center" onClick={() => update(q.id, { choice: null })}>Clear answer</QuietButton>
+      )}
+    </>
+  );
+
+
+
+  const flagButton = (
+    <QuietButton icon="flag" onClick={() => update(q.id, { flagged: !a.flagged })}>
+      <span aria-pressed={a.flagged}>{a.flagged ? "Flagged for later" : "Flag for later"}</span>
+    </QuietButton>
+  );
+  const navButtons = (
+    <div className="flex gap-3 lg:w-auto">
+      <Button kind="secondary" full className="lg:w-auto lg:flex-none" disabled={i === 0} onClick={() => go(i - 1)}>Back</Button>
+      {last ? (
+        <Button full className="lg:w-auto lg:flex-none" onClick={() => setSubmitOpen(true)}>Submit {d.mode === "exam" ? "exam" : ""}</Button>
+      ) : (
+        <Button full className="lg:w-auto lg:flex-none" onClick={() => go(i + 1)}>Next question</Button>
+      )}
+    </div>
+  );
+
+  const explain = fb && (
+    <Explain
+      fb={fb}
+      pickedLetter={pickedLetter}
+      skipped={a.choice == null}
+      onAsk={d.onAsk && online ? () => d.onAsk!(q.id, a.choice) : undefined}
+      next={last ? { label: "Finish", onClick: () => doSubmit(false) } : { label: "Next question", onClick: () => go(i + 1) }}
+    />
+  );
+
+  return (
+    <Frame>
+      {/* Desktop bar: name, progress, clock and Submit in one line. */}
+      <div className="hidden border-b border-line lg:block">
+        <div className="mx-auto flex h-[76px] max-w-[1200px] items-center gap-6 px-12">
+          <button type="button" aria-label="Leave" onClick={leave} className="-ml-3 flex h-11 w-11 items-center justify-center rounded-xl hover:bg-raised"><Icon name="close" size={24} /></button>
+          <span className="max-w-[260px] truncate text-[16px] font-bold">{instant ? d.title : d.subtitle}</span>
+          <div className="flex-1"><ProgressBar pct={progress} /></div>
+          {left != null && <Clock left={left} />}
+          {!instant && <Button kind="secondary" size="md" onClick={() => setSubmitOpen(true)}>Submit</Button>}
+          {instant && <button type="button" aria-label="All questions" onClick={() => setNavOpen(true)} className="flex h-11 w-11 items-center justify-center rounded-xl hover:bg-raised"><Icon name="grid" size={24} /></button>}
+        </div>
       </div>
-      <Button full kind="secondary" onClick={onSubmit}>Submit</Button>
-    </Sheet>
+
+      {/* Phone header */}
+      <div className="px-6 lg:hidden">
+        <div className="flex h-16 items-center gap-2">
+          <button type="button" aria-label="Leave" onClick={leave} className="-ml-3 flex h-11 w-11 items-center justify-center rounded-xl hover:bg-raised"><Icon name="close" size={26} /></button>
+          <span className="min-w-0 flex-1 truncate text-[18px] font-bold">{d.title}</span>
+          {left != null && <Clock left={left} />}
+          <button type="button" aria-label="All questions" onClick={() => setNavOpen(true)} className="-mr-2 flex h-11 w-11 items-center justify-center rounded-xl hover:bg-raised"><Icon name="grid" size={26} /></button>
+        </div>
+        <ProgressBar pct={progress} />
+      </div>
+
+      <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col lg:max-w-[1200px] lg:flex-row lg:items-start lg:gap-12 lg:px-12 lg:pt-10 lg:pb-16">
+        <main className={`flex flex-col gap-5 px-6 pt-6 lg:min-w-0 lg:flex-1 lg:px-0 lg:pt-0 ${fb ? "pb-2" : "flex-1 pb-6"}`}>
+          {low && phase === "answering" && (
+            <Banner tone="warn" icon="stopwatch" title={`${Math.max(1, Math.ceil(left! / 60))} minute${Math.ceil(left! / 60) === 1 ? "" : "s"} left`}>We submit for you when it reaches zero.</Banner>
+          )}
+          {!online && !d.offline && <Banner icon="offline" title="No network">Your answers are saved on this phone. Keep going.</Banner>}
+          {questionBlock}
+          {!instant && (
+            <>
+              <div className="mt-auto flex flex-col items-center gap-4 pt-6 lg:hidden">
+                {flagButton}
+                <div className="w-full">{navButtons}</div>
+              </div>
+              <div className="hidden items-center justify-between pt-2 lg:flex">
+                {flagButton}
+                {navButtons}
+              </div>
+            </>
+          )}
+          {instant && !fb && <p className="pt-2 text-[15px] text-ink3">{checking ? "Checking" : "Pick an answer to see why."}</p>}
+        </main>
+
+        {/* Right column on desktop: the question grid, or the explanation in topic practice. */}
+        {!instant && (
+          <aside className="hidden w-[350px] flex-none flex-col gap-4 rounded-[24px] bg-raised p-5 lg:flex">
+            <div className="flex items-center justify-between">
+              <strong className="text-[16px]">All questions</strong>
+              <span className="text-[14px] text-ink3">{unansweredNums.length} unanswered</span>
+            </div>
+            <Grid questions={d.questions} answers={answers} current={i} cols={6} onJump={go} showCurrent />
+          </aside>
+        )}
+        {explain && <div className="flex flex-1 flex-col lg:w-[400px] lg:flex-none">{explain}</div>}
+      </div>
+
+      {/* E5 */}
+      <Modal open={navOpen} onClose={() => setNavOpen(false)} label="All questions">
+        <Navigator
+          questions={d.questions}
+          answers={answers}
+          current={i}
+          onJump={(n) => { go(n); setNavOpen(false); }}
+          submit={instant ? undefined : () => { setNavOpen(false); setSubmitOpen(true); }}
+          noun={noun(d.mode)}
+        />
+      </Modal>
+
+      {/* E6 / E7 */}
+      <Modal open={submitOpen} onClose={() => setSubmitOpen(false)} label="Submit">
+        {unansweredNums.length ? (
+          <>
+            <ModalTitle>{unansweredNums.length === 1 ? "1 question is" : `${unansweredNums.length} questions are`} unanswered</ModalTitle>
+            <ModalText>
+              {d.negativeMark > 0 ? `A blank costs nothing. A wrong answer loses ${penaltyWords(d.negativeMark)}.` : "A blank scores nothing, so a guess can't hurt."}
+              {left != null ? ` You have ${fmtClock(left)} left.` : ""}
+            </ModalText>
+            <div className="flex flex-col gap-2.5">
+              <Button full onClick={() => { setSubmitOpen(false); go(unansweredNums[0] - 1); }}>Go back to them</Button>
+              <Button kind="secondary" full onClick={() => doSubmit(false)}>Submit anyway</Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <ModalTitle>All {total} answered</ModalTitle>
+            <ModalText>
+              {left != null ? `You have ${fmtClock(left)} left. ` : ""}
+              {flaggedNums.length ? `You can still check the ${flaggedNums.length} you flagged.` : "Once you submit, your answers are locked."}
+            </ModalText>
+            <div className="flex flex-col gap-2.5">
+              <Button full onClick={() => doSubmit(false)}>Submit {d.mode === "exam" ? "exam" : ""}</Button>
+              {flaggedNums.length ? (
+                <Button kind="secondary" full onClick={() => { setSubmitOpen(false); go(flaggedNums[0] - 1); }}>Check flagged</Button>
+              ) : (
+                <Button kind="secondary" full onClick={() => setSubmitOpen(false)}>Check again</Button>
+              )}
+            </div>
+          </>
+        )}
+      </Modal>
+
+      {/* E8 */}
+      <Modal open={leaveOpen} onClose={() => setLeaveOpen(false)} label="Leave">
+        <ModalTitle>Leave the {d.mode === "exam" ? "exam" : d.mode === "quiz" ? "quiz" : "test"}?</ModalTitle>
+        <ModalText>Your answers are saved. The timer keeps running, and we submit for you when it ends.</ModalText>
+        <div className="flex flex-col gap-2.5">
+          <Button full onClick={() => setLeaveOpen(false)}>Stay</Button>
+          <Button kind="secondary" full onClick={d.onLeave}>Leave</Button>
+        </div>
+      </Modal>
+    </Frame>
   );
 }
 
-/** B05 / B06: diagrams wait for a tap under Data saver, then open full screen to zoom. */
+/** The whole screen, without the app's tab bar or top bar: a session is its own space. */
+function Frame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh flex-col bg-bg" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      {children}
+    </div>
+  );
+}
+
+/** Close and a title, for the full-page states inside a session. */
+export function SessionBar({ title, onClose }: { title: string; onClose: () => void }) {
+  return (
+    <header className="flex h-16 items-center gap-2">
+      <button type="button" aria-label="Close" onClick={onClose} className="-ml-3 flex h-11 w-11 items-center justify-center rounded-xl hover:bg-raised"><Icon name="close" size={26} /></button>
+      <span className="truncate text-[18px] font-bold">{title}</span>
+    </header>
+  );
+}
+
+function ProgressBar({ pct }: { pct: number }) {
+  return (
+    <span className="block h-2.5 w-full overflow-hidden rounded-full bg-raised2" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Progress">
+      <span className="block h-full rounded-full bg-ink transition-[width] duration-200 ease-out" style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
+    </span>
+  );
+}
+
+function Clock({ left }: { left: number }) {
+  const mins = Math.floor(left / 60);
+  return (
+    <span className="flex items-center gap-2 text-[21px] font-bold tabular" role="timer" aria-label={`${mins} minute${mins === 1 ? "" : "s"} left`}>
+      <Icon name="stopwatch" size={24} />
+      {fmtClock(left)}
+    </span>
+  );
+}
+
+/** Numbered tiles: sky when answered, sun with a brown edge when flagged, outlined when open. */
+function Grid({ questions, answers, current, onJump, cols, showCurrent, filter = "all" }: { questions: SessionQuestion[]; answers: Record<string, Answer>; current: number; onJump: (n: number) => void; cols: 6 | 7; showCurrent?: boolean; filter?: "all" | "open" | "flagged" }) {
+  const tiles = questions.map((q, n) => ({ n, answered: answers[q.id]?.choice != null, flagged: !!answers[q.id]?.flagged }));
+  const shown = tiles.filter((t) => (filter === "open" ? !t.answered : filter === "flagged" ? t.flagged : true));
+  return (
+    <div className={`grid gap-2 ${cols === 6 ? "grid-cols-6" : "grid-cols-7"}`}>
+      {shown.map((t) => {
+        const cur = showCurrent && t.n === current;
+        const cls = cur
+          ? "bg-chip text-on-chip"
+          : t.flagged
+            ? "border-2 border-flag-text bg-flag-tint text-flag-text"
+            : t.answered
+              ? "bg-sky text-navy"
+              : "border-[1.5px] border-line bg-surface text-ink";
+        return (
+          <button
+            key={t.n}
+            type="button"
+            onClick={() => onJump(t.n)}
+            aria-label={`Question ${t.n + 1}${t.answered ? ", answered" : ", unanswered"}${t.flagged ? ", flagged" : ""}${t.n === current ? ", current" : ""}`}
+            aria-current={t.n === current ? "step" : undefined}
+            className={`flex aspect-square min-h-11 items-center justify-center rounded-[12px] text-[15px] font-bold tabular transition-colors duration-[120ms] ${cls}`}
+          >
+            {t.n + 1}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** E5: every question at a glance, with filters, and Submit. */
+function Navigator({ questions, answers, current, onJump, submit, noun: what }: { questions: SessionQuestion[]; answers: Record<string, Answer>; current: number; onJump: (n: number) => void; submit?: () => void; noun: string }) {
+  const [filter, setFilter] = useState<"all" | "open" | "flagged">("all");
+  const counts = useMemo(() => {
+    const open = questions.filter((q) => answers[q.id]?.choice == null).length;
+    const flagged = questions.filter((q) => answers[q.id]?.flagged).length;
+    return { open, flagged };
+  }, [questions, answers]);
+  return (
+    <>
+      <ModalTitle>All questions</ModalTitle>
+      <div className="no-scrollbar -mt-1 flex gap-2 overflow-x-auto" role="group" aria-label="Show">
+        <Pill on={filter === "all"} onClick={() => setFilter("all")}>All {questions.length}</Pill>
+        <Pill on={filter === "open"} onClick={() => setFilter("open")}>{counts.open} unanswered</Pill>
+        <Pill on={filter === "flagged"} onClick={() => setFilter("flagged")}>{counts.flagged} flagged</Pill>
+      </div>
+      <Grid questions={questions} answers={answers} current={current} onJump={onJump} cols={7} filter={filter} />
+      <div className="flex flex-wrap items-center gap-2 text-[14px] font-bold" aria-hidden>
+        <span className="rounded-[8px] bg-sky px-2.5 py-1 text-navy">Answered</span>
+        <span className="rounded-[8px] bg-flag-tint px-2.5 py-1 text-flag-text">Flagged</span>
+        <span className="px-2.5 py-1 text-ink3">Unanswered</span>
+      </div>
+      {submit && <Button full onClick={submit}>Submit {what === "answers" ? "" : what}</Button>}
+    </>
+  );
+}
+
+/**
+ * E13 / E14: the explanation on a sky panel. Phones: it fills the rest of the screen; desktop:
+ * a card in the right column. Sky and navy stay the same in dark mode.
+ */
+function Explain({ fb, pickedLetter, skipped, onAsk, next }: { fb: Feedback; pickedLetter: string | null; skipped: boolean; onAsk?: () => void; next: { label: string; onClick: () => void } }) {
+  const q = fb.question;
+  const right = LETTERS[q.correctOption ?? 0];
+  const heading = fb.correct ? "That's right" : skipped || !pickedLetter ? `Why it is ${right}` : `Why isn't it ${pickedLetter}?`;
+  const body = !fb.correct && q.trap ? q.trap : q.explanation;
+  return (
+    <section className="mt-4 flex flex-1 flex-col gap-4 rounded-t-[32px] bg-sky px-6 pt-8 text-navy lg:mt-0 lg:flex-none lg:rounded-[28px] lg:px-7 lg:pt-7 lg:pb-7" style={{ paddingBottom: "calc(24px + env(safe-area-inset-bottom))" }} aria-live="polite">
+      <h2 className="font-display text-[34px] leading-tight lg:text-[30px]">{heading}</h2>
+      {body && <p className="text-[18px] leading-relaxed"><MathText text={body} /></p>}
+      {!fb.correct && q.trap && q.explanation && <p className="text-[16px] leading-relaxed"><MathText text={q.explanation} /></p>}
+      {q.workedSteps?.map((s, n) => (
+        <p key={n} className="font-display text-[30px] leading-tight lg:text-[28px]"><MathText text={s} /></p>
+      ))}
+      {!q.answerVerified && <p className="text-[15px]">A tutor has not checked this one yet. It stays out of exams until they do.</p>}
+      {fb.xp > 0 && <span className="text-[15px] font-bold">+{fb.xp} XP</span>}
+      <div className="mt-auto flex flex-col items-center gap-3 pt-6">
+        {onAsk && (
+          <button type="button" onClick={onAsk} className="inline-flex min-h-11 items-center gap-2 rounded-[12px] px-4 text-[17px] font-bold hover:bg-white/30">
+            <Icon name="chat" size={22} />Ask a follow-up
+          </button>
+        )}
+        <NavyButton onClick={next.onClick}>{next.label}</NavyButton>
+      </div>
+    </section>
+  );
+}
+
+/** E3 / E4: diagrams wait for a tap under Data saver, then open full screen to zoom. */
 function Figure({ url, alt, bytes }: { url: string; alt: string | null; bytes: number | null }) {
   const [load, setLoad] = useState(() => !dataSaverOn());
+  const [failed, setFailed] = useState(false);
   const [zoom, setZoom] = useState(false);
-  if (!load) {
+  if (!load || failed) {
     return (
-      <button onClick={() => setLoad(true)} className="flex h-[110px] flex-col items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-dashed border-line bg-raised text-ink2">
-        <Icon name="image" size={24} />
-        <span className="text-sm font-semibold">Tap to load the figure</span>
-        <span className="font-mono text-[11px] text-ink3">{bytes ? `${Math.round(bytes / 1024)} KB · ` : ""}Data saver is on</span>
+      <button type="button" onClick={() => { setFailed(false); setLoad(true); }} className="flex flex-col items-center justify-center gap-2 rounded-[24px] bg-raised px-6 py-8 text-center hover:bg-raised2">
+        <Icon name="download" size={26} />
+        <strong className="text-[18px]">{failed ? "The diagram did not load. Tap to try again" : "Tap to load the diagram"}</strong>
+        {!failed && <span className="text-[15px] text-ink2">{bytes ? `${plural(Math.max(1, Math.round(bytes / 1024)), "KB", "KB")}. ` : ""}Data saver is on.</span>}
       </button>
     );
   }
   return (
     <>
-      <button onClick={() => setZoom(true)} className="relative flex items-center justify-center overflow-hidden rounded-[14px] border border-line bg-white p-2" aria-label="Open figure full screen">
+      <button type="button" onClick={() => setZoom(true)} className="flex flex-col items-center gap-3 rounded-[24px] bg-raised px-5 py-6" aria-label="Open the diagram full screen">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={url} alt={alt ?? "Figure for this question"} className="max-h-[180px] w-auto" />
-        <span className="absolute right-2 bottom-2 flex h-8 w-8 items-center justify-center rounded-[10px] bg-chip"><Icon name="zoom" size={18} color="#FFFFFF" /></span>
+        <img src={url} alt={alt ?? "Diagram for this question"} onError={() => setFailed(true)} className="max-h-[220px] w-auto rounded-[8px] bg-white mix-blend-multiply dark:mix-blend-normal" />
+        {alt && <strong className="text-[16px]">{alt}</strong>}
       </button>
       {zoom && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-black/90 p-4" onClick={() => setZoom(false)} role="dialog" aria-label="Figure">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-auto bg-black/90 p-4" onClick={() => setZoom(false)} role="dialog" aria-label="Diagram">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url} alt={alt ?? ""} className="max-w-none touch-pinch-zoom bg-white" style={{ width: "min(200%, 1200px)" }} />
         </div>

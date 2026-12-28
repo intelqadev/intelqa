@@ -1,26 +1,34 @@
 "use client";
-import type { ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { Suspense, type ReactNode } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Gate } from "@/components/gate";
-import { Screen, TabBar, TopNav } from "@/components/ui/kit";
+import { TabBar } from "@/components/ui/kit";
+import { ProfileNav } from "@/components/practice/ui";
 
 /**
- * Home, Practise, Ranks and Me. Phones get the floating bottom tab bar; desktop gets a slim top bar
- * with a burger menu and a roomy centred column. Each page eases in when you switch tabs.
+ * Home, Practise, Ranks and Me. Phones get the bottom tab bar and a phone-width column; desktop
+ * gets the top bar (XP, bell, initials) and a wide page that each screen splits into columns.
  */
 export default function TabsLayout({ children }: { children: ReactNode }) {
-  const path = usePathname();
   return (
     <Gate>
-      <div className="flex min-h-dvh flex-col">
-        <TopNav />
-        <div className="flex min-w-0 flex-1 justify-center">
-          <Screen wide>
-            <div key={path} className="page-in flex flex-1 flex-col">{children}</div>
-            <TabBar />
-          </Screen>
+      <div className="flex min-h-dvh flex-col bg-bg">
+        <ProfileNav />
+        <div className="mx-auto flex w-full max-w-[560px] min-w-0 flex-1 flex-col lg:max-w-[1104px] lg:px-12 lg:pt-10 lg:pb-16" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+          <div className="flex flex-1 flex-col">{children}</div>
         </div>
+        <Suspense fallback={<TabBar />}>
+          <PhoneTabs />
+        </Suspense>
       </div>
     </Gate>
   );
+}
+
+/** Start screens (exam, topic picker, quiz, today's challenge, add or remove) are full-screen steps on phones. */
+function PhoneTabs() {
+  const path = usePathname();
+  const view = useSearchParams().get("view");
+  const step = /^\/(quiz|daily|practise\/courses)/.test(path) || (path === "/course" && !!view);
+  return step ? null : <TabBar />;
 }

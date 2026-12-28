@@ -19,3 +19,12 @@ export function takeNext(fallback: string) {
   } catch {}
   return fallback;
 }
+
+/** True when the saved destination is a partner page (/centre, /invite), which skips student setup. */
+export function nextIsPartner() {
+  try {
+    return /^\/(centre|invite)(\/|$)/.test(localStorage.getItem(KEY) ?? "");
+  } catch {
+    return false;
+  }
+}

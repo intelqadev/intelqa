@@ -8,6 +8,7 @@ import {
   boolean,
   timestamp,
   jsonb,
+  type AnyPgColumn,
   date,
   primaryKey,
   index,
@@ -38,6 +39,15 @@ export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "f
 export const grantSourceEnum = pgEnum("grant_source", ["paystack", "admin"]);
 export const cardKindEnum = pgEnum("card_kind", ["basic", "cloze"]);
 export const reportStatusEnum = pgEnum("report_status", ["open", "resolved", "dismissed"]);
+/** What a student is preparing for. One per student, switchable in Settings. */
+export const pathEnum = pgEnum("study_path", ["university", "jamb", "professional"]);
+export const partnerKindEnum = pgEnum("partner_kind", ["centre", "ambassador"]);
+export const partnerStatusEnum = pgEnum("partner_status", ["invited", "setting_up", "live", "paused"]);
+export const partnerRoleEnum = pgEnum("partner_role", ["owner", "tutor"]);
+export const bankChangeStatusEnum = pgEnum("bank_change_status", ["pending", "approved", "rejected"]);
+export const commissionStatusEnum = pgEnum("commission_status", ["paid", "reversed"]);
+export const noteSourceEnum = pgEnum("note_source", ["admin", "centre", "ambassador"]);
+export const noteReviewEnum = pgEnum("note_review", ["processing", "in_review", "live", "sent_back", "rejected", "failed"]);
 
 const id = () => uuid("id").primaryKey().defaultRandom();
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -49,6 +59,18 @@ export const institutions = pgTable("institutions", {
   name: text("name").notNull(),
   shortCode: text("short_code").notNull().unique(), // UNILORIN
   status: catalogStatusEnum("status").notNull().default("draft"),
+  /** A university, JAMB itself, or a professional exam body such as ICAN. */
+  kind: pathEnum("kind").notNull().default("university"),
+  createdAt: createdAt(),
+});
+
+/** A sitting of a professional exam ("May 2027 diet"). Students pick one to count down to. */
+export const examDiets = pgTable("exam_diets", {
+  id: id(),
+  institutionId: uuid("institution_id").notNull().references(() => institutions.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  startsOn: date("starts_on").notNull(),
+  endsOn: date("ends_on").notNull(),
   createdAt: createdAt(),
 });
 
@@ -78,6 +100,10 @@ export const courses = pgTable(
     /** Marks lost per wrong answer, e.g. 0.25. 0 = no negative marking. */
     negativeMark: real("negative_mark").notNull().default(0),
     status: catalogStatusEnum("status").notNull().default("draft"),
+    /** JAMB: every candidate sits it (Use of English). */
+    compulsory: boolean("compulsory").notNull().default(false),
+    /** Professional papers: the level they belong to, e.g. "Foundation". */
+    stage: text("stage"),
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("courses_inst_code_idx").on(t.institutionId, t.code)],
@@ -129,6 +155,20 @@ export const users = pgTable("users", {
   notifyPapers: boolean("notify_papers").notNull().default(true),
   /** 8 am push that today's daily pop quiz is ready. */
   notifyDaily: boolean("notify_daily").notNull().default(true),
+  /** Null until setup. institutionId is the school, JAMB, or the exam body, by path. */
+  path: pathEnum("path"),
+  /** Professional level, e.g. "Foundation". */
+  stage: text("stage"),
+  dietId: uuid("diet_id").references(() => examDiets.id, { onDelete: "set null" }),
+  /** JAMB: the day of their UTME, if they know it. */
+  examDate: date("exam_date"),
+  /** The centre or ambassador who brought them. Set once; only an admin changes it. */
+  partnerId: uuid("partner_id").references((): AnyPgColumn => partners.id, { onDelete: "set null" }),
+  partnerSource: text("partner_source").$type<"link" | "code" | "admin">(),
+  partnerAt: timestamp("partner_at", { withTimezone: true }),
+  /** Whether their centre may see their scores. Null = not asked yet. */
+  shareScores: boolean("share_scores"),
+  shareDecidedAt: timestamp("share_decided_at", { withTimezone: true }),
   createdAt: createdAt(),
 });
 
@@ -454,6 +494,8 @@ export const adminInvites = pgTable("admin_invites", {
   contact: text("contact").notNull().unique(), // +2348000000000 or email
   role: roleEnum("role").notNull(),
   courseIds: jsonb("course_ids").$type<string[]>().notNull().default([]),
+  /** Professional levels the invite was scoped by ("ICAN Foundation"); courseIds already holds their papers. */
+  stages: jsonb("stages").$type<string[]>().notNull().default([]),
   invitedBy: uuid("invited_by").references(() => users.id, { onDelete: "set null" }),
   createdAt: createdAt(),
 });
@@ -532,6 +574,13 @@ export const premiumPlans = pgTable("premium_plans", {
   priceNaira: integer("price_naira").notNull(),
   endsOn: date("ends_on").notNull(),
   onSale: boolean("on_sale").notNull().default(false),
+  /** Who it's sold to. One plan is on sale per path, and per exam body on the professional path. */
+  path: pathEnum("path").notNull().default("university"),
+  /** The exam body (or JAMB) the plan is for. Null = every student on the path. */
+  institutionId: uuid("institution_id").references(() => institutions.id, { onDelete: "cascade" }),
+  /** Shown on the card: "First semester 2026/2027", "UTME 2027", "ICAN, May 2027 diet". */
+  label: text("label"),
+  description: text("description"),
   createdAt: createdAt(),
 });
 
@@ -550,9 +599,16 @@ export const payments = pgTable(
     channel: text("channel"),
     note: text("note"),
     paidAt: timestamp("paid_at", { withTimezone: true }),
+    /** The plan's price before any discount. amountNaira is what was charged. */
+    fullPriceNaira: integer("full_price_naira"),
+    discountId: uuid("discount_id").references(() => discounts.id, { onDelete: "set null" }),
+    discountNaira: integer("discount_naira").notNull().default(0),
+    /** The partner paid through the Paystack split on this payment, and how much they get. */
+    partnerId: uuid("partner_id").references(() => partners.id, { onDelete: "set null" }),
+    commissionNaira: integer("commission_naira").notNull().default(0),
     createdAt: createdAt(),
   },
-  (t) => [index("payments_user_idx").on(t.userId)],
+  (t) => [index("payments_user_idx").on(t.userId), index("payments_partner_idx").on(t.partnerId)],
 );
 
 /** Who has Premium, until when, and why. A student has Premium while any unrevoked grant is in date. */
@@ -591,6 +647,15 @@ export const cardDecks = pgTable(
     error: text("error"),
     /** First time it went live; students are told once. */
     publishedAt: timestamp("published_at", { withTimezone: true }),
+    /** Who uploaded the notes. Partner notes wait in the admin review queue. */
+    source: noteSourceEnum("source").notNull().default("admin"),
+    partnerId: uuid("partner_id").references(() => partners.id, { onDelete: "set null" }),
+    /** Where a note is in review. Null on decks admins make and publish themselves. */
+    reviewStatus: noteReviewEnum("review_status"),
+    adminComment: text("admin_comment"),
+    dupesRemoved: integer("dupes_removed").notNull().default(0),
+    /** The uploader confirmed they may share the material. */
+    rightsConfirmed: boolean("rights_confirmed").notNull().default(false),
     createdBy: uuid("created_by").notNull().references(() => users.id),
     createdAt: createdAt(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -636,4 +701,148 @@ export const cardProgress = pgTable(
     reviewedAt: timestamp("reviewed_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.cardId] }), index("card_progress_due_idx").on(t.userId, t.dueAt)],
+);
+
+
+/* ───────────────────────── Partners ───────────────────────── */
+
+/**
+ * A tutorial centre or an ambassador. Students who join through their link (/r/CODE) are theirs, and they
+ * earn commissionNaira on each Premium payment those students make, through a Paystack split.
+ */
+export const partners = pgTable("partners", {
+  id: id(),
+  kind: partnerKindEnum("kind").notNull(),
+  name: text("name").notNull(),
+  /** Upper case, A–Z 0–9 and "-". */
+  code: text("code").notNull().unique(),
+  logoUrl: text("logo_url"),
+  area: text("area"),
+  phone: text("phone"),
+  social: text("social"),
+  /** Centre: the levels it teaches, e.g. ["ICAN Foundation", "ICAN Skills"]. */
+  stages: jsonb("stages").$type<string[]>().notNull().default([]),
+  /** Ambassador: their school. Centre: the main exam body it teaches. */
+  institutionId: uuid("institution_id").references(() => institutions.id, { onDelete: "set null" }),
+  contactName: text("contact_name"),
+  contactEmail: text("contact_email"),
+  commissionNaira: integer("commission_naira").notNull().default(500),
+  status: partnerStatusEnum("status").notNull().default("invited"),
+  pausedReason: text("paused_reason"),
+  /** Paystack subaccount code (ACCT_…). Without it no split is sent. */
+  paystackSubaccount: text("paystack_subaccount"),
+  bankName: text("bank_name"),
+  bankCode: text("bank_code"),
+  accountLast4: text("account_last4"),
+  accountName: text("account_name"),
+  agreedAt: timestamp("agreed_at", { withTimezone: true }),
+  /** Times the /r/CODE page was opened, for "How it is doing". */
+  linkOpens: integer("link_opens").notNull().default(0),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+});
+
+/** Who runs a partner. A student can also be an ambassador. */
+export const partnerMembers = pgTable(
+  "partner_members",
+  {
+    id: id(),
+    partnerId: uuid("partner_id").notNull().references(() => partners.id, { onDelete: "cascade" }),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    role: partnerRoleEnum("role").notNull(),
+    /** Tutor: the levels they look after. Empty = all of the centre's. */
+    stages: jsonb("stages").$type<string[]>().notNull().default([]),
+    /** Last time they opened the dashboard (updated at most every few minutes). */
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("partner_members_uniq").on(t.partnerId, t.userId), index("partner_members_user_idx").on(t.userId)],
+);
+
+/** A setup link (/invite/TOKEN) for an owner or a tutor. Good for 14 days, once. */
+export const partnerInvites = pgTable("partner_invites", {
+  id: id(),
+  token: text("token").notNull().unique(),
+  partnerId: uuid("partner_id").notNull().references(() => partners.id, { onDelete: "cascade" }),
+  email: text("email"),
+  role: partnerRoleEnum("role").notNull(),
+  stages: jsonb("stages").$type<string[]>().notNull().default([]),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  usedAt: timestamp("used_at", { withTimezone: true }),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+});
+
+/** Once a partner is live, a new bank account waits for an admin, so a stolen login can't redirect payouts. */
+export const partnerBankChanges = pgTable("partner_bank_changes", {
+  id: id(),
+  partnerId: uuid("partner_id").notNull().references(() => partners.id, { onDelete: "cascade" }),
+  bankName: text("bank_name").notNull(),
+  bankCode: text("bank_code").notNull(),
+  accountNumber: text("account_number").notNull(),
+  accountName: text("account_name").notNull(),
+  requestedBy: uuid("requested_by").references(() => users.id, { onDelete: "set null" }),
+  status: bankChangeStatusEnum("status").notNull().default("pending"),
+  decidedBy: uuid("decided_by").references(() => users.id, { onDelete: "set null" }),
+  decidedAt: timestamp("decided_at", { withTimezone: true }),
+  createdAt: createdAt(),
+});
+
+/** What a partner earned on one payment. Paystack's split already paid it; this is the record. */
+export const commissions = pgTable(
+  "commissions",
+  {
+    id: id(),
+    partnerId: uuid("partner_id").notNull().references(() => partners.id, { onDelete: "cascade" }),
+    paymentId: uuid("payment_id").notNull().unique().references(() => payments.id, { onDelete: "cascade" }),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    amountNaira: integer("amount_naira").notNull(),
+    status: commissionStatusEnum("status").notNull().default("paid"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("commissions_partner_idx").on(t.partnerId, t.createdAt)],
+);
+
+/** An admin's offer, shared as /d/CODE. Partners never give discounts, and a discount never cuts their share. */
+export const discounts = pgTable("discounts", {
+  id: id(),
+  code: text("code").notNull().unique(),
+  label: text("label").notNull(),
+  percentOff: integer("percent_off"),
+  nairaOff: integer("naira_off"),
+  /** Null = every path. */
+  path: pathEnum("path"),
+  startsAt: timestamp("starts_at", { withTimezone: true }).notNull().defaultNow(),
+  endsAt: timestamp("ends_at", { withTimezone: true }),
+  maxUses: integer("max_uses"),
+  firstPaymentOnly: boolean("first_payment_only").notNull().default(true),
+  active: boolean("active").notNull().default(true),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+});
+
+/* ───────────────────────── Site ───────────────────────── */
+
+export const bookingKindEnum = pgEnum("booking_kind", ["demo", "centre", "school", "student"]);
+export const bookingStatusEnum = pgEnum("booking_status", ["new", "contacted", "done"]);
+
+/** "Book a session" on the marketing site. Someone at IntelQA calls them back. */
+export const sessionBookings = pgTable(
+  "session_bookings",
+  {
+    id: id(),
+    kind: bookingKindEnum("kind").notNull(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone").notNull(),
+    organisation: text("organisation"),
+    role: text("role"),
+    interest: text("interest"),
+    preferredDate: date("preferred_date"),
+    preferredTime: text("preferred_time"),
+    message: text("message"),
+    status: bookingStatusEnum("status").notNull().default("new"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("bookings_status_idx").on(t.status, t.createdAt)],
 );

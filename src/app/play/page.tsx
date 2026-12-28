@@ -1,15 +1,14 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { odb, type OfflineAttempt, type OfflineQuestion } from "@/lib/offline";
 import { bundleQuestions, gradeLocally } from "@/lib/grade-local";
 import { syncAll } from "@/lib/sync";
 import { Gate } from "@/components/gate";
 import { KeyedBySearch } from "@/components/keyed";
-import { Runner, type Driver } from "@/components/session/runner";
-import { EmptyState, Screen } from "@/components/ui/kit";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/icon";
+import { Runner, SessionBar, type Driver } from "@/components/session/runner";
+import { ButtonLink } from "@/components/ui/button";
+import { StatePage } from "@/components/practice/ui";
 
 /** Runs a session from a downloaded course with no connection. */
 export default function PlayPage() {
@@ -52,8 +51,8 @@ function Play() {
       });
     return {
       mode: attempt.mode,
-      title: attempt.mode === "exam" ? "Exam simulation · offline" : attempt.mode === "topic" ? "Topic practice · offline" : "Quick drill · offline",
-      subtitle: attempt.title,
+      title: attempt.courseCode,
+      subtitle: attempt.title.replace(" · ", ", "),
       questions,
       initial: attempt.answers,
       deadline: attempt.deadlineAt ? Date.parse(attempt.deadlineAt) : null,
@@ -88,16 +87,34 @@ function Play() {
 
   if (missing) {
     return (
-      <Screen>
-        <EmptyState glyph="alert" title="This session isn't on this phone">It may have been cleared with the browser&apos;s data.</EmptyState>
-        <div className="p-5"><Button full onClick={() => router.push("/home")}>Go home</Button></div>
-      </Screen>
+      <Page>
+        <StatePage
+          head={<SessionBar title="Practise" onClose={() => router.push("/home")} />}
+          glyph="alert"
+          title="This is not on this phone any more"
+          actions={<ButtonLink href="/home" full className="lg:w-auto lg:flex-none">Go to Home</ButtonLink>}
+        >
+          It may have been cleared with the browser&apos;s data. Your saved courses are still on Practise.
+        </StatePage>
+      </Page>
     );
   }
-  if (!driver) return <Screen className="items-center justify-center"><Spinner size={32} color="var(--accent)" /></Screen>;
+  if (!driver) {
+    return (
+      <Page>
+        <StatePage head={<SessionBar title="Opening" onClose={() => router.push("/home")} />} spinner title="Getting your exam ready">
+          The clock starts when the first question shows.
+        </StatePage>
+      </Page>
+    );
+  }
+  return <Runner d={driver} onDone={(url) => router.replace(url)} />;
+}
+
+function Page({ children }: { children: ReactNode }) {
   return (
-    <Screen>
-      <Runner d={driver} onDone={(url) => router.replace(url)} />
-    </Screen>
+    <div className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col px-6 lg:max-w-[720px] lg:px-0 lg:pt-6" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      {children}
+    </div>
   );
 }

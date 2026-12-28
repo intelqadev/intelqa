@@ -1,22 +1,21 @@
 "use client";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useState } from "react";
-import { api } from "@/lib/api";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { useApi } from "@/lib/use-api";
-import { odb, type OfflineAttempt } from "@/lib/offline";
+import { odb, type CourseBundle, type OfflineAttempt } from "@/lib/offline";
 import { bundleQuestions, gradeLocally } from "@/lib/grade-local";
 import { useInstall } from "@/lib/install";
-import { startOnline } from "@/lib/start";
-import { askForPremium } from "@/lib/premium";
-import { PremiumTag } from "@/components/premium";
-import type { GradeResult, Result } from "@/lib/types";
+import { startOffline, startOnline } from "@/lib/start";
+import type { Board, GradeResult, Home } from "@/lib/types";
 import { Gate } from "@/components/gate";
 import { KeyedBySearch } from "@/components/keyed";
-import { AppBar, Bar, Card, Screen, Sheet, fmtClock } from "@/components/ui/kit";
+import { Banner, Bar, Skeleton, fmtClock } from "@/components/ui/kit";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Icon, Spinner } from "@/components/ui/icon";
+import { Icon, type Glyph } from "@/components/ui/icon";
 import { Mark } from "@/components/ui/logo";
+import { DailyResult } from "@/components/practice/daily";
+import { AppFrame, BackBar, LevelRing, Modal, ModalText, ModalTitle, NavyButton, QuietButton, Ring, StatePage, ordinal, plural } from "@/components/practice/ui";
+import { resultTitle, type ResultMore } from "@/components/practice/titles";
 import { BADGES, MODES, levelFor } from "@/shared/game";
 
 export default function ResultPage() {
@@ -37,15 +36,169 @@ function Router() {
   return c ? <OfflineResult clientId={c} /> : <OnlineResult id={sp.get("id") ?? ""} />;
 }
 
-function tone(pct: number) {
-  return pct >= 70 ? "var(--ok-text)" : pct >= 50 ? "var(--flag-text)" : "var(--bad-text)";
-}
-function barColor(pct: number) {
-  return pct >= 80 ? "var(--ok)" : pct >= 60 ? "var(--flag)" : "var(--bad)";
+const num = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+
+function penaltyEach(neg: number) {
+  return neg === 0.25 ? "a quarter each" : neg === 0.5 ? "half a mark each" : neg === 1 ? "a mark each" : `${num(neg)} each`;
 }
 
+async function share(text: string) {
+  const msg = `${text} ${window.location.origin}`;
+  if (navigator.share) await navigator.share({ text: msg }).catch(() => {});
+  else window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+}
+
+type Topic = { topicId: string | null; name: string; correct: number; total: number };
+
+/** Weakest first; ties go to the topic with more questions, since it costs more marks. */
+function weakestFirst(list: Topic[]) {
+  return [...list].filter((t) => t.total > 0).sort((a, b) => a.correct / a.total - b.correct / b.total || b.total - a.total);
+}
+
+function Chip({ children }: { children: ReactNode }) {
+  return <span className="rounded-[10px] bg-raised px-3 py-1.5 text-[15px] font-bold tabular">{children}</span>;
+}
+
+/**
+ * F1–F5 body. Phones: one column with actions at the bottom. Desktop: the ring and main actions
+ * on the left, the title, notes and every topic with bars on the right.
+ */
+function ResultBody({
+  title,
+  onClose,
+  shareText,
+  ring,
+  chips,
+  notes,
+  minus,
+  rankLine,
+  topics,
+  topicsHidden,
+  practise,
+  reviewHref,
+  reviewCount,
+  extra,
+}: {
+  title: string;
+  onClose: () => void;
+  shareText: string;
+  ring: { right: number; wrong: number; total: number; value: string; max: number };
+  chips: ReactNode;
+  notes?: ReactNode;
+  minus?: { right: number; wrong: number; blank: number; neg: number; score: string; max: number } | null;
+  rankLine?: ReactNode;
+  topics: Topic[];
+  topicsHidden?: number;
+  practise?: { name: string; busy: boolean; go: () => void } | null;
+  reviewHref: string;
+  reviewCount: number;
+  extra?: ReactNode;
+}) {
+  const weak = topics.filter((t) => t.correct < t.total).slice(0, 3);
+  const review = `Review all ${plural(reviewCount, "answer")}`;
+  const primary = practise ? (
+    <Button full loading={practise.busy} onClick={practise.go}>Practise {practise.name}</Button>
+  ) : (
+    <ButtonLink href={reviewHref} full>{review}</ButtonLink>
+  );
+  return (
+    <>
+      <BackBar
+        lead="close"
+        onBack={onClose}
+        title={<span className="lg:hidden">{title}</span>}
+        right={
+          <button type="button" aria-label="Share your score" onClick={() => share(shareText)} className="-mr-3 flex h-11 w-11 items-center justify-center rounded-xl hover:bg-raised">
+            <Icon name="share" size={26} />
+          </button>
+        }
+      />
+      <div className="flex flex-1 flex-col gap-6 pb-6 lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-x-24 lg:pb-0">
+        <section className="flex flex-col gap-5 lg:sticky lg:top-6">
+          {notes && <div className="flex flex-col gap-3 lg:hidden">{notes}</div>}
+          <div className="w-full max-w-[290px] self-center lg:max-w-[320px]">
+            <Ring right={ring.right} wrong={ring.wrong} total={ring.total} value={ring.value} sub={`out of ${num(ring.max)}`} />
+          </div>
+          <div className="flex flex-wrap justify-center gap-2.5">{chips}</div>
+          <div className="hidden flex-col gap-3 lg:flex">
+            {primary}
+            {practise && <ButtonLink href={reviewHref} kind="secondary" full>{review}</ButtonLink>}
+          </div>
+        </section>
+
+        <section className="flex flex-col gap-6">
+          <h1 className="hidden font-display text-[40px] leading-tight lg:block">{title}</h1>
+          {notes && <div className="hidden flex-col gap-3 lg:flex">{notes}</div>}
+          {minus && (
+            <dl className="flex flex-col gap-2 rounded-[20px] bg-raised px-5 py-4 text-[17px]">
+              <Line label={`${num(minus.right)} right`} value={`+${num(minus.right)}`} />
+              <Line label={`${num(minus.wrong)} wrong, ${penaltyEach(minus.neg)}`} value={minus.wrong ? `−${num(minus.wrong * minus.neg)}` : "0"} />
+              <Line label={`${num(minus.blank)} left blank`} value="0" />
+              <div className="mt-2 flex justify-between border-t border-line pt-3 font-bold">
+                <dt>Your score</dt>
+                <dd className="tabular">{minus.score} of {num(minus.max)}</dd>
+              </div>
+            </dl>
+          )}
+          {rankLine && <Banner icon="board">{rankLine}</Banner>}
+
+          {weak.length > 0 && (
+            <div className="flex flex-col lg:hidden">
+              <h2 className="pb-2 text-[22px] font-bold">Your weakest topics</h2>
+              {weak.map((t) => (
+                <div key={t.name} className="flex items-center justify-between gap-4 border-b border-line py-3.5 text-[17px] last:border-0">
+                  <span className="min-w-0 truncate">{t.name}</span>
+                  <strong className="flex-none tabular">{t.correct} of {t.total}</strong>
+                </div>
+              ))}
+            </div>
+          )}
+          {topics.length > 0 && (
+            <div className="hidden flex-col gap-5 lg:flex">
+              <h2 className="text-[20px] font-bold">By topic, weakest first</h2>
+              {topics.map((t) => (
+                <div key={t.name} className="flex flex-col gap-2.5">
+                  <div className="flex justify-between gap-4 text-[17px]">
+                    <span>{t.name}</span>
+                    <strong className="tabular">{t.correct} of {t.total}</strong>
+                  </div>
+                  <Bar pct={(t.correct / t.total) * 100} />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {!!topicsHidden && (
+            <div className="flex flex-col gap-3 rounded-[20px] bg-sky p-5 text-navy">
+              <strong className="flex items-center gap-3 text-[18px]"><Icon name="gem" size={24} />{plural(topicsHidden, "more topic")}</strong>
+              <span className="text-[15px] leading-relaxed">See every topic and every explanation with Premium.</span>
+              <NavyButton href="/me/premium">See Premium</NavyButton>
+            </div>
+          )}
+          {extra}
+        </section>
+      </div>
+      <div className="flex flex-col gap-3 pb-6 lg:hidden">
+        {practise && <QuietButton href={reviewHref}>{review}</QuietButton>}
+        {primary}
+      </div>
+    </>
+  );
+}
+
+function Line({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex justify-between gap-4">
+      <dt>{label}</dt>
+      <dd className="font-bold tabular">{value}</dd>
+    </div>
+  );
+}
+
+/* ---------- Online ---------- */
+
 function OnlineResult({ id }: { id: string }) {
-  const { data: r } = useApi<Result>(`/attempts/${id}/result`);
+  const { data, error, reload } = useApi<ResultMore>(`/attempts/${id}/result`);
   const router = useRouter();
   const [grade] = useState<GradeResult | null>(() => {
     try {
@@ -55,49 +208,115 @@ function OnlineResult({ id }: { id: string }) {
       return null;
     }
   });
+  const [stage, setStage] = useState<"perfect" | "level" | "result">("perfect");
   const [busy, setBusy] = useState(false);
+  const [badgeOpen, setBadgeOpen] = useState(true);
   const install = useInstall();
   const [installOpen, setInstallOpen] = useState(false);
-  const [levelSeen, setLevelSeen] = useState(false);
+
+  const r = data;
+  const newBadge = grade?.newBadges?.[0] ? BADGES.find((b) => b.key === grade.newBadges[0]) ?? null : null;
+  const perfect = !!r && r.percent === 100 && r.maxScore >= 10;
+  const lvBefore = grade ? levelFor(grade.xpBefore) : null;
+  const lvAfter = grade ? levelFor(grade.totalXp) : null;
+  const levelUp = !!lvBefore && !!lvAfter && lvAfter.n > lvBefore.n;
+  const showStage = stage === "perfect" && !perfect ? (levelUp ? "level" : "result") : stage === "level" && !levelUp ? "result" : stage;
+  // The perfect-score screen already shows its badge.
+  const badgeModal = showStage === "result" && !!newBadge && badgeOpen && !perfect;
 
   useEffect(() => {
-    if (r && install.offer) {
+    if (r && install.offer && showStage === "result" && !badgeModal) {
       const t = setTimeout(() => setInstallOpen(true), 1200);
       return () => clearTimeout(t);
     }
-  }, [r, install.offer]);
+  }, [r, install.offer, showStage, badgeModal]);
 
-  if (!r) return <Screen className="items-center justify-center"><Spinner size={32} color="var(--accent)" /></Screen>;
-
-  // D18: the session that crosses a level line gets its own moment first.
-  const lvBefore = grade ? levelFor(grade.xpBefore) : null;
-  const lvAfter = grade ? levelFor(grade.totalXp) : null;
-  if (lvBefore && lvAfter && lvAfter.n > lvBefore.n && !levelSeen) {
+  if (error && !r) {
     return (
-      <Screen bg="#15132B">
-        <main className="flex flex-1 flex-col items-center justify-center gap-4 px-7 text-center text-white">
-          <span className="font-mono text-[13px] font-bold tracking-[0.08em] text-highlighter">LEVEL {lvAfter.n} UNLOCKED</span>
-          <span className="flex h-[120px] w-[120px] items-center justify-center rounded-full bg-violet" style={{ boxShadow: "0 0 0 10px rgba(91,61,245,0.25), 0 0 0 22px rgba(91,61,245,0.12)" }}>
-            <Icon name="star" size={56} color="#FFD43B" fill="#FFD43B" weight={1.5} />
-          </span>
-          <strong className="font-display text-[44px] leading-none font-extrabold tracking-[-0.04em]">{lvAfter.name}</strong>
-          <span className="text-[15px] leading-relaxed opacity-80">
-            {grade!.totalXp.toLocaleString()} XP.{lvAfter.next ? ` Next up: ${lvAfter.next.name} at ${lvAfter.next.xp.toLocaleString()}.` : " That's the top level."}
-          </span>
-        </main>
-        <div className="flex flex-col gap-2 px-[22px] pt-3 pb-5">
-          <ShareButton text={`I just reached ${lvAfter.name} on IntelQA.`} kind="onAccent" />
-          <button onClick={() => setLevelSeen(true)} className="p-3 text-[15px] font-semibold text-white">Continue</button>
+      <AppFrame narrow>
+        <StatePage
+          head={<BackBar lead="close" href="/home" />}
+          glyph="alert"
+          title="Your result did not load"
+          actions={
+            <>
+              <Button full className="lg:w-auto lg:flex-none" onClick={reload}>Try again</Button>
+              <QuietButton href="/home">Go to Home</QuietButton>
+            </>
+          }
+        >
+          Your answers are saved. Check your connection and try again.
+        </StatePage>
+      </AppFrame>
+    );
+  }
+  if (!r) return <ResultSkeleton />;
+
+  if (r.mode === "daily") return <DailyView r={r} />;
+
+  const title = resultTitle(r);
+
+  // F7
+  if (showStage === "perfect") {
+    return (
+      <div className="fixed inset-0 z-30 flex flex-col overflow-y-auto bg-sky text-navy motion-safe:animate-[page-in_220ms_ease-out]">
+        <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col px-6 pt-16 pb-6 lg:justify-center lg:pt-6">
+          <main className="flex flex-1 flex-col justify-center gap-5 lg:flex-none">
+            <span className="text-[17px] font-bold">{title}</span>
+            <strong className="font-display text-[96px] leading-[0.95] tabular lg:text-[112px]">{num(r.score)} of {num(r.maxScore)}</strong>
+            <span className="text-[22px] font-bold">Every one, in {fmtClock(r.timeTakenSec)}.</span>
+            {newBadge && (
+              <span className="flex items-center gap-4 pt-4">
+                <span className="flex h-[72px] w-[72px] flex-none items-center justify-center rounded-full bg-coral/70"><Icon name={newBadge.glyph as Glyph} size={36} /></span>
+                <span className="flex flex-col">
+                  <strong className="text-[19px]">{newBadge.name}</strong>
+                  <span className="text-[15px]">New badge</span>
+                </span>
+              </span>
+            )}
+          </main>
+          <div className="flex flex-col gap-3 pt-10">
+            <button type="button" onClick={() => setStage(levelUp ? "level" : "result")} className="min-h-11 rounded-[12px] text-[17px] font-bold hover:bg-navy/10">See my result</button>
+            <NavyButton onClick={() => share(`I got ${num(r.score)} of ${num(r.maxScore)} on ${r.course.code}. Every one.`)}>Share on WhatsApp</NavyButton>
+          </div>
         </div>
-      </Screen>
+      </div>
     );
   }
 
-  const weakest = r.breakdown.find((b) => b.topicId && b.correct / b.total < 0.6);
+  // F6
+  if (showStage === "level" && lvAfter) {
+    const span = lvAfter.next ? lvAfter.next.xp - lvAfter.xp : 1;
+    const progress = lvAfter.next ? (grade!.totalXp - lvAfter.xp) / span : 1;
+    return (
+      <div className="fixed inset-0 z-30 flex flex-col overflow-y-auto bg-navy text-white motion-safe:animate-[page-in_220ms_ease-out]">
+        <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col px-6 pt-16 pb-6 lg:justify-center lg:pt-6">
+          <main className="flex flex-1 flex-col justify-center gap-4 lg:flex-none">
+            <span className="self-center pb-8"><LevelRing level={lvAfter.n} progress={Math.max(0.1, progress)} size={232} numberSize={120} /></span>
+            <strong className="font-display text-[44px] leading-[1.05]" style={{ textWrap: "balance" }}>{lvAfter.name}</strong>
+            <span className="text-[19px] text-white/75">Level {lvAfter.n}. You passed {lvAfter.xp.toLocaleString()} points.</span>
+          </main>
+          <div className="flex flex-col gap-3 pt-10">
+            <button type="button" onClick={() => setStage("result")} className="min-h-11 rounded-[12px] text-[17px] font-bold hover:bg-white/10">Keep going</button>
+            <button
+              type="button"
+              onClick={() => share(`I just reached level ${lvAfter.n}, ${lvAfter.name}, on IntelQA.`)}
+              className="inline-flex h-[52px] items-center justify-center rounded-[14px] bg-sky px-6 text-[16px] font-bold text-navy transition-colors duration-[120ms] hover:bg-[#a6dcff]"
+            >
+              Share my level
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const topics = weakestFirst(r.breakdown);
+  const weakest = topics.find((t) => t.topicId && t.correct < t.total) ?? null;
   const missed = r.wrong + r.skipped;
-  const newBadge = grade?.newBadges?.[0] ? BADGES.find((b) => b.key === grade.newBadges[0]) : null;
-  const ranked = MODES[r.mode].ranked;
+  const ranked = MODES[r.mode]?.ranked;
   const moved = grade?.rank?.before && grade.rank.after ? grade.rank.before - grade.rank.after : null;
+  const total = r.correct + r.wrong + r.skipped;
 
   async function practise(topicId: string) {
     setBusy(true);
@@ -108,289 +327,248 @@ function OnlineResult({ id }: { id: string }) {
     }
   }
 
-  const installSheet = (
-    <Sheet open={installOpen} onClose={() => { install.later(); setInstallOpen(false); }} label="Add to home screen">
-      {install.ios ? (
-        <>
-          <strong className="font-display text-2xl leading-tight">Add IntelQA to your home screen</strong>
-          <span className="text-sm leading-relaxed text-ink2">On iPhone, that&apos;s the only way to get streak reminders.</span>
-          <div className="flex items-center gap-3.5"><Step n={1} /><span className="flex-1 text-[15px]">Tap <strong>Share</strong> in Safari&apos;s toolbar</span><Icon name="share" size={18} color="#0A84FF" /></div>
-          <div className="flex items-center gap-3.5"><Step n={2} /><span className="flex-1 text-[15px]">Choose <strong>Add to Home Screen</strong></span><Icon name="plus" size={18} /></div>
-          <Button full onClick={() => { install.later(); setInstallOpen(false); }}>Got it</Button>
-        </>
-      ) : (
-        <>
-          <div className="flex items-center gap-3.5">
-            <span className="flex h-16 w-16 items-center justify-center rounded-[22.5%] bg-violet shadow-card"><Mark size={38} variant="violet" /></span>
-            <div className="flex flex-col"><strong>IntelQA CBT</strong><span className="text-[13px] text-ink2">Free · works offline</span></div>
-          </div>
-          <strong className="font-display text-2xl leading-tight">Put it on your home screen</strong>
-          <span className="text-[15px] leading-relaxed text-ink2">Opens in one tap, full screen, and works with no data. It isn&apos;t a Play Store download.</span>
-          <Button full onClick={async () => { await install.install(); setInstallOpen(false); }}>Add to home screen</Button>
-          <Button full kind="ghost" onClick={() => { install.later(); setInstallOpen(false); }}>Maybe later</Button>
-        </>
+  const notes = (
+    <>
+      {r.flagged && r.reviewStatus === "pending" && (
+        <Banner tone="warn" icon="stopwatch" title="We are checking your rank">This was very fast, so a person is looking at it. Your XP is already added.</Banner>
       )}
-    </Sheet>
+      {r.offline && <Banner icon="offline" title="Taken offline">Offline tests do not change your rank.</Banner>}
+      {r.autoSubmitted && <Banner icon="stopwatch">Time ran out, so we submitted what you had. Blanks count as skipped.</Banner>}
+    </>
   );
+  const hasNotes = (r.flagged && r.reviewStatus === "pending") || r.offline || r.autoSubmitted;
 
-  // C02: perfect score, badge inside the result.
-  if (r.percent === 100 && r.maxScore >= 10) {
-    return (
-      <Screen bg="#5B3DF5">
-        <div className="flex justify-between px-2 pt-1.5 text-white">
-          <button aria-label="Close" onClick={() => router.push("/home")} className="flex h-11 w-11 items-center justify-center"><Icon name="close" size={22} color="#FFFFFF" /></button>
-        </div>
-        <main className="flex flex-1 flex-col items-center gap-3.5 px-6 pt-2.5 text-center text-white">
-          <span className="font-mono text-[11px] tracking-wide opacity-85">{r.course.code} · {MODES[r.mode].label.toUpperCase()}</span>
-          <strong className="font-display text-[96px] leading-[0.9] font-extrabold tracking-[-0.06em]">{r.score}/{r.maxScore}</strong>
-          <span>Every one. In {fmtClock(r.timeTakenSec)}.</span>
-          {newBadge && (
-            <div className="mt-2.5 flex w-full flex-col items-center gap-2.5 rounded-[22px] bg-white p-[18px] text-exam-ink">
-              <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-highlighter" style={{ boxShadow: "0 0 0 6px #FFF6CC" }}>
-                <Icon name={newBadge.glyph} size={36} color="#15132B" fill="#15132B" weight={1.5} />
-              </span>
-              <span className="font-mono text-[11px] font-bold tracking-wide text-violet-deep">BADGE UNLOCKED</span>
-              <strong className="font-display text-[22px]">{newBadge.name}</strong>
-              <span className="text-sm text-[#4A4860]">{newBadge.sub}</span>
-            </div>
-          )}
-          <span className="flex items-center gap-1.5 rounded-full bg-highlighter px-3 py-1.5 font-mono text-sm font-bold text-exam-ink">
-            <Icon name="bolt" size={15} color="#15132B" fill="#15132B" weight={1.5} />+{r.xpEarned} XP
-          </span>
-        </main>
-        <div className="flex flex-col gap-2 px-5 pt-3 pb-5">
-          <ShareButton text={`I got ${r.score}/${r.maxScore} on ${r.course.code}. Your turn 👀`} kind="onAccent" />
-          <button onClick={() => router.push("/home")} className="p-3 text-[15px] font-semibold text-white">Done</button>
-        </div>
-        {installSheet}
-      </Screen>
-    );
+  let rankLine: ReactNode = null;
+  if (ranked && !r.flagged && !r.offline) {
+    if (r.rank) {
+      rankLine = moved && moved > 0
+        ? `You moved up ${plural(moved, "place")} to ${ordinal(r.rank.position)} in ${r.course.code}.`
+        : `You are ${ordinal(r.rank.position)} of ${r.rank.total.toLocaleString()} in ${r.course.code}.`;
+    } else {
+      const left = Math.max(1, 3 - r.rankedAttempts);
+      rankLine = `${plural(left, "more test")} to get ranked in ${r.course.code}.`;
+    }
   }
 
   return (
-    <Screen>
-      <AppBar lead="close" onLead={() => router.push("/home")} />
-      <main className="flex flex-1 flex-col gap-3 px-5">
-        <div className="flex flex-col gap-0.5">
-          <span className="label">{r.course.code} · {MODES[r.mode].label}</span>
-          <div className="flex flex-wrap items-baseline gap-2.5">
-            <strong className="font-display text-[64px] leading-none font-extrabold tracking-[-0.05em]">
-              {r.negativeMark > 0 ? r.score : `${r.score}/${r.maxScore}`}
-            </strong>
-            <span className="font-display text-[28px] font-bold" style={{ color: tone(r.percent) }}>
-              {r.negativeMark > 0 ? `/${r.maxScore} · ` : ""}{Math.round(r.percent)}%
-            </span>
-          </div>
-          {r.autoSubmitted && <span className="text-[13px] text-ink3">Submitted automatically when time ran out.</span>}
-        </div>
-
-        <div className="flex gap-2">
-          <Card className="flex flex-1 flex-col gap-0.5 rounded-[14px] px-3 py-2.5">
-            <span className="text-xs text-ink2">Time</span>
-            <strong className="font-mono text-base">{fmtClock(r.timeTakenSec)}</strong>
-          </Card>
-          <div className="flex flex-1 flex-col gap-0.5 rounded-[14px] bg-highlighter px-3 py-2.5 text-exam-ink">
-            <span className="text-xs">XP{grade && grade.xp.multiplier > 1 ? ` · ${grade.xp.multiplier}× streak` : " earned"}</span>
-            <strong className="font-mono text-base">+{r.xpEarned}</strong>
-          </div>
-        </div>
-
-        {newBadge && (
-          <div className="flex items-center gap-3 rounded-[18px] border border-line bg-surface p-3.5">
-            <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-highlighter" style={{ boxShadow: "0 0 0 4px #FFF6CC" }}>
-              <Icon name={newBadge.glyph} size={24} color="#15132B" />
-            </span>
-            <div className="flex flex-col">
-              <span className="font-mono text-[11px] font-bold tracking-wide text-accent-text">BADGE UNLOCKED</span>
-              <strong className="text-[15px]">{newBadge.name}</strong>
-              <span className="text-[13px] text-ink2">{newBadge.sub}</span>
-            </div>
-          </div>
-        )}
-
-        {/* C05 */}
-        {r.flagged && r.reviewStatus === "pending" && (
-          <div className="flex flex-col gap-2 rounded-[18px] bg-flag-tint p-4 text-flag-text">
-            <div className="flex items-center gap-2.5"><Icon name="shield" size={22} /><strong className="text-[15px]">Rank update is being checked</strong></div>
-            <span className="text-sm leading-relaxed">That was under 3 seconds a question. We check very fast runs before they go on the board to keep it fair. Most checks finish within a day. Your XP is already added.</span>
-          </div>
-        )}
-
-        {/* C06 */}
-        {r.negativeMark > 0 && (
-          <Card className="flex flex-col">
-            <Row icon="check" color="var(--ok-text)" label={`${r.correct} correct`} value={`+${r.correct.toFixed(2)}`} />
-            <Row icon="cross" color="var(--bad-text)" label={`${r.wrong} wrong × −${r.negativeMark}`} value={`−${(r.wrong * r.negativeMark).toFixed(2)}`} valueColor="var(--bad-text)" />
-            <Row icon="minus" color="var(--ink3)" label={`${r.skipped} skipped`} value="0.00" valueColor="var(--ink3)" />
-            <div className="flex justify-between px-3.5 py-3 text-[15px] font-bold"><span>Score</span><span className="font-mono">{r.score.toFixed(2)}</span></div>
-          </Card>
-        )}
-
-        {/* C01 rank / C04 not ranked yet */}
-        {ranked && !r.flagged && !r.offline && (r.rank ? (
-          <div className="flex items-center gap-3 rounded-[18px] bg-accent px-4 py-3.5 text-on-accent">
-            <Icon name={moved && moved > 0 ? "arrowUp" : "board"} size={26} weight={2.6} />
-            <div className="flex flex-1 flex-col gap-0.5">
-              <strong className="text-base">{moved && moved > 0 ? `You moved up ${moved} place${moved === 1 ? "" : "s"}` : `You're #${r.rank.position} in ${r.course.code}`}</strong>
-              <span className="text-[13px] opacity-90">
-                #{r.rank.position} of {r.rank.total.toLocaleString()}
-                {r.rank.ahead ? ` · ${r.rank.ahead.name} is ${r.rank.ahead.gap || "just"} ${r.rank.ahead.gap === 1 ? "place" : r.rank.ahead.gap ? "places" : ""} ahead` : ""}
-              </span>
-            </div>
-          </div>
-        ) : (
-          <Card className="flex flex-col gap-3 rounded-[18px] p-4">
-            <div className="flex items-center gap-2.5"><Icon name="board" size={22} color="var(--accent-text)" /><strong className="text-[15px]">{Math.max(1, 3 - r.rankedAttempts)} more session{3 - r.rankedAttempts === 1 ? "" : "s"} to get ranked</strong></div>
-            <div className="flex gap-1.5">{[0, 1, 2].map((n) => <span key={n} className="h-2.5 flex-1 rounded" style={{ background: n < r.rankedAttempts ? "var(--accent)" : "var(--raised)" }} />)}</div>
-            <span className="text-sm leading-relaxed text-ink2">Course boards need 3 drills or exams so one lucky run can&apos;t top them.</span>
-          </Card>
-        ))}
-
-        {/* C03: facts first, one next step */}
-        {r.percent < 40 && weakest && (
-          <Card className="flex flex-col gap-1.5 rounded-[18px] p-3.5">
-            <strong className="text-[15px]">Most marks went on {weakest.name.toLowerCase()}</strong>
-            <span className="text-sm leading-relaxed text-ink2">{weakest.total - weakest.correct} of your {missed} misses were on this one topic.</span>
-          </Card>
-        )}
-
-        {r.breakdown.length > 1 && (
+    <AppFrame>
+      <ResultBody
+        title={title}
+        onClose={() => router.push("/home")}
+        shareText={`I got ${num(r.score)} of ${num(r.maxScore)} on ${r.course.code}. Think you can beat me?`}
+        ring={{ right: r.correct, wrong: r.wrong, total, value: num(r.score), max: r.maxScore }}
+        chips={
           <>
-            <span className="label pt-1">By topic</span>
-            <div className="flex flex-col gap-2.5">
-              {r.breakdown.slice(0, 6).map((b) => {
-                const pct = (b.correct / b.total) * 100;
-                return (
-                  <div key={b.name} className="flex flex-col gap-1.5">
-                    <div className="flex justify-between text-sm"><span>{b.name}</span><strong className="font-mono" style={{ color: tone(pct) }}>{b.correct}/{b.total}</strong></div>
-                    <Bar pct={pct} color={barColor(pct)} />
-                  </div>
-                );
-              })}
-            </div>
-            {!!r.topicsHidden && (
-              <button onClick={() => askForPremium("See how you did on every topic with Premium.")} className="flex items-center justify-between gap-3 py-1 text-left text-sm text-ink2">
-                {r.topicsHidden} more topic{r.topicsHidden === 1 ? "" : "s"}<PremiumTag />
-              </button>
-            )}
+            <Chip>{fmtClock(r.timeTakenSec)} taken</Chip>
+            <Chip>+{r.xpEarned.toLocaleString()} XP</Chip>
+            {grade && grade.xp.multiplier > 1 && <Chip>{grade.xp.multiplier}× streak</Chip>}
           </>
-        )}
-      </main>
-      <div className="flex flex-col gap-2 px-5 pt-3 pb-4">
-        {r.percent < 40 && weakest ? (
-          <>
-            <Button full loading={busy} onClick={() => practise(weakest.topicId!)}>Practise {weakest.name.toLowerCase()}</Button>
-            <ButtonLink href={`/review?id=${id}`} kind="outline" full>Review {missed} answer{missed === 1 ? "" : "s"}</ButtonLink>
-          </>
-        ) : (
-          <>
-            <ButtonLink href={`/review?id=${id}${missed ? "" : "&filter=all"}`} full>{missed ? `Review ${missed} answer${missed === 1 ? "" : "s"}` : "Review answers"}</ButtonLink>
-            {weakest ? (
-              <Button kind="ghost" full loading={busy} onClick={() => practise(weakest.topicId!)}>Practise {weakest.name.toLowerCase()}</Button>
-            ) : (
-              <ShareButton text={`I got ${r.score}/${r.maxScore} on ${r.course.code}. Think you can beat me?`} kind="ghost" />
-            )}
-          </>
-        )}
-        {r.mode === "quiz" && r.quizId && <ButtonLink href={`/quiz?id=${r.quizId}`} kind="tonal" full>Sit this quiz again</ButtonLink>}
-        {r.paperId && (r.mode === "exam" || r.mode === "challenge") && <ChallengeButton paperId={r.paperId} code={r.course.code} score={`${r.score}/${r.maxScore}`} />}
-      </div>
-      {installSheet}
-    </Screen>
-  );
-}
-
-/** D09: the link carries your best score on this paper, so the friend knows the target. */
-function ChallengeButton({ paperId, code, score }: { paperId: string; code: string; score: string }) {
-  const [busy, setBusy] = useState(false);
-  return (
-    <Button
-      kind="tonal"
-      icon="trophy"
-      full
-      loading={busy}
-      onClick={async () => {
-        setBusy(true);
-        try {
-          const ch = await api<{ code: string }>("/challenges", { method: "POST", body: { paperId } });
-          const text = `I got ${score} on ${code}. Your turn 👀 ${window.location.origin}/c/${ch.code}`;
-          if (navigator.share) await navigator.share({ text }).catch(() => {});
-          else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-        } finally {
-          setBusy(false);
         }
-      }}
-    >
-      Challenge a friend
-    </Button>
+        notes={hasNotes ? notes : null}
+        minus={r.negativeMark > 0 ? { right: r.correct, wrong: r.wrong, blank: r.skipped, neg: r.negativeMark, score: num(r.score), max: r.maxScore } : null}
+        rankLine={rankLine}
+        topics={topics}
+        topicsHidden={r.topicsHidden}
+        practise={weakest ? { name: weakest.name, busy, go: () => practise(weakest.topicId!) } : null}
+        reviewHref={`/review?id=${id}${missed ? "" : "&filter=all"}`}
+        reviewCount={total}
+        extra={
+          <div className="flex flex-col gap-3">
+            {r.paperId && (r.mode === "exam" || r.mode === "challenge") && <ChallengeButton paperId={r.paperId} />}
+            {r.mode === "quiz" && r.quizId && <ButtonLink href={`/quiz?id=${r.quizId}`} kind="secondary" full>Sit this quiz again</ButtonLink>}
+          </div>
+        }
+      />
+
+      {/* F8 */}
+      {newBadge && (
+        <Modal open={badgeModal} onClose={() => setBadgeOpen(false)} label={`New badge: ${newBadge.name}`}>
+          <span className="flex h-28 w-28 items-center justify-center rounded-full bg-sun text-navy"><Icon name={newBadge.glyph as Glyph} size={52} /></span>
+          <ModalTitle>{newBadge.name}</ModalTitle>
+          <ModalText>{BADGE_LINES[newBadge.key] ?? `${newBadge.sub}.`}</ModalText>
+          <div className="flex flex-col gap-2.5">
+            <Button full onClick={() => setBadgeOpen(false)}>Keep going</Button>
+            <QuietButton href="/me/badges">See all badges</QuietButton>
+          </div>
+        </Modal>
+      )}
+      <InstallModal open={installOpen} onClose={() => { install.later(); setInstallOpen(false); }} ios={install.ios} onInstall={async () => { await install.install(); setInstallOpen(false); }} />
+    </AppFrame>
   );
 }
 
-function Step({ n }: { n: number }) {
-  return <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-accent-tint font-mono font-bold text-accent-text">{n}</span>;
-}
+const BADGE_LINES: Record<string, string> = {
+  week_one: "Seven days in a row. You also earned a streak freeze.",
+  month_mode: "Thirty days in a row.",
+  clean_sheet: "Your first perfect score.",
+  first_blood: "Your first full exam, done.",
+};
 
-function Row({ icon, color, label, value, valueColor }: { icon: "check" | "cross" | "minus"; color: string; label: string; value: string; valueColor?: string }) {
+/** D11 for a daily challenge that was just finished. */
+function DailyView({ r }: { r: ResultMore }) {
+  const router = useRouter();
+  const { data: board } = useApi<Board>(`/leaderboard?board=daily&course=${r.course.id}`);
+  const { data: home } = useApi<Home>("/me/home");
   return (
-    <div className="flex justify-between border-b border-line2 px-3.5 py-3 text-[15px]">
-      <span className="flex items-center gap-2"><Icon name={icon} size={16} color={color} weight={2.6} />{label}</span>
-      <strong className="font-mono" style={{ color: valueColor }}>{value}</strong>
-    </div>
+    <AppFrame narrow>
+      <DailyResult
+        score={r.correct}
+        wrong={r.wrong}
+        total={r.correct + r.wrong + r.skipped}
+        rank={board?.me?.rank ?? null}
+        players={board?.total ?? null}
+        seconds={r.timeTakenSec}
+        resetsAt={board?.resetsAt ?? home?.daily?.resetsAt ?? null}
+        reviewHref={`/review?id=${r.id}&filter=all`}
+        onClose={() => router.push("/home")}
+      />
+    </AppFrame>
   );
 }
 
-function ShareButton({ text, kind }: { text: string; kind: "onAccent" | "ghost" }) {
-  const url = typeof window !== "undefined" ? window.location.origin : "";
+/** H9 makes the link (it carries your best score on this paper, so the friend knows the target). */
+function ChallengeButton({ paperId }: { paperId: string }) {
+  return <ButtonLink href={`/c/new?paper=${paperId}`} kind="secondary" icon="users" full>Challenge a friend</ButtonLink>;
+}
+
+/** F9 (Android and desktop) and F10 (iPhone, where Safari has no install prompt). */
+function InstallModal({ open, onClose, ios, onInstall }: { open: boolean; onClose: () => void; ios: boolean; onInstall: () => void }) {
   return (
-    <Button
-      kind={kind}
-      icon="share"
-      full
-      onClick={async () => {
-        const msg = `${text} ${url}`;
-        if (navigator.share) await navigator.share({ text: msg }).catch(() => {});
-        else window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
-      }}
-    >
-      Share to WhatsApp
-    </Button>
+    <Modal open={open} onClose={onClose} label="Put IntelQA on your home screen">
+      <span className="flex h-[72px] w-[72px] items-center justify-center rounded-[20px] bg-sky"><Mark size={30} variant="navy" /></span>
+      <ModalTitle>Put IntelQA on your home screen</ModalTitle>
+      {ios ? (
+        <>
+          <ModalText>On iPhone this is the only way to get streak reminders.</ModalText>
+          <ol className="flex flex-col">
+            {([["Tap Share in Safari", "share"], ["Tap Add to Home Screen", "plus"], ["Tap Add", null]] as const).map(([text, glyph], n) => (
+              <li key={text} className="flex items-center gap-4 border-b border-line py-3 last:border-0">
+                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-sky text-[15px] font-bold text-navy">{n + 1}</span>
+                <strong className="flex-1 text-[17px]">{text}</strong>
+                {glyph && <Icon name={glyph} size={24} />}
+              </li>
+            ))}
+          </ol>
+          <Button full onClick={onClose}>Got it</Button>
+        </>
+      ) : (
+        <>
+          <ModalText>It opens faster and works with no data. Nothing to download from a store.</ModalText>
+          <div className="flex flex-col gap-2.5">
+            <Button full onClick={onInstall}>Add it</Button>
+            <QuietButton onClick={onClose}>Not now</QuietButton>
+          </div>
+        </>
+      )}
+    </Modal>
   );
 }
 
-/** Finished offline: provisional score from the downloaded key, synced later. */
+function ResultSkeleton() {
+  return (
+    <AppFrame>
+      <div className="flex h-16 items-center"><Skeleton className="h-6 w-48" /></div>
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-x-24" aria-busy="true" aria-label="Loading your result">
+        <div className="flex flex-col items-center gap-5">
+          <Skeleton className="aspect-square w-full max-w-[290px] rounded-full" />
+          <Skeleton className="h-9 w-64" />
+        </div>
+        <div className="flex flex-col gap-4">
+          <Skeleton className="h-14 w-full" />
+          <Skeleton className="h-6 w-48" />
+          {[0, 1, 2].map((n) => <Skeleton key={n} className="h-10 w-full" />)}
+        </div>
+      </div>
+    </AppFrame>
+  );
+}
+
+/* ---------- Offline (F4) ---------- */
+
+/** Finished offline: provisional score from the downloaded key, sent later. */
 function OfflineResult({ clientId }: { clientId: string }) {
   const router = useRouter();
   const [a, setA] = useState<OfflineAttempt | null>(null);
+  const [bundle, setBundle] = useState<CourseBundle | null>(null);
   const [g, setG] = useState<ReturnType<typeof gradeLocally> | null>(null);
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const [missing, setMissing] = useState(false);
+  const [busy, setBusy] = useState(false);
+
   useEffect(() => {
     (async () => {
       const row = await odb().offlineAttempts.get(clientId);
-      if (!row) return;
-      const { map } = await bundleQuestions(row.courseId);
+      if (!row) return setMissing(true);
+      const { map, bundle } = await bundleQuestions(row.courseId);
+      // Topic counts from the downloaded course, same as the server's breakdown.
+      const names = new Map((bundle?.data.topics ?? []).map((t) => [t.id, t.name]));
+      const by = new Map<string, Topic>();
+      for (const qid of row.questionIds) {
+        const q = map.get(qid);
+        if (!q?.topicId || !names.has(q.topicId)) continue;
+        const t = by.get(q.topicId) ?? { topicId: q.topicId, name: names.get(q.topicId)!, correct: 0, total: 0 };
+        t.total++;
+        if (row.answers[qid]?.choice != null && row.answers[qid].choice === q.correctOption) t.correct++;
+        by.set(q.topicId, t);
+      }
+      setTopics(weakestFirst([...by.values()]));
+      setBundle(bundle ?? null);
       setA(row);
       setG(gradeLocally(row, map));
     })();
   }, [clientId]);
-  const pct = useMemo(() => (g ? Math.max(0, (g.score / g.maxScore) * 100) : 0), [g]);
-  if (!a || !g) return <Screen className="items-center justify-center"><Spinner size={32} color="var(--accent)" /></Screen>;
+
+  if (missing) {
+    return (
+      <AppFrame narrow>
+        <StatePage head={<BackBar lead="close" href="/home" />} glyph="alert" title="This result is not on this phone" actions={<ButtonLink href="/home" full className="lg:w-auto lg:flex-none">Go to Home</ButtonLink>}>
+          It may have been cleared with the browser&apos;s data. If it was sent, it is in your history.
+        </StatePage>
+      </AppFrame>
+    );
+  }
+  if (!a || !g) return <ResultSkeleton />;
+
+  const weakest = topics.find((t) => t.topicId && t.correct < t.total) ?? null;
+  const total = a.questionIds.length;
+  const title = a.title.replace(" · ", ", ");
+
+  async function practise(topicId: string) {
+    if (!bundle) return;
+    setBusy(true);
+    try {
+      router.push(await startOffline(bundle, { mode: "topic", topicId }));
+    } catch {
+      setBusy(false);
+    }
+  }
+
   return (
-    <Screen>
-      <AppBar lead="close" onLead={() => router.push("/home")} />
-      <main className="flex flex-1 flex-col gap-3 px-5">
-        <span className="label">{a.title}</span>
-        <div className="flex items-baseline gap-2.5">
-          <strong className="font-display text-[64px] leading-none font-extrabold tracking-[-0.05em]">{g.score}/{g.maxScore}</strong>
-          <span className="font-display text-[28px] font-bold" style={{ color: tone(pct) }}>{Math.round(pct)}%</span>
-        </div>
-        <div className="flex gap-2.5 rounded-2xl bg-raised px-3.5 py-3 text-[13px] leading-relaxed text-ink2">
-          <Icon name="cloud" size={20} />
-          <span>{a.synced ? "Synced. XP has been added to your profile." : "Provisional: scored with the answer key on this phone. XP is added once it syncs. Offline sessions don't change your course rank."}</span>
-        </div>
-      </main>
-      <div className="flex flex-col gap-2 px-5 pt-3 pb-4">
-        <ButtonLink href={`/review?c=${clientId}`} full>Review {g.wrong + g.skipped} answer{g.wrong + g.skipped === 1 ? "" : "s"}</ButtonLink>
-        <Link href="/home" className="p-3 text-center font-semibold text-accent-text">Done</Link>
-      </div>
-    </Screen>
+    <AppFrame>
+      <ResultBody
+        title={title}
+        onClose={() => router.push("/home")}
+        shareText={`I got ${num(g.score)} of ${num(g.maxScore)} on ${a.courseCode}.`}
+        ring={{ right: g.correct, wrong: g.wrong, total, value: num(g.score), max: g.maxScore }}
+        chips={
+          <>
+            {a.timeTakenSec != null && <Chip>{fmtClock(a.timeTakenSec)} taken</Chip>}
+            <Chip>{a.synced ? "XP added" : "XP added later"}</Chip>
+          </>
+        }
+        notes={
+          a.synced ? (
+            <Banner tone="ok" icon="check" title="Sent">Your XP has been added. Offline tests do not change your rank.</Banner>
+          ) : (
+            <Banner icon="offline" title="Provisional score">Scored on this phone. It will send when you are online. Offline tests do not change your rank.</Banner>
+          )
+        }
+        minus={a.negativeMark > 0 ? { right: g.correct, wrong: g.wrong, blank: g.skipped, neg: a.negativeMark, score: num(g.score), max: g.maxScore } : null}
+        topics={topics}
+        practise={weakest && bundle ? { name: weakest.name, busy, go: () => practise(weakest.topicId!) } : null}
+        reviewHref={`/review?c=${clientId}`}
+        reviewCount={total}
+      />
+    </AppFrame>
   );
 }

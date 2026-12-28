@@ -123,7 +123,11 @@ export function startCardMaking(deckId: string) {
   after(() =>
     makeCards(deckId).catch(async (err) => {
       console.error("[cards]", deckId, err);
-      await db.update(cardDecks).set({ status: "failed", error: err instanceof Error ? err.message : String(err), updatedAt: new Date() }).where(eq(cardDecks.id, deckId));
+      await db
+        .update(cardDecks)
+        // Partner notes carry a review status too; admin decks leave it empty.
+        .set({ status: "failed", reviewStatus: sql`case when ${cardDecks.reviewStatus} is null then null else 'failed'::note_review end`, error: err instanceof Error ? err.message : String(err), updatedAt: new Date() })
+        .where(eq(cardDecks.id, deckId));
     }),
   );
 }
@@ -181,6 +185,9 @@ async function makeCards(deckId: string) {
       .update(cardDecks)
       .set({
         status: "in_review",
+        // Partner notes now wait in the admin review queue.
+        reviewStatus: sql`case when ${cardDecks.reviewStatus} is null then null else 'in_review'::note_review end`,
+        dupesRemoved: made.length - keep.length,
         progress: null,
         error: failed ? `${failed} part${failed === 1 ? "" : "s"} couldn't be read, so some of the material has no cards. Retry, or add those cards by hand.` : null,
         updatedAt: new Date(),

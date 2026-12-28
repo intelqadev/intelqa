@@ -1,11 +1,13 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
-import { Field, Header, Panel, inputCls, useMyCourses } from "@/components/admin/kit";
-import { Banner } from "@/components/ui/kit";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Field, Header, Page as Column, Panel, Select, inputCls, useMyCourses } from "@/components/admin/kit";
+import { DropZone, mb } from "@/components/admin/uploads-bits";
+import { Banner, Tag } from "@/components/ui/kit";
+import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 
 type Page = { id: string; file: File; url: string | null; hash: string; blur: number | null };
@@ -58,7 +60,7 @@ async function blurScore(file: File): Promise<number | null> {
 
 const BLURRY = 35;
 
-/** F05 / F06 */
+/** K6 New upload, K7 upload problems. */
 export default function NewUpload() {
   const router = useRouter();
   const { data: mine } = useMyCourses();
@@ -75,13 +77,13 @@ export default function NewUpload() {
   const [penalty, setPenalty] = useState("0");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [over, setOver] = useState(false);
   const [drag, setDrag] = useState<number | null>(null);
   const [filled, setFilled] = useState<string[]>([]);
   const [noteOpen, setNoteOpen] = useState(false);
   const [notFound, setNotFound] = useState<string | null>(null);
-  const input = useRef<HTMLInputElement>(null);
-  const form = useRef<HTMLDivElement>(null);
+  const swap = useRef<HTMLInputElement>(null);
+  const [swapAt, setSwapAt] = useState<number | null>(null);
+  const keyInput = useRef<HTMLInputElement>(null);
 
   /** Fills empty fields from the paper's name and header ("GST 111 … 2019/2020 First Semester"). */
   async function detect(f: File) {
@@ -120,12 +122,6 @@ export default function NewUpload() {
     }
   }
 
-  function goToForm() {
-    form.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    const first = !courseId ? "f-course" : !session ? "f-session" : "f-time";
-    setTimeout(() => document.getElementById(first)?.focus({ preventScroll: true }), 350);
-  }
-
   useEffect(() => () => pages.forEach((p) => p.url && URL.revokeObjectURL(p.url)), [pages]);
 
   async function add(files: FileList | File[]) {
@@ -138,24 +134,29 @@ export default function NewUpload() {
     if (firstFile) void detect(firstFile);
   }
 
-  const problems = useMemo(() => {
-    const out: { page?: number; msg: string }[] = [];
+  /** One line per file that needs fixing, shown on that file's row (K7). */
+  const pageProblems = useMemo(() => {
+    const out = new Map<number, { msg: string; fix: "replace" | "remove" }>();
     const seen = new Map<string, number>();
-    let size = 0;
     pages.forEach((p, i) => {
-      size += p.file.size;
-      if (/heic|heif/i.test(p.file.type) || /\.hei[cf]$/i.test(p.file.name)) out.push({ page: i, msg: `Page ${i + 1} · iPhone HEIC isn't supported. Export it as JPG.` });
-      if (aiOff && isImage(p.file)) out.push({ page: i, msg: `Page ${i + 1} · photos need AI reading (ANTHROPIC_API_KEY). Upload the typed DOCX/PDF instead.` });
-      if (p.blur != null && p.blur < BLURRY) out.push({ page: i, msg: `Page ${i + 1} · too blurry to read. Retake it.` });
-      if (seen.has(p.hash)) out.push({ page: i, msg: `Page ${i + 1} · same as page ${seen.get(p.hash)! + 1}. Remove it?` });
-      else seen.set(p.hash, i);
+      if (/heic|heif/i.test(p.file.type) || /\.hei[cf]$/i.test(p.file.name)) out.set(i, { msg: "iPhone HEIC photos do not open here. Save it as JPG first.", fix: "replace" });
+      else if (aiOff && isImage(p.file)) out.set(i, { msg: "Photos need AI reading, which is off on this server. Upload the typed file instead.", fix: "replace" });
+      else if (p.blur != null && p.blur < BLURRY) out.set(i, { msg: "Too blurry to read. Retake it flat, in daylight.", fix: "replace" });
+      else if (seen.has(p.hash)) out.set(i, { msg: `Same as page ${seen.get(p.hash)! + 1}`, fix: "remove" });
+      if (!seen.has(p.hash)) seen.set(p.hash, i);
     });
-    if (size + (key?.size ?? 0) > MAX) out.push({ msg: "Uploads are limited to 40 MB in total." });
-    if (aiOff && key && isImage(key)) out.push({ msg: "The answer key is a photo; without ANTHROPIC_API_KEY, add it as a typed file or put the answers in the paper." });
+    return out;
+  }, [pages, aiOff]);
+  const general = useMemo(() => {
+    const out: string[] = [];
+    const size = pages.reduce((n, p) => n + p.file.size, 0) + (key?.size ?? 0);
+    if (size > MAX) out.push("Uploads are limited to 40 MB in total.");
+    if (aiOff && key && isImage(key)) out.push("The answer key is a photo. Add it as a typed file, or put the answers in the paper.");
     return out;
   }, [pages, key, aiOff]);
-  const missing = [!courseId && "Course", !session && "Session", !(Number(timeLimit) > 0) && "Time limit"].filter(Boolean) as string[];
-  const ready = pages.length > 0 && !problems.length && !missing.length;
+  const missing = [!courseId && "course", !session && "session", !(Number(timeLimit) > 0) && "time limit"].filter(Boolean) as string[];
+  const ready = pages.length > 0 && !pageProblems.size && !general.length && !missing.length;
+  const duplicate = err && /already uploaded/i.test(err);
 
   async function start() {
     setBusy(true);
@@ -182,167 +183,170 @@ export default function NewUpload() {
     });
   }
 
+  async function replaceAt(i: number, f: File) {
+    const next: Page = { id: `${f.name}-${f.size}-${Math.random()}`, file: f, url: f.type.startsWith("image/") ? URL.createObjectURL(f) : null, hash: await sha(f), blur: await blurScore(f) };
+    setPages((ps) => ps.map((p, j) => (j === i ? next : p)));
+  }
+
   return (
     <>
-      <Header eyebrow="Uploads / New" title="Upload a past paper">
-        <ButtonLink href="/admin/uploads" kind="outline" size="md">Cancel</ButtonLink>
-        <Button size="md" disabled={!ready} loading={busy} onClick={start}>Start processing</Button>
-      </Header>
-      {(problems.length > 0 || (pages.length > 0 && missing.length > 0)) && (
-        <div className="mx-5 mt-8 flex items-start sm:mx-8 lg:mx-12 gap-3 rounded-[14px] bg-bad-tint px-4 py-5 text-sm text-bad-text" role="alert">
-          <Icon name="alert" size={20} />
-          <div className="flex flex-col gap-1">
-            <strong>{problems.length + (missing.length ? 1 : 0)} thing{problems.length + (missing.length ? 1 : 0) === 1 ? "" : "s"} to fix before processing</strong>
-            <span>{problems.map((p) => p.msg).join(" · ")}</span>
-            {missing.length > 0 && (
-              <span>
-                Choose the {missing.join(" and ").toLowerCase()} in the paper details{" "}
-                <button type="button" onClick={goToForm} className="font-semibold underline underline-offset-2">
-                  <span className="lg:hidden">below</span><span className="hidden lg:inline">on the right</span>
-                </button>
-                .
-              </span>
-            )}
-          </div>
-        </div>
-      )}
-      {err && (
-        <div className="mx-5 mt-6 sm:mx-8 lg:mx-12">
-          <Banner tone="bad" icon="alert" action={/already uploaded/.test(err) ? <ButtonLink href="/admin/uploads" kind="outline" size="sm">See uploads</ButtonLink> : undefined}>{err}</Banner>
-        </div>
-      )}
-      {config && (aiOff || config.storage === "local") && (
-        <div className="mx-5 mt-6 sm:mx-8 lg:mx-12">
+      <Header back={{ href: "/admin/uploads", label: "Uploads" }} title="Upload a paper" />
+      <Column>
+        {config && (aiOff || config.storage === "local") && (
           <Banner
             tone="warn"
             icon="info"
-            action={<button type="button" onClick={() => setNoteOpen((v) => !v)} aria-expanded={noteOpen} className="font-semibold whitespace-nowrap underline underline-offset-2">{noteOpen ? "Hide" : "Details"}</button>}
+            title="Testing mode"
+            action={<button type="button" onClick={() => setNoteOpen((v) => !v)} aria-expanded={noteOpen} className="h-11 px-2 font-bold whitespace-nowrap underline underline-offset-2">{noteOpen ? "Hide" : "Details"}</button>}
           >
-            <strong>Testing mode</strong>
-            {!noteOpen && <> · {aiOff ? "typed papers only, read on this computer" : "files saved on this computer"}</>}
-            {noteOpen && <span className="mt-2 block">
-            {aiOff && <>No ANTHROPIC_API_KEY, so typed papers (DOCX, TXT, PDF with selectable text) are read by the built-in parser: numbered questions, options marked with letters, roman numerals, numbers, bullets or nothing, and answers under each question, marked on an option, or in an answer key anywhere in the paper. No explanations or topics are drafted, and photos can&apos;t be read. </>}
-            {config.storage === "local" && <>Files are saved on this computer in .local-storage, not Supabase.</>}
-            </span>}
+            {!noteOpen && (aiOff ? "Typed papers only, read on this computer." : "Files are saved on this computer.")}
+            {noteOpen && (
+              <>
+                {aiOff && <>There is no ANTHROPIC_API_KEY, so typed papers (Word, text, PDF with selectable text) are read by the built-in parser: numbered questions, lettered options, and answers under each question or in an answer key. No explanations or topics are drafted, and photos can&apos;t be read. </>}
+                {config.storage === "local" && <>Files are saved in .local-storage, not Supabase.</>}
+              </>
+            )}
           </Banner>
-        </div>
-      )}
-      <main className="grid gap-8 lg:grid-cols-[1.1fr_1fr] px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-        <div className="flex min-w-0 flex-col gap-5">
-          <button
-            onClick={() => input.current?.click()}
-            onDragOver={(e) => { e.preventDefault(); setOver(true); }}
-            onDragLeave={() => setOver(false)}
-            onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
-            className={`flex h-[150px] flex-col items-center justify-center gap-3 rounded-[18px] px-4 text-center border-2 border-dashed ${over ? "border-accent bg-accent-tint" : "border-accent/60 bg-accent-tint/60"}`}
-          >
-            <Icon name="upload" size={28} color="var(--accent-text)" />
-            <strong className="text-[15px] text-accent-text">Drop files or browse</strong>
-            <span className="text-[13px] text-ink2">{aiOff ? "Typed PDF, DOCX or TXT · up to 40 MB" : "PDF, DOCX, or several JPG/PNG pages · up to 40 MB"}</span>
-          </button>
-          <input ref={input} type="file" multiple accept={ACCEPT} hidden onChange={(e) => e.target.files && add(e.target.files)} />
+        )}
+        <div className="grid gap-5 lg:grid-cols-[1fr_1fr] lg:gap-6">
+          <div className="flex min-w-0 flex-col gap-4">
+            <Panel title="Paper">
+              {!pageProblems.size && (
+                <DropZone
+                  title="Drop files here or choose them"
+                  sub={aiOff ? "PDF, Word or text. Up to 40 MB in total." : "PDF, Word, text or photos. Up to 40 MB in total."}
+                  accept={ACCEPT}
+                  onFiles={add}
+                />
+              )}
+              {pages.length > 0 && (
+                <ul className="flex flex-col">
+                  {pages.map((p, i) => {
+                    const bad = pageProblems.get(i);
+                    return (
+                      <li
+                        key={p.id}
+                        draggable
+                        onDragStart={() => setDrag(i)}
+                        onDragOver={(e) => e.preventDefault()}
+                        onDrop={() => { if (drag != null && drag !== i) move(drag, i); setDrag(null); }}
+                        className="flex items-center gap-3 border-b border-line py-3 last:border-b-0"
+                      >
+                        {bad ? (
+                          <span className="flex-none text-bad-text"><Icon name="report" size={20} label="Problem" /></span>
+                        ) : (
+                          <span className="flex-none cursor-grab text-ink3" title="Drag to reorder"><Icon name="drag" size={20} /></span>
+                        )}
+                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <strong className="truncate text-[15px]">{p.file.name}</strong>
+                          <span className="text-[13px] text-ink2">{bad ? bad.msg : mb(p.file.size)}</span>
+                        </div>
+                        {bad ? (
+                          <Button
+                            kind="secondary"
+                            size="md"
+                            onClick={() => {
+                              if (bad.fix === "remove") setPages((ps) => ps.filter((x) => x.id !== p.id));
+                              else {
+                                setSwapAt(i);
+                                swap.current?.click();
+                              }
+                            }}
+                          >
+                            {bad.fix === "remove" ? "Remove" : "Replace"}
+                          </Button>
+                        ) : pageProblems.size ? (
+                          <Tag tone="ok">Ready</Tag>
+                        ) : (
+                          <button type="button" onClick={() => setPages((ps) => ps.filter((x) => x.id !== p.id))} aria-label={`Remove ${p.file.name}`} className="flex h-11 w-11 flex-none items-center justify-center rounded-full text-ink2 hover:bg-raised">
+                            <Icon name="close" size={18} />
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              <input
+                ref={swap}
+                type="file"
+                accept={ACCEPT}
+                hidden
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f && swapAt != null) void replaceAt(swapAt, f);
+                  e.target.value = "";
+                }}
+              />
+            </Panel>
+            <Panel title="Answer key, if you have it separately">
+              {key ? (
+                <div className="flex items-center gap-3">
+                  <Icon name="file" size={20} />
+                  <div className="flex min-w-0 flex-1 flex-col"><strong className="truncate text-[15px]">{key.name}</strong><span className="text-[13px] text-ink2">{mb(key.size)}</span></div>
+                  <button type="button" onClick={() => setKey(null)} aria-label="Remove answer key" className="flex h-11 w-11 items-center justify-center rounded-full text-ink2 hover:bg-raised"><Icon name="close" size={18} /></button>
+                </div>
+              ) : (
+                <Button kind="secondary" size="md" icon="plus" full onClick={() => keyInput.current?.click()}>Add a key</Button>
+              )}
+              <input ref={keyInput} type="file" accept={ACCEPT} hidden onChange={(e) => { setKey(e.target.files?.[0] ?? null); e.target.value = ""; }} />
+            </Panel>
+          </div>
 
-          {pages.length > 0 && (
-            <>
-              <span className="label">Question paper · {pages.length} file{pages.length === 1 ? "" : "s"} · drag to reorder</span>
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
-                {pages.map((p, i) => {
-                  const bad = problems.some((x) => x.page === i);
-                  return (
-                    <div
-                      key={p.id}
-                      draggable
-                      onDragStart={() => setDrag(i)}
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={() => { if (drag != null && drag !== i) move(drag, i); setDrag(null); }}
-                      className="group relative flex cursor-grab flex-col gap-1.5"
-                    >
-                      <div className={`relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg bg-[#FBFAF6] ${bad ? "border-2 border-bad" : "border border-line"}`}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {p.url ? <img src={p.url} alt="" className="h-full w-full object-cover" /> : <Icon name="file" size={24} color="#6B6980" />}
-                        <span className="absolute right-1 bottom-1 rounded bg-white/80 px-1 font-mono text-[9px] text-[#6B6980]">{i + 1}</span>
-                      </div>
-                      <button onClick={() => setPages((ps) => ps.filter((x) => x.id !== p.id))} className="absolute top-1 right-1 flex h-6 w-6 items-center justify-center rounded-md bg-chip md:hidden md:group-hover:flex" aria-label={`Remove page ${i + 1}`}>
-                        <Icon name="close" size={14} color="#FFFFFF" />
-                      </button>
-                      <span className="truncate text-center font-mono text-[10px] text-ink3">{p.file.name}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </>
-          )}
-
-          <span className="label pt-1.5">Answer key · optional</span>
-          {key ? (
-            <div className="flex items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-surface px-5 py-4">
-              <Icon name="image" size={20} color="var(--ink2)" />
-              <div className="flex min-w-0 flex-1 flex-col"><span className="truncate text-sm font-semibold">{key.name}</span><span className="text-xs text-ink3">{(key.size / 1024 / 1024).toFixed(1)} MB</span></div>
-              <button onClick={() => setKey(null)} aria-label="Remove answer key"><Icon name="trash" size={18} color="var(--ink3)" /></button>
+          <div className="flex min-w-0 flex-col gap-4">
+            {duplicate ? (
+              <>
+                <Banner tone="warn" icon="report" title="This paper is already uploaded">{err} Open that one, or change the session here.</Banner>
+                <Link href="/admin/uploads" className="flex h-12 items-center justify-center rounded-[12px] border-[1.5px] border-line bg-surface text-[15px] font-bold hover:bg-raised">Open the existing paper</Link>
+              </>
+            ) : err ? (
+              <Banner tone="bad" icon="report" title="Couldn't start this upload">{err}</Banner>
+            ) : null}
+            {filled.length > 0 && !duplicate && (
+              <Banner tone="ok" icon="check" title="Filled in from the paper">
+                {filled.join(", ").replace(/^./, (c) => c.toUpperCase())} came from the first page. Check they are right.
+              </Banner>
+            )}
+            {notFound && !courseId && (
+              <Banner tone="warn" icon="info">The paper says {notFound}, which isn&apos;t one of your courses. Pick the course, or ask a super admin to add it.</Banner>
+            )}
+            {general.map((g) => <Banner key={g} tone="bad" icon="report">{g}</Banner>)}
+            <div className="grid grid-cols-2 gap-x-3 gap-y-4">
+              <Field label="Course" error={pages.length && !courseId ? "Choose the course" : null}>
+                <Select id="f-course" value={courseId} onChange={(e) => pickCourse(e.target.value)}>
+                  <option value="">Choose</option>
+                  {mine?.courses.map((c) => <option key={c.id} value={c.id}>{c.code}</option>)}
+                </Select>
+              </Field>
+              <Field label="Session" error={pages.length && !session ? "Choose the session" : null}>
+                <Select id="f-session" value={session} onChange={(e) => setSession(e.target.value)}>
+                  <option value="">Choose</option>
+                  {sessions(session).map((s) => <option key={s}>{s}</option>)}
+                </Select>
+              </Field>
+              <Field label="Semester">
+                <Select value={semester} onChange={(e) => setSemester(e.target.value)}><option value="1">First</option><option value="2">Second</option></Select>
+              </Field>
+              <Field label="Exam type">
+                <Select value={examType} onChange={(e) => setExamType(e.target.value)}><option value="exam">Exam</option><option value="test">Test (CA)</option><option value="post_utme">Post-UTME</option></Select>
+              </Field>
+              <Field label="Time limit, minutes">
+                <input id="f-time" type="number" inputMode="numeric" min={1} max={300} value={timeLimit} onChange={(e) => setTimeLimit(e.target.value)} className={inputCls} />
+              </Field>
+              <Field label="Options">
+                <Select value={optionCount} onChange={(e) => setOptionCount(Number(e.target.value))}><option value={4}>A to D</option><option value={5}>A to E</option></Select>
+              </Field>
+              <Field label="Wrong answer" hint="Students see this before they start." className="col-span-2">
+                <Select value={penalty} onChange={(e) => setPenalty(e.target.value)}>
+                  <option value="0">No penalty</option><option value="0.25">Lose 0.25</option><option value="0.33">Lose 0.33</option><option value="0.5">Lose 0.5</option><option value="1">Lose 1</option>
+                </Select>
+              </Field>
             </div>
-          ) : (
-            <label className="flex cursor-pointer items-center gap-3 rounded-[14px] border-[1.5px] border-dashed border-line px-5 py-4 text-sm text-ink2">
-              <Icon name="plus" size={18} />Add a separate answer key, if the answers aren&apos;t in the paper
-              <input type="file" accept={ACCEPT} hidden onChange={(e) => setKey(e.target.files?.[0] ?? null)} />
-            </label>
-          )}
+            {pages.length > 0 && missing.length > 0 && <span className="text-[14px] text-ink2">Choose the {missing.join(" and ")} to carry on.</span>}
+            <Button size="md" className="h-12 self-start" disabled={!ready} loading={busy} working="Sending" onClick={start}>Read this paper</Button>
+          </div>
         </div>
-
-        <div ref={form} className="min-w-0 scroll-mt-20 self-start">
-        <Panel className="flex min-w-0 flex-col gap-5 p-6 lg:p-8">
-          <span className="label">Paper details</span>
-          {filled.length > 0 && (
-            <span className="flex items-start gap-2 rounded-[10px] bg-ok-tint px-3 py-2 text-[13px] text-ok-text">
-              <Icon name="check" size={16} weight={2.6} />Filled in from the paper: {filled.join(", ")}. Check they&apos;re right.
-            </span>
-          )}
-          {notFound && !courseId && (
-            <span className="rounded-[10px] bg-flag-tint px-3 py-2 text-[13px] text-flag-text">
-              The paper says {notFound}, which isn&apos;t one of your courses. Pick the course, or ask a super admin to add it.
-            </span>
-          )}
-          <Field label="Course" error={pages.length && !courseId ? "Required" : null}>
-            <select id="f-course" value={courseId} onChange={(e) => pickCourse(e.target.value)} className={inputCls}>
-              <option value="">Choose a course</option>
-              {mine?.courses.map((c) => <option key={c.id} value={c.id}>{c.institution} · {c.code} · {c.title}</option>)}
-            </select>
-          </Field>
-          <div className="grid grid-cols-2 gap-5">
-            <Field label="Session" hint='Shown as "2023/2024" to students' error={pages.length && !session ? "Required" : null}>
-              <select id="f-session" value={session} onChange={(e) => setSession(e.target.value)} className={inputCls}>
-                <option value="">Choose a session</option>
-                {sessions(session).map((s) => <option key={s}>{s}</option>)}
-              </select>
-            </Field>
-            <Field label="Semester">
-              <select value={semester} onChange={(e) => setSemester(e.target.value)} className={inputCls}><option value="1">First</option><option value="2">Second</option></select>
-            </Field>
-          </div>
-          <div className="grid grid-cols-2 gap-5">
-            <Field label="Exam type">
-              <select value={examType} onChange={(e) => setExamType(e.target.value)} className={inputCls}><option value="exam">Exam</option><option value="test">Test (CA)</option><option value="post_utme">Post-UTME</option></select>
-            </Field>
-            <Field label="Time limit (minutes)">
-              <input id="f-time" type="number" min={1} max={300} value={timeLimit} onChange={(e) => setTimeLimit(e.target.value)} className={`${inputCls} font-mono`} />
-            </Field>
-          </div>
-          <div className="grid grid-cols-2 gap-5">
-            <Field label="Options">
-              <div className="flex rounded-[10px] bg-raised p-[3px]">
-                {[4, 5].map((n) => (
-                  <button key={n} type="button" onClick={() => setOptionCount(n)} className={`h-9 flex-1 rounded-lg text-[13px] ${optionCount === n ? "bg-surface font-semibold shadow-card" : "text-ink2"}`}>{n === 4 ? "A–D" : "A–E"}</button>
-                ))}
-              </div>
-            </Field>
-            <Field label="Wrong answer penalty">
-              <select value={penalty} onChange={(e) => setPenalty(e.target.value)} className={`${inputCls} font-mono`}>
-                <option value="0">0 (none)</option><option value="0.25">−0.25</option><option value="0.33">−0.33</option><option value="0.5">−0.5</option><option value="1">−1</option>
-              </select>
-            </Field>
-          </div>
-        </Panel>
-        </div>
-      </main>
+      </Column>
     </>
   );
 }

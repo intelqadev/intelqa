@@ -1,36 +1,35 @@
 "use client";
-import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
-import { AppBar, EmptyState } from "@/components/ui/kit";
-import { Icon, type Glyph } from "@/components/ui/icon";
+import { Skeleton } from "@/components/ui/kit";
+import type { Glyph } from "@/components/ui/icon";
+import { Empty, LoadError, Page, PageHead, Row, Tile } from "@/components/account/ui";
 
 type Note = { id: string; kind: string; title: string; body: string; url: string | null; readAt: string | null; createdAt: string };
 
-const GLYPH: Record<string, [Glyph, string, string]> = {
-  streak: ["flame", "bg-hl-tint", "var(--ink)"],
-  paper: ["file", "bg-accent-tint", "var(--accent-text)"],
-  score_corrected: ["shield", "bg-ok-tint", "var(--ok-text)"],
-  challenge: ["trophy", "bg-accent-tint", "var(--accent-text)"],
-  premium: ["star", "bg-hl-tint", "var(--ink)"],
-  rank: ["board", "bg-raised", "var(--ink2)"],
-  name: ["profile", "bg-raised", "var(--ink2)"],
+const LOOK: Record<string, [Glyph, "sky" | "coral" | "raised"]> = {
+  daily: ["calendar", "sky"],
+  quiz: ["calendar", "sky"],
+  challenge: ["users", "coral"],
+  score_corrected: ["refresh", "raised"],
+  paper: ["file", "raised"],
+  rank: ["board", "raised"],
+  premium: ["gem", "raised"],
+  streak: ["flame", "raised"],
+  name: ["profile", "raised"],
 };
 
-function when(iso: string) {
-  const d = new Date(iso);
-  const days = Math.floor((Date.now() - d.getTime()) / 864e5);
-  if (days < 1) return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  if (days < 7) return d.toLocaleDateString([], { weekday: "short" });
-  return d.toLocaleDateString([], { day: "numeric", month: "short" });
-}
+const LAGOS = 3600e3;
+const dayOf = (t: number) => Math.floor((t + LAGOS) / 864e5);
 
-/** Everything we've sent, including corrected scores (E08). Opening the list marks it read. */
+/** I8: everything we've sent, including corrected scores. Opening the list marks it read. */
 export default function Notifications() {
-  const { data } = useApi<{ notifications: Note[] }>("/me/notifications");
+  const { data, error, reload } = useApi<{ notifications: Note[] }>("/me/notifications");
   const { refresh } = useAuth();
+  // Read once per visit, so the groups don't shift while the page is open.
+  const [now] = useState(() => Date.now());
   const hasUnread = !!data?.notifications.some((n) => !n.readAt);
   useEffect(() => {
     if (hasUnread) api("/me/notifications/read", { method: "POST" }).then(() => refresh()).catch(() => {});
@@ -38,39 +37,44 @@ export default function Notifications() {
 
   if (data && !data.notifications.length) {
     return (
-      <>
-        <AppBar title="Notifications" />
-        <EmptyState glyph="bell" tone="accent" title="Nothing yet">New past papers for your courses, corrected scores and friend challenges show up here.</EmptyState>
-      </>
+      <Page width="narrow">
+        <PageHead title="Notifications" />
+        <Empty glyph="bell" title="Nothing yet">New papers, corrected scores and challenges from friends show up here.</Empty>
+      </Page>
     );
   }
+
+  const today = dayOf(now);
+  const groups: [string, Note[]][] = [["Today", []], ["This week", []], ["Earlier", []]];
+  for (const n of data?.notifications ?? []) {
+    const age = today - dayOf(new Date(n.createdAt).getTime());
+    groups[age < 1 ? 0 : age < 7 ? 1 : 2][1].push(n);
+  }
+
   return (
-    <>
-      <AppBar title="Notifications" />
-      <main className="flex flex-col gap-3 px-5 pb-5">
-        {data?.notifications.map((n) => {
-          const [g, bg, fg] = GLYPH[n.kind] ?? GLYPH.name;
-          const inner = (
-            <>
-              <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-xl ${bg}`}><Icon name={g} size={20} color={fg} /></span>
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <div className="flex justify-between gap-2">
-                  <strong className="text-sm">{n.title}</strong>
-                  <span className="flex-none text-xs text-ink3">{when(n.createdAt)}</span>
-                </div>
-                <span className="text-[13px] leading-snug text-ink2">{n.body}</span>
-              </div>
-              {!n.readAt && <span className="mt-1 h-2 w-2 flex-none rounded-full bg-accent" aria-label="New" />}
-            </>
-          );
-          const cls = "flex items-start gap-3 rounded-2xl border border-line bg-surface p-3.5";
-          return n.url && n.url !== "/me/notifications" ? (
-            <Link key={n.id} href={n.url} className={cls}>{inner}</Link>
-          ) : (
-            <div key={n.id} className={cls}>{inner}</div>
-          );
-        })}
-      </main>
-    </>
+    <Page width="list">
+      <PageHead title="Notifications" />
+      {error && !data && <div className="pt-5"><LoadError title="Notifications did not load" message={error.message} onRetry={reload} /></div>}
+      {!data && !error && <div className="flex flex-col gap-3 pt-6" aria-busy="true">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-[68px]" />)}</div>}
+      {groups.filter(([, list]) => list.length).map(([label, list]) => (
+        <section key={label} className="flex flex-col pt-5">
+          <h2 className="pb-1 text-[16px] font-bold text-ink lg:text-[12px]">{label}</h2>
+          {list.map((n, i) => {
+            const [glyph, tone] = LOOK[n.kind] ?? LOOK.name;
+            return (
+              <Row
+                key={n.id}
+                lead={<><span className="lg:hidden"><Tile glyph={glyph} tone={tone} size={68} icon={24} /></span><span className="hidden lg:block"><Tile glyph={glyph} tone={tone} size={40} icon={18} /></span></>}
+                title={n.title}
+                sub={n.body}
+                href={n.url && n.url !== "/me/notifications" ? n.url : undefined}
+                chevron={false}
+                last={i === list.length - 1}
+              />
+            );
+          })}
+        </section>
+      ))}
+    </Page>
   );
 }

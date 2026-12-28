@@ -1,15 +1,15 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, ApiError } from "@/lib/api";
 import { odb } from "@/lib/offline";
 import type { GradeResult, Session } from "@/lib/types";
 import { Gate } from "@/components/gate";
 import { KeyedBySearch } from "@/components/keyed";
-import { Runner, type Answer, type Driver, type Feedback } from "@/components/session/runner";
-import { EmptyState, Screen, Sheet, fmtClock } from "@/components/ui/kit";
-import { Button } from "@/components/ui/button";
-import { Icon, Spinner } from "@/components/ui/icon";
+import { Runner, SessionBar, type Answer, type Driver, type Feedback } from "@/components/session/runner";
+import { fmtClock } from "@/components/ui/kit";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Modal, ModalText, ModalTitle, QuietButton, StatePage, plural } from "@/components/practice/ui";
 
 export default function SessionPage() {
   return (
@@ -23,7 +23,25 @@ export default function SessionPage() {
   );
 }
 
-const MODE_LABEL: Record<string, string> = { exam: "Exam simulation", drill: "Quick drill", topic: "Topic practice", retry: "Retry mistakes", daily: "Daily challenge", challenge: "Friend challenge", quiz: "Quiz" };
+/** "MTH 101, 2023/2024 exam", "MTH 101, Quiz 4: Indices", "MTH 101, Indices". */
+function longName(s: Session, topic: string | null) {
+  const code = s.course.code;
+  if (s.mode === "quiz") return `${code}, ${s.quiz?.title ?? "quiz"}`;
+  if (s.paper) return `${code}, ${s.paper.session} ${s.paper.examType === "test" ? "CA" : s.paper.examType === "post_utme" ? "Post-UTME" : "exam"}`;
+  if (s.mode === "topic") return topic ? `${code}, ${topic}` : `${code}, topic practice`;
+  if (s.mode === "daily") return `${code}, today's challenge`;
+  if (s.mode === "retry") return `${code}, retry mistakes`;
+  return `${code}, quick drill`;
+}
+
+/** A page outside the runner (loading, errors), sized like the session. */
+function Page({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col px-6 lg:max-w-[720px] lg:px-0 lg:pt-6" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      {children}
+    </div>
+  );
+}
 
 function Online() {
   const id = useSearchParams().get("id") ?? "";
@@ -35,11 +53,14 @@ function Online() {
   const [expired, setExpired] = useState<number | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [resumeLeft, setResumeLeft] = useState<number | null>(null);
+  const [topic, setTopic] = useState<string | null>(null);
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     if (!id) return;
     let cancelled = false;
     (async () => {
+      setError(null);
       let session: Session | null = null;
       try {
         session = await api<Session>(`/attempts/${id}`);
@@ -47,7 +68,7 @@ function Online() {
       } catch (e) {
         const saved = await odb().cache.get(`/attempts/${id}`).catch(() => undefined);
         if (saved) session = saved.data as Session;
-        else return setError((e as ApiError).message);
+        else return !cancelled && setError((e as ApiError).message);
       }
       if (cancelled || !session) return;
       if (session.submittedAt) return router.replace(`/result?id=${id}`);
@@ -58,6 +79,16 @@ function Online() {
       const merged: Record<string, Answer> = {};
       for (const a of session.answers) merged[a.questionId] = { choice: a.choice, flagged: a.flagged, timeSpentMs: a.timeSpentMs };
       Object.assign(merged, mirror?.answers ?? {});
+
+      // Topic practice is named after its topic (E13).
+      if (session.mode === "topic") {
+        const tid = session.questions.find((q) => q.topicId)?.topicId;
+        if (tid) {
+          api<{ topics: { id: string; name: string }[] }>(`/catalog/courses/${session.course.id}/topics`)
+            .then((r) => !cancelled && setTopic(r.topics.find((t) => t.id === tid)?.name ?? null))
+            .catch(() => {});
+        }
+      }
 
       setSkew(offset);
       setInitial(merged);
@@ -73,7 +104,7 @@ function Online() {
     return () => {
       cancelled = true;
     };
-  }, [id, router]);
+  }, [id, router, tick]);
 
   const flush = useCallback(async () => {
     const m = await odb().sessions.get(id);
@@ -100,8 +131,8 @@ function Online() {
     let flushTimer: ReturnType<typeof setTimeout> | null = null;
     return {
       mode: s.mode,
-      title: MODE_LABEL[s.mode],
-      subtitle: [s.course.code, s.paper?.session ?? s.quiz?.title].filter(Boolean).join(" · "),
+      title: s.mode === "topic" && topic ? topic : s.course.code,
+      subtitle: longName(s, topic),
       questions: s.questions,
       initial,
       deadline: s.deadlineAt ? Date.parse(s.deadlineAt) - skew : null,
@@ -144,78 +175,85 @@ function Online() {
       onAsk: (qid, choice) => router.push(`/ask?q=${qid}&n=${s.questions.findIndex((x) => x.id === qid) + 1}${choice != null ? `&chosen=${choice}` : ""}`),
       onLeave: () => router.push("/home"),
     };
-  }, [s, initial, skew, id, flush, router]);
+  }, [s, initial, skew, id, flush, router, topic]);
 
+  // E1 error: nothing has started, so no time is lost.
   if (error) {
     return (
-      <Screen>
-        <EmptyState glyph="alert" title="Couldn't open this session">{error}</EmptyState>
-        <div className="p-5"><Button full onClick={() => router.push("/home")}>Go home</Button></div>
-      </Screen>
+      <Page>
+        <StatePage
+          head={<SessionBar title="Practise" onClose={() => router.push("/practise")} />}
+          glyph="alert"
+          title="We could not open this"
+          actions={
+            <>
+              <Button full className="lg:w-auto lg:flex-none" onClick={() => setTick((t) => t + 1)}>Try again</Button>
+              <QuietButton href="/practise">Back to Practise</QuietButton>
+            </>
+          }
+        >
+          The clock has not started, so you have lost no time.{/connection/i.test(error) ? "" : ` ${error}`}
+        </StatePage>
+      </Page>
     );
   }
+  // E1 loading
   if (!driver || !s) {
     return (
-      <Screen className="items-center justify-center">
-        <Spinner size={32} color="var(--accent)" />
-      </Screen>
+      <Page>
+        <StatePage head={<SessionBar title="Opening" onClose={() => router.push("/home")} />} spinner title="Getting your exam ready">
+          The clock starts when the first question shows.
+        </StatePage>
+      </Page>
     );
   }
 
   if (!s.questions.length) {
     return (
-      <Screen>
-        <EmptyState glyph="alert" title="This session has no questions">The questions in it were taken down. Start a new session from Practise.</EmptyState>
-        <div className="p-5"><Button full onClick={() => router.push("/practise")}>Go to Practise</Button></div>
-      </Screen>
+      <Page>
+        <StatePage head={<SessionBar title={driver.subtitle} onClose={() => router.push("/practise")} />} glyph="alert" title="This has no questions" actions={<ButtonLink href="/practise" full className="lg:w-auto lg:flex-none">Go to Practise</ButtonLink>}>
+          The questions in it were taken down. Start a new one from Practise.
+        </StatePage>
+      </Page>
     );
   }
 
-  // B12
+  // Time ran out while away: it was submitted for them.
   if (expired != null) {
     return (
-      <Screen>
-        <div className="flex flex-1 flex-col items-center gap-3.5 px-7 pt-[70px] text-center">
-          <span className="flex h-[76px] w-[76px] items-center justify-center rounded-3xl bg-bad-tint">
-            <Icon name="timer" size={38} color="var(--bad-text)" />
-          </span>
-          <strong className="font-display text-[26px] leading-tight">Time ran out while you were away</strong>
-          <p className="text-[15px] leading-relaxed text-ink2">
-            We submitted your {expired} answer{expired === 1 ? "" : "s"} at {new Date(Date.parse(s.deadlineAt!) - skew).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}, when the time ended. Unanswered questions count as skipped.
-          </p>
-        </div>
-        <div className="flex flex-col gap-2 px-[22px] pb-5">
-          <Button full onClick={() => router.push(`/result?id=${id}`)}>See my result</Button>
-          <Button full kind="ghost" onClick={() => router.push("/home")}>Go home</Button>
-        </div>
-      </Screen>
+      <Page>
+        <StatePage
+          head={<SessionBar title={driver.subtitle} onClose={() => router.push("/home")} />}
+          glyph="stopwatch"
+          title="Time ran out while you were away"
+          actions={
+            <>
+              <ButtonLink href={`/result?id=${id}`} full className="lg:w-auto lg:flex-none">See my result</ButtonLink>
+              <QuietButton href="/home">Go to Home</QuietButton>
+            </>
+          }
+        >
+          We submitted your {plural(expired, "answer")} at {new Date(Date.parse(s.deadlineAt!) - skew).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}, when the time ended. Blanks count as skipped.
+        </StatePage>
+      </Page>
     );
   }
 
   const answered = Object.values(initial).filter((x) => x.choice != null).length;
-  const left = resumeLeft;
   return (
-    <Screen>
+    <>
       <Runner d={driver} onDone={(url) => router.replace(url)} />
-      {/* B11 */}
-      <Sheet open={resumeOpen} onClose={() => setResumeOpen(false)} label="Resume session">
-        <span className="font-mono text-[11px] font-bold tracking-wide text-accent-text">PICK UP WHERE YOU LEFT OFF</span>
-        <strong className="font-display text-2xl leading-tight">{driver.subtitle} {MODE_LABEL[s.mode].toLowerCase()}</strong>
-        <div className="flex gap-2">
-          <div className="flex flex-1 flex-col gap-0.5 rounded-[14px] bg-bg p-3">
-            <strong className="font-mono text-xl">{answered}/{s.questions.length}</strong>
-            <span className="text-xs text-ink2">answered</span>
-          </div>
-          {left != null && (
-            <div className="flex flex-1 flex-col gap-0.5 rounded-[14px] bg-bg p-3">
-              <strong className="font-mono text-xl text-bad-text">{fmtClock(left)}</strong>
-              <span className="text-xs text-ink2">left</span>
-            </div>
-          )}
+      {/* E12 */}
+      <Modal open={resumeOpen} onClose={() => setResumeOpen(false)} label="Pick up where you left off">
+        <ModalTitle>Pick up where you left off</ModalTitle>
+        <ModalText>
+          {driver.subtitle}. {answered} of {s.questions.length} answered{resumeLeft != null ? `, ${fmtClock(resumeLeft)} left` : ""}.
+        </ModalText>
+        <div className="flex flex-col gap-2.5">
+          <Button full onClick={() => setResumeOpen(false)}>Resume</Button>
+          <Button kind="secondary" full onClick={async () => { setResumeOpen(false); await driver.submit(false).then((u) => router.replace(u)).catch(() => {}); }}>Submit what I have</Button>
         </div>
-        <Button full onClick={() => setResumeOpen(false)}>Resume</Button>
-        <Button full kind="ghost" onClick={async () => { setResumeOpen(false); await driver.submit(false).then((u) => router.replace(u)).catch(() => {}); }}>Submit what I have</Button>
-      </Sheet>
-    </Screen>
+      </Modal>
+    </>
   );
 }

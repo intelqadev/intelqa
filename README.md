@@ -105,6 +105,12 @@ The same paper (course, session, semester, type) can't be uploaded twice; delete
 4. **Push notifications**: generate keys once with `npx web-push generate-vapid-keys` and set `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` (a `mailto:` address). Without them, notifications still land in the in-app inbox (Me › Notifications); only phone pushes are skipped. Each student gets at most one push a day, except score corrections and the 8 am pop quiz, which sits outside that limit so it never blocks the evening streak reminder. On iPhone, push works only after the app is added to the Home Screen.
 5. **First super admin**: sign in once, then in SQL: `update users set role = 'super_admin' where email = '…';`. Invite other admins from Admin › Admins.
 6. **Hosting**: Vercel works. Extraction runs in the background of the upload request (`maxDuration = 300`); if long papers time out, move `startExtraction` to a worker, as the spec's "When to add more" says.
+7. **Two domains, one project**: `www.intelqa.com` is the marketing site and `app.intelqa.com` is the app (students, admins, tutorial centres). Both point at the same Vercel project:
+   - In Vercel › Project › Domains, add `www.intelqa.com`, `app.intelqa.com` and `intelqa.com` (set the bare domain to redirect to `www`).
+   - Set `NEXT_PUBLIC_APP_URL=https://app.intelqa.com` and `NEXT_PUBLIC_SITE_URL=https://www.intelqa.com`.
+   - In Supabase › Authentication › URL configuration, the Site URL is `https://app.intelqa.com`; add `https://app.intelqa.com/**` to Redirect URLs.
+   - `src/proxy.ts` decides by host: on www it serves the pages in `src/app/site` and sends every other path (sign-in, `/r/CODE` partner links, `/d/CODE` discount links) on to the app.
+   - Locally, the site is http://www.localhost:3000 and the app is http://localhost:3000.
 
 ## Look and motion
 

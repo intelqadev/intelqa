@@ -67,7 +67,8 @@ cardRoutes.get("/session", async (c) => {
   const [course] = await db.select({ id: courses.id, code: courses.code, title: courses.title }).from(courses).where(eq(courses.id, courseId));
   if (!course) fail(404, "Course not found");
 
-  const fields = { id: cards.id, kind: cards.kind, front: cards.front, back: cards.back, concept: cards.concept, deck: cardDecks.title };
+  // source: the centre or ambassador whose notes the card came from ("Notes from FinePoint Tutors").
+  const fields = { id: cards.id, kind: cards.kind, front: cards.front, back: cards.back, concept: cards.concept, deck: cardDecks.title, source: schema.partners.name };
   const published = and(eq(cardDecks.courseId, courseId), eq(cardDecks.status, "published"));
   const mine = and(eq(cardProgress.cardId, cards.id), eq(cardProgress.userId, user.id));
 
@@ -75,6 +76,7 @@ cardRoutes.get("/session", async (c) => {
     .select({ ...fields, p: cardProgress })
     .from(cards)
     .innerJoin(cardDecks, eq(cardDecks.id, cards.deckId))
+    .leftJoin(schema.partners, eq(schema.partners.id, cardDecks.partnerId))
     .innerJoin(cardProgress, mine)
     .where(and(published, sql`${cardProgress.dueAt} <= now()`))
     .orderBy(asc(cardProgress.dueAt))
@@ -92,6 +94,7 @@ cardRoutes.get("/session", async (c) => {
         .select(fields)
         .from(cards)
         .innerJoin(cardDecks, eq(cardDecks.id, cards.deckId))
+        .leftJoin(schema.partners, eq(schema.partners.id, cardDecks.partnerId))
         .leftJoin(cardProgress, mine)
         .where(and(published, sql`${cardProgress.cardId} is null`))
         .orderBy(asc(cardDecks.publishedAt), asc(cards.position))

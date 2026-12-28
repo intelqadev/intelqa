@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import { and, desc, eq, inArray, ne } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import { db, schema } from "../../db/client";
 import { env } from "../../env";
 import { fail, parse } from "../../lib/http";
@@ -66,7 +66,7 @@ adminUploadRoutes.get("/", async (c) => {
   const scope = await adminCourseIds(user);
   const status = c.req.query("status");
   const rows = await db
-    .select({ u: uploads, code: courses.code, by: users.displayName, paperId: papers.id })
+    .select({ u: uploads, code: courses.code, by: users.displayName, paperId: papers.id, questions: sql<number>`(select count(*)::int from questions q where q.source_upload_id = ${uploads.id})` })
     .from(uploads)
     .innerJoin(courses, eq(courses.id, uploads.courseId))
     .innerJoin(users, eq(users.id, uploads.uploadedBy))
@@ -91,6 +91,7 @@ adminUploadRoutes.get("/", async (c) => {
       createdAt: r.u.createdAt,
       updatedAt: r.u.updatedAt,
       paperId: r.paperId,
+      questions: r.questions,
     }));
   const counts = rows.reduce<Record<string, number>>((acc, r) => ((acc[r.u.status] = (acc[r.u.status] ?? 0) + 1), acc), {});
   return c.json({ uploads: list, counts });

@@ -1,53 +1,29 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
 import { usePendingSync } from "@/lib/use-downloads";
 import { startOnline } from "@/lib/start";
 import { inviteUrl } from "@/lib/invite";
-import type { Board, BoardRow } from "@/lib/types";
-import { Avatar, Banner, EmptyState, Pill, Sheet, Skeleton, fmtClock } from "@/components/ui/kit";
+import type { Board, BoardRow, Home } from "@/lib/types";
+import { Banner, Skeleton, initials, useToast } from "@/components/ui/kit";
+import { CourseTile } from "@/components/ui/form";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { AccountStyles, Empty, Modal, Page, Row as ListRow } from "@/components/account/ui";
+import type { MeX } from "@/components/account/types";
+import { MIN_RANKED_ATTEMPTS } from "@/shared/game";
 
-type Tab = "course" | "department" | "institution" | "friends" | "daily";
+type Tab = "course" | "department" | "institution" | "stage" | "friends" | "daily";
 const TAB_KEY = "iq-ranks-tab";
-/** D07: your own row per board, so the loading state can show it before the board arrives. */
-const ME_ROW_KEY = "iq-ranks-me";
-/** D05: last known friends count, for the pill on other tabs. */
-const FRIENDS_KEY = "iq-ranks-friends";
-
-type SavedMe = { row: BoardRow; rankedBy: string; date?: string };
 
 const LAGOS_OFFSET_MS = 60 * 60 * 1000;
-/** Today in Lagos as YYYY-MM-DD. */
-const lagosDate = (at: number) => new Date(at + LAGOS_OFFSET_MS).toISOString().slice(0, 10);
 
-/** Next Monday 00:00 in Lagos (UTC+1, no DST). */
-function nextLagosMonday(at: number) {
-  const local = new Date(at + LAGOS_OFFSET_MS);
-  const dow = (local.getUTCDay() + 6) % 7; // Mon = 0
-  local.setUTCDate(local.getUTCDate() + (7 - dow));
-  local.setUTCHours(0, 0, 0, 0);
-  return local.getTime() - LAGOS_OFFSET_MS;
-}
-
-/** ISO week number of the Lagos date. */
-function lagosWeek(at: number) {
-  const d = new Date(lagosDate(at) + "T00:00:00Z");
-  const dow = (d.getUTCDay() + 6) % 7;
-  d.setUTCDate(d.getUTCDate() - dow + 3); // Thursday of this week
-  const jan4 = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
-  return 1 + Math.round(((d.getTime() - jan4.getTime()) / 86400000 - 3 + ((jan4.getUTCDay() + 6) % 7)) / 7);
-}
-
-/** "1d 03h", or "4h 12m" on the last day. */
-function fmtEndsIn(ms: number) {
-  const m = Math.max(0, Math.floor(ms / 60000));
-  const d = Math.floor(m / 1440);
-  const h = Math.floor((m % 1440) / 60);
-  return d ? `${d}d ${String(h).padStart(2, "0")}h` : `${h}h ${String(m % 60).padStart(2, "0")}m`;
+/** Next midnight in Lagos (UTC+1, no DST). */
+function nextLagosMidnight(at: number) {
+  const day = 864e5;
+  return Math.floor((at + LAGOS_OFFSET_MS) / day) * day + day - LAGOS_OFFSET_MS;
 }
 
 /** Wall clock that ticks from an interval. */
@@ -60,359 +36,423 @@ function useNow(everyMs: number) {
   return now;
 }
 
-function readJson<T>(key: string): T | null {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : null;
-  } catch {
-    return null;
-  }
-}
+const hms = (sec: number) => {
+  const s = Math.max(0, Math.floor(sec));
+  return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map((n) => String(n).padStart(2, "0")).join(":");
+};
+/** "5:18" */
+const mss = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 
+const fmtValue = (r: BoardRow, board: Board) =>
+  board.rankedBy === "xp" ? r.value.toLocaleString() : board.rankedBy === "score_then_time" ? `${r.value}, ${mss(r.extra ?? 0)}` : String(Math.round(r.value));
+
+const firstName = (n: string) => n.split(/\s+/)[0];
+
+/** H1–H8b: course, department, school (or paper and stage for exam paths), friends and daily boards. */
 export default function Ranks() {
-  const { me } = useAuth();
-  const [tab, setTab] = useState<Tab>(() => {
+  const { me: rawMe } = useAuth();
+  const me = rawMe as MeX | null;
+  const exam = me?.path === "professional" || me?.path === "jamb";
+  const tabs: [Tab, string][] = exam
+    ? [
+        ["course", me?.path === "jamb" ? "Subject" : "Paper"],
+        ["stage", me?.path === "jamb" ? "JAMB" : [me?.institution?.shortCode, me?.stage].filter(Boolean).join(" ") || "Stage"],
+        ["friends", "Friends"],
+        ["daily", "Daily"],
+      ]
+    : [["course", "Course"], ["department", "Department"], ["institution", "School"], ["friends", "Friends"], ["daily", "Daily"]];
+  const [saved, setSaved] = useState<Tab>(() => {
     try {
       return (localStorage.getItem(TAB_KEY) as Tab | null) ?? "course";
     } catch {
       return "course";
     }
   });
+  const tab: Tab = tabs.some(([t]) => t === saved) ? saved : "course";
   const [picked, setCourseId] = useState<string | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
-  const courseId = picked ?? (me?.courses.find((c) => c.status === "live") ?? me?.courses[0])?.id ?? null;
-  const [period, setPeriod] = useState<"week" | "all">("week");
-  const [metric, setMetric] = useState<"xp" | "course">("xp");
-  const [showTop, setShowTop] = useState(false);
-
-
+  const live = me?.courses.filter((c) => c.status === "live") ?? [];
+  const courseId = picked ?? (live[0] ?? me?.courses[0])?.id ?? null;
   const course = me?.courses.find((c) => c.id === courseId);
+  const [period, setPeriod] = useState<"week" | "all">("week");
+
   const path =
-    tab === "course" || tab === "daily"
+    tab === "course" || tab === "daily" || tab === "stage"
       ? courseId ? `/leaderboard?board=${tab}&course=${courseId}` : null
       : tab === "friends"
-        ? `/leaderboard?board=friends&metric=${metric}${courseId ? `&course=${courseId}` : ""}`
+        ? "/leaderboard?board=friends&metric=xp"
         : `/leaderboard?board=${tab}&period=${period}`;
-  const { data, loading, staleAt } = useApi<Board>(path);
+  const { data, loading, error, staleAt, reload } = useApi<Board>(path);
+  // Places moved this week and ranked tests so far, from Home's saved copy when there is one.
+  const { data: home } = useApi<Home>(tab === "course" ? "/home" : null);
+  const homeCourse = home?.courses.find((c) => c.id === courseId);
   const pending = usePendingSync().length;
-  const meKey = `${tab}:${tab === "course" || tab === "daily" || tab === "friends" ? (courseId ?? "") : ""}`;
-  const [savedFriends] = useState(() => readJson<number>(FRIENDS_KEY));
-  const friendsCount = tab === "friends" && data && !staleAt ? data.total : savedFriends;
-
-  // Remember your row and the friends count for the next visit's loading state.
-  useEffect(() => {
-    if (!data || staleAt) return;
-    try {
-      if (data.me) {
-        const all = readJson<Record<string, SavedMe>>(ME_ROW_KEY) ?? {};
-        all[meKey] = { row: data.me, rankedBy: data.rankedBy, date: data.date };
-        localStorage.setItem(ME_ROW_KEY, JSON.stringify(all));
-      }
-      if (tab === "friends") localStorage.setItem(FRIENDS_KEY, JSON.stringify(data.total));
-    } catch {}
-  }, [data, staleAt, meKey, tab]);
 
   function pick(t: Tab) {
-    setTab(t);
-    setShowTop(false);
+    setSaved(t);
     try {
       localStorage.setItem(TAB_KEY, t);
     } catch {}
   }
 
-  // E13
+  const title = <h1 className="pt-6 font-display text-[44px] text-ink lg:pt-0 lg:text-[30px]">Ranks</h1>;
+
+  // H8
   if (me?.hiddenFromBoards) {
     const held = me.heldIn?.length ? me.heldIn.join(" and ") : null;
-    const subject = encodeURIComponent(`Fair-play review${held ? ` · ${held}` : ""}`);
+    const subject = encodeURIComponent(`Fair-play review${held ? `, ${held}` : ""}`);
     return (
-      <>
-        <Title />
-        <EmptyState glyph="eyeOff" tone="flag" title="You're hidden from leaderboards">
-          Several of your {held ? <strong className="text-ink">{held}</strong> : null} sessions were finished faster than the questions can be read. You can still practise and earn XP. Boards come back after a review.
-        </EmptyState>
-        <div className="flex flex-col gap-3 px-5 pt-2">
-          <ButtonLink href={`mailto:support@intelqa.app?subject=${subject}`} full icon="mail">Ask for a review</ButtonLink>
-          <Button kind="ghost" full onClick={() => setRulesOpen(true)}>Fair play rules</Button>
-        </div>
-        <Sheet open={rulesOpen} onClose={() => setRulesOpen(false)} label="Fair play rules">
-          <strong className="font-display text-xl">Fair play rules</strong>
-          <ul className="flex list-disc flex-col gap-3 pl-5 text-[15px] leading-relaxed text-ink2">
-            <li>Boards rank what you can do in exam conditions. Sessions answered in under about 3 seconds a question with very high accuracy are held for a person to check.</li>
-            <li>Held sessions still earn XP and still count for your streak.</li>
-            <li>Sharing answer keys during a live exam, or using several accounts, gets an account suspended.</li>
-            <li>A person reviews every hold. If it was fair, your sessions go back on the boards.</li>
+      <Page width="narrow">
+        {title}
+        <Tabs tabs={tabs} tab={tab} onPick={pick} />
+        <Empty
+          glyph="report"
+          tone="raised"
+          title="You're hidden from leaderboards"
+          action={<ButtonLink href={`mailto:support@intelqa.app?subject=${subject}`} external full className="lg:w-[200px] lg:flex-none">Ask for a review</ButtonLink>}
+          second={<Button kind="quiet" full className="lg:w-auto lg:flex-none" onClick={() => setRulesOpen(true)}>Read the fair play rules</Button>}
+        >
+          Some of your tests were answered faster than anyone can read them. You can still practise, and your XP is safe.
+        </Empty>
+        <Modal open={rulesOpen} onClose={() => setRulesOpen(false)} label="Fair play rules">
+          <strong className="font-display text-[28px] text-ink">Fair play rules</strong>
+          <ul className="flex list-disc flex-col gap-3 pl-5 text-[16px] leading-relaxed text-ink2">
+            <li>Boards rank what you can do in exam conditions. Tests answered in under about 3 seconds a question with very high accuracy are held for a person to check.</li>
+            <li>Held tests still earn XP and still count for your streak.</li>
+            <li>Sharing answers during a live exam, or using more than one account, gets an account suspended.</li>
+            <li>A person checks every hold. If it was fair, your tests go back on the boards.</li>
           </ul>
           <Button full onClick={() => setRulesOpen(false)}>Got it</Button>
-        </Sheet>
-      </>
+        </Modal>
+      </Page>
     );
   }
 
-  return (
+  // H1 error: the board never arrived and there's no saved copy.
+  if (!data && error && !loading) {
+    return (
+      <Page width="narrow">
+        {title}
+        <Empty glyph="report" tone="raised" title="Ranks did not load" action={<Button full className="lg:w-[168px] lg:flex-none" onClick={reload}>Try again</Button>}>
+          Your own scores are safe. Try again in a moment.
+        </Empty>
+      </Page>
+    );
+  }
+
+  const board = data;
+  const head = (() => {
+    if (tab === "course") {
+      const professional = me?.path === "professional";
+      const caption = professional
+        ? me?.diet ? `Everyone writing ${me.diet.name.replace(/\s*diet$/i, "")}` : "Everyone on this paper"
+        : me?.path === "jamb" ? "Everyone writing this year" : "Course score, resets end of semester";
+      return (
+        <button type="button" onClick={() => setPickerOpen(true)} className="flex w-full items-center gap-4 rounded-[16px] py-1 text-left hover:bg-raised/60" aria-label="Change course">
+          <CourseTile code={course?.code ?? "?"} size={48} tone={professional ? "bg-raised" : undefined} />
+          <span className="flex min-w-0 flex-1 flex-col">
+            <strong className="truncate text-[19px] font-bold text-ink lg:text-[15px]">{professional ? (course?.title ?? course?.code) : course?.code}</strong>
+            <span className="truncate text-[16px] text-ink2 lg:text-[13px]">{caption}</span>
+          </span>
+          <Icon name="chevD" size={22} color="var(--ink2)" />
+        </button>
+      );
+    }
+    if (tab === "department" || tab === "institution") {
+      return (
+        <div className="flex items-center gap-3">
+          <span className="flex min-w-0 flex-1 flex-col">
+            <strong className="truncate text-[19px] font-bold text-ink lg:text-[15px]">{tab === "department" ? (me?.department?.name ?? "Your department") : (me?.institution?.name ?? "Your school")}</strong>
+            <span className="text-[16px] text-ink2 lg:text-[13px]">{period === "week" ? (tab === "department" ? "Resets Monday" : "XP this week") : "XP, all time"}</span>
+          </span>
+          <div className="flex gap-2" role="group" aria-label="Period">
+            <Chip on={period === "week"} onClick={() => setPeriod("week")}>This week</Chip>
+            <Chip on={period === "all"} onClick={() => setPeriod("all")}>All time</Chip>
+          </div>
+        </div>
+      );
+    }
+    if (tab === "stage") {
+      return (
+        <span className="flex flex-col">
+          <strong className="text-[19px] font-bold text-ink lg:text-[15px]">{tabs.find(([t]) => t === "stage")?.[1]}</strong>
+          <span className="text-[16px] text-ink2 lg:text-[13px]">XP this week</span>
+        </span>
+      );
+    }
+    if (tab === "daily") return <DailyHead code={course?.code ?? ""} resetsAt={board?.resetsAt ?? null} onPick={() => setPickerOpen(true)} />;
+    return null;
+  })();
+
+  const notRanked = tab === "course" && board && !board.me;
+  const podium = board && !notRanked && tab !== "friends" && board.top.length >= 3 ? [board.top[1], board.top[0], board.top[2]] : null;
+  const rest = board ? (podium ? board.top.slice(3) : board.top) : [];
+  // Phones show only the rows near you under the podium; the top 4–10 sit behind a gap.
+  const near = board?.around ?? [];
+  const meInTop = !!board?.top.some((r) => r.me);
+  const topRows = podium && near.length && !meInTop ? rest.slice(0, 2) : rest;
+  const moved = homeCourse?.moved ?? null;
+  const youSub = tab === "course" && moved ? `You, ${moved > 0 ? "up" : "down"} ${Math.abs(moved)} this week` : "You";
+
+  const left = (
     <>
+      {title}
+      <Tabs tabs={tabs} tab={tab} onPick={pick} />
       {staleAt && (
-        <div className="px-3 pt-2">
+        <div className="pt-3">
           <Banner icon="offline">
             Offline. Board as of {new Date(staleAt).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit", hour12: true }).toLowerCase()}.
             {pending > 0 && ` ${pending} ${pending === 1 ? "result" : "results"} will sync when you reconnect.`}
           </Banner>
         </div>
       )}
-      <Title>
-        {(tab === "course" || tab === "daily" || (tab === "friends" && metric === "course")) && me && (
-          <label className="relative flex items-center gap-1 rounded-[10px] border-[1.5px] border-line px-2.5 py-1.5 font-mono text-[13px] font-bold">
-            <select value={courseId ?? ""} onChange={(e) => setCourseId(e.target.value)} className="appearance-none bg-transparent pr-4 outline-none" aria-label="Course">
-              {me.courses.map((c) => <option key={c.id} value={c.id}>{c.code}</option>)}
-            </select>
-            <Icon name="chevD" size={14} className="pointer-events-none absolute right-2" />
-          </label>
-        )}
-        {(tab === "department" || tab === "institution") && (
-          <Segment value={period} onChange={setPeriod} options={[["week", "This week"], ["all", "All time"]]} />
-        )}
-        {tab === "friends" && <Segment value={metric} onChange={setMetric} options={[["xp", "XP"], ["course", `${course?.code ?? "Course"} score`]]} />}
-      </Title>
-      <div className="no-scrollbar flex gap-2 overflow-x-auto px-5 pt-6">
-        <Pill on={tab === "course"} onClick={() => pick("course")}>Course</Pill>
-        <Pill on={tab === "department"} onClick={() => pick("department")}>Department</Pill>
-        <Pill on={tab === "institution"} onClick={() => pick("institution")}>{me?.institution?.shortCode ?? "School"}</Pill>
-        <Pill on={tab === "friends"} onClick={() => pick("friends")}>{friendsCount && friendsCount > 1 ? `Friends · ${friendsCount}` : "Friends"}</Pill>
-        <Pill on={tab === "daily"} onClick={() => pick("daily")}>Daily</Pill>
-      </div>
-
-      {!data && loading ? (
-        <BoardSkeleton key={meKey} meKey={meKey} daily={tab === "daily"} />
-      ) : !data ? (
-        <EmptyState glyph="board" title="Couldn't load this board">Pull down to try again.</EmptyState>
-      ) : tab === "friends" && data.total <= 1 ? (
-        <FriendsEmpty code={me?.inviteCode ?? ""} />
-      ) : (
-        <BoardView board={data} tab={tab} courseCode={course?.code ?? ""} courseId={courseId} dept={me?.department?.name ?? ""} showTop={showTop} setShowTop={setShowTop} />
+      {board && head && <div className="pt-5 lg:pt-4">{head}</div>}
+      {!board && <PodiumSkeleton />}
+      {notRanked && courseId && (
+        <NotRanked code={course?.code ?? ""} courseId={courseId} ranked={homeCourse?.rankedAttempts ?? 0} />
+      )}
+      {podium && board && <Podium rows={podium} board={board} />}
+      {tab === "friends" && board && board.total > 1 && (
+        <div className="hidden lg:block"><ChallengeCard code={me?.inviteCode ?? ""} /></div>
       )}
     </>
   );
-}
 
-function Title({ children }: { children?: React.ReactNode }) {
-  return (
-    <div className="flex items-end justify-between gap-4 px-5 pt-8 lg:pt-14">
-      <h1 className="display text-[48px] lg:text-[72px]">Ranks</h1>
-      <div className="flex items-center gap-2">{children}</div>
+  const right = !board ? (
+    <RowsSkeleton />
+  ) : tab === "friends" && board.total <= 1 ? (
+    <FriendsEmpty code={me?.inviteCode ?? ""} />
+  ) : (
+    <div className="flex flex-col pt-4 lg:pt-0">
+      {topRows.map((r) => <RankRow key={r.userId} r={r} board={board} sub={r.me ? youSub : undefined} />)}
+      {near.length > 0 && !meInTop && (
+        <>
+          {topRows.length > 0 && <hr className="my-3 border-line" />}
+          {near.map((r) => <RankRow key={r.userId} r={r} board={board} sub={r.me ? youSub : undefined} />)}
+        </>
+      )}
+      {!board.top.length && <p className="py-6 text-[16px] text-ink2">Nobody on this board yet. Be the first.</p>}
+      {tab === "friends" && <div className="lg:hidden"><ChallengeCard code={me?.inviteCode ?? ""} /></div>}
     </div>
+  );
+
+  return (
+    <Page width="wide">
+      <AccountStyles />
+      <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_352px] lg:items-start lg:gap-[42px]">
+        <div className="flex min-w-0 flex-col">{left}</div>
+        <div className="flex min-w-0 flex-col" aria-busy={!board}>{right}</div>
+      </div>
+      <Modal open={pickerOpen} onClose={() => setPickerOpen(false)} label="Pick a course">
+        <strong className="font-display text-[26px] text-ink">{me?.path === "professional" ? "Pick a paper" : me?.path === "jamb" ? "Pick a subject" : "Pick a course"}</strong>
+        <div className="flex flex-col">
+          {me?.courses.map((c, i) => (
+            <ListRow
+              key={c.id}
+              lead={<CourseTile code={c.code} size={44} />}
+              title={me.path === "professional" ? c.title : c.code}
+              sub={me.path === "professional" ? c.code : c.title}
+              right={c.id === courseId ? <Icon name="check" size={20} label="Showing" /> : undefined}
+              chevron={false}
+              onClick={() => {
+                setCourseId(c.id);
+                setPickerOpen(false);
+              }}
+              last={i === me.courses.length - 1}
+            />
+          ))}
+        </div>
+      </Modal>
+    </Page>
   );
 }
 
-function Segment<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: [T, string][] }) {
+/** Board pills: grey at rest, navy (white in dark) when on; they scroll sideways on phones. */
+function Tabs({ tabs, tab, onPick }: { tabs: [Tab, string][]; tab: Tab; onPick: (t: Tab) => void }) {
   return (
-    <div className="flex rounded-[10px] bg-raised p-[3px]" role="tablist">
-      {options.map(([v, l]) => (
-        <button key={v} role="tab" aria-selected={value === v} onClick={() => onChange(v)} className={`rounded-lg px-2.5 py-1.5 text-xs ${value === v ? "bg-surface font-semibold shadow-card" : "text-ink2"}`}>{l}</button>
+    <div className="no-scrollbar -mx-6 flex gap-2.5 overflow-x-auto px-6 pt-5 lg:mx-0 lg:gap-1.5 lg:px-0 lg:pt-4" role="tablist" aria-label="Boards">
+      {tabs.map(([t, label]) => (
+        <button
+          key={t}
+          type="button"
+          role="tab"
+          aria-selected={tab === t}
+          onClick={() => onPick(t)}
+          className={`h-[52px] flex-none rounded-[16px] px-5 text-[17px] font-bold whitespace-nowrap transition-colors duration-[120ms] lg:h-[30px] lg:rounded-[10px] lg:px-2.5 lg:text-[12px] ${tab === t ? "bg-chip text-on-chip" : "bg-raised text-ink hover:bg-raised2"}`}
+        >
+          {label}
+        </button>
       ))}
     </div>
   );
 }
 
-const fmtValue = (r: BoardRow, board: Board) =>
-  board.rankedBy === "xp" ? `${r.value.toLocaleString()} XP` : board.rankedBy === "score_then_time" ? `${r.value}/10` : `${Math.round(r.value)}%`;
-
-function Row({ r, board, sub }: { r: BoardRow; board: Board; sub?: string }) {
+function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <div className={`flex min-h-[54px] items-center gap-3 rounded-xl px-3 py-2.5 ${r.me ? "border-[1.5px] border-accent bg-accent-tint" : ""}`}>
-      <span className={`w-[38px] font-mono text-[13px] font-bold ${r.me ? "text-accent-text" : ""}`}>#{r.rank}</span>
-      <Avatar name={r.name} me={r.me} />
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className={`truncate text-sm ${r.me ? "font-bold" : "font-medium"}`}>{r.me ? `You · ${r.name}` : r.name}</span>
-        {sub && <span className="text-xs text-ink3">{sub}</span>}
-      </span>
-      <strong className={`font-mono text-[13px] ${board.rankedBy === "score_then_time" ? "w-[50px] text-right" : ""}`}>{fmtValue(r, board)}</strong>
-      {board.rankedBy === "score_then_time" && <span className="w-[52px] text-right font-mono text-[13px] text-ink2">{fmtClock(r.extra ?? 0)}</span>}
+    <button type="button" aria-pressed={on} onClick={onClick} className={`h-[52px] rounded-[16px] px-4 text-[17px] font-bold whitespace-nowrap lg:h-[30px] lg:rounded-[10px] lg:px-2.5 lg:text-[12px] ${on ? "bg-chip text-on-chip" : "bg-raised text-ink hover:bg-raised2"}`}>
+      {children}
+    </button>
+  );
+}
+
+function DailyHead({ code, resetsAt, onPick }: { code: string; resetsAt: string | null; onPick: () => void }) {
+  const now = useNow(1000);
+  const ends = resetsAt ? new Date(resetsAt).getTime() : nextLagosMidnight(now);
+  return (
+    <div className="flex items-center gap-3">
+      <button type="button" onClick={onPick} className="flex min-w-0 flex-1 flex-col text-left" aria-label="Change course">
+        <strong className="truncate text-[19px] font-bold text-ink lg:text-[15px]">{code}, today</strong>
+        <span className="text-[16px] text-ink2 lg:text-[13px]">Score, then time</span>
+      </button>
+      <span className="text-[22px] font-bold text-ink tabular lg:text-[17px]" aria-label="Time until the board resets">{hms((ends - now) / 1000)}</span>
     </div>
   );
 }
 
-function BoardView({
-  board, tab, courseCode, courseId, dept, showTop, setShowTop,
-}: {
-  board: Board; tab: Tab; courseCode: string; courseId: string | null; dept: string; showTop: boolean; setShowTop: (b: boolean) => void;
-}) {
+function Podium({ rows, board }: { rows: BoardRow[]; board: Board }) {
+  return (
+    <div className="flex items-end gap-2.5 pt-6 lg:gap-1.5 lg:pt-5" aria-label="Top three">
+      {rows.map((p, n) => {
+        const first = n === 1;
+        return (
+          <div key={p.userId} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+            <span className={`flex h-[56px] w-[56px] items-center justify-center rounded-full text-[17px] font-bold lg:h-8 lg:w-8 lg:text-[11px] ${p.me ? "bg-sky text-navy" : "bg-raised text-ink"}`} aria-hidden>{initials(p.name)}</span>
+            <span className="max-w-full truncate text-[17px] font-bold text-ink lg:text-[11px]">{p.me ? "You" : firstName(p.name)}</span>
+            <div
+              className={`flex w-full flex-col items-center justify-center rounded-t-[22px] lg:rounded-t-[14px] ${first ? "iq-podium1" : "bg-raised text-ink"} ${first ? "h-[166px] lg:h-[98px]" : n === 0 ? "h-[124px] lg:h-[74px]" : "h-[98px] lg:h-[58px]"}`}
+            >
+              <strong className="font-display text-[46px] leading-none lg:text-[28px]">{p.rank}</strong>
+              <span className="pt-1.5 text-[16px] font-bold tabular lg:text-[11px]">{fmtValue(p, board)}</span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function RankRow({ r, board, sub }: { r: BoardRow; board: Board; sub?: string }) {
+  return (
+    <div className={`flex min-h-[64px] items-center gap-4 rounded-[18px] px-4 py-2.5 lg:min-h-[44px] lg:gap-3 lg:rounded-[12px] lg:px-2.5 ${r.me ? "bg-sky text-navy" : "text-ink"}`}>
+      <span className="w-9 flex-none text-[18px] font-bold tabular lg:w-7 lg:text-[14px]">{r.rank}</span>
+      <span className={`flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full text-[16px] font-bold lg:h-8 lg:w-8 lg:text-[11px] ${r.me ? "bg-white text-navy" : "bg-raised text-ink"}`} aria-hidden>{initials(r.name)}</span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate text-[19px] font-bold lg:text-[14px]">{r.name}</span>
+        {sub && <span className="text-[16px] lg:text-[12px]">{sub}</span>}
+      </span>
+      <strong className="flex-none text-[19px] font-bold tabular lg:text-[14px]">{fmtValue(r, board)}</strong>
+    </div>
+  );
+}
+
+/** H2: not on this course board yet. */
+function NotRanked({ code, courseId, ranked }: { code: string; courseId: string; ranked: number }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
-  const now = useNow(tab === "daily" ? 1000 : 30_000);
-  const weekly = (tab === "department" || tab === "institution") && !!board.resetsAt;
-  const endsAt = board.resetsAt ? new Date(board.resetsAt).getTime() : nextLagosMonday(now);
-  const caption = {
-    course: `Course score · ${board.total.toLocaleString()} ranked · resets end of semester`,
-    department: `${dept || "Department"} · total XP${board.resetsAt ? " · resets Monday" : ""}`,
-    institution: `Total XP${board.resetsAt ? " · this week · resets Monday" : " · all time"}`,
-    friends: `${board.rankedBy === "xp" ? "XP this week" : `${courseCode} score`} · ${board.total} people`,
-    daily: `Score, then time · ${board.total.toLocaleString()} played today`,
-  }[tab];
-
-  // D06: the student isn't ranked on this course yet.
-  const notRanked = tab === "course" && !board.me;
-  const podium = tab === "course" && board.top.length >= 3 ? [board.top[1], board.top[0], board.top[2]] : null;
-  const rest = podium ? board.top.slice(3) : board.top;
-  const meInTop = board.top.some((r) => r.me);
-
+  const need = Math.max(1, MIN_RANKED_ATTEMPTS - ranked);
   return (
-    <main className="flex flex-col pb-10">
-      {tab === "daily" && (
-        <span className="px-5 pt-5 font-mono text-[11px] tracking-wide text-ink3 uppercase">
-          {new Date((board.date ?? lagosDate(now)) + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(",", "")}
-          {" · "}RESETS IN {fmtClock(Math.max(0, (endsAt - now) / 1000))}
-        </span>
-      )}
-      <span className={`px-5 text-[13px] text-ink3 ${tab === "daily" ? "pt-2" : "pt-5"}`}>{caption}</span>
-
-      {tab === "daily" && board.me && (
-        <div className="mx-5 mt-3 flex items-center gap-3 rounded-[18px] bg-highlighter p-5 text-exam-ink">
-          <Icon name="calendar" size={26} color="#15132B" />
-          <div className="flex flex-col"><strong className="text-[15px]">You: {board.me.value}/10 in {fmtClock(board.me.extra ?? 0)}</strong><span className="text-[13px]">#{board.me.rank} of {board.total.toLocaleString()} today</span></div>
-        </div>
-      )}
-      {tab !== "course" && tab !== "daily" && tab !== "friends" && board.me && (
-        <div className="mx-5 mt-3 flex items-center gap-3 rounded-[18px] bg-accent p-5 text-on-accent">
-          <div className="flex flex-1 flex-col gap-0.5">
-            <span className="text-xs opacity-90">{tab === "department" ? `${dept || "Department"} · 100L${weekly ? ` · week ${lagosWeek(now)}` : ""}` : `Your school${weekly ? ` · week ${lagosWeek(now)}` : ""}`}</span>
-            <strong className="font-display text-2xl">#{board.me.rank} of {board.total.toLocaleString()}</strong>
-          </div>
-          {weekly && (
-            <div className="flex flex-col items-end gap-0.5">
-              <span className="text-xs opacity-90">Ends in</span>
-              <strong className="font-mono text-sm">{fmtEndsIn(endsAt - now)}</strong>
-            </div>
-          )}
-        </div>
-      )}
-
-      {notRanked && courseId && (
-        <div className="mx-5 mt-3.5 flex flex-col gap-4 rounded-[18px] border-[1.5px] border-dashed border-accent bg-surface p-6">
-          <div className="flex items-center gap-2.5"><span className="font-mono text-base font-bold text-accent-text">#?</span><strong className="text-[15px]">You need 3 ranked sessions to join this board</strong></div>
-          <span className="text-sm text-ink2">Course boards count exams and quick drills, so one lucky run can&apos;t top them.</span>
-          <Button size="md" full loading={busy} onClick={async () => { setBusy(true); try { router.push(await startOnline({ mode: "drill", courseId, size: 10 })); } catch { setBusy(false); } }}>Do a {courseCode} drill</Button>
-        </div>
-      )}
-
-      {podium && (
-        <div className="flex items-end gap-2 px-5 pt-3">
-          {podium.map((p, n) => {
-            const first = n === 1;
-            return (
-              <div key={p.userId} className="flex flex-1 flex-col items-center gap-1.5">
-                <span className="rounded-full" style={{ boxShadow: `0 0 0 3px var(--bg), 0 0 0 5px ${first ? "#FFD43B" : n === 0 ? "#C4C1D9" : "#E8A272"}` }}><Avatar name={p.name} size={44} me={p.me} /></span>
-                <span className="text-center text-xs leading-tight font-semibold">{p.name}</span>
-                <div className={`flex w-full flex-col items-center justify-center rounded-[12px_12px_4px_4px] ${first ? "bg-accent text-on-accent" : "bg-raised"}`} style={{ height: first ? 84 : n === 0 ? 62 : 50 }}>
-                  <strong className="font-display text-xl">#{p.rank}</strong>
-                  <span className="font-mono text-[11px]">{fmtValue(p, board)}</span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {podium && !showTop && board.around.length > 0 && rest.length > 0 && (
-        <button onClick={() => setShowTop(true)} className="mx-5 mt-2.5 flex h-[38px] items-center justify-center gap-1.5 rounded-xl border border-line bg-surface text-[13px] font-semibold text-accent-text">
-          Show #4 – #{board.top.at(-1)?.rank}<Icon name="chevD" size={14} />
-        </button>
-      )}
-
-      {tab === "daily" && board.top.length > 0 && (
-        <div className="flex px-6 pt-3.5 pb-1 font-mono text-[10.5px] tracking-wide text-ink3" aria-hidden>
-          <span className="w-[48px]">RANK</span>
-          <span className="flex-1">NAME</span>
-          <span className="w-[50px] text-right">SCORE</span>
-          <span className="w-[52px] text-right">TIME</span>
-        </div>
-      )}
-      <div className={`flex flex-col gap-0.5 px-5 ${tab === "daily" ? "" : "pt-2"}`}>
-        {(!podium || showTop || board.around.length === 0 || meInTop) && rest.map((r) => <Row key={r.userId} r={r} board={board} />)}
-        {board.around.length > 0 && (
-          <>
-            {(!podium || showTop) && <span className="py-1 text-center text-ink3" aria-hidden>⋯</span>}
-            {board.around.map((r) => <Row key={r.userId} r={r} board={board} />)}
-          </>
-        )}
-        {!board.top.length && <span className="p-6 text-sm text-ink2">Nobody on this board yet. Be the first.</span>}
-      </div>
-
-      {tab === "friends" && (
-        <div className="px-5 pt-3"><InviteButton label="Challenge a friend" /></div>
-      )}
-    </main>
+    <section className="mt-6 flex flex-col gap-3 rounded-[28px] bg-sky p-7 text-navy lg:mt-5 lg:gap-2 lg:rounded-[22px] lg:p-5">
+      <strong className="font-display text-[40px] leading-[1.08] lg:text-[26px]">{need} more test{need === 1 ? "" : "s"} to join this board</strong>
+      <span className="text-[17px] leading-snug lg:text-[14px]">You need {MIN_RANKED_ATTEMPTS} ranked tests, so one lucky run cannot top it.</span>
+      <span className="mt-2 block h-2.5 w-full overflow-hidden rounded-full bg-white/80" role="progressbar" aria-valuenow={ranked} aria-valuemin={0} aria-valuemax={MIN_RANKED_ATTEMPTS} aria-label={`${code} ranked tests`}>
+        <span className="block h-full rounded-full bg-navy" style={{ width: `${(Math.min(ranked, MIN_RANKED_ATTEMPTS) / MIN_RANKED_ATTEMPTS) * 100}%` }} />
+      </span>
+      <Button
+        full
+        className="mt-1 !bg-navy !text-white lg:w-auto lg:flex-none"
+        loading={busy}
+        working="Starting"
+        onClick={async () => {
+          setBusy(true);
+          try {
+            router.push(await startOnline({ mode: "drill", courseId, size: 10 }));
+          } catch {
+            setBusy(false);
+          }
+        }}
+      >
+        Start a quick drill
+      </Button>
+    </section>
   );
 }
 
-/** D07: skeleton rows at the real row height, with your own row from the last saved board. */
-function BoardSkeleton({ meKey, daily }: { meKey: string; daily: boolean }) {
-  const [saved] = useState(() => {
-    const s = readJson<Record<string, SavedMe>>(ME_ROW_KEY)?.[meKey];
-    // Yesterday's daily rank would be misleading.
-    return s && (!daily || s.date === lagosDate(Date.now())) ? s : null;
-  });
-  const skeletonRow = (i: number, w: string, o = 1) => (
-    <div key={i} className="flex h-[42px] items-center gap-2.5 rounded-xl bg-surface px-2.5" style={{ opacity: o }}>
-      <Skeleton className="h-3 w-7 rounded-md" />
-      <Skeleton className="h-7 w-7 rounded-full" />
-      <span className="block h-3 rounded-md bg-raised" style={{ width: w }} />
-    </div>
-  );
+function share(text: string) {
+  if (navigator.share) navigator.share({ text }).catch(() => {});
+  else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+}
+const inviteText = (code: string) => `Practise past questions with me on IntelQA. Join with my link: ${inviteUrl(code)}`;
+
+/** H5: under the friends board. */
+function ChallengeCard({ code }: { code: string }) {
   return (
-    <div className="flex flex-col gap-1.5 px-5 pt-5" aria-busy="true">
-      <div className="flex items-end gap-2 px-1.5 pb-3">
-        <Skeleton className="h-20 flex-1 rounded-xl" />
-        <Skeleton className="h-[104px] flex-1 rounded-xl" />
-        <Skeleton className="h-[68px] flex-1 rounded-xl" />
-      </div>
-      {skeletonRow(0, "50%")}
-      {skeletonRow(1, "40%")}
-      {saved && <Row r={{ ...saved.row, me: true }} board={{ total: 0, me: null, top: [], around: [], rankedBy: saved.rankedBy }} />}
-      {skeletonRow(2, "46%")}
-      {skeletonRow(3, "36%", 0.6)}
-      {!saved && skeletonRow(4, "42%", 0.4)}
+    <div className="flex flex-col gap-3 pt-6 lg:pt-5">
+      <section className="flex flex-col gap-2 rounded-[28px] bg-coral p-7 text-navy lg:rounded-[22px] lg:p-5">
+        <strong className="text-[21px] font-bold lg:text-[17px]">Beat someone you know</strong>
+        <span className="text-[17px] leading-snug lg:text-[14px]">Sit a paper, then send them your score.</span>
+        <div className="pt-3">
+          <ButtonLink href="/c/new" icon="users" full className="!bg-navy !text-white lg:w-auto lg:flex-none">Challenge a friend</ButtonLink>
+        </div>
+      </section>
+      <Button kind="secondary" full onClick={() => share(inviteText(code))}>Invite on WhatsApp</Button>
     </div>
   );
 }
 
-/** D04 */
+/** H6 */
 function FriendsEmpty({ code }: { code: string }) {
+  const toast = useToast();
   return (
-    <div className="flex flex-1 flex-col">
-      <EmptyState glyph="users" tone="accent" title="Practise with your guys">
-        Send your link to your hostel or class group. Anyone who joins with it shows up here, and you can challenge them to a paper.
-      </EmptyState>
-      <div className="flex flex-col gap-3 px-[22px] pt-6">
-        <InviteButton label="Invite on WhatsApp" />
-        <CopyLink code={code} />
-      </div>
+    <>
+      <Empty
+        glyph="users"
+        tone="coral"
+        title="Practise with your guys"
+        action={<Button full className="lg:w-[200px] lg:flex-none" onClick={() => share(inviteText(code))}>Invite on WhatsApp</Button>}
+        second={
+          <Button
+            kind="quiet"
+            full
+            className="lg:w-auto lg:flex-none"
+            onClick={async () => {
+              await navigator.clipboard.writeText(inviteUrl(code)).catch(() => {});
+              toast.show("Link copied", "Send it to your class or hostel group.");
+            }}
+          >
+            Copy my link
+          </Button>
+        }
+      >
+        Anyone who joins with your link shows up here, and you show up on theirs.
+      </Empty>
+      {toast.node}
+    </>
+  );
+}
+
+function PodiumSkeleton() {
+  return (
+    <div className="flex items-end gap-2.5 pt-6 lg:w-[264px] lg:gap-1.5 lg:pt-5" aria-hidden>
+      <Skeleton className="h-[124px] flex-1 rounded-[20px] lg:h-[74px] lg:rounded-[12px]" />
+      <Skeleton className="h-[166px] flex-1 rounded-[20px] lg:h-[98px] lg:rounded-[12px]" />
+      <Skeleton className="h-[98px] flex-1 rounded-[20px] lg:h-[58px] lg:rounded-[12px]" />
     </div>
   );
 }
 
-function InviteButton({ label }: { label: string }) {
-  const { me } = useAuth();
+function RowsSkeleton() {
   return (
-    <Button
-      full
-      kind={label.startsWith("Challenge") ? "tonal" : "primary"}
-      icon={label.startsWith("Challenge") ? "trophy" : "share"}
-      onClick={() => {
-        const text = `Practise past questions with me on IntelQA. Join with my link: ${inviteUrl(me?.inviteCode ?? "")}`;
-        if (navigator.share) navigator.share({ text }).catch(() => {});
-        else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-      }}
-    >
-      {label}
-    </Button>
+    <div className="flex flex-col gap-4 pt-6 lg:gap-3 lg:pt-0" aria-hidden>
+      {Array.from({ length: 6 }, (_, i) => (
+        <div key={i} className="flex items-center gap-4 lg:gap-3">
+          <Skeleton className="h-5 w-7 rounded-full lg:h-3 lg:w-4" />
+          <Skeleton className="h-[52px] w-[52px] rounded-full lg:h-8 lg:w-8" />
+          <Skeleton className="h-5 w-[50%] rounded-full lg:h-3 lg:w-[33%]" />
+          <span className="flex-1" />
+          <Skeleton className="h-5 w-10 rounded-full lg:h-3 lg:w-6" />
+        </div>
+      ))}
+    </div>
   );
 }
-
-function CopyLink({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <Button full kind="ghost" icon={copied ? "check" : "link"} onClick={async () => { await navigator.clipboard.writeText(inviteUrl(code)).catch(() => {}); setCopied(true); }}>
-      {copied ? "Link copied" : "Copy my link"}
-    </Button>
-  );
-}
-

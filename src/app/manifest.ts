@@ -2,15 +2,15 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "IntelQA CBT",
+    name: "IntelQA",
     short_name: "IntelQA",
     description: "Past questions, a real CBT timer, and every answer explained.",
     start_url: "/home",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#5B3DF5",
-    theme_color: "#5B3DF5",
+    background_color: "#9CDBFF",
+    theme_color: "#FFFFFF",
     categories: ["education"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

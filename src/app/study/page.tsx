@@ -2,17 +2,16 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "@/lib/api";
-import { GRADES, intervalLabel, schedule, type CardState, type Grade } from "@/shared/cards";
+import { GRADES, clozeAnswer, intervalLabel, schedule, type CardState, type Grade } from "@/shared/cards";
 import { Gate } from "@/components/gate";
 import { KeyedBySearch } from "@/components/keyed";
 import { CardFront } from "@/components/card-face";
-import { Perks } from "@/components/premium";
-import { AppBar, Banner, Bar, EmptyState, Screen } from "@/components/ui/kit";
+import { Banner, Skeleton } from "@/components/ui/kit";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { MathText } from "@/components/ui/math-text";
-import { Spinner } from "@/components/ui/icon";
+import { AppTop, BackButton, Empty } from "@/components/account/ui";
 
-type StudyCard = { id: string; kind: "basic" | "cloze"; front: string; back: string; concept: string | null; deck: string; state: CardState | null };
+type StudyCard = { id: string; kind: "basic" | "cloze"; front: string; back: string; concept: string | null; deck: string; state: CardState | null; /** Who wrote the notes, when a centre or ambassador did. */ source?: string | null };
 type Session = { course: { id: string; code: string; title: string }; cards: StudyCard[]; nextDueAt: string | null };
 
 export default function StudyPage() {
@@ -48,26 +47,33 @@ function Load() {
 
   if (error?.status === 402) {
     return (
-      <Screen>
-        <AppBar title="Flashcards" lead="close" />
-        <main className="flex flex-1 flex-col gap-6 px-5 pt-4">
-          <strong className="font-display text-[32px] leading-tight">{error.message}</strong>
-          <Perks />
-        </main>
-        <div className="px-5 pb-6"><ButtonLink href="/me/premium" full>See Premium</ButtonLink></div>
-      </Screen>
+      <Shell>
+        <div className="pt-3 pb-4 lg:pt-0"><BackButton close href="/cards" /></div>
+        <Empty glyph="gem" title="Flashcards are part of Premium" action={<ButtonLink href="/me/premium" full className="lg:w-[168px] lg:flex-none">See Premium</ButtonLink>}>
+          They bring back what you are about to forget, made from your course notes.
+        </Empty>
+      </Shell>
     );
   }
   if (error) {
     return (
-      <Screen>
-        <AppBar title="Flashcards" lead="close" />
-        <div className="flex-1"><EmptyState glyph={error.offline ? "offline" : "alert"} title={error.offline ? "You're offline" : "Couldn't open these cards"}>{error.offline ? "Flashcards need data." : error.message}</EmptyState></div>
-        <div className="px-5 pb-6"><Button full onClick={() => setTick((t) => t + 1)}>Try again</Button></div>
-      </Screen>
+      <Shell>
+        <div className="pt-3 pb-4 lg:pt-0"><BackButton close href="/cards" /></div>
+        <Empty glyph={error.offline ? "offline" : "report"} tone={error.offline ? "raised" : "bad"} title={error.offline ? "Flashcards need data" : "These cards did not open"} action={<Button full className="lg:w-[168px] lg:flex-none" onClick={() => setTick((t) => t + 1)}>Try again</Button>}>
+          {error.offline ? "Connect, then try again. Your progress so far is saved." : error.message}
+        </Empty>
+      </Shell>
     );
   }
-  if (!session) return <Screen className="items-center justify-center"><Spinner size={32} color="var(--accent)" /></Screen>;
+  if (!session) {
+    return (
+      <Shell>
+        <div className="flex items-center gap-2 pt-3 pb-4 lg:pt-0"><BackButton close href="/cards" /><Skeleton className="h-5 w-44" /></div>
+        <Skeleton className="h-2 w-full rounded-full" />
+        <Skeleton className="mt-5 min-h-[420px] flex-1 rounded-[32px] lg:h-[366px] lg:min-h-0 lg:flex-none" />
+      </Shell>
+    );
+  }
   return <Study session={session} onMore={() => setTick((t) => t + 1)} />;
 }
 
@@ -118,19 +124,25 @@ function useGrades() {
   return { send, flush, waiting, stuck };
 }
 
-const LABEL: Record<Grade, [string, string]> = {
-  again: ["Forgot", "bg-bad-tint text-bad-text"],
-  hard: ["Hard", "bg-flag-tint text-flag-text"],
-  good: ["Good", "bg-ok-tint text-ok-text"],
-  easy: ["Easy", "bg-accent-tint text-accent-text"],
-};
 /** How many other cards go by before one still being learned comes back. */
 const GAP: Record<Grade, number> = { again: 3, hard: 8, good: 0, easy: 0 };
+const NAMES: Record<Grade, string> = { again: "Forgot", hard: "Hard", good: "Good", easy: "Easy" };
 
+/** The back as drawn: a short answer as the heading, any explanation under it. */
+function backParts(card: StudyCard): { title: string | null; body: string | null } {
+  const back = card.back?.trim() ?? "";
+  if (card.kind === "cloze") return { title: clozeAnswer(card.front) || null, body: back || null };
+  const nl = back.indexOf("\n");
+  if (nl > 0) return { title: back.slice(0, nl).trim(), body: back.slice(nl + 1).trim() || null };
+  return back.length <= 48 ? { title: back, body: null } : { title: null, body: back };
+}
+
+/** G7–G10 */
 function Study({ session, onMore }: { session: Session; onMore: () => void }) {
   const [queue, setQueue] = useState(session.cards);
   const [shown, setShown] = useState(false);
   const [done, setDone] = useState(0);
+  const [now] = useState(() => Date.now());
   const grades = useGrades();
   const card = queue[0];
 
@@ -159,64 +171,100 @@ function Study({ session, onMore }: { session: Session; onMore: () => void }) {
   }, [shown, grade]);
 
   const unsent = grades.stuck && (
-    <Banner tone="warn" icon="offline" action={<button className="font-bold" onClick={() => void grades.flush()}>Retry</button>}>
-      {grades.waiting} answer{grades.waiting === 1 ? "" : "s"} not saved yet. Keep this page open.
-    </Banner>
+    <div className="pt-4">
+      <Banner tone="warn" icon="offline" action={<button className="min-h-11 px-1 font-bold" onClick={() => void grades.flush()}>Retry</button>}>
+        {grades.waiting} answer{grades.waiting === 1 ? "" : "s"} not saved yet. Keep this page open.
+      </Banner>
+    </div>
   );
 
   if (!card) {
     const next = session.nextDueAt ? new Date(session.nextDueAt) : null;
+    const tomorrow = next && next.getTime() - now < 36 * 3600e3;
+    const when = next ? (tomorrow ? "tomorrow" : next.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })) : null;
     return (
-      <Screen>
-        <AppBar title="Flashcards" sub={session.course.code} lead="close" />
-        <main className="flex flex-1 flex-col gap-5 px-5">
-          {unsent}
-          <EmptyState glyph="check" tone="ok" title={done ? `${done} card${done === 1 ? "" : "s"} done` : "Nothing to review right now"}>
-            {done
-              ? "They'll come back just before you'd forget them. See you tomorrow."
-              : next
-                ? `Your next cards are ready ${next.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })}.`
-                : "New cards will show up here when they're added."}
-          </EmptyState>
-        </main>
-        <div className="flex flex-col gap-2 px-5 pb-6">
-          <ButtonLink href="/cards" full>Other courses</ButtonLink>
-          {done > 0 && <Button kind="ghost" full disabled={grades.waiting > 0} onClick={onMore}>Check for more in {session.course.code}</Button>}
-        </div>
-      </Screen>
+      <Shell>
+        <div className="pt-3 pb-4 lg:pt-0"><BackButton close href="/cards" /></div>
+        {unsent}
+        <Empty
+          glyph="check"
+          title={done ? `${done} card${done === 1 ? "" : "s"} done` : "Nothing to review right now"}
+          action={<ButtonLink href="/cards" full className="lg:w-[200px] lg:flex-none">Back to flashcards</ButtonLink>}
+          second={done > 0 ? <Button kind="quiet" full className="lg:w-auto lg:flex-none" disabled={grades.waiting > 0} onClick={onMore}>Check for more in {session.course.code}</Button> : undefined}
+        >
+          {done
+            ? `They will come back just before you'd forget them.${when ? ` Next review is ${when}.` : ""}`
+            : when
+              ? `Your next cards are ready ${when}.`
+              : "New cards show up here when they are added."}
+        </Empty>
+      </Shell>
     );
   }
 
+  const total = done + queue.length;
+  const back = backParts(card);
+  const label = shown ? "Answer" : card.kind === "cloze" ? "Fill the gap" : "Question";
   return (
-    <Screen>
-      <AppBar title={session.course.code} sub={card.concept ?? card.deck} lead="close">
-        <span className="pr-3 font-mono text-[13px] text-ink2">{queue.length} left</span>
-      </AppBar>
-      <div className="px-5"><Bar pct={(done / (done + queue.length)) * 100} /></div>
-      <main className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-4">
-        {unsent}
-        <div className="flex flex-1 flex-col justify-center gap-6 rounded-3xl border border-line bg-surface p-7" aria-live="polite">
-          {!card.state && <span className="self-start rounded-md bg-accent-tint px-1.5 py-0.5 font-mono text-[11px] font-bold text-accent-text">NEW</span>}
-          <p className="text-[21px] leading-relaxed font-medium"><CardFront kind={card.kind} front={card.front} shown={shown} /></p>
-          {shown && card.back && (
-            <p className={`border-t border-line pt-6 leading-relaxed ${card.kind === "cloze" ? "text-[15px] text-ink2" : "text-[19px]"}`}><MathText text={card.back} /></p>
+    <Shell>
+      <div className="flex items-center gap-2 pt-3 pb-4 lg:pt-0">
+        <BackButton close href="/cards" />
+        <strong className="min-w-0 flex-1 truncate text-[18px] font-bold text-ink lg:text-[15px]">{[session.course.code, card.concept ?? card.deck].filter(Boolean).join(", ")}</strong>
+        <span className="flex-none text-[16px] text-ink2 tabular lg:text-[13px]">{done + 1} of {total}</span>
+      </div>
+      <span className="block h-2 w-full overflow-hidden rounded-full bg-raised2" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total} aria-label="Cards done">
+        <span className="block h-full rounded-full bg-ink transition-[width] duration-300 ease-out" style={{ width: `${(done / Math.max(1, total)) * 100}%` }} />
+      </span>
+      {unsent}
+      <div
+        className={`mt-5 flex min-h-[420px] flex-1 flex-col rounded-[32px] p-7 lg:h-[366px] lg:min-h-0 lg:flex-none lg:rounded-[28px] lg:p-4 ${shown ? "bg-sky text-navy" : "bg-raised text-ink"}`}
+        aria-live="polite"
+      >
+        <span className="text-[16px] font-bold lg:text-[11px]">{label}</span>
+        <div className="flex flex-1 flex-col justify-center gap-4 lg:gap-2">
+          {shown ? (
+            <>
+              {back.title && <strong className="font-display text-[44px] leading-[1.08] lg:text-[28px]"><MathText text={back.title} /></strong>}
+              {back.body && <p className="text-[19px] leading-relaxed lg:text-[14px]"><MathText text={back.body} /></p>}
+              {!back.title && !back.body && <strong className="font-display text-[34px] leading-[1.08] lg:text-[26px]"><CardFront kind={card.kind} front={card.front} shown /></strong>}
+            </>
+          ) : (
+            <strong className="font-display text-[44px] leading-[1.08] lg:text-[28px]"><CardFront kind={card.kind} front={card.front} shown={false} /></strong>
           )}
         </div>
-      </main>
-      <div className="px-5 pt-1" style={{ paddingBottom: "calc(20px + env(safe-area-inset-bottom))" }}>
+      </div>
+      <div className="flex flex-col gap-3 pt-6 lg:pt-5" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+        {card.source && !shown && <span className="text-center text-[16px] text-ink2 lg:text-[13px]">Notes from {card.source}</span>}
         {shown ? (
           <div className="grid grid-cols-4 gap-2" role="group" aria-label="How well did you remember it?">
             {GRADES.map((g) => (
-              <button key={g} onClick={() => grade(g)} className={`flex h-[66px] flex-col items-center justify-center gap-0.5 rounded-xl ${LABEL[g][1]}`}>
-                <strong className="text-[15px]">{LABEL[g][0]}</strong>
-                <span className="text-xs">{intervalLabel(schedule(card.state, g))}</span>
+              <button
+                key={g}
+                type="button"
+                onClick={() => grade(g)}
+                className={`flex h-[86px] flex-col items-center justify-center gap-1 rounded-[18px] transition-colors duration-[120ms] lg:h-[50px] lg:rounded-[12px] ${
+                  g === "good" ? "bg-accent text-on-accent hover:bg-accent-hover" : "border-[1.5px] border-line bg-surface text-ink hover:bg-raised"
+                }`}
+              >
+                <strong className="text-[18px] font-bold lg:text-[13px]">{NAMES[g]}</strong>
+                <span className="text-[15px] lg:text-[11px]">{intervalLabel(schedule(card.state, g))}</span>
               </button>
             ))}
           </div>
         ) : (
-          <Button full onClick={() => setShown(true)}>Show answer</Button>
+          <Button full className="lg:w-full" onClick={() => setShown(true)}>Show answer</Button>
         )}
       </div>
-    </Screen>
+    </Shell>
+  );
+}
+
+/** Outside the tab layout: own desktop top bar, phone column, 550px column on desktop. */
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-dvh flex-col bg-bg" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      <AppTop />
+      <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col px-6 pb-5 lg:max-w-[550px] lg:flex-none lg:px-0 lg:pt-10">{children}</div>
+    </div>
   );
 }

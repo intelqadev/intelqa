@@ -23,9 +23,10 @@ superRoutes.get("/catalogue", async (c) => {
   const crs = await db
     .select({
       c: courses,
-      questions: sql<number>`(select count(*)::int from questions q where q.course_id = ${courses.id} and q.status = 'approved')`,
-      papers: sql<number>`(select count(*)::int from papers p where p.course_id = ${courses.id} and p.status = 'published')`,
-      students: sql<number>`(select count(*)::int from user_courses uc where uc.course_id = ${courses.id})`,
+      questions: sql<number>`(select count(*)::int from questions q where q.course_id = "courses"."id" and q.status = 'approved')`,
+      papers: sql<number>`(select count(*)::int from papers p where p.course_id = "courses"."id" and p.status = 'published')`,
+      students: sql<number>`(select count(*)::int from user_courses uc where uc.course_id = "courses"."id")`,
+      timeLimitMin: sql<number | null>`(select p.time_limit_min from papers p where p.course_id = "courses"."id" and p.status = 'published' order by p.published_at desc nulls last limit 1)`,
     })
     .from(courses)
     .orderBy(asc(courses.code));
@@ -36,7 +37,7 @@ superRoutes.get("/catalogue", async (c) => {
       faculties: facs.filter((f) => f.institutionId === i.id).map((f) => ({ ...f, departments: depts.filter((d) => d.facultyId === f.id) })),
       courses: crs
         .filter((x) => x.c.institutionId === i.id)
-        .map((x) => ({ ...x.c, questions: x.questions, papers: x.papers, students: x.students, departmentIds: cds.filter((cd) => cd.courseId === x.c.id).map((cd) => cd.departmentId) })),
+        .map((x) => ({ ...x.c, questions: x.questions, questionCount: x.questions, timeLimitMin: x.timeLimitMin, papers: x.papers, students: x.students, departmentIds: cds.filter((cd) => cd.courseId === x.c.id).map((cd) => cd.departmentId) })),
     })),
   });
 });
@@ -140,9 +141,23 @@ superRoutes.get("/admins", async (c) => {
 /** POST /admin/admins/invite — by phone or email; applied when they first sign in. */
 superRoutes.post("/admins/invite", async (c) => {
   const body = parse(
-    z.object({ contact: z.string().min(5), role: z.enum(["content_admin", "super_admin"]), courseIds: z.array(z.string().uuid()).default([]) }),
+    z.object({
+      contact: z.string().min(5),
+      role: z.enum(["content_admin", "super_admin"]),
+      courseIds: z.array(z.string().uuid()).default([]),
+      /** Whole professional levels, e.g. "ICAN Foundation": every paper in them, now. */
+      stages: z.array(z.string().trim().min(2).max(60)).default([]),
+    }),
     await c.req.json(),
   );
+  if (body.stages.length) {
+    const rows = await db
+      .select({ id: courses.id })
+      .from(courses)
+      .innerJoin(institutions, eq(institutions.id, courses.institutionId))
+      .where(inArray(sql`${institutions.shortCode} || ' ' || ${courses.stage}`, body.stages));
+    body.courseIds = [...new Set([...body.courseIds, ...rows.map((r) => r.id)])];
+  }
   if (body.role === "content_admin" && !body.courseIds.length) fail(422, "Pick at least one course for a content admin");
   const contact = normaliseContact(body.contact);
 
@@ -155,8 +170,8 @@ superRoutes.post("/admins/invite", async (c) => {
   }
   await db
     .insert(adminInvites)
-    .values({ contact, role: body.role, courseIds: body.courseIds, invitedBy: c.get("user").id })
-    .onConflictDoUpdate({ target: adminInvites.contact, set: { role: body.role, courseIds: body.courseIds } });
+    .values({ contact, role: body.role, courseIds: body.courseIds, stages: body.stages, invitedBy: c.get("user").id })
+    .onConflictDoUpdate({ target: adminInvites.contact, set: { role: body.role, courseIds: body.courseIds, stages: body.stages } });
   return c.json({ invited: true }, 201);
 });
 
@@ -266,8 +281,21 @@ superRoutes.post("/moderation/names/:userId", async (c) => {
 });
 
 superRoutes.get("/moderation/hidden", async (c) => {
-  const rows = await db.select({ id: users.id, name: users.displayName, suspended: users.suspended }).from(users).where(eq(users.hiddenFromBoards, true));
-  return c.json({ students: rows });
+  const rows = await db
+    .select({
+      id: users.id,
+      name: users.displayName,
+      suspended: users.suspended,
+      suspendReason: users.suspendReason,
+      // The latest held session explains most hidings; there's no separate record of when it happened.
+      heldReason: sql<string | null>`(select a.flag_reason from attempts a where a.user_id = "users"."id" and a.review_status = 'rejected' order by a.submitted_at desc limit 1)`,
+      heldAt: sql<Date | null>`(select max(a.submitted_at) from attempts a where a.user_id = "users"."id" and a.review_status = 'rejected')`,
+    })
+    .from(users)
+    .where(eq(users.hiddenFromBoards, true));
+  return c.json({
+    students: rows.map((r) => ({ id: r.id, name: r.name, suspended: r.suspended, reason: r.suspendReason ?? r.heldReason ?? null, since: r.heldAt })),
+  });
 });
 
 superRoutes.post("/students/:id/visibility", async (c) => {

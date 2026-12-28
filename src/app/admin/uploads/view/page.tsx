@@ -1,20 +1,23 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
-import { Header, Panel, Status } from "@/components/admin/kit";
-import { Banner, Bar } from "@/components/ui/kit";
+import { appUrl } from "@/lib/hosts";
+import { Action, ErrorLine, Header, Hero, LoadError, Page, useMyCourses } from "@/components/admin/kit";
+import { EXAM } from "@/components/admin/uploads-bits";
+import { Banner, Dialog, Skeleton, Tag } from "@/components/ui/kit";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Icon, Spinner } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/icon";
 
 type View = {
-  upload: { id: string; status: string; session: string; examType: string; progress: { step: number; total: number; label: string } | null; log: string[]; error: string | null; createdAt: string; updatedAt: string };
+  upload: { id: string; courseId: string; status: string; session: string; examType: string; progress: { step: number; total: number; label: string } | null; log: string[]; error: string | null; createdAt: string; updatedAt: string };
   pages: { name: string; mime: string; url: string | null }[];
   paper: { id: string; status: string } | null;
 };
 
-const STEPS = ["Upload stored", "Preparing pages", "Reading questions and options", "Reading the answer key", "Drafting explanations and topic tags", "Checking options, numbering and repeats", "Saving drafts for review"];
+const STEPS = ["Upload stored", "Preparing pages", "Reading questions and options", "Reading the answer key", "Drafting explanations and topics", "Checking options, numbering and repeats", "Saving drafts for review"];
+const ACCEPT = ".pdf,.docx,.txt,image/jpeg,image/png,image/webp";
 
 export default function UploadViewPage() {
   return (
@@ -24,16 +27,20 @@ export default function UploadViewPage() {
   );
 }
 
+const list = (ns: number[]) => (ns.length <= 1 ? ns.join("") : `${ns.slice(0, -1).join(", ")} and ${ns.at(-1)}`);
+
+/** K8 reading the paper, K8b upload didn't finish, and the ready / live states of one upload. */
 function UploadView() {
   const id = useSearchParams().get("id") ?? "";
   const router = useRouter();
-  const { data, reload } = useApi<View>(id ? `/admin/uploads/${id}` : null);
+  const { data, error, reload } = useApi<View>(id ? `/admin/uploads/${id}` : null);
   const { data: config } = useApi<{ extractor: "claude" | "local" }>("/admin/uploads/config");
-  const [replace, setReplace] = useState<string | null>(null);
-  const [files, setFiles] = useState<FileList | null>(null);
-  const [busy, setBusy] = useState(false);
+  const { data: mine } = useMyCourses();
+  const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [askDelete, setAskDelete] = useState(false);
   const [now, setNow] = useState(() => Date.now());
+  const fileInput = useRef<HTMLInputElement>(null);
 
   const status = data?.upload.status;
   useEffect(() => {
@@ -45,144 +52,204 @@ function UploadView() {
     return () => clearInterval(t);
   }, [status, reload]);
 
-  if (!data) return <Header title="Upload" />;
-  const u = data.upload;
-  const title = `${u.session} · ${u.examType.replace("_", "-")}`;
-  const failedLines = u.log.filter((l) => l.startsWith("✕"));
-  // What the log says was read, for the summaries (F08 and the ready state).
-  const readCount = u.log.reduce((n, l) => n + Number(l.match(/^✓ .*?· (\d+) questions/)?.[1] ?? 0), 0);
-  const failedPages = [...new Set(failedLines.map((l) => Number(l.match(/^✕ p(\d+)/)?.[1])).filter((n) => n > 0))].sort((a, b) => a - b);
-  const okPages = [...new Set(u.log.map((l) => Number(l.match(/^✓ p(\d+) ·/)?.[1])).filter((n) => n > 0))].sort((a, b) => a - b);
-  const replaceValue = replace ?? failedPages.join(",");
-  const list = (ns: number[]) => (ns.length <= 1 ? ns.join("") : `${ns.slice(0, -1).join(", ")} and ${ns.at(-1)}`);
-
-  if (u.status === "processing") {
-    const step = u.progress?.step ?? 0;
-    // Rough estimate: Claude takes ~25 s a page plus explanations; the built-in parser is near instant.
-    const pages = data.pages.length;
-    const estimateSec = config?.extractor === "local" ? 10 : 30 + pages * 25 + pages * 12;
-    const elapsed = Math.max(0, (now - Date.parse(u.createdAt)) / 1000);
-    const leftMin = Math.max(1, Math.ceil((estimateSec - elapsed) / 60));
+  if (!data) {
     return (
       <>
-        <Header eyebrow={`Uploads / ${title}`} title="Processing" />
-        <main className="flex flex-1 items-center justify-center px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-          <Panel className="flex w-full max-w-[620px] flex-col gap-8 p-7 lg:p-10">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <strong className="font-display text-[22px]">{u.progress?.label ?? "Starting"}</strong>
-              <span className="font-mono text-[13px] text-ink2">{elapsed > estimateSec ? "taking longer than usual" : `about ${leftMin} min left`}</span>
-            </div>
-            <Bar pct={((step + 0.5) / (u.progress?.total ?? 6)) * 100} height={8} />
-            <ol className="flex flex-col gap-5">
-              {STEPS.slice(0, 7).map((s, i) => {
-                const state = i < step ? "done" : i === step ? "now" : "pending";
-                return (
-                  <li key={s} className={`flex items-center gap-3 text-sm ${state === "pending" ? "text-ink3" : ""}`}>
-                    <span className={`flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full ${state === "done" ? "bg-ok" : state === "now" ? "bg-accent" : "bg-raised"}`}>
-                      {state === "now" ? <Spinner size={14} color="#FFFFFF" /> : <Icon name={state === "done" ? "check" : "minus"} size={14} color={state === "pending" ? "var(--ink3)" : "#FFFFFF"} weight={2.8} />}
-                    </span>
-                    <span className={state === "now" ? "font-bold" : "font-medium"}>{s}</span>
-                  </li>
-                );
-              })}
-            </ol>
-            <span className="text-[13px] text-ink3">You can leave this page. It goes into the review queue when it&apos;s ready, and the sidebar count updates.</span>
-          </Panel>
-        </main>
+        <Header back={{ href: "/admin/uploads", label: "Uploads" }} title={error ? "Upload" : <Skeleton className="h-9 w-72" />} />
+        <Page>{error ? <LoadError onRetry={reload} /> : <Skeleton className="h-64 w-full max-w-[520px]" />}</Page>
       </>
     );
   }
 
-  async function act(fn: () => Promise<unknown>) {
-    setBusy(true);
+  const u = data.upload;
+  const code = mine?.courses.find((c) => c.id === u.courseId)?.code;
+  const title = `${code ? `${code}, ` : ""}${u.session} ${EXAM(u.examType)}`;
+  const back = { href: "/admin/uploads", label: "Uploads" };
+
+  async function act(name: string, fn: () => Promise<unknown>) {
+    setBusy(name);
     setErr(null);
     try {
       await fn();
-      await reload();
+      reload();
     } catch (e) {
       setErr((e as ApiError).message);
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
-  return (
-    <>
-      <Header eyebrow={`Uploads / ${title}`} title={u.status === "failed" ? "Couldn't finish this upload" : u.status === "published" ? "Published" : "Ready for review"}>
-        <Status s={u.status} />
-        {u.status !== "published" && (
-          <Button kind="dangerGhost" size="md" onClick={() => act(async () => { await api(`/admin/uploads/${id}`, { method: "DELETE" }); router.push("/admin/uploads"); })}>Delete upload</Button>
-        )}
-        {data.paper && u.status !== "failed" && <ButtonLink href={`/admin/review?paper=${data.paper.id}`} size="md" iconRight="arrowR">Open review</ButtonLink>}
-      </Header>
-      {err && <div className="mx-5 mt-6 sm:mx-8 lg:mx-12"><Banner tone="bad" icon="alert">{err}</Banner></div>}
-      <main className="grid gap-8 lg:grid-cols-2 px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-        <Panel className="flex min-w-0 flex-col gap-6 p-6 lg:p-9">
-          {u.status === "failed" || u.error ? (
-            <>
-              <span className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-bad-tint"><Icon name="alert" size={28} color="var(--bad-text)" /></span>
-              <strong className="font-display text-[22px]">{u.error ?? "Some pages couldn't be read"}</strong>
-              <span className="text-[15px] leading-relaxed text-ink2">
-                {readCount > 0 && okPages.length > 0 && `${readCount} questions came out cleanly from page${okPages.length === 1 ? "" : "s"} ${list(okPages)}. `}
-                {failedPages.length > 0 && `Page${failedPages.length === 1 ? "" : "s"} ${list(failedPages)} couldn't be read. `}
-                Retake unreadable pages flat, in daylight, with the whole page in view. Replace just those pages and the pipeline runs again.
-                {data.paper ? " Or review the questions that did come out cleanly." : ""}
-              </span>
-              <div className="flex flex-col gap-4 rounded-xl border border-line p-4">
-                <label className="flex flex-wrap items-center gap-2 text-sm">Replace page numbers
-                  <input value={replaceValue} onChange={(e) => setReplace(e.target.value)} placeholder="3,4" className="h-9 w-24 rounded-lg border-[1.5px] border-line bg-surface px-2 font-mono text-sm" />
-                </label>
-                <input type="file" multiple accept={config?.extractor === "local" ? ".pdf,.docx,.txt" : "image/jpeg,image/png,image/webp,.pdf,.docx,.txt"} onChange={(e) => setFiles(e.target.files)} className="max-w-full text-sm" />
-                <div className="flex flex-wrap gap-2.5">
-                  <Button
-                    icon="camera"
-                    size="md"
-                    disabled={!files?.length}
-                    loading={busy}
-                    onClick={() => act(async () => {
-                      const fd = new FormData();
-                      Array.from(files!).forEach((f) => fd.append("files", f));
-                      fd.append("replace", replaceValue);
-                      await api(`/admin/uploads/${id}/pages`, { method: "POST", body: fd });
-                    })}
-                  >
-                    {replaceValue ? `Replace page${replaceValue.includes(",") ? "s" : ""} ${replaceValue.replace(/,\s*/g, ", ")}` : "Add pages"}
-                  </Button>
-                  <Button kind="outline" size="md" icon="refresh" loading={busy} onClick={() => act(() => api(`/admin/uploads/${id}/retry`, { method: "POST" }))}>Run again</Button>
-                </div>
-              </div>
-              {data.paper && <ButtonLink href={`/admin/review?paper=${data.paper.id}`} kind="outline" size="md">Review what was read</ButtonLink>}
-            </>
-          ) : (
-            <>
-              <span className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-ok-tint"><Icon name="check" size={28} color="var(--ok-text)" weight={2.6} /></span>
-              <strong className="font-display text-[22px]">{u.status === "published" ? "This paper is live" : "Drafts are ready to check"}</strong>
-              <span className="text-[15px] leading-relaxed text-ink2">
-                {readCount > 0 && u.status !== "published" && `${readCount} question${readCount === 1 ? "" : "s"} read. `}
-                Nothing goes live until a person has checked every question and its answer key.
-              </span>
-            </>
-          )}
+  if (u.status === "processing") {
+    const step = u.progress?.step ?? 0;
+    const total = u.progress?.total ?? STEPS.length;
+    // Rough estimate: AI reading takes ~25 s a page plus explanations; the built-in parser is near instant.
+    const pages = data.pages.length;
+    const estimateSec = config?.extractor === "local" ? 10 : 30 + pages * 37;
+    const elapsed = Math.max(0, (now - Date.parse(u.createdAt)) / 1000);
+    const leftMin = Math.max(1, Math.ceil((estimateSec - elapsed) / 60));
+    // The pipeline label often carries the page it's on ("Reading the answer key · page 6 of 9").
+    const pageNote = u.progress?.label.match(/page \d+ of \d+/i)?.[0];
+    return (
+      <>
+        <Header back={back} title={title} sub={`${elapsed > estimateSec ? "Taking longer than usual." : `About ${leftMin} minute${leftMin === 1 ? "" : "s"} left.`} You can leave this page.`} />
+        <Page>
+          <div className="flex w-full max-w-[520px] flex-col gap-1">
+            <div className="mb-3 h-2 w-full overflow-hidden rounded-full bg-raised2" role="progressbar" aria-valuenow={step} aria-valuemin={0} aria-valuemax={total}>
+              <div className="h-full rounded-full bg-ink transition-[width] duration-300 ease-out" style={{ width: `${Math.min(100, ((step + 0.5) / total) * 100)}%` }} />
+            </div>
+            <ol className="flex flex-col">
+              {STEPS.map((s, i) => {
+                const state = i < step ? "done" : i === step ? "now" : "pending";
+                return (
+                  <li key={s} className="flex items-center gap-3 border-b border-line py-3.5 last:border-b-0">
+                    {state === "done" ? (
+                      <Icon name="check" size={20} color="var(--ok-text)" weight={2.4} label="Done" />
+                    ) : state === "now" ? (
+                      <Icon name="stopwatch" size={20} label="Working" />
+                    ) : (
+                      <span className="h-5 w-5 flex-none rounded-full border-[1.5px] border-line" aria-label="Not started" />
+                    )}
+                    <span className="flex-1 text-[16px] font-bold">{s}</span>
+                    {state === "now" && pageNote && <span className="text-[13px] text-ink2">{pageNote.replace(/^p/, "P")}</span>}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </Page>
+      </>
+    );
+  }
+
+  // What the log says each page gave ("✓ p3 · 9 questions"), for the page tiles.
+  const perPage = new Map<number, number>();
+  for (const l of u.log) {
+    const m = l.match(/^✓ p(\d+) · (\d+) questions/);
+    if (m) perPage.set(Number(m[1]), (perPage.get(Number(m[1])) ?? 0) + Number(m[2]));
+  }
+  const failedPages = [...new Set(u.log.filter((l) => l.startsWith("✕")).map((l) => Number(l.match(/^✕ p(\d+)/)?.[1])).filter((n) => n > 0))].sort((a, b) => a - b);
+  const readCount = [...perPage.values()].reduce((a, b) => a + b, 0);
+  const okPages = [...perPage.keys()].sort((a, b) => a - b);
+
+  const replace = (files: FileList) =>
+    act("replace", async () => {
+      const fd = new FormData();
+      Array.from(files).forEach((f) => fd.append("files", f));
+      fd.append("replace", failedPages.join(","));
+      await api(`/admin/uploads/${id}/pages`, { method: "POST", body: fd });
+    });
+
+  const deleteDialog = (
+    <Dialog open={askDelete} onClose={() => setAskDelete(false)} label="Delete this upload?">
+      <h2 className="font-display text-[26px] font-extrabold">Delete this upload?</h2>
+      <p className="text-[15px] text-ink2">Its files and any questions read from it go too. This can&apos;t be undone.</p>
+      <div className="flex gap-3">
+        <Button kind="danger" size="md" loading={busy === "delete"} onClick={() => act("delete", async () => { await api(`/admin/uploads/${id}`, { method: "DELETE" }); router.push("/admin/uploads"); })}>Delete upload</Button>
+        <Button kind="quiet" size="md" onClick={() => setAskDelete(false)}>Keep it</Button>
+      </div>
+    </Dialog>
+  );
+
+  if (u.status === "failed" || u.error) {
+    const why = u.error ?? (failedPages.length ? `Page${failedPages.length === 1 ? "" : "s"} ${list(failedPages)} could not be read.` : "Some pages could not be read.");
+    return (
+      <>
+        <Header back={back} title={title} />
+        <Page>
+          <Banner tone="bad" icon="report" title="Couldn't finish this upload">
+            {readCount > 0 && okPages.length > 0 ? `We read ${readCount} questions from page${okPages.length === 1 ? "" : "s"} ${list(okPages)}. ` : ""}
+            {why}
+          </Banner>
+          {err && <ErrorLine>{err}</ErrorLine>}
           {data.pages.length > 0 && (
-            <div className="flex flex-wrap gap-2 pt-1">
-              {data.pages.map((p, i) => (
-                <a key={i} href={p.url ?? undefined} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-lg bg-raised px-2.5 py-1.5 font-mono text-xs">
-                  <Icon name={p.mime.startsWith("image/") ? "image" : "file"} size={14} />p{i + 1}
-                </a>
-              ))}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {data.pages.map((p, i) => {
+                const n = i + 1;
+                const bad = failedPages.includes(n);
+                return (
+                  <div key={i} className="flex flex-col gap-2.5">
+                    <a
+                      href={p.url ?? undefined}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open page ${n}`}
+                      className={`flex aspect-[6/5] items-center justify-center rounded-[18px] ${bad ? "bg-bad-tint text-bad-text" : "bg-raised text-ink"}`}
+                    >
+                      <Icon name={bad ? "report" : "paper"} size={26} />
+                    </a>
+                    <div className="flex items-center justify-between gap-2">
+                      <strong className="text-[16px]">Page {n}</strong>
+                      {bad ? <Tag tone="bad">Unreadable</Tag> : perPage.has(n) ? <Tag tone="ok">{perPage.get(n)} questions</Tag> : null}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
-        </Panel>
-        <Panel className="flex min-w-0 flex-col gap-5 p-6 lg:p-9">
-          <span className="label">Pipeline log</span>
-          <div className="rounded-xl bg-bg p-5 font-mono break-words text-xs leading-[1.9] text-ink2">
-            {u.log.length ? u.log.map((l, i) => (
-              <div key={i}><span style={{ color: l.startsWith("✓") ? "var(--ok-text)" : l.startsWith("✕") ? "var(--bad-text)" : "var(--flag-text)" }}>{l[0]}</span>{l.slice(1)}</div>
-            )) : "No log yet."}
+          <p className="text-[14px] text-ink2">Retake unreadable pages flat, in daylight, with the whole page in view.</p>
+          <div className="flex flex-wrap gap-3">
+            <Button size="md" className="h-12" loading={busy === "replace"} working="Sending" onClick={() => fileInput.current?.click()}>
+              {failedPages.length ? `Replace page${failedPages.length === 1 ? "" : "s"} ${list(failedPages)}` : "Add pages"}
+            </Button>
+            <Button kind="secondary" size="md" className="h-12" loading={busy === "retry"} working="Starting" onClick={() => act("retry", () => api(`/admin/uploads/${id}/retry`, { method: "POST" }))}>Run again</Button>
+            {data.paper && readCount > 0 && <ButtonLink href={`/admin/review?paper=${data.paper.id}`} kind="secondary" size="md" className="h-12">Review the {readCount} we read</ButtonLink>}
+            <Button kind="quiet" size="md" className="h-12" onClick={() => setAskDelete(true)}>Delete upload</Button>
           </div>
-          {failedLines.length > 0 && <span className="text-xs text-ink3">{failedLines.length} step{failedLines.length === 1 ? "" : "s"} failed.</span>}
-        </Panel>
-      </main>
+          <input ref={fileInput} type="file" multiple hidden accept={ACCEPT} onChange={(e) => { if (e.target.files?.length) replace(e.target.files); e.target.value = ""; }} />
+        </Page>
+        {deleteDialog}
+      </>
+    );
+  }
+
+  if (u.status === "published") {
+    return (
+      <>
+        <Header back={back} title={title}>
+          {data.paper && (
+            <Button kind="secondary" size="md" className="h-12" loading={busy === "unpublish"} working="Unpublishing" onClick={() => act("unpublish", () => api(`/admin/papers/${data.paper!.id}/unpublish`, { method: "POST" }))}>
+              Unpublish
+            </Button>
+          )}
+        </Header>
+        <Page>
+          {err && <ErrorLine>{err}</ErrorLine>}
+          <Hero
+            tone="sky"
+            glyph="check"
+            title="It is live"
+            action={
+              <>
+                <Action href="/admin/uploads/new">Upload another</Action>
+                {code && <a href={appUrl("/practise")} className="flex h-12 items-center rounded-[12px] px-4 text-[15px] font-bold text-navy hover:bg-white/40">See it as a student</a>}
+              </>
+            }
+          >
+            Every student taking {code ?? "this course"} can practise it now.
+          </Hero>
+        </Page>
+      </>
+    );
+  }
+
+  // Read and waiting for a person to check it.
+  return (
+    <>
+      <Header back={back} title={title}>
+        <Button kind="quiet" size="md" className="h-12" onClick={() => setAskDelete(true)}>Delete upload</Button>
+      </Header>
+      <Page>
+        {err && <ErrorLine>{err}</ErrorLine>}
+        <Hero
+          tone="sky"
+          glyph="paper"
+          title="Ready to review"
+          action={data.paper ? <Action href={`/admin/review?paper=${data.paper.id}`}>Open review</Action> : undefined}
+        >
+          {readCount > 0 ? `${readCount} question${readCount === 1 ? "" : "s"} read. ` : ""}Nothing goes live until a person has checked every question and its answer.
+        </Hero>
+      </Page>
+      {deleteDialog}
     </>
   );
 }

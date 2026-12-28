@@ -69,8 +69,11 @@ export function Field({
   );
 }
 
-/** Six one-digit boxes for an email code. Paste fills them all; typing moves on, backspace moves back. */
-export function CodeBoxes({ value, onChange, length = 6, error, disabled, autoFocus }: { value: string; onChange: (v: string) => void; length?: number; error?: boolean; disabled?: boolean; autoFocus?: boolean }) {
+/** Digits in the email sign-in code. Must match Supabase › Authentication › Email OTP length. */
+export const OTP_LENGTH = 8;
+
+/** One box per digit of the email code. Paste fills them all; typing moves on, backspace moves back. */
+export function CodeBoxes({ value, onChange, length = OTP_LENGTH, error, disabled, autoFocus }: { value: string; onChange: (v: string) => void; length?: number; error?: boolean; disabled?: boolean; autoFocus?: boolean }) {
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const digits = Array.from({ length }, (_, i) => value[i] ?? "");
   const set = (i: number, d: string) => {
@@ -78,7 +81,7 @@ export function CodeBoxes({ value, onChange, length = 6, error, disabled, autoFo
     onChange(next);
   };
   return (
-    <div className="flex gap-2.5" role="group" aria-label="Code">
+    <div className={`flex ${length > 6 ? "gap-1.5 sm:gap-2" : "gap-2.5"}`} role="group" aria-label="Code">
       {digits.map((d, i) => (
         <input
           key={i}
@@ -108,7 +111,7 @@ export function CodeBoxes({ value, onChange, length = 6, error, disabled, autoFo
               refs.current[i - 1]?.focus();
             }
           }}
-          className={`h-[56px] w-full min-w-0 max-w-[52px] rounded-[14px] border-[1.5px] bg-surface text-center text-[22px] font-bold text-ink outline-none transition-colors focus:border-ink ${error ? "border-bad" : "border-line"}`}
+          className={`h-[56px] w-full min-w-0 max-w-[52px] rounded-[12px] border-[1.5px] bg-surface text-center text-[22px] font-bold text-ink outline-none transition-colors focus:border-ink ${error ? "border-bad" : "border-line"}`}
         />
       ))}
     </div>

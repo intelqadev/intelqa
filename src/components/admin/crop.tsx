@@ -39,7 +39,7 @@ export function CropModal({ src, onClose, onSave }: { src: string | null; onClos
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-scrim md:flex-row md:overflow-visible" role="dialog" aria-label="Attach a figure">
-      <div className="flex min-h-[45vh] flex-none items-center justify-center overflow-auto bg-[#2A2838] p-6 md:min-h-0 md:flex-1 md:p-8">
+      <div className="flex min-h-[45vh] flex-none items-center justify-center overflow-auto bg-navy p-6 md:min-h-0 md:flex-1 md:p-8">
         {src ? (
           <div className="relative select-none" style={{ touchAction: "none" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,7 +55,7 @@ export function CropModal({ src, onClose, onSave }: { src: string | null; onClos
               onPointerUp={() => setStart(null)}
             />
             {box && box.w > 0 && (
-              <div className="pointer-events-none absolute border-2 border-highlighter" style={{ left: box.x, top: box.y, width: box.w, height: box.h, boxShadow: "0 0 0 2000px rgba(21,19,43,0.45)" }} />
+              <div className="pointer-events-none absolute border-2 border-sky" style={{ left: box.x, top: box.y, width: box.w, height: box.h, boxShadow: "0 0 0 2000px rgba(12,41,71,0.45)" }} />
             )}
           </div>
         ) : (
@@ -63,20 +63,20 @@ export function CropModal({ src, onClose, onSave }: { src: string | null; onClos
         )}
       </div>
       <div className="flex w-full flex-none flex-col gap-6 bg-surface p-6 md:w-[380px] md:p-[22px]">
-        <div className="flex items-center justify-between"><strong className="font-display text-xl">Attach a figure</strong><button onClick={onClose} aria-label="Close"><Icon name="close" size={20} /></button></div>
+        <div className="flex items-center justify-between"><strong className="font-display text-[22px] font-extrabold">Attach a figure</strong><button onClick={onClose} aria-label="Close" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-raised"><Icon name="close" size={20} /></button></div>
         <span className="text-sm text-ink2">{src ? "Drag a box around the figure on the scan." : "Choose an image file."} It&apos;s compressed to a small greyscale WebP and shown to students only when they tap it (Data saver).</span>
         <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-semibold">{src ? "Or attach an image file" : "Image file"}</span>
+          <span className="font-bold">{src ? "Or attach an image file" : "Image file"}</span>
           <input type="file" accept="image/*" className="max-w-full" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="text-[13px] font-semibold">Alt text</span>
+          <span className="text-[14px] font-bold">Alt text</span>
           <textarea value={alt} onChange={(e) => setAlt(e.target.value)} rows={3} placeholder="Block on a ramp inclined at 30° to the horizontal." className={areaCls} />
           <span className="text-xs text-ink3">Describe what the figure shows, for screen readers.</span>
         </label>
         {err && <span className="text-sm text-bad-text">{err}</span>}
         <div className="mt-auto flex gap-2.5">
-          <Button kind="outline" size="md" onClick={onClose}>Cancel</Button>
+          <Button kind="secondary" size="md" onClick={onClose}>Cancel</Button>
           <Button
             size="md"
             icon="crop"

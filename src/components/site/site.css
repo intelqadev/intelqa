@@ -1,0 +1,1902 @@
+/*
+ * www.intelqa.com only. Imported by SiteShell, so it never loads in the student app or admin.
+ * Every rule hangs off .site (the shell's root) or an attribute the site sets on <html>.
+ *
+ * Motion vocabulary: entrances use expo-out, exits expo-in, curtains expo-in-out. Overshoot (--s-back)
+ * only where something lands: the logo's wedge, icon tiles, a stamp. Only transform and opacity move,
+ * apart from two small SVG strokes. Everything respects prefers-reduced-motion.
+ */
+
+@property --s-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.site {
+  --s-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --s-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --s-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --s-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+  --s-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --s-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --s-sine: cubic-bezier(0.37, 0, 0.63, 1);
+  --s-intro: 0ms;
+
+  --s-deep: #0c2947;
+  --s-wash: #eaf6ff;
+  --s-card: #f3f6f9;
+  --s-ghost: rgba(12, 41, 71, 0.055);
+  --s-ground: rgba(12, 41, 71, 0.26);
+  --s-lift: 0 1px 2px rgba(12, 41, 71, 0.05), 0 24px 48px -28px rgba(12, 41, 71, 0.35);
+  --s-glass: rgba(255, 255, 255, 0.72);
+  --s-glass-line: rgba(12, 41, 71, 0.08);
+
+  overflow-x: clip;
+}
+
+:root[data-theme="dark"] .site {
+  --s-deep: #051a2e;
+  --s-wash: #0e3253;
+  --s-card: #12344f;
+  --s-ghost: rgba(255, 255, 255, 0.045);
+  --s-ground: rgba(0, 0, 0, 0.55);
+  --s-lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+  --s-glass: rgba(10, 41, 70, 0.72);
+  --s-glass-line: rgba(255, 255, 255, 0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site {
+    --s-deep: #051a2e;
+    --s-wash: #0e3253;
+    --s-card: #12344f;
+    --s-ghost: rgba(255, 255, 255, 0.045);
+    --s-ground: rgba(0, 0, 0, 0.55);
+    --s-lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+    --s-glass: rgba(10, 41, 70, 0.72);
+    --s-glass-line: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Smooth scrolling (Lenis) bookkeeping. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ───────────────────────── Loader ───────────────────────── */
+
+.site--loader {
+  --s-intro: calc(var(--s-loader-ms) + 120ms);
+  /* Scroll lock for exactly the loader's run, by CSS alone. */
+  animation: s-lock calc(var(--s-loader-ms) + 450ms) step-end;
+}
+html[data-s-skip] .site--loader {
+  --s-intro: 60ms;
+  animation: none;
+}
+html[data-s-skip] .s-loader {
+  display: none;
+}
+@keyframes s-lock {
+  from,
+  to {
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
+.s-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #0c2947;
+  color: #fff;
+  animation: s-curtain 1s var(--s-in-out-quart) var(--s-loader-ms) forwards;
+  will-change: transform;
+}
+/* The curtain's bottom edge bends as it lifts. */
+.s-loader::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: calc(100% - 1px);
+  height: 16vh;
+  background: #0c2947;
+  border-radius: 0 0 50% 50%;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  animation: s-lip 1s var(--s-in-out-quart) var(--s-loader-ms) forwards;
+}
+@keyframes s-curtain {
+  to {
+    transform: translate3d(0, calc(-100% - 17vh), 0);
+    visibility: hidden;
+  }
+}
+@keyframes s-lip {
+  45% {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.3);
+  }
+}
+
+.s-ld-inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: calc(20px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));
+  animation: s-ld-leave 0.7s var(--s-in) calc(var(--s-loader-ms) - 150ms) forwards;
+}
+@media (min-width: 768px) {
+  .s-ld-inner {
+    padding: 32px 40px 40px;
+  }
+}
+@keyframes s-ld-leave {
+  to {
+    transform: translate3d(0, -60px, 0);
+    opacity: 0;
+  }
+}
+
+.s-ld-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.62);
+  animation: s-fade-in 0.9s var(--s-out) 0.2s both;
+}
+.s-ld-paths {
+  display: none;
+}
+@media (min-width: 640px) {
+  .s-ld-paths {
+    display: inline;
+  }
+}
+
+.s-ld-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s-ld-mark {
+  flex-direction: column;
+  gap: 28px;
+}
+.s-ld-svg {
+  width: min(58vw, 340px);
+  height: auto;
+  overflow: visible;
+}
+.s-ld-tag {
+  font-size: clamp(16px, 1.7vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.7);
+  animation: s-ld-tag 1s var(--s-out) 2.3s both;
+}
+@keyframes s-ld-tag {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+.s-ld-stroke path {
+  stroke: #9cdbff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    s-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards,
+    s-fade-out 0.5s var(--s-out) 1.55s forwards;
+}
+.s-ld-stroke path:nth-child(2) {
+  animation-delay: 0.45s, 1.55s;
+}
+.s-ld-stroke path:nth-child(3) {
+  animation-delay: 0.3s, 1.55s;
+}
+.s-ld-fill {
+  fill: #fff;
+  opacity: 0;
+  animation: s-fade-in 0.6s var(--s-out) 1.3s forwards;
+}
+.s-ld-wedge {
+  fill: #ff6945;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: translate3d(0, -340%, 0);
+  opacity: 0;
+  animation:
+    s-wedge 0.75s var(--s-back) 1.8s forwards,
+    s-fade-in 0.2s linear 1.8s forwards;
+}
+@keyframes s-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes s-wedge {
+  to {
+    transform: none;
+  }
+}
+@keyframes s-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes s-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.s-ld-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+}
+.s-ld-count {
+  display: flex;
+  align-items: flex-start;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(84px, 17vw, 220px);
+}
+.s-ld-num {
+  counter-reset: s-n var(--s-n);
+  animation: s-count calc(var(--s-loader-ms) - 700ms) cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.s-ld-num::before {
+  content: counter(s-n, decimal-leading-zero);
+}
+.s-ld-pct {
+  font-size: 0.28em;
+  letter-spacing: 0;
+  padding: 0.08em 0 0 0.08em;
+  color: #9cdbff;
+}
+@keyframes s-count {
+  from {
+    --s-n: 0;
+  }
+  to {
+    --s-n: 100;
+  }
+}
+.s-ld-lines {
+  height: 1.3em;
+  overflow: hidden;
+  font-size: clamp(14px, 1.6vw, 20px);
+  font-weight: 700;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.75);
+}
+.s-ld-track {
+  display: flex;
+  flex-direction: column;
+  animation: s-lines var(--s-loader-ms) both;
+}
+.s-ld-track > span {
+  height: 1.3em;
+  line-height: 1.3em;
+  white-space: nowrap;
+}
+@keyframes s-lines {
+  0% {
+    transform: translate3d(0, 1.3em, 0);
+    animation-timing-function: var(--s-out);
+  }
+  8%,
+  33% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: var(--s-out);
+  }
+  41%,
+  64% {
+    transform: translate3d(0, -1.3em, 0);
+    animation-timing-function: var(--s-out);
+  }
+  72%,
+  100% {
+    transform: translate3d(0, -2.6em, 0);
+  }
+}
+.s-ld-bar {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .s-ld-bar {
+    left: 40px;
+    right: 40px;
+    bottom: 32px;
+  }
+}
+.s-ld-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #9cdbff;
+  transform-origin: 0 50%;
+  animation: s-bar calc(var(--s-loader-ms) - 700ms) cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+@keyframes s-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ───────────────────────── Entrances (hero) ───────────────────────── */
+
+.s-in {
+  animation: s-rise 1.1s var(--s-out) calc(var(--s-intro) + var(--d, 0ms)) both;
+}
+@keyframes s-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+}
+.s-fade {
+  animation: s-fade-in 1.4s var(--s-out) calc(var(--s-intro) + var(--d, 0ms)) both;
+}
+
+/* Words rise from behind a mask, one after another. */
+.s-w {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  vertical-align: top;
+  padding: 0 0.04em 0.12em;
+  margin: 0 -0.04em -0.12em;
+}
+.s-w > span {
+  display: inline-block;
+  animation: s-word 1.15s var(--s-out) calc(var(--s-intro) + var(--d, 0ms) + var(--i, 0) * 70ms) both;
+}
+@keyframes s-word {
+  from {
+    transform: translate3d(0, 115%, 0) rotate(5deg);
+  }
+}
+/* Section headings do the same when they scroll into view. Elements already on screen when the
+   page wakes up (.is-now) keep their first entrance and are never hidden again. */
+html.s-ready [data-reveal]:not(.is-in) .s-w > span {
+  animation: none;
+  transform: translate3d(0, 115%, 0) rotate(5deg);
+}
+html.s-ready [data-reveal].is-in:not(.is-now) .s-w > span {
+  animation: s-word-b 1.1s var(--s-out) calc(var(--i, 0) * 60ms + var(--d, 0ms)) backwards;
+}
+@keyframes s-word-b {
+  from {
+    transform: translate3d(0, 115%, 0) rotate(5deg);
+  }
+}
+
+/* ───────────────────────── Reveal on scroll ───────────────────────── */
+
+html.s-ready [data-reveal="up"]:not(.is-in),
+html.s-ready [data-reveal="scale"]:not(.is-in),
+html.s-ready [data-reveal="stagger"]:not(.is-in) > * {
+  opacity: 0;
+}
+html.s-ready [data-reveal="up"].is-in:not(.is-now) {
+  animation: s-reveal-up 1.2s var(--s-out) var(--d, 0ms) backwards;
+}
+html.s-ready [data-reveal="scale"].is-in:not(.is-now) {
+  animation: s-reveal-scale 1.4s var(--s-out) var(--d, 0ms) backwards;
+}
+html.s-ready [data-reveal="stagger"].is-in:not(.is-now) > * {
+  animation: s-reveal-up 1.1s var(--s-out) calc(var(--k, 0) * 70ms + var(--d, 0ms)) backwards;
+}
+[data-reveal="stagger"] > :nth-child(2) { --k: 1; }
+[data-reveal="stagger"] > :nth-child(3) { --k: 2; }
+[data-reveal="stagger"] > :nth-child(4) { --k: 3; }
+[data-reveal="stagger"] > :nth-child(5) { --k: 4; }
+[data-reveal="stagger"] > :nth-child(6) { --k: 5; }
+[data-reveal="stagger"] > :nth-child(7) { --k: 6; }
+[data-reveal="stagger"] > :nth-child(8) { --k: 7; }
+@keyframes s-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0);
+  }
+}
+@keyframes s-reveal-scale {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0) scale(0.94);
+  }
+}
+
+/* ───────────────────────── Header ───────────────────────── */
+
+.s-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 0;
+  pointer-events: none;
+  animation: s-header-in 1.1s var(--s-out) calc(var(--s-intro) + 350ms) both;
+}
+@media (min-width: 768px) {
+  .s-header {
+    padding-top: 16px;
+  }
+}
+@keyframes s-header-in {
+  from {
+    transform: translate3d(0, -130%, 0);
+  }
+}
+.s-pill {
+  pointer-events: auto;
+  position: relative;
+  margin: 0 auto;
+  max-width: 1200px;
+  height: 60px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 8px 0 20px;
+  background: var(--s-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid var(--s-glass-line);
+  transition: max-width 0.7s var(--s-out);
+}
+.s-pill::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 1px 2px rgba(12, 41, 71, 0.06), 0 18px 40px -22px rgba(12, 41, 71, 0.45);
+  opacity: 0;
+  transition: opacity 0.5s var(--s-out);
+  pointer-events: none;
+}
+html[data-s-scrolled] .s-pill::before {
+  opacity: 1;
+}
+.s-pill {
+  max-width: 1120px;
+}
+@media (min-width: 1024px) {
+  html[data-s-scrolled] .s-pill {
+    max-width: 1040px;
+  }
+}
+.s-navlink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+  transition: background-color 0.3s var(--s-out);
+}
+.s-navlink:hover {
+  background: var(--raised);
+}
+.s-navlink[aria-current="page"],
+.s-navlink[data-active] {
+  background: var(--sky);
+  color: #0c2947;
+}
+.s-nav-chev {
+  transition: transform 0.5s var(--s-out);
+}
+.s-navlink[aria-expanded="true"] {
+  background: var(--raised);
+}
+.s-navlink[data-active][aria-expanded="true"] {
+  background: var(--sky-hover);
+}
+.s-navlink[aria-expanded="true"] .s-nav-chev {
+  transform: rotate(180deg);
+}
+
+/* Header menus: a small floating panel that fades, rises and settles. */
+.s-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  width: 384px;
+  margin-left: -192px;
+  padding: 8px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--s-glass-line);
+  box-shadow: 0 1px 2px rgba(12, 41, 71, 0.06), 0 30px 60px -24px rgba(12, 41, 71, 0.4);
+  transform-origin: 50% 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 8px, 0) scale(0.97);
+  transition:
+    opacity 0.22s var(--s-in),
+    transform 0.3s var(--s-in),
+    visibility 0s linear 0.3s;
+}
+/* Bridge the gap so the pointer can travel from the button to the panel. */
+.s-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+.s-dropdown[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.35s var(--s-out),
+    transform 0.6s var(--s-out),
+    visibility 0s;
+}
+.s-dropdown[data-open] li {
+  animation: s-dd-in 0.6s var(--s-out) calc(var(--i, 0) * 40ms) backwards;
+}
+.s-dropdown li:nth-child(2) {
+  --i: 1;
+}
+.s-dropdown li:nth-child(3) {
+  --i: 2;
+}
+@keyframes s-dd-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+.s-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  transition: background-color 0.25s var(--s-out);
+}
+.s-dd-item:hover,
+.s-dd-item:focus-visible {
+  background: var(--raised);
+}
+.s-dd-item[aria-current="page"] {
+  background: var(--sky-tint);
+}
+.s-dd-item:hover .s-dd-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Phone menu: groups open like an accordion. */
+.s-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--s-out);
+}
+.s-acc-panel[data-open] {
+  grid-template-rows: 1fr;
+}
+.s-acc-panel > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.s-acc-panel:not([data-open]) > div {
+  visibility: hidden;
+  transition: visibility 0s linear 0.5s;
+}
+
+/* Buttons: a soft press, an arrow that nudges. */
+.s-btn {
+  transition:
+    transform 0.5s var(--s-out),
+    background-color 0.3s var(--s-out);
+}
+.s-btn:active {
+  transform: scale(0.96);
+  transition-duration: 0.12s;
+}
+.s-btn .s-arrow {
+  transition: transform 0.5s var(--s-out);
+}
+.s-btn:hover .s-arrow {
+  transform: translate3d(4px, 0, 0);
+}
+
+/* Menu sheet */
+.s-menu {
+  animation: s-fade-in 0.35s var(--s-out) both;
+}
+.s-menu-panel {
+  animation: s-menu-drop 0.7s var(--s-out) both;
+}
+@keyframes s-menu-drop {
+  from {
+    transform: translate3d(0, -24px, 0) scale(0.98);
+    opacity: 0;
+  }
+}
+.s-menu-panel li {
+  animation: s-rise 0.8s var(--s-out) calc(80ms + var(--i, 0) * 35ms) both;
+}
+
+/* ───────────────────────── Home hero ───────────────────────── */
+
+.s-hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(118px + env(safe-area-inset-top));
+}
+@media (min-width: 1024px) {
+  .s-hero {
+    padding-top: 172px;
+  }
+}
+.s-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 900px;
+  z-index: -2;
+  background: linear-gradient(to bottom, var(--s-wash), transparent);
+}
+
+/* The giant faded wordmark behind the nav and headline. */
+.s-ghost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(56px + env(safe-area-inset-top));
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  color: var(--s-ghost);
+  font-size: 24.5vw;
+  line-height: 0.8;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 92%);
+}
+@media (min-width: 1024px) {
+  .s-ghost {
+    top: 24px;
+  }
+}
+@media (min-width: 1600px) {
+  .s-ghost {
+    font-size: 392px;
+  }
+}
+.s-ghost > * {
+  animation: s-ghost-in 1.8s var(--s-out) var(--s-intro) both;
+}
+@keyframes s-ghost-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6%, 0) scale(0.97);
+  }
+}
+
+.s-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 0 6px 18px -12px rgba(12, 41, 71, 0.4);
+}
+.s-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex: none;
+}
+.s-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ok);
+  animation: s-ping 2.4s var(--s-out) infinite;
+}
+@keyframes s-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.s-h1 {
+  font-weight: 750;
+  font-size: clamp(44px, 11.2vw, 124px);
+  line-height: 0.98;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .s-h1 {
+    font-size: clamp(64px, 7.6vw, 120px);
+  }
+}
+@media (min-width: 1024px) {
+  .s-h1 {
+    max-width: none;
+    font-size: clamp(64px, 7.3vw, 116px);
+  }
+}
+
+/* Icon tiles set between the headline's words. */
+.s-itile {
+  --rot: -7deg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.8em;
+  height: 0.8em;
+  margin: 0 0.04em;
+  vertical-align: -0.06em;
+  border-radius: 0.24em;
+  color: #0c2947;
+  box-shadow:
+    inset 0 -0.045em 0 rgba(12, 41, 71, 0.16),
+    inset 0 0.035em 0 rgba(255, 255, 255, 0.65),
+    0 0.1em 0.22em -0.06em rgba(12, 41, 71, 0.35);
+  transform: rotate(var(--rot));
+  animation: s-tile-in 1s var(--s-back) calc(var(--s-intro) + var(--d, 0ms)) both;
+  transition: transform 0.6s var(--s-back);
+}
+.s-itile:hover {
+  transform: rotate(0deg) scale(1.1);
+}
+.s-itile svg {
+  width: 52%;
+  height: 52%;
+}
+@keyframes s-tile-in {
+  from {
+    transform: scale(0) rotate(calc(var(--rot) - 50deg));
+  }
+}
+/* The stopwatch tile's hand ticks once a second. */
+.s-hand {
+  transform-box: view-box;
+  transform-origin: 12px 13.5px;
+  animation: s-tick 60s steps(60) infinite;
+}
+@keyframes s-tick {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* The check tile draws its tick on arrival. */
+.s-tickmark {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: s-draw 0.7s var(--s-out) calc(var(--s-intro) + var(--d, 0ms) + 450ms) forwards;
+}
+
+/* ───────────────────────── Phone frame ───────────────────────── */
+
+.s-phone {
+  position: relative;
+  width: 272px;
+  height: 560px;
+  padding: 9px;
+  border-radius: 46px;
+  background: linear-gradient(150deg, #253547 0%, #0b131c 55%, #1a2633 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 4px #05090e,
+    0 46px 70px -34px rgba(12, 41, 71, 0.55),
+    0 16px 26px -18px rgba(12, 41, 71, 0.35);
+  flex: none;
+}
+.s-phone::before,
+.s-phone::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: #1a2633;
+}
+.s-phone::before {
+  left: -2px;
+  top: 118px;
+  height: 52px;
+  box-shadow: 0 66px 0 #1a2633;
+}
+.s-phone::after {
+  right: -2px;
+  top: 150px;
+  height: 78px;
+}
+.s-screen {
+  /* Phones always show the app in its light theme. */
+  --bg: #fff;
+  --surface: #fff;
+  --raised: #f3f6f9;
+  --raised2: #e6ebf0;
+  --ink: #0c2947;
+  --ink2: #3d5066;
+  --ink3: #627181;
+  --ink4: #9aa5b1;
+  --line: #dde3ea;
+  --line2: #edf1f5;
+  --sky-tint: #c9ebff;
+  --ok: #008a5d;
+  --ok-text: #007a52;
+  --ok-tint: #edf5f2;
+  --bad: #c2283c;
+  --bad-text: #c2283c;
+  --bad-tint: #faeeef;
+  --hl-tint: #fff6de;
+  --flag-text: #8e5d00;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 37px;
+  background: #fff;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.s-screen > :last-child {
+  flex: 1;
+  min-height: 0;
+}
+.s-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 82px;
+  height: 24px;
+  margin-left: -41px;
+  border-radius: 999px;
+  background: #05090e;
+  z-index: 3;
+}
+.s-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 4px 26px 0 30px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0c2947;
+  flex: none;
+}
+/* Glass glare across the screen. */
+.s-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 32%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.s-ring .s-ring-fill {
+  stroke-dashoffset: var(--to);
+}
+
+/* ───────────────────────── Phone fan ───────────────────────── */
+
+.s-fan-wrap {
+  position: relative;
+  height: 400px;
+  margin-top: 40px;
+}
+@media (min-width: 640px) {
+  .s-fan-wrap {
+    height: 520px;
+  }
+}
+@media (min-width: 1024px) {
+  .s-fan-wrap {
+    height: 700px;
+    margin-top: 64px;
+  }
+}
+.s-fan-stage {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 272px;
+  height: 640px;
+  margin-left: -136px;
+  perspective: 2200px;
+  perspective-origin: 50% 20%;
+  transform: scale(0.6);
+  transform-origin: 50% 0;
+}
+@media (min-width: 640px) {
+  .s-fan-stage {
+    transform: scale(0.78);
+  }
+}
+@media (min-width: 1024px) {
+  .s-fan-stage {
+    transform: none;
+  }
+}
+.s-fan {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.s-fan-slot {
+  --r: 1150px;
+  --a: 14deg;
+  position: absolute;
+  left: 0;
+  top: 24px;
+  transform: translate3d(0, 0, calc(var(--r) * -1)) rotateY(calc(var(--i) * var(--a))) translate3d(0, 0, var(--r)) translate3d(0, 0, 0);
+  animation: s-deal 1.6s var(--s-out) calc(var(--s-intro) + 380ms + var(--k) * 90ms) both;
+}
+@keyframes s-deal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0, calc(var(--r) * -1)) rotateY(0deg) translate3d(0, 0, var(--r)) translate3d(0, 220px, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+.s-fan-slot > .s-phone {
+  animation: s-bob 6.5s var(--s-sine) calc(var(--k) * -0.9s) infinite alternate;
+}
+@keyframes s-bob {
+  from {
+    transform: translate3d(0, -7px, 0);
+  }
+  to {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+.s-fan-slot[data-far] {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .s-fan-slot[data-far] {
+    display: block;
+  }
+}
+.s-fan-ground {
+  position: absolute;
+  left: 50%;
+  top: 560px;
+  width: 1500px;
+  height: 120px;
+  margin-left: -750px;
+  background: radial-gradient(closest-side, var(--s-ground), transparent);
+  transform: translateZ(-400px);
+  animation: s-fade-in 1.6s var(--s-out) calc(var(--s-intro) + 600ms) both;
+}
+
+/* ───────────────────────── Marquee ───────────────────────── */
+
+.s-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.s-marquee-track {
+  display: flex;
+  width: max-content;
+  /* A marquee is the one place constant speed is right: easing would make it lurch every loop. */
+  animation: s-marquee 46s linear infinite;
+}
+.s-marquee:hover .s-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes s-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ───────────────────────── Two-tone statement ───────────────────────── */
+
+.s-statement {
+  --p: 1;
+}
+.s-statement .s-sw {
+  opacity: clamp(0.16, calc((var(--p) - 0.22) / 0.36 * var(--n) - var(--i)), 1);
+}
+
+/* ───────────────────────── Bento ───────────────────────── */
+
+.s-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--s-card);
+  transition: transform 0.7s var(--s-out);
+}
+.s-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--s-glass-line);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .s-tile:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+.s-tile-deep {
+  background: var(--s-deep);
+  color: #fff;
+}
+
+/* Loops only run while on screen. */
+.s-loop,
+.s-loop * {
+  animation-play-state: paused !important;
+}
+.is-live .s-loop,
+.is-live .s-loop * {
+  animation-play-state: running !important;
+}
+
+/* CBT grid cells */
+.s-cell {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.s-cell[data-s="done"] {
+  background: #9cdbff;
+}
+.s-cell[data-s="flag"] {
+  background: #ffd96e;
+}
+.s-cell[data-s="now"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #fff;
+  animation: s-now 1.6s var(--s-sine) infinite alternate;
+}
+@keyframes s-now {
+  to {
+    transform: scale(0.82);
+  }
+}
+html.s-ready .s-cells.is-in .s-cell,
+html.s-ready .s-cells .s-cell {
+  transition: transform 0.8s var(--s-back), opacity 0.5s var(--s-out);
+  transition-delay: calc(var(--c) * 18ms);
+}
+html.s-ready .s-cells:not(.is-in) .s-cell {
+  transform: scale(0.4);
+  opacity: 0;
+}
+
+/* "Checked by a person": tap B, it turns sky, then green, then the stamp lands. */
+.s-check-opt {
+  position: relative;
+}
+.s-check-opt > .s-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+}
+.s-check-sel {
+  animation: s-chk-sel 7s var(--s-out) infinite;
+}
+.s-check-ok {
+  animation: s-chk-ok 7s var(--s-out) infinite;
+}
+.s-check-finger {
+  animation: s-chk-finger 7s var(--s-out) infinite;
+}
+.s-check-stamp {
+  animation: s-chk-stamp 7s var(--s-back) infinite;
+}
+@keyframes s-chk-finger {
+  0% {
+    transform: translate3d(70px, 90px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  20% {
+    transform: none;
+    opacity: 1;
+  }
+  24% {
+    transform: scale(0.78);
+  }
+  29% {
+    transform: none;
+    opacity: 1;
+  }
+  38%,
+  100% {
+    transform: translate3d(30px, 40px, 0);
+    opacity: 0;
+  }
+}
+@keyframes s-chk-sel {
+  0%,
+  23% {
+    opacity: 0;
+  }
+  27%,
+  44% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes s-chk-ok {
+  0%,
+  44% {
+    opacity: 0;
+  }
+  52%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes s-chk-stamp {
+  0%,
+  54% {
+    opacity: 0;
+    transform: scale(1.8) rotate(-2deg);
+  }
+  62%,
+  92% {
+    opacity: 1;
+    transform: rotate(-9deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-9deg);
+  }
+}
+
+/* Streak flame: three layers flickering at different rates. */
+.s-flame path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.s-flame .f1 {
+  animation: s-flick1 1.9s var(--s-sine) infinite alternate;
+}
+.s-flame .f2 {
+  animation: s-flick2 1.3s var(--s-sine) infinite alternate;
+}
+.s-flame .f3 {
+  animation: s-flick3 0.9s var(--s-sine) infinite alternate;
+}
+@keyframes s-flick1 {
+  50% {
+    transform: scale(1.02, 1.05) skewX(-2deg);
+  }
+  to {
+    transform: scale(0.98, 0.97) skewX(2deg);
+  }
+}
+@keyframes s-flick2 {
+  50% {
+    transform: scale(1.05, 1.1) skewX(3deg);
+  }
+  to {
+    transform: scale(0.96, 0.92) skewX(-3deg);
+  }
+}
+@keyframes s-flick3 {
+  to {
+    transform: scale(0.85, 1.18) translateY(-4%);
+  }
+}
+.s-days > span {
+  transition: transform 0.7s var(--s-back), opacity 0.4s var(--s-out);
+  transition-delay: calc(var(--c) * 80ms + 200ms);
+}
+html.s-ready .s-days:not(.is-in) > span {
+  transform: scale(0);
+  opacity: 0;
+}
+
+/* Flashcard flip on hover (mouse) or tap (touch). */
+.s-flip {
+  perspective: 1000px;
+  outline: none;
+}
+.s-flip-in {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotate(-3deg);
+  transition: transform 0.9s var(--s-out);
+}
+.s-flip-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 20px;
+}
+.s-flip-back {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .s-flip:hover .s-flip-in {
+    transform: rotateY(180deg) rotate(3deg);
+  }
+}
+.s-flip:focus-visible .s-flip-in,
+.s-flip:active .s-flip-in {
+  transform: rotateY(180deg) rotate(3deg);
+}
+.s-flip:focus-visible {
+  box-shadow: 0 0 0 3px var(--ink);
+  border-radius: 22px;
+}
+.s-hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  .s-hint-touch {
+    display: inline;
+  }
+  .s-hint-mouse {
+    display: none;
+  }
+}
+
+/* Offline: the download fills, then the phone goes offline. */
+.s-dl-bar {
+  transform-origin: 0 50%;
+  animation: s-dl 6s var(--s-out-quart) infinite;
+}
+.s-dl-a {
+  animation: s-dl-a 6s var(--s-out) infinite;
+}
+.s-dl-b {
+  animation: s-dl-b 6s var(--s-out) infinite;
+}
+.s-off-a {
+  animation: s-off-a 6s var(--s-out) infinite;
+}
+.s-off-b {
+  animation: s-off-b 6s var(--s-out) infinite;
+}
+.s-off-knob {
+  animation: s-knob 6s var(--s-out) infinite;
+}
+@keyframes s-dl {
+  0% {
+    transform: scaleX(0);
+  }
+  38%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes s-dl-a {
+  0%,
+  36% {
+    opacity: 1;
+  }
+  42%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes s-dl-b {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  46%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes s-off-a {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes s-off-b {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  56%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes s-knob {
+  0%,
+  50% {
+    transform: none;
+  }
+  58%,
+  100% {
+    transform: translate3d(20px, 0, 0);
+  }
+}
+
+/* Ranked tests ring: three segments fill one after another. */
+.s-seg {
+  stroke-dashoffset: var(--len);
+  transition: stroke-dashoffset 0.9s var(--s-out-quart);
+  transition-delay: calc(var(--c) * 450ms + 200ms);
+}
+.is-in .s-seg {
+  stroke-dashoffset: 0;
+}
+.s-onboard {
+  transition: transform 0.8s var(--s-back) 1.7s, opacity 0.4s var(--s-out) 1.7s;
+}
+html.s-ready .s-segs:not(.is-in) .s-onboard {
+  transform: scale(0.6) translate3d(0, 10px, 0);
+  opacity: 0;
+}
+html:not(.s-ready) .s-seg {
+  stroke-dashoffset: 0;
+}
+
+/* Daily challenge ticket */
+.s-ticket {
+  transition: transform 0.8s var(--s-back);
+  transform: rotate(-3deg);
+}
+.s-ticket-stub {
+  transform-origin: 0 100%;
+  transition: transform 0.8s var(--s-back);
+}
+@media (hover: hover) {
+  .s-tile:hover .s-ticket {
+    transform: rotate(1deg) translate3d(0, -4px, 0);
+  }
+  .s-tile:hover .s-ticket-stub {
+    transform: rotate(8deg) translate3d(4px, 0, 0);
+  }
+}
+
+/* Ask: question, typing, answer. */
+.s-ask-q {
+  animation: s-ask-q 8s var(--s-out) infinite;
+}
+.s-ask-typing {
+  animation: s-ask-t 8s var(--s-out) infinite;
+}
+.s-ask-a {
+  animation: s-ask-a 8s var(--s-out) infinite;
+}
+.s-ask-typing i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: s-typing 0.9s var(--s-sine) infinite alternate;
+}
+.s-ask-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.s-ask-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes s-typing {
+  to {
+    transform: translate3d(0, -4px, 0);
+    opacity: 0.4;
+  }
+}
+@keyframes s-ask-q {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  7%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes s-ask-t {
+  0%,
+  12% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  16%,
+  34% {
+    opacity: 1;
+    transform: none;
+  }
+  38%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes s-ask-a {
+  0%,
+  36% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  44%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ───────────────────────── Pinned story ───────────────────────── */
+
+.s-story {
+  position: relative;
+  height: 330vh;
+}
+.s-story-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.s-story-step {
+  transition: opacity 0.6s var(--s-out);
+}
+.s-story-phone {
+  transform: scale(0.72);
+  transform-origin: 50% 0;
+  margin-bottom: calc(560px * -0.28);
+}
+@media (max-height: 760px) and (max-width: 1023px) {
+  .s-story-phone {
+    transform: scale(0.6);
+    margin-bottom: calc(560px * -0.4);
+  }
+}
+@media (min-width: 1024px) {
+  .s-story-phone {
+    transform: none;
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 1024px) and (max-height: 760px) {
+  .s-story-phone {
+    transform: scale(0.82);
+    transform-origin: 50% 50%;
+  }
+}
+/* Phones: one step's words at a time, cross-fading in place. */
+@media (max-width: 1023px) {
+  .s-story-steps {
+    display: grid;
+  }
+  .s-story-step {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 0.5s var(--s-out),
+      transform 0.8s var(--s-out);
+  }
+}
+/* Desktop: all three listed, the current one bright. */
+@media (min-width: 1024px) {
+  .s-story-step {
+    opacity: 0.32;
+  }
+}
+.s-story[data-step="0"] .s-story-step[data-k="0"],
+.s-story[data-step="1"] .s-story-step[data-k="1"],
+.s-story[data-step="2"] .s-story-step[data-k="2"] {
+  opacity: 1;
+  transform: none;
+}
+.s-story-rail {
+  transform-origin: 0 0;
+  transform: scaleY(var(--p, 0));
+}
+.s-story-rail-x {
+  transform-origin: 0 0;
+  transform: scaleX(var(--p, 0));
+}
+
+.s-stack {
+  position: relative;
+  height: 100%;
+}
+.s-stack-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translate3d(0, 48px, 0) scale(0.97);
+  transition:
+    opacity 0.55s var(--s-out),
+    transform 0.9s var(--s-out);
+}
+.s-stack-item > * {
+  flex: 1;
+  min-height: 0;
+}
+.s-story[data-step="0"] [data-screen="0"],
+.s-story[data-step="1"] [data-screen="1"],
+.s-story[data-step="2"] [data-screen="2"] {
+  opacity: 1;
+  transform: none;
+}
+.s-story[data-step="1"] [data-screen="0"],
+.s-story[data-step="2"] [data-screen="0"],
+.s-story[data-step="2"] [data-screen="1"] {
+  transform: translate3d(0, -48px, 0) scale(0.97);
+}
+.s-story .s-ring-fill {
+  stroke-dashoffset: var(--c);
+  transition: stroke-dashoffset 1.4s var(--s-out) 0.2s;
+}
+.s-story[data-step="1"] .s-ring-fill {
+  stroke-dashoffset: var(--to);
+}
+
+/* ───────────────────────── Cards, plans, partners ───────────────────────── */
+
+.s-path {
+  transition: transform 0.8s var(--s-out);
+}
+.s-path-art > * {
+  transition: transform 0.9s var(--s-out);
+}
+@media (hover: hover) {
+  .s-path:hover {
+    transform: translate3d(0, -6px, 0);
+  }
+  .s-path:hover .s-path-art > :nth-child(1) {
+    transform: translate3d(-6px, -4px, 0) rotate(-3deg);
+  }
+  .s-path:hover .s-path-art > :nth-child(2) {
+    transform: translate3d(6px, -8px, 0) rotate(3deg);
+  }
+  .s-path:hover .s-path-art > :nth-child(3) {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.s-premium {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.s-premium::before {
+  content: "";
+  position: absolute;
+  inset: -50% auto -50% -60%;
+  width: 40%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translate3d(0, 0, 0) rotate(18deg);
+  transition: transform 1.4s var(--s-out);
+}
+@media (hover: hover) {
+  .s-premium:hover::before {
+    transform: translate3d(520%, 0, 0) rotate(18deg);
+  }
+}
+
+/* A naira coin travelling from the student to the centre. */
+.s-flow-coin {
+  animation: s-coin 3.6s var(--s-in-out-quart) infinite;
+}
+@keyframes s-coin {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(var(--dx), var(--dy), 0) scale(1);
+    opacity: 1;
+  }
+  82%,
+  100% {
+    transform: translate3d(var(--dx), var(--dy), 0) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* FAQ: smooth open where the browser can animate to auto height. */
+.s-faq {
+  interpolate-size: allow-keywords;
+}
+.s-faq details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.6s var(--s-out),
+    content-visibility 0.6s allow-discrete;
+}
+.s-faq details[open]::details-content {
+  height: auto;
+}
+.s-faq-icon {
+  transition: transform 0.6s var(--s-out);
+}
+.s-faq details[open] .s-faq-icon {
+  transform: rotate(45deg);
+}
+
+/* Closing panel: the monogram bobs slowly in the corner. */
+.s-cta-mark {
+  animation: s-bob 7s var(--s-sine) infinite alternate;
+}
+
+/* Footer wordmark rises as you reach the bottom. */
+.s-foot-mark {
+  font-size: 23.6vw;
+  line-height: 0.74;
+}
+@media (min-width: 1600px) {
+  .s-foot-mark {
+    font-size: 378px;
+  }
+}
+
+/* Inner-page hero ghost word. */
+.s-page-ghost {
+  position: absolute;
+  left: 50%;
+  top: calc(48px + env(safe-area-inset-top));
+  transform: translateX(-50%);
+  z-index: -1;
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  font-size: clamp(110px, 22vw, 300px);
+  color: var(--s-ghost);
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+}
+.s-page-ghost > span {
+  display: block;
+  animation: s-ghost-in 1.6s var(--s-out) both;
+}
+
+/* Tactile icon chips used on tiles. */
+.s-chip {
+  box-shadow:
+    inset 0 -2px 0 rgba(12, 41, 71, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+    0 6px 14px -8px rgba(12, 41, 71, 0.4);
+  transition: transform 0.6s var(--s-back);
+}
+@media (hover: hover) {
+  .s-tile:hover .s-chip,
+  .s-lift:hover .s-chip {
+    transform: rotate(-8deg) scale(1.08);
+  }
+}
+.s-lift {
+  transition: transform 0.7s var(--s-out);
+}
+@media (hover: hover) {
+  .s-lift:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* Steps: the line between numbers draws across. */
+.s-steps-line {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 1.6s var(--s-out) 0.3s;
+}
+.s-steps-line.is-in,
+html:not(.s-ready) .s-steps-line {
+  transform: none;
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .site--loader {
+    --s-intro: 0ms;
+  }
+  /* The loader keeps its four seconds but only fades: no drawing, sliding or dropping. */
+  .s-loader {
+    animation: s-fade-away 0.6s var(--s-out) var(--s-loader-ms) forwards;
+  }
+  .s-loader::after,
+  .s-ld-bar {
+    display: none;
+  }
+  .s-ld-inner,
+  .s-ld-top,
+  .s-ld-tag,
+  .s-ld-track,
+  .s-ld-stroke path,
+  .s-ld-fill,
+  .s-ld-wedge {
+    animation: none;
+  }
+  .s-ld-stroke {
+    display: none;
+  }
+  .s-ld-fill,
+  .s-ld-wedge {
+    opacity: 1;
+    transform: none;
+  }
+  .s-ld-track > span:not(:first-child) {
+    display: none;
+  }
+
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .s-loader,
+  .s-ld-num {
+    animation-duration: var(--s-loader-ms) !important;
+  }
+  .s-loader {
+    animation-duration: 0.6s !important;
+    animation-delay: var(--s-loader-ms) !important;
+  }
+  .s-ld-num {
+    animation-duration: calc(var(--s-loader-ms) - 700ms) !important;
+  }
+  /* Looping demos rest on their finished state. */
+  .s-check-sel,
+  .s-check-finger,
+  .s-ask-typing,
+  .s-dl-a,
+  .s-off-a {
+    animation: none !important;
+    opacity: 0;
+  }
+  .s-check-ok,
+  .s-check-stamp,
+  .s-ask-q,
+  .s-ask-a,
+  .s-dl-b,
+  .s-off-b,
+  .s-off-knob,
+  .s-dl-bar,
+  .s-marquee-track,
+  .s-flame path,
+  .s-fan-slot > .s-phone,
+  .s-hand,
+  .s-dot::after,
+  .s-cta-mark,
+  .s-cell[data-s="now"] {
+    animation: none !important;
+  }
+  .s-check-stamp {
+    transform: rotate(-9deg);
+  }
+  .s-off-knob {
+    transform: translate3d(20px, 0, 0);
+  }
+  html.s-ready [data-reveal]:not(.is-in),
+  html.s-ready [data-reveal]:not(.is-in) > *,
+  html.s-ready [data-reveal]:not(.is-in) .s-w > span,
+  html.s-ready .s-cells:not(.is-in) .s-cell,
+  html.s-ready .s-days:not(.is-in) > span,
+  html.s-ready .s-segs:not(.is-in) .s-onboard {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .s-seg {
+    stroke-dashoffset: 0 !important;
+  }
+  .s-statement .s-sw {
+    opacity: 1;
+  }
+  .s-statement .s-sw-grey {
+    opacity: 0.55;
+  }
+  .s-marquee {
+    overflow-x: auto;
+  }
+}
+@keyframes s-fade-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

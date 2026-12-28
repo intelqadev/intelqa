@@ -6,7 +6,7 @@ import { fail, parse } from "../../lib/http";
 import { lagosDate } from "../../lib/time";
 import { normaliseContact } from "../../middleware/auth";
 import { notify } from "../../services/notify";
-import { limitsOn, paymentsReady, planEnd, planOnSale, putOnSale } from "../../services/premium";
+import { limitsOn, paymentsReady, planEnd, planLabel, planOnSale, putOnSale } from "../../services/premium";
 import { settlePayment } from "../../services/paystack";
 import type { AppEnv } from "../../types";
 
@@ -30,11 +30,12 @@ adminPremiumRoutes.get("/", async (c) => {
     limitsOn: on,
     paymentsReady: paymentsReady(),
     students: active.n,
+    totalStudents: await db.$count(users, eq(users.role, "student")),
     plans: plans.map((p) => {
       const sold = paid.find((x) => x.planId === p.id);
-      return { id: p.id, name: p.name, priceNaira: p.priceNaira, endsOn: p.endsOn, onSale: p.onSale && p.endsOn >= lagosDate(), ended: p.endsOn < lagosDate(), paid: sold?.n ?? 0, naira: sold?.naira ?? 0 };
+      return { id: p.id, name: p.name, label: planLabel(p), description: p.description, path: p.path, institutionId: p.institutionId, priceNaira: p.priceNaira, endsOn: p.endsOn, onSale: p.onSale && p.endsOn >= lagosDate(), ended: p.endsOn < lagosDate(), paid: sold?.n ?? 0, naira: sold?.naira ?? 0 };
     }),
-    payments: recent.map(({ p, plan, name, email, phone }) => ({ id: p.id, reference: p.reference, amountNaira: p.amountNaira, status: p.status, channel: p.channel, note: p.note, createdAt: p.createdAt, plan, student: name ?? email ?? phone, contact: email ?? phone })),
+    payments: recent.map(({ p, plan, name, email, phone }) => ({ id: p.id, reference: p.reference, amountNaira: p.amountNaira, discountNaira: p.discountNaira, commissionNaira: p.commissionNaira, status: p.status, channel: p.channel, note: p.note, createdAt: p.createdAt, plan, student: name ?? email ?? phone, contact: email ?? phone })),
     grants: grants.map(({ g, name, email, phone }) => ({ id: g.id, source: g.source, until: g.until, note: g.note, revokedAt: g.revokedAt, createdAt: g.createdAt, student: name ?? email ?? phone, contact: email ?? phone })),
   });
 });
@@ -53,11 +54,17 @@ const PlanBody = z.object({
   // Paystack's minimum charge is ₦50; the top guards against an extra zero.
   priceNaira: z.number().int().min(100).max(50_000),
   endsOn: z.string().date(),
+  /** Who it's for. Professional plans name their exam body; a JAMB or university plan can leave it empty. */
+  path: z.enum(["university", "jamb", "professional"]).optional(),
+  institutionId: z.string().uuid().nullish(),
+  label: z.string().trim().max(80).nullish(),
+  description: z.string().trim().max(200).nullish(),
 });
 
 adminPremiumRoutes.post("/plans", async (c) => {
   const body = parse(PlanBody, await c.req.json());
   if (body.endsOn < lagosDate()) fail(422, "The last day has already passed");
+  if (body.path === "professional" && !body.institutionId) fail(422, "Pick the exam body this plan is for");
   const [p] = await db.insert(premiumPlans).values(body).returning();
   return c.json({ id: p.id }, 201);
 });

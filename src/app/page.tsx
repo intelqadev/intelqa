@@ -10,7 +10,11 @@ export default function Index() {
   const router = useRouter();
   useEffect(() => {
     if (status === "signedOut") router.replace("/welcome");
-    else if (status === "signedIn") router.replace(me && !me.onboarded ? "/setup" : "/home");
+    else if (status === "signedIn") {
+      // Centre owners and tutors never do student setup: their home is the centre dashboard.
+      const centre = (me as { centreRole?: unknown } | null)?.centreRole;
+      router.replace(centre && !me?.onboarded ? "/centre" : me && !me.onboarded ? "/setup" : "/home");
+    }
   }, [status, me, router]);
   return <Splash />;
 }

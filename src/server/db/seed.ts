@@ -8,6 +8,11 @@
  *   student      00000000-0000-4000-8000-000000000001  Aisha Bello
  *   content admin 00000000-0000-4000-8000-000000000002  Kunle Adebayo (GST 111, GST 112)
  *   super admin  00000000-0000-4000-8000-000000000003  Tochukwu B.
+ *   centre owner 00000000-0000-4000-8000-000000000004  Funmi Adewale (FinePoint Tutors, FINEPOINT)
+ *   tutor        00000000-0000-4000-8000-000000000005  Segun Alade (FinePoint, ICAN Foundation)
+ *   ambassador   00000000-0000-4000-8000-000000000006  Tolu Bakare (TOLU-UIL)
+ * Both seeds add JAMB, ICAN and CIPM (CIBN, ANAN, CITN coming soon), diets and a ₦5,000 plan per path.
+ * The demo seed also adds the RESUMPTION offer (20% off) and ICAN students at FinePoint with scores.
  */
 import { config } from "dotenv";
 config({ path: ".env.local" });
@@ -131,7 +136,7 @@ async function main() {
   }
 
   console.log("Clearing…");
-  await db.execute(sql`truncate institutions, users, admin_invites, institution_requests restart identity cascade`);
+  await db.execute(sql`truncate institutions, users, admin_invites, institution_requests, premium_plans, partners, discounts, session_bookings restart identity cascade`);
 
   console.log("Catalogue…");
   const [uil] = await db.insert(s.institutions).values({ name: "University of Ilorin", shortCode: "UNILORIN", status: "live" }).returning();
@@ -245,6 +250,10 @@ async function main() {
       await db.insert(s.friendships).values([{ userId: DEV.student, friendId: f }, { userId: f, friendId: DEV.student }]);
     }
   }
+
+  console.log("JAMB, exam bodies, diets and Premium plans…");
+  const { seedPaths } = await import("./seed-paths");
+  await seedPaths(db, { demo: DEMO, uilId: uil.id, ids: { student: DEV.student, super: DEV.super } });
 
   console.log("Daily challenges…");
   const { pickDailyChallenge } = await import("../services/sessions");

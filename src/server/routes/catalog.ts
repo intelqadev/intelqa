@@ -5,6 +5,7 @@ import { db, schema } from "../db/client";
 import { fail, parse } from "../lib/http";
 import { courseRank } from "../services/leaderboard";
 import { liveQuestion, mistakeIds } from "../services/sessions";
+import { upcomingDiets } from "../services/paths";
 import type { AppEnv } from "../types";
 
 const { institutions, faculties, departments, courses, topics, userCourseStats, institutionRequests } = schema;
@@ -17,6 +18,7 @@ const liveQuizCount = sql<number>`(select count(*)::int from quizzes z where z.c
 /** GET /catalog/institutions?q= — live schools first, then the waitlist. */
 catalogRoutes.get("/institutions", async (c) => {
   const q = c.req.query("q")?.trim();
+  const kind = parse(z.enum(["university", "jamb", "professional"]).default("university"), c.req.query("kind"));
   const rows = await db
     .select({
       id: institutions.id,
@@ -26,7 +28,8 @@ catalogRoutes.get("/institutions", async (c) => {
       liveCourses: sql<number>`(select count(*)::int from courses where courses.institution_id = institutions.id and courses.status = 'live')`,
     })
     .from(institutions)
-    .where(q ? sql`${institutions.name} ilike ${"%" + q + "%"} or ${institutions.shortCode} ilike ${"%" + q + "%"}` : undefined)
+    // Universities unless asked otherwise: JAMB and the exam bodies have their own setup steps.
+    .where(and(eq(institutions.kind, kind), q ? sql`(${institutions.name} ilike ${"%" + q + "%"} or ${institutions.shortCode} ilike ${"%" + q + "%"})` : undefined))
     .orderBy(sql`${institutions.status} = 'live' desc`, asc(institutions.name));
   return c.json({ institutions: rows });
 });
@@ -166,7 +169,93 @@ catalogRoutes.get("/courses/:id", async (c) => {
 
 /** GET /catalog/courses/:id/topics — plain topic list. */
 catalogRoutes.get("/courses/:id/topics", async (c) => {
-  const rows = await db.select().from(topics).where(eq(topics.courseId, c.req.param("id"))).orderBy(asc(topics.position));
+  const rows = await db
+    .select({
+      id: topics.id,
+      courseId: topics.courseId,
+      name: topics.name,
+      position: topics.position,
+      questions: sql<number>`(select count(*)::int from questions q where q.topic_id = "topics"."id" and q.status = 'approved' and not q.auto_hidden)`,
+    })
+    .from(topics)
+    .where(eq(topics.courseId, c.req.param("id")))
+    .orderBy(asc(topics.position));
   return c.json({ topics: rows });
 });
 
+
+/* ── Paths: university, JAMB and professional exams ── */
+
+const publishedPapers = sql<number>`(select count(*)::int from papers p where p.course_id = courses.id and p.status = 'published')`;
+
+/** Groups a body's papers by level, in the order the levels come (their courses' level numbers). */
+function byStage<T extends { stage: string | null; level: number }>(rows: T[]) {
+  const stages = new Map<string, { name: string; order: number; papers: T[] }>();
+  for (const r of rows) {
+    const name = r.stage ?? "Other";
+    const s = stages.get(name) ?? { name, order: r.level, papers: [] };
+    s.order = Math.min(s.order, r.level);
+    s.papers.push(r);
+    stages.set(name, s);
+  }
+  return [...stages.values()].sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+}
+
+/** GET /catalog/paths — everything the first setup step offers, by path. */
+catalogRoutes.get("/paths", async (c) => {
+  const user = c.get("user");
+  const insts = await db
+    .select({ id: institutions.id, name: institutions.name, shortCode: institutions.shortCode, status: institutions.status, kind: institutions.kind, courses: sql<number>`(select count(*)::int from courses where courses.institution_id = institutions.id and courses.status = 'live')` })
+    .from(institutions)
+    .orderBy(sql`${institutions.status} = 'live' desc`, asc(institutions.name));
+  const jamb = insts.find((i) => i.kind === "jamb");
+  const bodies = insts.filter((i) => i.kind === "professional");
+  const courseRows = await db
+    .select({ id: courses.id, institutionId: courses.institutionId, code: courses.code, title: courses.title, compulsory: courses.compulsory, stage: courses.stage, level: courses.level, papers: publishedPapers })
+    .from(courses)
+    .where(and(inArray(courses.institutionId, [...(jamb ? [jamb.id] : []), ...bodies.map((b) => b.id), "00000000-0000-0000-0000-000000000000"]), eq(courses.status, "live")))
+    .orderBy(asc(courses.compulsory), asc(courses.title));
+  const waiting = new Set((await db.select({ id: schema.waitlist.institutionId }).from(schema.waitlist).where(eq(schema.waitlist.userId, user.id))).map((w) => w.id));
+  return c.json({
+    university: { schools: insts.filter((i) => i.kind === "university").map((i) => ({ id: i.id, name: i.name, shortCode: i.shortCode, status: i.status, courses: i.courses })) },
+    jamb: jamb
+      ? {
+          id: jamb.id,
+          subjects: courseRows
+            .filter((r) => r.institutionId === jamb.id)
+            .sort((a, b) => Number(b.compulsory) - Number(a.compulsory) || a.title.localeCompare(b.title))
+            .map((r) => ({ id: r.id, code: r.code, title: r.title, compulsory: r.compulsory, papers: r.papers })),
+        }
+      : null,
+    professional: {
+      bodies: bodies.map((b) => ({
+        id: b.id,
+        name: b.name,
+        shortCode: b.shortCode,
+        status: b.status,
+        stages: byStage(courseRows.filter((r) => r.institutionId === b.id)).map((s) => ({ name: s.name, papers: s.papers.length })),
+        waitlisted: waiting.has(b.id),
+      })),
+    },
+  });
+});
+
+/** GET /catalog/bodies/:id — an exam body's levels, papers and upcoming diets. */
+catalogRoutes.get("/bodies/:id", async (c) => {
+  const id = c.req.param("id");
+  const [inst] = z.string().uuid().safeParse(id).success ? await db.select().from(institutions).where(eq(institutions.id, id)) : [];
+  if (!inst || inst.kind !== "professional") fail(404, "Exam body not found");
+  const rows = await db
+    .select({ id: courses.id, code: courses.code, title: courses.title, stage: courses.stage, level: courses.level, papers: publishedPapers })
+    .from(courses)
+    .where(and(eq(courses.institutionId, inst.id), eq(courses.status, "live")))
+    .orderBy(asc(courses.title));
+  return c.json({
+    id: inst.id,
+    name: inst.name,
+    shortCode: inst.shortCode,
+    status: inst.status,
+    stages: byStage(rows).map((s) => ({ name: s.name, papers: s.papers.map((p) => ({ id: p.id, code: p.code, title: p.title, papers: p.papers })) })),
+    diets: await upcomingDiets(inst.id),
+  });
+});

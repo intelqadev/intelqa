@@ -43,9 +43,88 @@ export type Me = {
   /** `trial`: a free account's questions, which don't refill each day. */
   ask: { used: number; remaining: number; limit?: number; trial?: boolean };
   /** Older cached profiles may not have it; treat that as everything open. */
-  premium?: { full: boolean; until: string | null; limitsOn: boolean; /** Free drills left today; null when unlimited. */ drillsLeft: number | null };
+  premium?: { full: boolean; until: string | null; limitsOn: boolean; /** Free drills left today; null when unlimited. */ drillsLeft: number | null; /** The plan on sale on the student's path. */ plan?: PremiumPlanBrief | null };
   notify: { streak: boolean; papers: boolean; daily: boolean };
   unread: number;
+  /* Paths and partners. Optional: older cached profiles don't have them. */
+  path?: StudyPath | null;
+  /** Professional level, e.g. "Foundation". */
+  stage?: string | null;
+  diet?: { id: string; name: string; startsOn: string; weeksAway: number } | null;
+  /** JAMB exam day, YYYY-MM-DD. */
+  examDate?: string | null;
+  countdown?: { label: string; days: number } | null;
+  partner?: { kind: PartnerKind; name: string; initials: string; area: string | null; shareScores: boolean | null } | null;
+  ambassador?: { partnerId: string; code: string; status: PartnerStatus } | null;
+  centreRole?: { partnerId: string; role: "owner" | "tutor" } | null;
+};
+
+export type StudyPath = "university" | "jamb" | "professional";
+export type PartnerKind = "centre" | "ambassador";
+export type PartnerStatus = "invited" | "setting_up" | "live" | "paused";
+
+/** The plan on sale to the student, on Me.premium.plan. */
+export type PremiumPlanBrief = { id: string; label: string; priceNaira: number; endsOn: string };
+
+/** GET /premium. */
+export type PremiumPage = {
+  full: boolean;
+  until: string | null;
+  limitsOn: boolean;
+  active: { until: string; label: string } | null;
+  plan: { id: string; name: string; label: string; description: string | null; priceNaira: number; endsOn: string } | null;
+  notOnSale: boolean;
+  partner: { name: string; initials: string } | null;
+  canAddPartner: boolean;
+  discount: { code: string; label: string; percentOff: number | null; nairaOff: number | null; priceNaira: number; endsAt: string | null } | null;
+  discountError?: string | null;
+  renew: { due: boolean; nextPlans: PremiumPlanBrief[] };
+  canPay: boolean;
+  needsEmail: boolean;
+  lastPayment?: { amountNaira: number; paidAt: string | null; reference: string } | null;
+};
+
+/** GET /public/partner/:code. */
+export type PublicPartner = {
+  code: string;
+  kind: PartnerKind;
+  name: string;
+  area: string | null;
+  logoUrl: string | null;
+  initials: string;
+  stage?: string;
+  path: StudyPath | null;
+  live: boolean;
+  paused: boolean;
+};
+
+/** GET /public/discount/:code. */
+export type PublicDiscount = { code: string; label: string; percentOff: number | null; nairaOff: number | null; path: StudyPath | null; endsAt: string | null; valid: boolean; reason?: string };
+
+export type ScorecardAttempt = { id: string; at: string; course: string; mode: string; title: string; score: number; total: number; pct: number; right: number; wrong: number; skipped: number; seconds: number };
+
+/** One student's record, as the student, their centre and IntelQA see it. */
+export type Scorecard = {
+  student: { id: string; name: string; initials: string; path: string | null; stage: string | null; level: number | null; institution: string | null };
+  average: number | null;
+  tests: number;
+  trend: "up" | "down" | "flat" | "few";
+  trendPoints: number;
+  secondsPerQuestion: number | null;
+  last10: { at: string; pct: number }[];
+  /** Weakest first. */
+  topics: { name: string; course: string; pct: number; answered: number }[];
+  attempts: ScorecardAttempt[];
+  lastActive: string | null;
+  streak?: number;
+  subtitle?: string | null;
+};
+
+/** One test, question by question. Letters are in the paper's own order. */
+export type AttemptDetail = {
+  attempt: ScorecardAttempt;
+  topics: { name: string; right: number; total: number }[];
+  questions: { n: number; prompt: string; picked: string | null; correct: string | null; right: boolean; pickedText: string | null; correctText: string | null; topic: string | null }[];
 };
 
 export type Rank = { rank: number; total: number } | null;

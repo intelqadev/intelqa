@@ -59,7 +59,7 @@ async function windowed(ranked: SQL, userId: string): Promise<Board> {
 }
 
 /** Course board: course score, min 3 ranked attempts, resets each semester (stats are per course). */
-export function courseBoard(courseId: string, userId: string) {
+export function courseBoard(courseId: string, userId: string, only?: SQL) {
   return windowed(
     sql`
       select s.user_id, u.display_name as name, s.course_score as value, null::int as extra,
@@ -67,18 +67,23 @@ export function courseBoard(courseId: string, userId: string) {
              row_number() over (order by s.course_score desc, s.updated_at asc)::int as rn
       from user_course_stats s join users u on u.id = s.user_id
       where s.course_id = ${courseId} and s.ranked_attempts >= ${MIN_RANKED_ATTEMPTS}
-        and not u.hidden_from_boards and not u.suspended
+        and not u.hidden_from_boards and not u.suspended ${only ? sql`and ${only}` : sql``}
     `,
     userId,
   );
 }
 
 /** Department or institution board: total XP, this week or all time. */
-export function xpBoard(scope: { departmentId?: string; institutionId?: string }, period: "week" | "all", userId: string) {
+export function xpBoard(scope: { departmentId?: string; institutionId?: string; stage?: string | null; only?: SQL }, period: "week" | "all", userId: string) {
   const since = period === "week" ? lagosWeekStart() : new Date(0);
-  const scopeFilter = scope.departmentId
+  // Professional students rank against their own level of their exam body (ICAN Foundation, not all of ICAN).
+  const scopeFilter = scope.only
+    ? scope.only
+    : scope.departmentId
     ? sql`u.department_id = ${scope.departmentId}`
-    : sql`u.institution_id = ${scope.institutionId}`;
+    : scope.stage
+      ? sql`u.institution_id = ${scope.institutionId} and u.stage = ${scope.stage}`
+      : sql`u.institution_id = ${scope.institutionId}`;
   return windowed(
     sql`
       select u.id as user_id, u.display_name as name, sum(x.amount)::int as value, null::int as extra,
@@ -150,4 +155,15 @@ export async function courseRank(courseId: string, userId: string): Promise<{ ra
   `);
   const r = Array.from(rows)[0];
   return r ? { rank: Number(r.rank), total: Number(r.total) } : null;
+}
+
+/**
+ * Who a student is compared with on the "stage" board: their exam body and level (ICAN Foundation),
+ * every JAMB candidate, or their school and level at university. Written against the users alias "u".
+ */
+export function stageScope(user: { path: string | null; institutionId: string | null; stage: string | null; level: number | null }): SQL | null {
+  if (user.path === "professional" && user.institutionId && user.stage) return sql`u.institution_id = ${user.institutionId} and u.stage = ${user.stage}`;
+  if (user.path === "jamb") return sql`u.path = 'jamb'`;
+  if (user.institutionId && user.level) return sql`u.institution_id = ${user.institutionId} and u.level = ${user.level}`;
+  return null;
 }

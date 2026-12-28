@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { MathText } from "@/components/ui/math-text";
 import { LETTERS } from "@/shared/game";
-import { Field, areaCls, inputCls } from "./kit";
+import { Field, Select, areaCls } from "./kit";
+import { Tag } from "@/components/ui/kit";
 
 export type AdminQuestion = {
   id: string;
@@ -32,19 +33,30 @@ export type AdminQuestion = {
 
 type Patch = Partial<Pick<AdminQuestion, "text" | "options" | "correctOption" | "explanation" | "trap" | "workedSteps" | "topicId" | "difficulty" | "repeatOfId">> & { approve?: boolean };
 
-/** F10: edit, verify and approve one question. Render with key={q.id} so switching questions resets it. */
+/**
+ * K9 / K14: edit, verify and approve one question. Render with key={q.id} so switching questions
+ * resets it. Tap a letter to make that option the answer; the answer row turns green (review) or
+ * sky (bank, `keyTone="sky"`), and says "Answer" so it never relies on colour alone.
+ */
 export function QuestionEditor({
   q,
   topics,
   onSaved,
   onCrop,
-  approveLabel = "Verify & approve",
+  onSkip,
+  approveLabel = "Verify and approve",
+  keyTone = "ok",
+  note,
 }: {
   q: AdminQuestion;
   topics: { id: string; name: string }[];
   onSaved: (q: AdminQuestion, approved: boolean) => void;
   onCrop?: () => void;
+  onSkip?: () => void;
   approveLabel?: string;
+  keyTone?: "ok" | "sky";
+  /** Grey line under the fields, e.g. "Changing the answer re-marks every past test…". */
+  note?: string;
 }) {
   const [text, setText] = useState(q.text);
   const [options, setOptions] = useState(q.options);
@@ -56,7 +68,6 @@ export function QuestionEditor({
   const [difficulty, setDifficulty] = useState(q.difficulty);
   const [busy, setBusy] = useState<"save" | "approve" | null>(null);
   const [err, setErr] = useState<string | null>(null);
-
 
   const aiKey = !q.answerVerified && q.flags.some((f) => /AI suggested|No key/i.test(f));
 
@@ -84,74 +95,96 @@ export function QuestionEditor({
     }
   }
 
+  const keyRow = keyTone === "sky" ? "bg-sky text-navy" : "border-2 border-ok bg-ok-tint";
+
   return (
-    <div className="flex flex-col gap-5">
-      {q.flags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {q.flags.map((f) => <span key={f} className="rounded-md bg-flag-tint px-2 py-1 text-xs text-flag-text">{f}</span>)}
-          {q.confidence != null && q.confidence < 0.85 && <span className="rounded-md bg-bad-tint px-2 py-1 font-mono text-[11px] font-bold text-bad-text">CONF {q.confidence.toFixed(2)}</span>}
-        </div>
-      )}
-      <Field label="Question" hint={text.includes("$") ? <span>Preview: <MathText text={text} /></span> : "Use $...$ for maths"}>
-        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className={areaCls} />
+    <div className="flex flex-col gap-4">
+      <Field label="Question" hint={text.includes("$") ? <span>Preview: <MathText text={text} /></span> : undefined}>
+        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} className={`${areaCls} min-h-[52px] py-3`} />
       </Field>
-      <div className="flex flex-col gap-1.5" role="radiogroup" aria-label="Options and correct answer">
-        <div className="flex justify-between gap-3"><span className="text-[13px] font-semibold">Options · pick the correct answer</span><span className="text-xs text-ink3">{options.filter((o) => o.trim()).length} present</span></div>
+      <div className="flex flex-col gap-2.5" role="radiogroup" aria-label="Options. Tap a letter to make it the answer">
         {options.map((o, i) => {
           const on = key === i;
           return (
-            <div key={i} className={`flex items-center gap-2.5 rounded-xl px-3 ${on ? "border-2 border-accent bg-accent-tint" : "border-[1.5px] border-line bg-surface"}`}>
-              <button type="button" role="radio" aria-checked={on} aria-label={`Mark ${LETTERS[i]} correct`} onClick={() => setKey(i)} className={`h-5 w-5 flex-none rounded-full ${on ? "border-[6px] border-accent" : "border-2 border-line"}`} />
-              <span className="w-4 font-mono text-[13px] font-bold">{LETTERS[i]}</span>
-              <input value={o} onChange={(e) => setOptions(options.map((x, n) => (n === i ? e.target.value : x)))} className="h-11 min-w-0 flex-1 bg-transparent text-sm outline-none" />
-              {on && aiKey && <span className="font-mono text-[10.5px] font-bold text-flag-text">AI · UNVERIFIED</span>}
-              {options.length > 2 && <button type="button" aria-label={`Remove option ${LETTERS[i]}`} onClick={() => { setOptions(options.filter((_, n) => n !== i)); if (key === i) setKey(null); else if (key != null && key > i) setKey(key - 1); }}><Icon name="close" size={14} color="var(--ink3)" /></button>}
+            <div key={i} className={`flex min-h-[56px] items-center gap-3 rounded-[14px] px-3 transition-colors duration-[120ms] ${on ? keyRow : "border-[1.5px] border-line bg-surface"}`}>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={on}
+                aria-label={`Make ${LETTERS[i]} the answer`}
+                onClick={() => setKey(i)}
+                className={`flex h-9 w-9 flex-none items-center justify-center rounded-full text-[13px] font-bold ${
+                  on ? (keyTone === "sky" ? "bg-navy text-white" : "bg-ok text-white") : "border-[1.5px] border-ink text-ink hover:bg-raised"
+                }`}
+              >
+                {on && keyTone === "ok" ? <Icon name="check" size={18} weight={2.6} /> : LETTERS[i]}
+              </button>
+              <input
+                value={o}
+                onChange={(e) => setOptions(options.map((x, n) => (n === i ? e.target.value : x)))}
+                aria-label={`Option ${LETTERS[i]}`}
+                className="h-12 min-w-0 flex-1 bg-transparent text-[16px] outline-none"
+              />
+              {on && <span className={`text-[14px] font-bold ${keyTone === "sky" ? "text-navy" : "text-ok-text"}`}>{aiKey ? "AI pick" : "Answer"}</span>}
+              {options.length > 2 && !on && (
+                <button
+                  type="button"
+                  aria-label={`Remove option ${LETTERS[i]}`}
+                  onClick={() => { setOptions(options.filter((_, n) => n !== i)); if (key != null && key > i) setKey(key - 1); }}
+                  className="flex h-11 w-11 flex-none items-center justify-center rounded-full text-ink3 hover:bg-raised"
+                >
+                  <Icon name="close" size={16} />
+                </button>
+              )}
             </div>
           );
         })}
-        {options.length < 5 && <button type="button" onClick={() => setOptions([...options, ""])} className="self-start text-[13px] font-semibold text-accent-text">+ Add option {LETTERS[options.length]}</button>}
+        {options.length < 5 && (
+          <button type="button" onClick={() => setOptions([...options, ""])} className="flex h-11 items-center gap-1.5 self-start text-[14px] font-bold text-ink">
+            <Icon name="plus" size={16} />Add option {LETTERS[options.length]}
+          </button>
+        )}
       </div>
       {aiKey && (
-        <div className="flex items-start gap-2.5 rounded-xl bg-flag-tint px-5 py-4 text-[13px] leading-snug text-flag-text">
-          <Icon name="sparkle" size={18} />
-          <span><strong>Unverified.</strong> The source had no answer key, so the AI picked one. Until you verify it, this question is kept out of exam simulation.</span>
-        </div>
+        <Tag tone="warn" icon="sparkle">Unverified: the paper had no key, so this is the AI&apos;s pick. Kept out of exams until you verify it.</Tag>
       )}
-      <Field label="Explanation · 3 to 6 sentences">
-        <textarea value={explanation} onChange={(e) => setExplanation(e.target.value)} rows={4} className={areaCls} />
+      <Field label="Explanation">
+        <textarea value={explanation} onChange={(e) => setExplanation(e.target.value)} rows={2} placeholder="Three to six short sentences" className={areaCls} />
       </Field>
-      <Field label="Why the common wrong answer is wrong · optional">
-        <textarea value={trap} onChange={(e) => setTrap(e.target.value)} rows={2} className={areaCls} />
+      <Field label="Why the usual wrong answer is wrong">
+        <textarea value={trap} onChange={(e) => setTrap(e.target.value)} rows={1} placeholder="Optional" className={areaCls} />
       </Field>
-      <Field label="Worked steps · one per line, for calculations">
-        <textarea value={steps} onChange={(e) => setSteps(e.target.value)} rows={3} className={`${areaCls} font-mono text-[13px]`} />
+      <Field label="Worked steps, one per line">
+        <textarea value={steps} onChange={(e) => setSteps(e.target.value)} rows={2} placeholder="Optional, for calculations" className={areaCls} />
       </Field>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
         <Field label="Topic">
-          <select value={topicId} onChange={(e) => setTopicId(e.target.value)} className={inputCls}>
+          <Select value={topicId} onChange={(e) => setTopicId(e.target.value)}>
             <option value="">No topic</option>
             {topics.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-          </select>
+          </Select>
         </Field>
         <Field label="Difficulty">
-          <div className="flex rounded-[10px] bg-raised p-[3px]">
-            {(["easy", "medium", "hard"] as const).map((d) => (
-              <button key={d} type="button" onClick={() => setDifficulty(d)} className={`h-9 flex-1 rounded-lg text-[13px] capitalize ${difficulty === d ? "bg-surface font-semibold shadow-card" : "text-ink2"}`}>{d}</button>
-            ))}
-          </div>
+          <Select value={difficulty} onChange={(e) => setDifficulty(e.target.value as AdminQuestion["difficulty"])}>
+            <option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
+          </Select>
         </Field>
       </div>
-      <div className="flex flex-wrap items-center gap-3">
-        {q.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={q.imageUrl} alt={q.imageAlt ?? ""} className="h-16 rounded-lg border border-line bg-white p-1" />
-        ) : null}
-        {onCrop && <Button kind="outline" size="sm" icon="crop" onClick={onCrop}>{q.imageUrl ? "Replace figure" : "Attach a figure"}</Button>}
-      </div>
-      {err && <span className="text-sm text-bad-text" role="alert">{err}</span>}
-      <div className="flex flex-wrap gap-2.5">
-        <Button kind="outline" size="md" loading={busy === "save"} onClick={() => save(false)}>Save draft</Button>
-        <Button size="md" icon="check" loading={busy === "approve"} disabled={key == null || !explanation.trim()} onClick={() => save(true)}>{approveLabel}</Button>
+      {(q.imageUrl || onCrop) && (
+        <div className="flex flex-wrap items-center gap-3">
+          {q.imageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={q.imageUrl} alt={q.imageAlt ?? ""} className="h-16 rounded-[10px] border border-line bg-white p-1" />
+          ) : null}
+          {onCrop && <Button kind="secondary" size="sm" icon="crop" onClick={onCrop}>{q.imageUrl ? "Replace figure" : "Attach a figure"}</Button>}
+        </div>
+      )}
+      {note && <p className="text-[14px] text-ink2">{note}</p>}
+      {err && <span className="text-[14px] font-semibold text-bad-text" role="alert">{err}</span>}
+      <div className="flex flex-wrap items-center gap-2.5">
+        <Button size="md" className="h-12" loading={busy === "approve"} working="Saving" disabled={key == null || !explanation.trim()} onClick={() => save(true)}>{approveLabel}</Button>
+        <Button kind="secondary" size="md" className="h-12" loading={busy === "save"} working="Saving" onClick={() => save(false)}>Save draft</Button>
+        {onSkip && <Button kind="quiet" size="md" className="h-12" onClick={onSkip}>Skip</Button>}
       </div>
     </div>
   );

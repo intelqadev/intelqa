@@ -1,36 +1,44 @@
 "use client";
-import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
-import { Field, Header, Panel, inputCls, useMyCourses } from "@/components/admin/kit";
+import { Field, Header, Page, Select, inputCls, useMyCourses } from "@/components/admin/kit";
+import { DropZone, Note, mb } from "@/components/admin/uploads-bits";
 import { Banner } from "@/components/ui/kit";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 
 const MAX = 40 * 1024 * 1024;
 
-/** Course material in, flashcards out. */
-export default function NewDeck() {
+export default function NewDeckPage() {
+  return (
+    <Suspense>
+      <NewDeck />
+    </Suspense>
+  );
+}
+
+/** K20: course material in, flashcards out. With ?hand=1, an empty deck to write cards into. */
+function NewDeck() {
   const router = useRouter();
+  const hand = useSearchParams().get("hand") === "1";
   const { data: mine } = useMyCourses();
   const { data: config } = useApi<{ extractor: "claude" | "local" }>("/admin/uploads/config");
   const aiOff = config?.extractor === "local";
-  const [courseId, setCourseId] = useState("");
+  const [picked, setCourseId] = useState("");
+  const courseId = picked || mine?.courses[0]?.id || "";
   const [title, setTitle] = useState("");
   const [files, setFiles] = useState<File[]>([]);
-  const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const input = useRef<HTMLInputElement>(null);
-
-  function add(list: FileList) {
-    const next = [...files, ...Array.from(list)];
+  function add(list: File[]) {
+    const next = [...files, ...list];
     setFiles(next);
     if (!title && next[0]) setTitle(next[0].name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 100));
   }
   const tooBig = files.reduce((s, f) => s + f.size, 0) > MAX;
-  const ready = !!courseId && title.trim().length >= 3 && !tooBig;
+  const ready = !!courseId && title.trim().length >= 3 && !tooBig && (hand || files.length > 0);
 
   async function create() {
     setBusy(true);
@@ -51,48 +59,48 @@ export default function NewDeck() {
 
   return (
     <>
-      <Header eyebrow="Flashcards / New" title="New deck">
-        <ButtonLink href="/admin/cards" kind="outline" size="md">Cancel</ButtonLink>
-        <Button size="md" disabled={!ready} loading={busy} onClick={create}>{files.length ? "Make cards" : "Write cards by hand"}</Button>
-      </Header>
-      <main className="grid gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:px-12 lg:py-12">
-        <div className="flex min-w-0 flex-col gap-5">
-          {err && <Banner tone="bad" icon="alert">{err}</Banner>}
-          {tooBig && <Banner tone="bad" icon="alert">Files are limited to 40 MB in total.</Banner>}
-          {aiOff && <Banner tone="warn" icon="info">AI reading is off (no ANTHROPIC_API_KEY), so notes can&apos;t be turned into cards. You can upload cards typed one per line as &ldquo;question :: answer&rdquo;, or write them by hand.</Banner>}
-          <button
-            onClick={() => input.current?.click()}
-            onDragOver={(e) => { e.preventDefault(); setOver(true); }}
-            onDragLeave={() => setOver(false)}
-            onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files); }}
-            className={`flex h-[170px] flex-col items-center justify-center gap-3 rounded-[18px] border-2 border-dashed px-4 text-center ${over ? "border-accent bg-accent-tint" : "border-accent/60 bg-accent-tint/60"}`}
-          >
-            <Icon name="upload" size={28} color="var(--accent-text)" />
-            <strong className="text-[15px] text-accent-text">Drop the course material or browse</strong>
-            <span className="text-[13px] text-ink2">{aiOff ? "Typed PDF, DOCX or TXT" : "PDF, DOCX, TXT or photos · up to about 80 typed pages"}</span>
-          </button>
-          <input ref={input} type="file" multiple hidden accept=".pdf,.docx,.txt,image/jpeg,image/png,image/webp" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
-          {files.map((f, i) => (
-            <div key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-[14px] border border-line bg-surface px-5 py-4">
-              <Icon name="file" size={20} color="var(--ink2)" />
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold">{f.name}</span>
-              <span className="text-xs text-ink3">{(f.size / 1024 / 1024).toFixed(1)} MB</span>
-              <button onClick={() => setFiles(files.filter((_, n) => n !== i))} aria-label={`Remove ${f.name}`}><Icon name="trash" size={18} color="var(--ink3)" /></button>
-            </div>
-          ))}
+      <Header back={{ href: "/admin/cards", label: "Flashcards" }} title={hand ? "Write cards by hand" : "New deck"} />
+      <Page>
+        <div className="flex max-w-[820px] flex-col gap-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Course">
+              <Select value={courseId} onChange={(e) => setCourseId(e.target.value)}>
+                {!mine && <option value="">Loading</option>}
+                {mine?.courses.map((c) => <option key={c.id} value={c.id}>{c.code}</option>)}
+              </Select>
+            </Field>
+            <Field label="Deck name">
+              <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={100} placeholder="Like Cell structure" className={inputCls} />
+            </Field>
+          </div>
+          {!hand && (
+            <>
+              {aiOff && <Banner tone="warn" icon="info" title="AI reading is off">Notes can&apos;t be turned into cards on this server. Upload cards typed one per line as &ldquo;question :: answer&rdquo;, or write them by hand.</Banner>}
+              <DropZone
+                title="Drop notes here or choose them"
+                sub={aiOff ? "Typed PDF, Word or text." : "PDF, Word, text or photos. About 80 typed pages, up to 40 MB."}
+                accept=".pdf,.docx,.txt,image/jpeg,image/png,image/webp"
+                onFiles={add}
+              />
+              {files.length > 0 && (
+                <ul className="flex flex-col">
+                  {files.map((f, i) => (
+                    <li key={`${f.name}-${i}`} className="flex items-center gap-3 border-b border-line py-3 last:border-b-0">
+                      <Icon name="file" size={20} />
+                      <div className="flex min-w-0 flex-1 flex-col"><strong className="truncate text-[15px]">{f.name}</strong><span className="text-[13px] text-ink2">{mb(f.size)}</span></div>
+                      <button type="button" onClick={() => setFiles(files.filter((_, n) => n !== i))} aria-label={`Remove ${f.name}`} className="flex h-11 w-11 items-center justify-center rounded-full text-ink2 hover:bg-raised"><Icon name="close" size={18} /></button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {tooBig && <Banner tone="bad" icon="report">Files are limited to 40 MB in total.</Banner>}
+              <Note glyph="bulb">Cards use only what is in your notes. You read every card before students see it.</Note>
+            </>
+          )}
+          {err && <Banner tone="bad" icon="report">{err}</Banner>}
+          <Button size="md" className="h-12 self-start" disabled={!ready} loading={busy} working={hand ? "Making" : "Sending"} onClick={create}>{hand ? "Start the deck" : "Make cards"}</Button>
         </div>
-        <Panel className="flex min-w-0 flex-col gap-5 self-start p-6 lg:p-8">
-          <Field label="Course">
-            <select value={courseId} onChange={(e) => setCourseId(e.target.value)} className={inputCls}>
-              <option value="">Choose a course</option>
-              {mine?.courses.map((c) => <option key={c.id} value={c.id}>{c.institution} · {c.code} · {c.title}</option>)}
-            </select>
-          </Field>
-          <Field label="Deck name" hint="Students see this. Name the topic, like “Cell structure”.">
-            <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={100} className={inputCls} />
-          </Field>
-        </Panel>
-      </main>
+      </Page>
     </>
   );
 }

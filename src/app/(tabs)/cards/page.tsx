@@ -1,62 +1,98 @@
 "use client";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useApi } from "@/lib/use-api";
 import { useOnline } from "@/lib/use-online";
 import { askForPremium } from "@/lib/premium";
 import type { CardCourse } from "@/lib/types";
-import { AppBar, Banner, Bar, EmptyState, Skeleton } from "@/components/ui/kit";
-import { PremiumTag } from "@/components/premium";
+import { Banner, Skeleton } from "@/components/ui/kit";
+import { CourseTile } from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { PremiumTag } from "@/components/premium";
+import { Columns, Empty, LoadError, Page, PageHead, Row } from "@/components/account/ui";
 
 /** What's waiting in a course's flashcards today. */
 function cardsLine(c: CardCourse) {
   const bits = [c.due ? `${c.due} to review` : null, c.fresh ? `${c.fresh} new` : null].filter(Boolean);
-  return bits.length ? bits.join(" · ") : "Done for today";
+  return bits.length ? bits.join(", ") : "Done for today";
 }
 
-/** Flashcards in every course the student takes. */
+const LOCKED = ["Flashcards are part of Premium", "They bring back what you are about to forget, made from your course notes."] as const;
+
+/** G6: flashcards in every course the student takes. */
 export default function Cards() {
+  const router = useRouter();
   const online = useOnline();
-  const { data, error } = useApi<{ locked: boolean; courses: CardCourse[] }>("/cards");
-  const row = "flex w-full flex-col gap-3 rounded-[20px] border border-line bg-surface px-5 py-5 text-left transition-colors hover:border-ink3";
+  const { data, error, reload } = useApi<{ locked: boolean; courses: CardCourse[] }>("/cards");
+  const courses = data?.courses ?? [];
+  const due = courses.reduce((s, c) => s + c.due, 0);
+  const fresh = courses.reduce((s, c) => s + c.fresh, 0);
+  // Start where the most is waiting.
+  const first = [...courses].sort((a, b) => b.due - a.due || b.fresh - a.fresh)[0];
+  const waiting = due || fresh;
+  const minutes = Math.max(1, Math.round((waiting * 20) / 60));
+  const sub = "Try to remember the answer, then say how it went.";
+
+  const open = (c: CardCourse) => (data?.locked ? askForPremium(...LOCKED) : router.push(`/study?course=${c.id}`));
+
+  if (data && !courses.length) {
+    return (
+      <Page width="narrow">
+        <PageHead title="Flashcards" backHref="/practise" />
+        <Empty glyph="cards" title="No cards for your courses yet">
+          They are made from course notes, then checked by a person. We will tell you when the first deck is ready.
+        </Empty>
+      </Page>
+    );
+  }
+
+  const hero = !data ? (
+    error ? null : <Skeleton className="mt-6 h-[244px] rounded-[28px] lg:h-[144px]" />
+  ) : waiting && first ? (
+    <section className="mt-6 flex flex-col gap-2 rounded-[28px] bg-sky p-7 text-navy lg:mt-5 lg:gap-1.5 lg:rounded-[22px] lg:p-5">
+      <strong className="font-display text-[44px] leading-none lg:text-[28px]">{due ? `${due} to review` : `${fresh} new cards`}</strong>
+      <span className="text-[19px] lg:text-[15px]">About {minutes} minute{minutes === 1 ? "" : "s"}</span>
+      <div className="pt-4 lg:pt-2">
+        <Button full className="!bg-navy !text-white lg:w-auto lg:flex-none" onClick={() => open(first)}>Start with {first.code}</Button>
+      </div>
+    </section>
+  ) : (
+    <section className="mt-6 flex flex-col gap-2 rounded-[28px] bg-raised p-7 lg:mt-5 lg:rounded-[22px] lg:p-5">
+      <strong className="font-display text-[34px] leading-none lg:text-[26px]">All done for today</strong>
+      <span className="text-[17px] text-ink2 lg:text-[15px]">New cards come in tomorrow morning.</span>
+    </section>
+  );
+
+  const list = (
+    <div className="flex flex-col pt-4 lg:pt-0">
+      {!data && !error && Array.from({ length: 3 }, (_, i) => <Skeleton key={i} className="my-2 h-[68px] rounded-[16px]" />)}
+      {courses.map((c, i) => (
+        <Row
+          key={c.id}
+          lead={<CourseTile code={c.code} size={68} />}
+          title={c.code}
+          sub={data?.locked ? `${c.cards} cards` : cardsLine(c)}
+          right={data?.locked ? <PremiumTag /> : !c.due && !c.fresh ? <span className="text-ok-text"><Icon name="check" size={20} label="Done for today" /></span> : undefined}
+          onClick={() => open(c)}
+          last={i === courses.length - 1}
+        />
+      ))}
+    </div>
+  );
+
   return (
-    <>
-      <AppBar title="Flashcards" />
-      <main className="flex flex-col gap-4 px-5 pb-6">
-        <p className="text-[15px] leading-relaxed text-ink2">Try to remember the answer, then say how it went. Hard cards come back soon and easy ones wait longer, so a few minutes a day is enough.</p>
-        {!online && <Banner icon="offline">You&apos;re offline. Flashcards need data.</Banner>}
-        {!data && !error && <Skeleton className="h-40 rounded-[20px]" />}
-        {!data && error && online && <Banner tone="bad" icon="alert">{error.message}</Banner>}
-        {data?.courses.map((c) => {
-          const body = (
-            <>
-              <span className="flex items-center gap-3">
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <strong className="font-mono text-sm">{c.code}</strong>
-                  <span className="truncate text-[13px] text-ink2">{c.title}</span>
-                </span>
-                {data.locked ? <PremiumTag /> : <Icon name="chevR" size={18} color="var(--ink3)" />}
-              </span>
-              {data.locked ? (
-                <span className="text-[13px] text-ink2">{c.cards} cards</span>
-              ) : (
-                <>
-                  <Bar pct={(c.seen / c.cards) * 100} />
-                  <span className="flex justify-between gap-3 text-[13px] text-ink2"><strong className="text-ink">{cardsLine(c)}</strong>{c.seen} of {c.cards} started</span>
-                </>
-              )}
-            </>
-          );
-          return data.locked ? (
-            <button key={c.id} className={row} onClick={() => askForPremium("Flashcards are part of Premium.")}>{body}</button>
-          ) : (
-            <Link key={c.id} href={`/study?course=${c.id}`} className={row}>{body}</Link>
-          );
-        })}
-        {data && !data.courses.length && (
-          <EmptyState glyph="layers" tone="accent" title="No flashcards yet">They&apos;re made from your course materials, and they&apos;ll show up here when your course gets its first set.</EmptyState>
-        )}
-      </main>
-    </>
+    <Page width="wide">
+      <Columns
+        main={
+          <>
+            <PageHead title="Flashcards" sub={sub} backHref="/practise" />
+            {!online && <div className="pt-4"><Banner icon="offline">You are offline. Flashcards need data.</Banner></div>}
+            {error && !data && online && <div className="pt-4"><LoadError title="Flashcards did not load" message={error.message} onRetry={reload} /></div>}
+            {hero}
+          </>
+        }
+        side={list}
+      />
+    </Page>
   );
 }

@@ -1,33 +1,50 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { takeNext } from "@/lib/next-url";
-import { AppBar, Banner, Screen } from "@/components/ui/kit";
+import { nextIsPartner, takeNext } from "@/lib/next-url";
+import { odb } from "@/lib/offline";
 import { AuthForm } from "@/components/auth-form";
+import { Icon } from "@/components/ui/icon";
 
-/** Student sign-in: email first; a password for returning accounts, a code for new ones. */
+/** A12: the session ran out (not a sign-out they chose). Says what is waiting on this phone. */
+function SessionEnded() {
+  const [waiting, setWaiting] = useState<number | null>(null);
+  const [where, setWhere] = useState("phone");
+  useEffect(() => {
+    odb()
+      .offlineAttempts.filter((a) => !a.synced && !!a.submittedAt)
+      .count()
+      .then((n) => {
+        if (window.matchMedia("(min-width: 1024px)").matches) setWhere("computer");
+        setWaiting(n);
+      })
+      .catch(() => setWaiting(0));
+  }, []);
+  return (
+    <div className="flex items-start gap-3 rounded-[16px] bg-sky px-4 py-4 text-navy" role="status">
+      <Icon name="offline" size={22} className="mt-0.5" />
+      <span className="flex flex-col gap-0.5">
+        <strong className="text-[17px] font-bold">Sign in again to keep going</strong>
+        <span className="text-[15px] leading-snug">
+          {waiting
+            ? `${waiting} offline result${waiting === 1 ? " is" : "s are"} saved on this ${where}. They will send after you sign in.`
+            : "It has been a while, so we signed you out to keep your account safe."}
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/** Student sign-in (A5–A9, A12): email first; a password for returning accounts, a code for new ones. */
 export default function SignIn() {
   const { status, me, expired } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     // Accounts without a password are held by PasswordGate until they set one.
-    if (status === "signedIn" && me && me.passwordSet !== false) router.replace(!me.onboarded ? "/setup" : takeNext(me.role !== "student" ? "/admin" : "/home"));
+    if (status === "signedIn" && me && me.passwordSet !== false) router.replace(!me.onboarded && !nextIsPartner() ? "/setup" : takeNext(me.role !== "student" ? "/admin" : "/home"));
   }, [status, me, router]);
 
-  return (
-    <Screen>
-      <AppBar onLead={() => router.push("/welcome")} />
-      <div className="flex flex-1 flex-col gap-6 px-[22px] pt-1 pb-6">
-        {expired && (
-          <Banner tone="info" icon="lock">
-            <strong>Sign in again to keep going.</strong> It&apos;s been a while, so we signed you out for safety. Your offline results are safe on this phone and will sync after you sign in.
-          </Banner>
-        )}
-        <AuthForm />
-        <span className="mt-auto text-center text-xs leading-relaxed text-ink3">By continuing you agree to the Terms and Privacy Policy.</span>
-      </div>
-    </Screen>
-  );
+  return <AuthForm onBack={() => router.push("/welcome")} banner={expired ? <SessionEnded /> : undefined} resume={expired} />;
 }

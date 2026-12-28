@@ -2,102 +2,116 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { useAuth } from "@/lib/auth";
-import { usePendingSync } from "@/lib/use-downloads";
-import { Bar, Card } from "@/components/ui/kit";
-import { Icon, type Glyph } from "@/components/ui/icon";
+import { useApi } from "@/lib/use-api";
+import { useDownloads, usePendingSync } from "@/lib/use-downloads";
+import { longDate } from "@/lib/premium";
+import { Skeleton } from "@/components/ui/kit";
 import { ButtonLink } from "@/components/ui/button";
+import { AccountStyles, Columns, LevelRing, Page, Row, Section, Stat } from "@/components/account/ui";
+import { BadgeDot } from "@/components/account/badge";
+import type { MeX, Scorecard } from "@/components/account/types";
+import { whoLine } from "@/components/account/who";
 
-/** D13: who you are, your level, and the numbers that matter. */
-export default function Me() {
-  const { me, refresh } = useAuth();
+/** I1: who you are, your level, and everything else you own. */
+export default function MePage() {
+  const { me: raw, refresh } = useAuth();
+  const me = raw as MeX | null;
   const pending = usePendingSync();
+  const downloads = useDownloads();
+  const { data: card } = useApi<Scorecard>("/me/scorecard");
+  const { data: marks } = useApi<{ bookmarks: unknown[] }>("/me/bookmarks");
   useEffect(() => {
     refresh();
   }, [refresh]);
-  if (!me) return null;
+
+  if (!me) {
+    return (
+      <Page width="wide">
+        <div className="flex flex-col gap-4 pt-6" aria-busy="true">
+          <Skeleton className="h-16 w-2/3 rounded-full" />
+          <Skeleton className="h-[112px] rounded-[28px]" />
+          <Skeleton className="h-[68px] rounded-[18px]" />
+        </div>
+      </Page>
+    );
+  }
   const lvl = me.xp.level;
-  const earned = me.badges.filter((b) => b.earned);
-  const preview = [...earned, ...me.badges.filter((b) => !b.earned)].slice(0, 5);
   const span = lvl.next ? lvl.next.xp - lvl.xp : 1;
+  const progress = lvl.next ? Math.min(1, (me.xp.total - lvl.xp) / span) : 1;
+  const earned = me.badges.filter((b) => b.earned).length;
+  // Earned ones first, then the next ones to aim for.
+  const preview = me.badges.map((b, i) => ({ ...b, i })).sort((a, b) => Number(b.earned) - Number(a.earned)).slice(0, 4);
+  const premium = me.premium;
+  const nCourses = downloads.courses?.length ?? 0;
+  const nMarks = marks?.bookmarks.length ?? null;
 
-  return (
+  const main = (
     <>
-      <div className="flex justify-end px-3 pt-2">
-        <Link href="/me/settings" aria-label="Settings" className="flex h-11 w-11 items-center justify-center"><Icon name="settings" size={22} /></Link>
+      <div className="flex items-center gap-4 pt-6 lg:pt-0">
+        <span className="flex h-16 w-16 flex-none items-center justify-center rounded-full bg-sky text-[18px] font-bold text-navy lg:h-[46px] lg:w-[46px] lg:text-[12px]" aria-hidden>{me.initials}</span>
+        <span className="flex min-w-0 flex-col">
+          <strong className="truncate font-display text-[28px] text-ink lg:text-[22px]">{me.displayName}</strong>
+          <span className="truncate text-[15px] text-ink2 lg:text-[12px]">{whoLine(me)}</span>
+        </span>
       </div>
-      <main className="flex flex-col gap-5 px-5 pb-5">
-        <div className="flex items-center gap-3.5">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-highlighter font-display text-2xl font-extrabold text-exam-ink">{me.initials}</span>
-          <div className="flex flex-col gap-0.5">
-            <strong className="font-display text-2xl">{me.displayName}</strong>
-            <span className="text-[13px] text-ink2">{[me.department?.name, me.level ? `${me.level}L` : null, me.institution?.shortCode].filter(Boolean).join(" · ")}</span>
-          </div>
-        </div>
 
-        <div className="flex flex-col gap-4 rounded-[20px] bg-chip p-6 text-on-chip">
-          <div className="flex items-baseline justify-between">
-            <span className="font-mono text-xs font-bold text-highlighter">LEVEL {lvl.n}</span>
-            <span className="font-mono text-xs">{me.xp.total.toLocaleString()}{lvl.next ? ` / ${lvl.next.xp.toLocaleString()}` : ""} XP</span>
-          </div>
-          <strong className="font-display text-[26px]">{lvl.name}</strong>
-          <Bar pct={lvl.next ? ((me.xp.total - lvl.xp) / span) * 100 : 100} color="#FFD43B" track="rgba(255,255,255,0.18)" height={8} />
-          {lvl.next && <span className="text-[13px] opacity-85">{lvl.toNext.toLocaleString()} XP to {lvl.next.name}</span>}
-        </div>
+      <Link href="/me/levels" className="iq-podium1 mt-5 flex items-center gap-5 rounded-[28px] p-5 lg:mt-4 lg:rounded-[22px] lg:px-4 lg:py-4" aria-label={`Level ${lvl.n}, ${lvl.name}. See every level`}>
+        <LevelRing n={lvl.n} size={76} progress={progress} />
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <strong className="text-[19px] font-bold lg:text-[15px]">{lvl.name}</strong>
+          <span className="text-[15px] opacity-85 lg:text-[12px]">{lvl.next ? `${lvl.toNext.toLocaleString()} XP to ${lvl.next.name}` : "Top level. Well done."}</span>
+          <span className="mt-1 block h-2 w-full max-w-[175px] overflow-hidden rounded-full bg-[#E6EBF0]">
+            <span className="block h-full rounded-full bg-sky" style={{ width: `${progress * 100}%` }} />
+          </span>
+        </span>
+      </Link>
 
-        <div className="grid grid-cols-3 gap-3">
-          {[
-            [String(me.streak.current), "day streak", "/me/streak"],
-            [me.streak.questionsAnswered.toLocaleString(), "answered", null],
-            [me.streak.accuracy != null ? `${me.streak.accuracy}%` : "—", "accuracy", null],
-          ].map(([v, l, href]) => {
-            const inner = (
-              <>
-                <strong className="font-display text-[22px]">{v}</strong>
-                <span className="text-xs text-ink2">{l}</span>
-              </>
-            );
-            return href ? (
-              <Link key={l} href={href} className="flex flex-col gap-0.5 rounded-2xl border border-line bg-surface p-4">{inner}</Link>
-            ) : (
-              <div key={l} className="flex flex-col gap-0.5 rounded-2xl border border-line bg-surface p-4">{inner}</div>
-            );
-          })}
-        </div>
+      <div className="flex gap-2.5 pt-4 lg:gap-2">
+        <Stat value={`${me.streak.current} day${me.streak.current === 1 ? "" : "s"}`} label={`${me.streak.freezes} freeze${me.streak.freezes === 1 ? "" : "s"}`} href="/me/streak" />
+        <Stat value={me.streak.questionsAnswered.toLocaleString()} label="answered" />
+        <Stat value={me.streak.accuracy != null ? `${me.streak.accuracy}%` : "None yet"} label="right" />
+      </div>
 
-        <div className="flex items-center justify-between pt-1">
-          <span className="label">Badges · {earned.length} of {me.badges.length}</span>
-          <Link href="/me/badges" className="text-[13px] font-semibold text-accent-text">See all</Link>
-        </div>
-        <div className="flex gap-2.5">
-          {preview.map((b, i) => (
-            <span key={b.key} title={b.name} className={`flex h-[54px] w-[54px] items-center justify-center rounded-full ${b.earned ? (i % 2 ? "bg-accent" : "bg-highlighter") : "bg-raised opacity-50"}`}>
-              <Icon name={b.glyph} size={24} color={b.earned ? (i % 2 ? "var(--on-accent)" : "#15132B") : "var(--ink3)"} />
-            </span>
-          ))}
-        </div>
-
-        <Card className="flex flex-col rounded-[18px]">
-          {me.premium && <MenuRow href="/me/premium" glyph="star" label="Premium" value={me.premium.until ? `Until ${new Date(me.premium.until).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Lagos" })}` : me.premium.full ? undefined : "Free plan"} />}
-          <MenuRow href="/me/week" glyph="share" label="Your week card" />
-          <MenuRow href="/me/notifications" glyph="bell" label="Notifications" value={me?.unread ? String(me.unread) : undefined} />
-          <MenuRow href="/me/bookmarks" glyph="bookmark" label="Bookmarks" />
-          <MenuRow href="/me/downloads" glyph="download" label="Downloads" />
-          {pending.length > 0 && <MenuRow href="/me/sync" glyph="cloud" label="Waiting to sync" value={String(pending.length)} />}
-          <MenuRow href="/me/settings" glyph="settings" label="Settings" last />
-        </Card>
-        {me.role !== "student" && <ButtonLink href="/admin" kind="outline" icon="layers" full>Open admin dashboard</ButtonLink>}
-      </main>
+      <Section className="pt-6 lg:pt-5" title="Badges" right={<Link href="/me/badges" className="min-h-11 content-center text-[15px] font-bold text-ink lg:text-[12px]">{earned} of {me.badges.length}</Link>} />
+      <Link href="/me/badges" className="flex justify-between gap-3 pt-3" aria-label="See all badges">
+        {preview.map((b) => <BadgeDot key={b.key} glyph={b.glyph} earned={b.earned} index={b.i} size={66} name={b.name} />)}
+      </Link>
     </>
   );
-}
 
-function MenuRow({ href, glyph, label, value, last }: { href: string; glyph: Glyph; label: string; value?: string; last?: boolean }) {
+  const menu = (
+    <div className="flex flex-col pt-2 lg:pt-0">
+      <Row glyph="award" title="My scorecard" sub={card ? (card.tests ? `Average ${card.average ?? 0}%, ${card.tests} test${card.tests === 1 ? "" : "s"}` : "No tests yet") : undefined} href="/me/scorecard" />
+      <Row
+        glyph="gem"
+        title="Premium"
+        sub={premium?.until ? `Until ${longDate(premium.until)}` : premium && !premium.limitsOn ? "Everything is free for now" : "Free plan"}
+        href="/me/premium"
+      />
+      <Row glyph="share" title="Your week" href="/me/week" />
+      <Row
+        glyph="bell"
+        title="Notifications"
+        href="/me/notifications"
+        right={me.unread ? <span className="flex h-7 min-w-7 items-center justify-center rounded-[8px] bg-chip px-2 text-[14px] font-bold text-on-chip" aria-label={`${me.unread} unread`}>{me.unread}</span> : undefined}
+      />
+      <Row glyph="file" title="Bookmarks" sub={nMarks != null ? `${nMarks} question${nMarks === 1 ? "" : "s"}` : undefined} href="/me/bookmarks" />
+      <Row glyph="download" title="Downloads" sub={downloads.courses ? `${nCourses} course${nCourses === 1 ? "" : "s"}` : undefined} href="/me/downloads" />
+      <Row glyph="offline" title="Waiting to sync" sub={pending.length ? `${pending.length} result${pending.length === 1 ? "" : "s"}` : "Everything sent"} href="/me/sync" />
+      {me.ambassador && <Row glyph="userPlus" title="Ambassador" sub="Your link and the students you brought" href="/me/ambassador" />}
+      <Row glyph="sliders" title="Settings" href="/me/settings" last />
+      {me.role !== "student" && (
+        <div className="pt-4">
+          <ButtonLink href="/admin" kind="secondary" full>Open the admin dashboard</ButtonLink>
+        </div>
+      )}
+    </div>
+  );
+
   return (
-    <Link href={href} className={`flex items-center gap-3 px-5 py-5 ${last ? "" : "border-b border-line2"}`}>
-      <Icon name={glyph} size={20} />
-      <span className="flex-1 text-[15px]">{label}</span>
-      {value && <span className="text-[13px] text-ink3">{value}</span>}
-      <Icon name="chevR" size={18} color="var(--ink3)" />
-    </Link>
+    <Page width="wide">
+      <AccountStyles />
+      <Columns main={main} side={menu} />
+    </Page>
   );
 }

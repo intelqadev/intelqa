@@ -8,15 +8,17 @@ import { odb, useAskLater } from "@/lib/offline";
 import { bundleQuestions } from "@/lib/grade-local";
 import { startOnline } from "@/lib/start";
 import { askForPremium } from "@/lib/premium";
-import { PremiumTag } from "@/components/premium";
 import type { ReviewItem } from "@/lib/types";
 import { Gate } from "@/components/gate";
 import { KeyedBySearch } from "@/components/keyed";
-import { AppBar, EmptyState, Pill, Screen, Sheet, useToast } from "@/components/ui/kit";
+import { Banner, Pill, Skeleton, Tag } from "@/components/ui/kit";
 import { Button } from "@/components/ui/button";
-import { Icon, Spinner } from "@/components/ui/icon";
+import { Choice, Field } from "@/components/ui/form";
+import { Icon } from "@/components/ui/icon";
 import { Option, type OptionState } from "@/components/ui/option";
 import { MathText } from "@/components/ui/math-text";
+import { AppFrame, BackBar, IconTile, ListRow, Modal, ModalText, ModalTitle, NavyButton, QuietButton, StatePage } from "@/components/practice/ui";
+import { resultTitle, type ResultMore } from "@/components/practice/titles";
 import { LETTERS } from "@/shared/game";
 
 type Filter = "missed" | "all" | "flagged";
@@ -36,26 +38,36 @@ export default function ReviewPage() {
 /** Loads review items online, or builds them from the downloaded course for offline sessions. */
 function useItems(id: string | null, clientId: string | null) {
   const online = useApi<{ total: number; locked?: boolean; items: ReviewItem[] }>(id ? `/attempts/${id}/review?filter=all` : null);
+  const result = useApi<ResultMore>(id ? `/attempts/${id}/result` : null);
   const [offline, setOffline] = useState<{ total: number; items: ReviewItem[] } | null>(null);
-  const [title, setTitle] = useState("");
+  const [offlineTitle, setOfflineTitle] = useState("");
+  const [missing, setMissing] = useState(false);
   useEffect(() => {
     if (!clientId) return;
     (async () => {
       const a = await odb().offlineAttempts.get(clientId);
-      if (!a) return;
-      const { map } = await bundleQuestions(a.courseId);
-      setTitle(a.title);
+      if (!a) return setMissing(true);
+      const { map, bundle } = await bundleQuestions(a.courseId);
+      const topics = new Map((bundle?.data.topics ?? []).map((t) => [t.id, t.name]));
+      setOfflineTitle(a.title.replace(" · ", ", "));
       setOffline({
         total: a.questionIds.length,
         items: a.questionIds.filter((q) => map.has(q)).map((qid, n) => {
           const q = map.get(qid)!;
           const chosen = a.answers[qid]?.choice ?? null;
-          return { number: n + 1, chosen, correct: chosen != null && chosen === q.correctOption, flagged: !!a.answers[qid]?.flagged, bookmarked: false, topicName: null, question: q };
+          return { number: n + 1, chosen, correct: chosen != null && chosen === q.correctOption, flagged: !!a.answers[qid]?.flagged, bookmarked: false, topicName: q.topicId ? topics.get(q.topicId) ?? null : null, question: q };
         }),
       });
     })();
   }, [clientId]);
-  return { data: clientId ? offline : online.data, locked: !clientId && !!online.data?.locked, title };
+  return {
+    data: clientId ? offline : online.data,
+    error: clientId ? (missing ? "missing" : null) : online.error ? "error" : null,
+    reload: online.reload,
+    locked: !clientId && !!online.data?.locked,
+    title: clientId ? offlineTitle : result.data ? resultTitle(result.data) : "",
+    code: clientId ? offlineTitle.split(",")[0] : result.data?.course.code ?? "",
+  };
 }
 
 function Review() {
@@ -63,254 +75,300 @@ function Review() {
   const id = sp.get("id");
   const clientId = sp.get("c");
   const router = useRouter();
-  const { data, locked, title } = useItems(id, clientId);
+  const { data, error, reload, locked, title, code } = useItems(id, clientId);
   const [filter, setFilter] = useState<Filter>((sp.get("filter") as Filter) || "missed");
   const [open, setOpen] = useState<number | null>(null);
-  // C19: questions saved for Ask while offline get bookmarked here once the phone reconnects.
+  // Bookmarks changed in this visit, so going back and forth keeps them.
+  const [marks, setMarks] = useState<Record<string, boolean>>({});
+  // Questions saved for Ask while offline get bookmarked here once the phone reconnects.
   useAskLater();
+  const back = () => router.push(clientId ? `/result?c=${clientId}` : `/result?id=${id}`);
 
-  if (!data) return <Screen className="items-center justify-center"><Spinner size={32} color="var(--accent)" /></Screen>;
+  if (error && !data) {
+    const gone = error === "missing";
+    return (
+      <AppFrame narrow>
+        <StatePage
+          head={<BackBar onBack={back} />}
+          glyph="alert"
+          title={gone ? "These answers are not on this phone" : "Your answers did not load"}
+          actions={
+            gone ? (
+              <QuietButton href="/home">Go to Home</QuietButton>
+            ) : (
+              <>
+                <Button full className="lg:w-auto lg:flex-none" onClick={reload}>Try again</Button>
+                <QuietButton onClick={back}>Back to your result</QuietButton>
+              </>
+            )
+          }
+        >
+          {gone ? "They may have been cleared with the browser's data." : "Check your connection and try again. Nothing is lost."}
+        </StatePage>
+      </AppFrame>
+    );
+  }
+  if (!data) {
+    return (
+      <AppFrame narrow>
+        <div className="flex h-16 items-center"><Skeleton className="h-6 w-48" /></div>
+        <Skeleton className="h-12 w-40" />
+        <div className="flex flex-col gap-4 pt-6" aria-busy="true" aria-label="Loading your answers">
+          {[0, 1, 2, 3, 4].map((n) => <Skeleton key={n} className="h-16 w-full" />)}
+        </div>
+      </AppFrame>
+    );
+  }
+
   const all = data.items;
   const list = all.filter((i) => (filter === "all" ? true : filter === "flagged" ? i.flagged : !i.correct));
   const missedCount = all.filter((i) => !i.correct).length;
-  const flaggedCount = all.filter((i) => i.flagged).length;
-  const score = all.filter((i) => i.correct).length;
 
-  if (open != null) {
+  if (open != null && list[open]) {
+    const item = list[open];
     return (
       <Detail
-        items={list}
-        index={open}
-        total={list.length}
+        key={item.question.id}
+        it={{ ...item, bookmarked: marks[item.question.id] ?? item.bookmarked }}
+        code={code}
+        isLast={open >= list.length - 1}
         offline={!!clientId}
         locked={locked}
-        onIndex={setOpen}
+        onNext={() => setOpen(open < list.length - 1 ? open + 1 : null)}
         onBack={() => setOpen(null)}
-        onBookmark={(qid, on) => {
-          const item = all.find((x) => x.question.id === qid);
-          if (item) item.bookmarked = on;
-        }}
+        onBookmark={(on) => setMarks((m) => ({ ...m, [item.question.id]: on }))}
       />
     );
   }
 
   return (
-    <Screen>
-      <AppBar title="Review" sub={clientId ? title : `${score}/${data.total} correct`} onLead={() => router.back()} />
-      <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-5 pb-2.5">
-        <Pill on={filter === "missed"} onClick={() => setFilter("missed")}>Wrong &amp; skipped · {missedCount}</Pill>
-        <Pill on={filter === "all"} onClick={() => setFilter("all")}>All {data.total}</Pill>
-        {flaggedCount > 0 && <Pill on={filter === "flagged"} onClick={() => setFilter("flagged")}>Flagged {flaggedCount}</Pill>}
+    <AppFrame narrow>
+      <BackBar title={title} onBack={back} />
+      <h1 className="pt-2 pb-6 font-display text-[48px] leading-none lg:pt-0">Review</h1>
+      <div className="no-scrollbar -mx-6 flex gap-2.5 overflow-x-auto px-6 pb-4 lg:mx-0 lg:px-0" aria-label="Which answers">
+        <Pill on={filter === "missed"} onClick={() => setFilter("missed")}>Wrong and skipped, {missedCount}</Pill>
+        <Pill on={filter === "all"} onClick={() => setFilter("all")}>All</Pill>
+        <Pill on={filter === "flagged"} onClick={() => setFilter("flagged")}>Flagged</Pill>
       </div>
-      {list.length === 0 && filter === "missed" ? (
-        <>
-          <div className="flex-1">
-            <EmptyState glyph="check" tone="ok" title="Nothing to fix">You got all {data.total} right. {locked ? "You can still look back over the questions." : "You can still read the explanations to check your reasoning."}</EmptyState>
-          </div>
-          <div className="px-[22px] pb-5"><Button full kind="outline" onClick={() => setFilter("all")}>Show all {data.total}</Button></div>
-        </>
+      {list.length === 0 ? (
+        <StatePage
+          glyph={filter === "flagged" ? "flag" : "check"}
+          title={filter === "missed" ? "No wrong answers" : filter === "flagged" ? "Nothing flagged" : "No answers here"}
+          actions={filter !== "all" ? <Button kind="secondary" full className="lg:w-auto lg:flex-none" onClick={() => setFilter("all")}>See all answers</Button> : undefined}
+        >
+          {filter === "missed"
+            ? `You got all ${data.total} right. You can still read through them.`
+            : filter === "flagged"
+              ? "You did not flag any questions in this one."
+              : "The questions in this were taken down."}
+        </StatePage>
       ) : (
-        <main className="flex flex-col gap-2 px-5 pb-6">
+        <ul className="flex flex-col pb-8">
           {list.map((it, n) => {
             const key = it.question.correctOption;
-            const skipped = it.chosen == null;
-            const badge = it.correct ? "bg-ok-tint text-ok-text" : skipped ? "bg-raised text-ink2" : "bg-bad-tint text-bad-text";
+            const answer = key != null ? LETTERS[key] : "not set";
+            const sub = it.correct ? `You picked ${answer}. Right` : it.chosen == null ? `Skipped. Answer ${answer}` : `You picked ${LETTERS[it.chosen]}. Answer ${answer}`;
             return (
-              <button key={it.question.id} onClick={() => setOpen(n)} className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3 text-left">
-                <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-[10px] font-mono text-[13px] font-bold ${badge}`}>{it.number}</span>
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="truncate text-sm">{it.question.text.replace(/\$/g, "")}</span>
-                  <span className="font-mono text-[11px] text-ink3">
-                    {skipped ? "SKIPPED" : `YOU ${LETTERS[it.chosen!]}`} · ANSWER {key != null ? LETTERS[key] : "?"}
-                  </span>
-                </span>
-                <Icon name="chevR" size={18} color="var(--ink3)" />
-              </button>
+              <li key={it.question.id} className="border-b border-line last:border-0">
+                <ListRow
+                  tile={<span className="flex h-12 w-12 flex-none items-center justify-center rounded-[12px] bg-raised text-[17px] font-bold tabular">{it.number}</span>}
+                  title={<span className="line-clamp-1">{it.question.text.replace(/\$/g, "")}</span>}
+                  sub={sub}
+                  onClick={() => setOpen(n)}
+                  chevron
+                  label={`Question ${it.number}. ${sub}`}
+                />
+              </li>
             );
           })}
-        </main>
+        </ul>
       )}
-    </Screen>
+    </AppFrame>
   );
 }
 
+const PANEL = "-mx-6 mt-6 flex flex-1 flex-col gap-4 rounded-t-[32px] bg-sky px-6 pt-8 text-navy lg:mx-0 lg:mt-0 lg:flex-none lg:rounded-[28px] lg:p-7";
+const ON_SKY = "-ml-2 inline-flex min-h-11 items-center gap-3 self-start rounded-[12px] px-2 text-[16px] font-bold hover:bg-white/30 disabled:opacity-60";
+
 function Detail({
-  items, index, total, offline, locked, onIndex, onBack, onBookmark,
+  it,
+  code,
+  isLast,
+  offline,
+  locked,
+  onNext,
+  onBack,
+  onBookmark,
 }: {
-  items: ReviewItem[]; index: number; total: number; offline: boolean; locked: boolean; onIndex: (n: number) => void; onBack: () => void; onBookmark: (qid: string, on: boolean) => void;
+  it: ReviewItem;
+  code: string;
+  isLast: boolean;
+  offline: boolean;
+  locked: boolean;
+  onNext: () => void;
+  onBack: () => void;
+  onBookmark: (on: boolean) => void;
 }) {
   const router = useRouter();
   const online = useOnline();
-  const toast = useToast();
-  const it = items[index];
   const q = it.question;
-  const [marks, setMarks] = useState<Record<string, boolean>>({});
-  const marked = marks[q.id] ?? it.bookmarked;
-  const setMarked = (v: boolean) => setMarks((m) => ({ ...m, [q.id]: v }));
+  const [marked, setMarked] = useState(it.bookmarked);
   const [reportOpen, setReportOpen] = useState(false);
+  const [sent, setSent] = useState(false);
   const [practising, setPractising] = useState(false);
 
-  const state = (n: number): OptionState => {
-    if (n === q.correctOption) return it.chosen === n ? "picked" : "correct";
-    if (n === it.chosen) return "wrong";
-    return "dim";
-  };
-  const keyLetter = q.correctOption != null ? LETTERS[q.correctOption] : "?";
+  const key = q.correctOption;
+  const right = key != null ? LETTERS[key] : "?";
+  const picked = it.chosen != null ? LETTERS[it.chosen] : null;
+  const short = q.text.length <= 60 && !q.text.includes("\n");
+  // Only the right answer and the one they picked: the rest is noise once it's marked.
+  const shown = q.options.map((text, n) => ({ text, n })).filter((o) => o.n === key || o.n === it.chosen);
+  const state = (n: number): OptionState => (n === key ? (!q.answerVerified ? "likely" : it.chosen === n ? "picked" : "correct") : "wrong");
+  const heading = it.correct || !picked ? `Why it is ${right}` : `Why isn't it ${picked}?`;
+  const body = !it.correct && q.trap ? q.trap : q.explanation;
+  const nothing = !body && !q.workedSteps?.length;
+  const nextLabel = isLast ? "Back to the list" : "Next answer";
+
+  async function toggleMark() {
+    const next = !marked;
+    setMarked(next);
+    onBookmark(next);
+    await api(`/me/bookmarks/${q.id}`, { method: next ? "PUT" : "DELETE" }).catch(() => {
+      setMarked(!next);
+      onBookmark(!next);
+    });
+  }
 
   return (
-    <Screen>
-      <AppBar title={`Question ${it.number}`} sub={`${index + 1} of ${total} to review`} onLead={onBack}>
-        {!offline && (
-          <button
-            aria-label={marked ? "Remove bookmark" : "Bookmark"}
-            aria-pressed={marked}
-            className="flex h-11 w-11 items-center justify-center"
-            onClick={async () => {
-              const next = !marked;
-              setMarked(next);
-              onBookmark(q.id, next);
-              await api(`/me/bookmarks/${q.id}`, { method: next ? "PUT" : "DELETE" }).catch(() => setMarked(!next));
-            }}
-          >
-            <Icon name="bookmark" size={22} fill={marked ? "var(--accent)" : "none"} color={marked ? "var(--accent)" : "currentColor"} />
-          </button>
-        )}
-      </AppBar>
-      <main className="flex flex-1 flex-col gap-2.5 px-5 pb-4">
-        {!q.answerVerified && (
-          <div className="flex items-start gap-2.5 rounded-[14px] bg-flag-tint px-3 py-2.5 text-[13px] leading-snug text-flag-text">
-            <Icon name="alert" size={18} />
-            <span><strong>This answer key hasn&apos;t been checked yet.</strong> A tutor is reviewing it. If you think it&apos;s wrong, tell us.</span>
+    <AppFrame>
+      <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-16">
+        <div className="flex flex-col">
+          <BackBar
+            title={`Question ${it.number}`}
+            onBack={onBack}
+            right={
+              <>
+                <span className="min-w-0 truncate text-[15px] text-ink3">{[code, it.topicName].filter(Boolean).join(", ")}</span>
+                {!offline && (
+                  <button type="button" aria-label={marked ? "Remove bookmark" : "Bookmark this question"} aria-pressed={marked} onClick={toggleMark} className="-mr-3 flex h-11 w-11 flex-none items-center justify-center rounded-xl hover:bg-raised">
+                    <Icon name="bookmark" size={26} fill={marked ? "currentColor" : "none"} />
+                  </button>
+                )}
+              </>
+            }
+          />
+          <h1 className={short ? "font-display text-[34px] leading-[1.12]" : "text-[22px] leading-snug font-bold"} style={{ textWrap: "pretty" }}>
+            <MathText text={q.text} />
+          </h1>
+          {q.imageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={q.imageUrl} alt={q.imageAlt ?? "Diagram for this question"} className="mt-4 max-h-60 self-start rounded-[16px] border border-line bg-white p-2" />
+          )}
+          {!q.answerVerified && <span className="pt-4"><Tag tone="warn">Likely correct</Tag></span>}
+          <div className="flex flex-col gap-3 pt-5">
+            {shown.map((o) => <Option key={o.n} letter={LETTERS[o.n]} text={o.text} state={state(o.n)} />)}
+            {it.chosen == null && <span className="text-[15px] text-ink3">You left this one blank.</span>}
           </div>
-        )}
-        {it.chosen == null && <span className="self-start rounded-md bg-raised px-2 py-1 font-mono text-[11px] font-bold text-ink2">YOU SKIPPED THIS</span>}
-        <p className="text-base leading-relaxed font-medium"><MathText text={q.text} /></p>
-        {q.imageUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={q.imageUrl} alt={q.imageAlt ?? "Figure"} className="max-h-48 self-center rounded-xl border border-line bg-white p-2" />
-        )}
-        {q.options.map((o, n) => (
-          <Option key={n} letter={LETTERS[n]} text={o} state={state(n)} tag={!q.answerVerified && n === q.correctOption ? (it.chosen === n ? "YOUR ANSWER · LIKELY CORRECT" : "LIKELY CORRECT") : undefined} />
-        ))}
+        </div>
 
         {locked ? (
-          <button onClick={() => askForPremium("Explanations for this session are part of Premium.")} className="flex items-center gap-3 rounded-[18px] border border-line bg-surface p-4 text-left">
-            <span className="flex flex-1 flex-col gap-0.5">
-              <strong className="text-[15px]">Why is it {keyLetter}?</strong>
-              <span className="text-[13px] text-ink2">See the explanation for every answer</span>
-            </span>
-            <PremiumTag />
-          </button>
-        ) : <div className="flex flex-col gap-2.5 rounded-[18px] border border-line bg-surface p-3.5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] font-bold tracking-wide text-ink3">{q.workedSteps?.length ? "WORKING" : q.answerVerified ? `WHY ${keyLetter}` : "SUGGESTED EXPLANATION"}</span>
-            {q.answerVerified && <span className="flex items-center gap-1 text-[11px] text-ok-text"><Icon name="shield" size={12} />Checked by a tutor</span>}
-          </div>
-          {q.explanation && <span className="text-sm leading-relaxed"><MathText text={q.explanation} /></span>}
-          {q.workedSteps?.map((s, n) => (
-            <div key={n} className="flex items-baseline gap-3 text-sm leading-relaxed">
-              <span className="font-mono text-xs font-bold text-accent-text">{n + 1}</span>
-              <MathText text={s} />
+          // F14
+          <section className={PANEL} style={{ paddingBottom: "calc(24px + env(safe-area-inset-bottom))" }}>
+            <h2 className="font-display text-[34px] leading-tight lg:text-[30px]">See why</h2>
+            <p className="text-[18px] leading-relaxed">Premium shows the explanation for every question you sit.</p>
+            <div className="mt-auto flex flex-col items-center gap-3 pt-10">
+              <NavyButton onClick={() => askForPremium("Premium shows the explanation for every question you sit.")}>See Premium</NavyButton>
+              <button type="button" onClick={onNext} className="min-h-11 rounded-[12px] px-4 text-[17px] font-bold hover:bg-white/30">{nextLabel}</button>
             </div>
-          ))}
-          {q.trap && !it.correct && (
-            <span className="border-t border-line2 pt-2.5 text-[13px] leading-snug text-bad-text">
-              <strong>{it.chosen != null ? `Why not ${LETTERS[it.chosen]}?` : "The trap:"}</strong> <MathText text={q.trap} />
-            </span>
-          )}
-        </div>}
-
-        {q.topicId && !offline && (
-          <div className="flex flex-wrap items-center gap-2">
-            {it.topicName && <span className="rounded-lg bg-raised px-2.5 py-1.5 text-xs font-semibold">{it.topicName}</span>}
-            <button
-              disabled={practising || !online}
-              className="text-[13px] font-semibold text-accent-text disabled:opacity-50"
-              onClick={async () => {
-                setPractising(true);
-                try {
-                  router.push(await startOnline({ mode: "topic", topicId: q.topicId! }));
-                } catch {
-                  setPractising(false);
-                }
-              }}
-            >
-              Practise this topic →
-            </button>
-          </div>
-        )}
-        {!it.correct && !offline && (
-          <button onClick={() => setReportOpen(true)} className="flex items-center gap-1.5 self-start py-1 text-[13px] font-semibold text-ink2">
-            <Icon name="report" size={16} />Report a problem
-          </button>
-        )}
-      </main>
-      <div className="sticky bottom-0 flex gap-2 border-t border-line bg-surface px-3.5 pt-2.5" style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}>
-        {!it.correct && !offline && (
-          <Button kind="tonal" size="md" icon="sparkle" full onClick={() => router.push(`/ask?q=${q.id}&n=${it.number}${it.chosen != null ? `&chosen=${it.chosen}` : ""}`)}>
-            Still confused? Ask
-          </Button>
-        )}
-        {/* C12: a labelled report button. When Ask takes the wide slot, it moves above the bar. */}
-        {!offline && it.correct && (
-          <Button kind="outline" size="md" icon="report" full onClick={() => setReportOpen(true)}>Report a problem</Button>
-        )}
-        {index < total - 1 ? (
-          <Button size="md" iconRight="chevR" full={offline} onClick={() => onIndex(index + 1)}>Next</Button>
+          </section>
         ) : (
-          <Button size="md" kind="outline" full={offline} onClick={onBack}>Done</Button>
+          // F12 / F13
+          <section className={PANEL} style={{ paddingBottom: "calc(24px + env(safe-area-inset-bottom))" }}>
+            <h2 className="font-display text-[34px] leading-tight lg:text-[30px]">{heading}</h2>
+            {nothing && <p className="text-[18px] leading-relaxed">There is no explanation for this one yet. Ask a follow-up and we will walk you through it.</p>}
+            {body && <p className="text-[18px] leading-relaxed"><MathText text={body} /></p>}
+            {!it.correct && q.trap && q.explanation && <p className="text-[16px] leading-relaxed"><MathText text={q.explanation} /></p>}
+            {q.workedSteps?.map((s, n) => (
+              <p key={n} className="font-display text-[30px] leading-tight lg:text-[28px]"><MathText text={s} /></p>
+            ))}
+            {q.answerVerified ? (
+              <span className="flex items-center gap-3 text-[16px]"><Icon name="check" size={20} />Checked by a tutor</span>
+            ) : (
+              <p className="text-[15px] leading-relaxed">A tutor has not checked this one yet. It stays out of exams until they do.</p>
+            )}
+            {!offline && (
+              <button type="button" onClick={() => setReportOpen(true)} className={ON_SKY}>
+                <Icon name="report" size={20} />Report a problem
+              </button>
+            )}
+            {q.topicId && !offline && it.topicName && (
+              <button
+                type="button"
+                disabled={practising || !online}
+                onClick={async () => {
+                  setPractising(true);
+                  try {
+                    router.push(await startOnline({ mode: "topic", topicId: q.topicId! }));
+                  } catch {
+                    setPractising(false);
+                  }
+                }}
+                className={ON_SKY}
+              >
+                <Icon name="target" size={20} />Practise {it.topicName}
+              </button>
+            )}
+            <div className="mt-auto flex flex-col items-center gap-3 pt-10 lg:pt-8">
+              {!offline && (
+                <button
+                  type="button"
+                  onClick={() => router.push(`/ask?q=${q.id}&n=${it.number}${it.chosen != null ? `&chosen=${it.chosen}` : ""}`)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[12px] px-4 text-[17px] font-bold hover:bg-white/30"
+                >
+                  <Icon name="chat" size={22} />Ask a follow-up
+                </button>
+              )}
+              <NavyButton onClick={onNext}>{nextLabel}</NavyButton>
+            </div>
+          </section>
         )}
       </div>
-      <ReportSheet
-        open={reportOpen}
-        number={it.number}
-        questionId={q.id}
-        onClose={() => setReportOpen(false)}
-        onSent={() => {
-          setReportOpen(false);
-          toast.show("Thanks, report sent", `A tutor will check Q${it.number}. If the key changes, your score is recalculated and you'll be told.`);
-        }}
-      />
-      {toast.node}
-    </Screen>
+
+      <ReportModal open={reportOpen} questionId={q.id} onClose={() => setReportOpen(false)} onSent={() => { setReportOpen(false); setSent(true); }} />
+      {/* F16 */}
+      <Modal open={sent} onClose={() => setSent(false)} label="Report sent">
+        <IconTile glyph="check" tone="sky" size={64} />
+        <ModalTitle>Report sent</ModalTitle>
+        <ModalText>A tutor will check question {it.number}. If the answer changes, your score is fixed and we will tell you.</ModalText>
+        <Button full onClick={() => setSent(false)}>Done</Button>
+      </Modal>
+    </AppFrame>
   );
 }
 
 const REASONS = [
-  ["wrong_key", "The correct answer is wrong"],
+  ["wrong_key", "The answer is wrong"],
   ["unclear_explanation", "The explanation doesn't make sense"],
-  ["typo", "Typo or missing option"],
+  ["typo", "A typo or missing option"],
   ["other", "Something else"],
 ] as const;
 
-/** C14: short and specific. Three reports hide the question until an admin reviews it. */
-function ReportSheet({ open, number, questionId, onClose, onSent }: { open: boolean; number: number; questionId: string; onClose: () => void; onSent: () => void }) {
+/** F15. Three reports hide the question until an admin looks at it. */
+function ReportModal({ open, questionId, onClose, onSent }: { open: boolean; questionId: string; onClose: () => void; onSent: () => void }) {
   const [reason, setReason] = useState<(typeof REASONS)[number][0]>("wrong_key");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   return (
-    <Sheet open={open} onClose={onClose} label="Report a problem">
-      <strong className="font-display text-[22px]">What&apos;s wrong with Q{number}?</strong>
-      <div className="flex flex-col gap-1.5" role="radiogroup">
-        {REASONS.map(([k, label]) => {
-          const on = reason === k;
-          return (
-            <button key={k} role="radio" aria-checked={on} onClick={() => setReason(k)} className={`flex h-12 items-center gap-3 rounded-xl px-3 text-left ${on ? "border-2 border-accent bg-accent-tint" : "border-[1.5px] border-line"}`}>
-              <span className={`h-5 w-5 flex-none rounded-full ${on ? "border-[6px] border-accent" : "border-2 border-line"}`} />
-              <span className={`text-[15px] ${on ? "font-semibold" : ""}`}>{label}</span>
-            </button>
-          );
-        })}
+    <Modal open={open} onClose={onClose} label="Report a problem" locked={busy}>
+      <ModalTitle>What is wrong with it?</ModalTitle>
+      <div className="flex flex-col gap-2.5" role="radiogroup" aria-label="What is wrong">
+        {REASONS.map(([k, label]) => (
+          <Choice key={k} title={label} chosen={reason === k} onClick={() => setReason(k)} />
+        ))}
       </div>
-      <textarea
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-        maxLength={500}
-        placeholder={`Optional: what should it be? e.g. "Lecturer said B in class"`}
-        className="h-[76px] resize-none rounded-xl border-[1.5px] border-line bg-surface px-3 py-2.5 text-sm outline-none focus:border-accent"
-      />
-      {err && <span className="text-sm text-bad-text">{err}</span>}
+      <Field label="Add a note" placeholder="Optional" value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />
+      {err && <Banner tone="bad" icon="alert">{err}</Banner>}
       <Button
         full
         loading={busy}
@@ -322,7 +380,8 @@ function ReportSheet({ open, number, questionId, onClose, onSent }: { open: bool
             setNote("");
             onSent();
           } catch (e) {
-            setErr((e as ApiError).message);
+            const x = e as ApiError;
+            setErr(x.offline ? "No network. Your report was not sent. Try again when you are online." : x.message);
           } finally {
             setBusy(false);
           }
@@ -330,6 +389,6 @@ function ReportSheet({ open, number, questionId, onClose, onSent }: { open: bool
       >
         Send report
       </Button>
-    </Sheet>
+    </Modal>
   );
 }

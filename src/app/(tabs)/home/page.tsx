@@ -1,306 +1,419 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useApi } from "@/lib/use-api";
+import { useAuth } from "@/lib/auth";
 import { useOnline } from "@/lib/use-online";
 import { useDownloads } from "@/lib/use-downloads";
 import { startOnline } from "@/lib/start";
+import { isPremiumError } from "@/lib/premium";
 import type { Home } from "@/lib/types";
 import { enablePush, markAsked, shouldAskForPush } from "@/lib/push";
 import { QuizCard, contentLine } from "@/components/quiz-card";
-import { Banner, Bar, Card, Dialog, EmptyState, Sheet, Skeleton, StreakChip, XpChip, fmtClock } from "@/components/ui/kit";
+import { RenewalBanner } from "@/components/premium";
+import { Banner, Skeleton, Tag, fmtClock } from "@/components/ui/kit";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { CourseRow } from "@/components/ui/form";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
-import { FREEZE_EVERY_DAYS } from "@/shared/game";
-import { RevealText } from "@/components/motion/reveal";
+import {
+  IconTile,
+  LevelRing,
+  Modal,
+  ModalText,
+  ModalTitle,
+  NavyButton,
+  QuietButton,
+  SectionHead,
+  StatePage,
+  WeekDots,
+  FlameDot,
+  courseName,
+  coursesWord,
+  ordinal,
+  plural,
+  useUnread,
+  type MeMore,
+} from "@/components/practice/ui";
+import { MIN_RANKED_ATTEMPTS } from "@/shared/game";
 
-function greeting() {
-  const h = new Date().getHours();
-  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-}
+type Course = Home["courses"][number] & { weakest?: string | null };
+type Path = MeMore["path"];
 
-/** A20: what a missed day would cost, under the streak-at-risk card. */
-function freezeLine(streak: Home["streak"]) {
-  if (streak.freezes > 0) return `${streak.freezes} streak freeze${streak.freezes === 1 ? "" : "s"} saved. A missed day uses one instead of ending your streak.`;
-  const next = (Math.floor(streak.current / FREEZE_EVERY_DAYS) + 1) * FREEZE_EVERY_DAYS;
-  return `No streak freeze saved. You'll earn one at ${next} days.`;
-}
-
-/** A17: "#38 of 2,140 · ↑12 this week". */
-function rankLine(c: Home["courses"][number]) {
-  if (!c.rank) return "";
-  const move = c.moved ? ` · ${c.moved > 0 ? "↑" : "↓"}${Math.abs(c.moved)} this week` : "";
-  return `#${c.rank.rank} of ${c.rank.total.toLocaleString()}${move}`;
-}
-
-function useCountdown(to: string | null | undefined) {
+function useNow(active: boolean) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    if (!to) return;
+    if (!active) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
-  }, [to]);
-  return to ? Math.max(0, (new Date(to).getTime() - now) / 1000) : 0;
+  }, [active]);
+  return now;
 }
 
 export default function HomePage() {
+  const { me } = useAuth();
+  const path = (me as MeMore | null)?.path ?? "university";
   const { data, loading, staleAt, error, reload } = useApi<Home>("/me/home");
   const online = useOnline();
   const downloads = useDownloads();
   const router = useRouter();
   const [starting, setStarting] = useState(false);
-  const resumeLeft = useCountdown(data?.resume?.deadlineAt);
-  const streakLeft = useCountdown(data?.streak.endsAt);
+  const [startErr, setStartErr] = useState<string | null>(null);
 
   if (!data && loading) return <HomeSkeleton />;
   if (!data) {
-    // E16: the server is down (or we're offline) and nothing is saved yet. Downloaded papers still work.
+    // C6: the server is down (or we're offline) and nothing is saved yet. Saved papers still work.
+    const saved = !!downloads.courses?.length;
     const down = !error || error.offline || error.status >= 500;
     return (
-      <div className="flex flex-1 flex-col justify-between pb-5">
-        <EmptyState glyph={down ? "settings" : "alert"} title={down ? (online ? "We're fixing something" : "You're offline") : "Couldn't load your home screen"}>
-          {down
-            ? `Leaderboards and syncing are unavailable for a bit.${downloads.courses?.length ? " Your downloaded papers still work, and results sync when we're back." : ""}`
-            : error?.message}
-        </EmptyState>
-        <div className="flex flex-col gap-3 px-[22px]">
-          {downloads.courses?.length ? <ButtonLink href="/practise" icon="download" full>Practise offline</ButtonLink> : null}
-          <Button kind={downloads.courses?.length ? "ghost" : "primary"} icon="refresh" full onClick={reload}>Try again</Button>
-        </div>
-      </div>
-    );
-  }
-
-  const first = data.courses.find((c) => c.papers > 0 || c.quizzes > 0);
-  async function quickDrill(courseId: string) {
-    setStarting(true);
-    try {
-      router.push(await startOnline({ mode: "drill", courseId, size: 10 }));
-    } catch {
-      setStarting(false);
-    }
-  }
-
-  const streakAtRisk = data.streak.current > 0 && !data.streak.practisedToday && new Date().getHours() >= 20;
-  const offline = !online;
-
-  // A16: nothing earned yet, so one clear action.
-  if (data.firstTime && first) {
-    return (
       <>
-        <div className="flex items-center justify-between px-5 pt-3">
-          <Logo size={22} />
-          <Bell unread={data.unread} />
-        </div>
-        <main className="flex flex-1 flex-col gap-6 px-5 pt-5">
-          <RevealText as="h1" trigger="mount" className="display text-[clamp(48px,9vw,88px)]" text={`Welcome,\n${data.firstName}.`} />
-          <p className="statement -mt-1 text-2xl italic text-ink2">Let&apos;s see what you know.</p>
-          <div className="flex flex-col gap-5 rounded-[22px] bg-accent p-7 text-on-accent">
-            <span className="font-mono text-[11px] font-bold tracking-wide opacity-85">START HERE · 3 MINUTES</span>
-            <strong className="font-display text-2xl leading-tight">10-question {first.code} drill</strong>
-            <span className="text-sm leading-snug opacity-90">Random questions from {first.papers ? `${first.papers} past paper${first.papers === 1 ? "" : "s"}` : "past questions"}. Every answer is explained after.</span>
-            <Button kind="onAccent" icon="play" full loading={starting} onClick={() => quickDrill(first.id)}>Start practice</Button>
-          </div>
-          <QuizList data={data} />
-          <span className="label pt-1">Your courses</span>
-          <div className="grid grid-cols-2 gap-3">
-            {data.courses.map((c) => (
-              <Link key={c.id} href={`/course?id=${c.id}`} className="flex flex-col gap-1 rounded-2xl border border-line bg-surface p-4">
-                <span className="font-mono text-[13px] font-bold">{c.code}</span>
-                <span className="text-xs text-ink3">{contentLine(c) ? `${contentLine(c)} · not started` : "Nothing here yet"}</span>
-              </Link>
-            ))}
-          </div>
-        </main>
+        <PhoneHeader xp={me?.xp.total} />
+        <StatePage
+          glyph={online ? "alert" : "offline"}
+          title={!online ? "No network" : down ? "We are fixing something" : "Home did not load"}
+          actions={
+            <>
+              {saved && <ButtonLink href="/practise" full className="lg:w-auto lg:flex-none">Practise offline</ButtonLink>}
+              {saved ? <QuietButton onClick={reload}>Try again</QuietButton> : <Button full className="lg:w-auto lg:flex-none" onClick={reload}>Try again</Button>}
+            </>
+          }
+        >
+          {down || !online ? `Your scores and streak are safe.${saved ? " You can still practise the papers saved on this phone." : " Check your connection and try again."}` : error?.message}
+        </StatePage>
       </>
     );
   }
 
-  // E04: offline, saved courses first; the rest stay listed, dimmed, so nothing seems to vanish.
-  const visibleCourses = offline ? [...data.courses].sort((a, b) => Number(downloads.has(b.id)) - Number(downloads.has(a.id))) : data.courses;
-  const savedPapers = (id: string) => downloads.courses?.find((b) => b.courseId === id)?.data.papers.length ?? 0;
+  const offline = !online;
+  const first = data.courses.find((c) => c.papers > 0 || c.quizzes > 0);
+  async function quickDrill(courseId: string) {
+    setStarting(true);
+    setStartErr(null);
+    try {
+      router.push(await startOnline({ mode: "drill", courseId, size: 10 }));
+    } catch (e) {
+      if (!isPremiumError(e)) setStartErr((e as Error).message);
+      setStarting(false);
+    }
+  }
+
+  const quizzes = !offline && data.quizzes?.length ? (
+    <section className="flex flex-col">
+      <SectionHead title="Quizzes to do" link={{ label: "See all", href: "/practise" }} />
+      <div className="divide-y divide-line">
+        {data.quizzes.map((q) => <QuizCard key={q.id} q={q} />)}
+      </div>
+    </section>
+  ) : null;
+
+  const courses = <CourseList data={data} path={path} offline={offline} downloads={downloads} />;
+
+  // C1: nothing done yet, so one clear action.
+  if (data.firstTime && first && !offline) {
+    return (
+      <>
+        <PhoneHeader xp={data.xp.total} />
+        <div className="flex flex-col gap-6 px-6 pb-8 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-12 lg:px-0">
+          <div className="flex flex-col gap-6">
+            <h1 className="font-display text-[34px] leading-[1.06] lg:text-[38px]" style={{ textWrap: "balance" }}>
+              Welcome, {data.firstName}. Let&apos;s see what you know.
+            </h1>
+            <div className="flex flex-col gap-5 rounded-[28px] bg-sky p-6 text-navy lg:p-7">
+              <span className="text-[15px] font-bold">Start here, 3 minutes</span>
+              <strong className="font-display text-[34px] leading-[1.08]">10-question {courseName(first, path)} drill</strong>
+              <div className="lg:w-[220px]">
+                <NavyButton busy={starting} onClick={() => quickDrill(first.id)}>Start practice</NavyButton>
+              </div>
+            </div>
+            {startErr && <Banner tone="bad" icon="alert">{startErr}</Banner>}
+          </div>
+          <div className="flex flex-col gap-4">
+            {quizzes}
+            {courses}
+          </div>
+        </div>
+        <Moments moment={data.moment} onRestart={() => first && quickDrill(first.id)} />
+        {!data.moment && <PushAsk />}
+      </>
+    );
+  }
+
+  const savedCount = data.courses.filter((c) => downloads.has(c.id)).length;
+  const challenge = <Challenge data={data} path={path} offline={offline} />;
 
   return (
     <>
-      {offline ? (
-        <div className="px-3 pt-2"><Banner icon="offline">You&apos;re offline. Downloaded papers still work.</Banner></div>
-      ) : staleAt ? (
-        <div className="px-3 pt-2">
-          <Banner tone="warn" icon="alert" action={<button className="font-bold" onClick={reload}>Retry</button>}>
-            Couldn&apos;t refresh. Showing what you had at {new Date(staleAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.
-          </Banner>
+      <PhoneHeader xp={data.xp.total} />
+      <div className="flex flex-col gap-5 px-6 pb-8 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-12 lg:px-0">
+        <div className="flex min-w-0 flex-col gap-5">
+          {offline ? (
+            <Banner icon="offline" title="No network">
+              {savedCount ? `${savedCount === 1 ? "One course is" : `${savedCount === 2 ? "Two" : savedCount} courses are`} saved on this phone.` : "Nothing is saved on this phone yet."}
+            </Banner>
+          ) : staleAt ? (
+            <Banner tone="warn" icon="alert" action={<button type="button" className="font-bold" onClick={reload}>Retry</button>}>
+              Couldn&apos;t refresh. Showing what you had at {new Date(staleAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.
+            </Banner>
+          ) : null}
+          {/* J11: renders nothing unless Premium is close to ending. */}
+          {!offline && <RenewalBanner />}
+          <TopCard data={data} path={path} offline={offline} first={first} starting={starting} onQuick={quickDrill} />
+          {startErr && <Banner tone="bad" icon="alert">{startErr}</Banner>}
+          {challenge}
+          <div className="lg:hidden">{quizzes}</div>
+          {courses}
+          {!offline && <div className="pt-2 lg:hidden"><ButtonLink href="/practise" full>Start practice</ButtonLink></div>}
         </div>
-      ) : null}
-
-      <div className="flex items-start justify-between gap-3 px-5 pt-8 lg:pt-14">
-        <div className="flex min-w-0 flex-col gap-1">
-          <span className="caps text-[13px] text-violet">{greeting()}</span>
-          <RevealText as="h1" trigger="mount" className="display truncate text-[56px] lg:text-[88px]" text={data.firstName ?? ""} />
-        </div>
-        <div className="flex items-center gap-1.5">
-          {data.streak.current > 0 && !streakAtRisk && <StreakChip days={data.streak.current} />}
-          <XpChip xp={data.xp.total} />
-          <Bell unread={data.unread} />
+        <div className="hidden flex-col gap-6 lg:flex">
+          {quizzes}
+          <LevelCard level={data.xp.level} />
+          <ButtonLink href="/practise" full>Start practice</ButtonLink>
         </div>
       </div>
-
-      <main className="flex flex-1 flex-col gap-6 px-5 pt-8 pb-6 lg:gap-8 lg:pt-10">
-        {streakAtRisk && !offline && (
-          <div className="flex flex-col gap-5 rounded-[22px] bg-highlighter p-6 text-exam-ink">
-            <div className="flex items-center gap-2.5">
-              <Icon name="flame" size={30} color="#15132B" fill="#15132B" weight={1.5} />
-              <strong className="font-display text-[26px]">{data.streak.current}-day streak</strong>
-            </div>
-            <span className="text-[15px] leading-snug">
-              Ends at midnight, in {Math.floor(streakLeft / 3600)}h {Math.floor((streakLeft % 3600) / 60)}m. One 10-question drill keeps it alive.
-              {data.streak.current < 7 && data.streak.current + 1 >= 7 && " Hit 7 days and your XP multiplier goes to 1.25×."}
-            </span>
-            <div className="flex gap-1.5" aria-hidden>
-              {Array.from({ length: 7 }, (_, i) => (
-                <span key={i} className="h-2 flex-1 rounded" style={{ background: i < Math.min(data.streak.current, 7) ? "#15132B" : "rgba(21,19,43,0.2)" }} />
-              ))}
-            </div>
-            {first && <Button kind="inverse" size="md" icon="bolt" full loading={starting} onClick={() => quickDrill(first.id)}>Quick 10 · {first.code}</Button>}
-          </div>
-        )}
-        {streakAtRisk && !offline && (
-          <div className="flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-5 py-4">
-            <Icon name="snow" size={20} color="var(--accent-text)" />
-            <span className="flex-1 text-[13px] text-ink2">{freezeLine(data.streak)}</span>
-          </div>
-        )}
-
-        {data.resume && !offline && (
-          <div className="flex flex-col gap-4 rounded-[20px] bg-chip px-4 py-5 text-on-chip">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] font-bold tracking-wide text-highlighter">UNFINISHED · {data.resume.mode.toUpperCase()}</span>
-              {data.resume.deadlineAt && <span className="font-mono text-xs">{fmtClock(resumeLeft)} left</span>}
-            </div>
-            <strong className="text-base">{data.resume.courseCode}{data.resume.session ? ` · ${data.resume.session}${data.resume.mode === "quiz" ? "" : " paper"}` : ""}</strong>
-            <div className="flex items-center gap-2.5">
-              <div className="flex-1"><Bar pct={(data.resume.answered / data.resume.total) * 100} color="#FFD43B" track="rgba(255,255,255,0.18)" /></div>
-              <span className="font-mono text-xs">{data.resume.answered}/{data.resume.total}</span>
-            </div>
-            <ButtonLink href={`/session?id=${data.resume.id}`} kind="highlight" size="md" full>Resume</ButtonLink>
-          </div>
-        )}
-
-        {data.daily && (
-          <Link
-            href={data.daily.mine && data.daily.mine.score === null ? `/session?id=${data.daily.mine.attemptId}` : `/daily?course=${data.daily.courseId}`}
-            className={`flex items-center gap-3.5 rounded-[20px] border border-line bg-surface px-4 py-5 ${offline ? "pointer-events-none opacity-55" : ""}`}
-          >
-            <span className={`flex h-[46px] w-[46px] flex-none items-center justify-center rounded-[14px] ${offline ? "bg-raised" : "bg-hl-tint"}`}>
-              <Icon name="calendar" size={24} />
-            </span>
-            <span className="flex flex-1 flex-col gap-0.5">
-              <strong className="text-[15px]">Daily challenge · {data.daily.courseCode}</strong>
-              <span className="text-[13px] text-ink2">
-                {offline ? "Needs data so everyone gets the same set" : data.daily.mine?.score === null ? "Started · tap to finish before midnight" : data.daily.mine ? `Done · ${data.daily.mine.score}/10 in ${fmtClock(data.daily.mine.timeTakenSec ?? 0)}` : `10 questions · ${data.daily.played.toLocaleString()} played today`}
-              </span>
-            </span>
-            <Icon name="chevR" size={20} color="var(--ink3)" />
-          </Link>
-        )}
-
-        {!offline && <QuizList data={data} />}
-
-        <div className="flex items-center justify-between pt-1">
-          <span className="label">{offline ? "On this phone" : "Your courses"}</span>
-          {!offline && <Link href="/me/settings?courses" className="text-[13px] font-semibold text-accent-text">Add or remove</Link>}
-        </div>
-        <Card className="flex flex-col">
-          {visibleCourses.length === 0 && <span className="p-6 text-sm text-ink2">{offline ? "No courses saved on this phone yet. Download one from its course page next time you're online." : "Add your courses in Settings › Courses."}</span>}
-          {visibleCourses.map((c, i) => {
-            const saved = downloads.has(c.id);
-            const dim = offline && !saved;
-            const ready = savedPapers(c.id);
-            return (
-              <Link key={c.id} href={`/course?id=${c.id}`} className={`flex items-center gap-3 px-5 py-4 ${i ? "border-t border-line2" : ""} ${dim ? "opacity-50" : ""}`}>
-                <span className="flex flex-1 flex-col gap-0.5">
-                  <span className="flex items-center gap-1.5 font-mono text-sm font-bold">
-                    {c.code}
-                    {saved && <Icon name="download" size={13} color="var(--ok-text)" label="Downloaded" />}
-                  </span>
-                  <span className="text-xs text-ink2">
-                    {offline
-                      ? saved
-                        ? `${ready} paper${ready === 1 ? "" : "s"} ready`
-                        : "Not downloaded"
-                      : !contentLine(c)
-                        ? "Nothing here yet"
-                        : c.rank
-                          ? rankLine(c)
-                          : c.rankedAttempts > 0
-                            ? `${3 - c.rankedAttempts} more session${3 - c.rankedAttempts === 1 ? "" : "s"} to get ranked`
-                            : `${contentLine(c)} · not started`}
-                  </span>
-                  {!offline && c.quizzes > 0 && (!!c.rank || c.rankedAttempts > 0) && <span className="text-xs text-accent-text">{c.quizzes} quiz{c.quizzes === 1 ? "" : "zes"} available</span>}
-                </span>
-                {dim ? (
-                  <Icon name="lock" size={18} color="var(--ink3)" label="Needs data" />
-                ) : c.courseScore != null && c.rankedAttempts >= 3 ? (
-                  <strong className="font-display text-[22px]">{Math.round(c.courseScore)}%</strong>
-                ) : (
-                  <span className="font-display text-[22px] text-ink3">—</span>
-                )}
-              </Link>
-            );
-          })}
-        </Card>
-      </main>
-
-      <div className="sticky bottom-[68px] px-5 pt-2.5 pb-3" style={{ background: "linear-gradient(transparent, var(--bg) 30%)" }}>
-        <ButtonLink href="/practise" icon="play" full>Start practice</ButtonLink>
-      </div>
-      <Moments moment={data.moment} />
-      {!data.moment && <PushAsk />}
+      <Moments moment={data.moment} onRestart={() => (first ? quickDrill(first.id) : router.push("/practise"))} />
+      {!data.moment && !offline && <PushAsk />}
     </>
   );
 }
 
-/** The next quiz in each course, and how many are waiting in all. */
-function QuizList({ data }: { data: Home }) {
-  if (!data.quizzes?.length) return null;
+/** Phones only: the logo, XP and the bell. Desktop has them in the top bar. */
+function PhoneHeader({ xp }: { xp?: number }) {
+  const unread = useUnread();
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between pt-1">
-        <span className="label">{data.quizzesLeft > 0 ? `${data.quizzesLeft} quiz${data.quizzesLeft === 1 ? "" : "zes"} to do` : "Quizzes"}</span>
-        <Link href="/practise" className="text-[13px] font-semibold text-accent-text">See all</Link>
+    <div className="flex h-[72px] items-center justify-between px-6 lg:hidden">
+      <Logo size={30} />
+      <div className="flex items-center gap-2">
+        {xp != null && <span className="text-[15px] font-bold tabular">{xp.toLocaleString()} XP</span>}
+        <Link href="/me/notifications" aria-label={unread ? "Notifications, some unread" : "Notifications"} className="relative -mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-raised">
+          <Icon name="bell" size={24} />
+          {unread && <span className="absolute top-2 right-2.5 h-2.5 w-2.5 rounded-full border-2 border-bg bg-coral" />}
+        </Link>
       </div>
-      {data.quizzes.map((q) => <QuizCard key={q.id} q={q} />)}
     </div>
   );
 }
 
-function Bell({ unread }: { unread: number }) {
+/**
+ * The sky card at the top: an unfinished session (C4) comes first, then a streak about to end (C3),
+ * then the exam countdown for JAMB and professional students (C7, C8), else the week (C2).
+ */
+function TopCard({ data, path, offline, first, starting, onQuick }: { data: Home; path: Path; offline: boolean; first?: Course; starting: boolean; onQuick: (id: string) => void }) {
+  const { me } = useAuth();
+  const more = me as MeMore | null;
+  const s = data.streak;
+  const atRisk = s.current > 0 && !s.practisedToday && new Date().getHours() >= 20 && !offline;
+  const resume = !offline ? data.resume : null;
+  const now = useNow(!!resume?.deadlineAt || atRisk);
+
+  if (resume) {
+    const left = resume.deadlineAt ? Math.max(0, (Date.parse(resume.deadlineAt) - now) / 1000) : null;
+    const what = resume.mode === "quiz" ? resume.session ?? "quiz" : resume.session ? `${resume.session} ${resume.mode === "exam" ? "exam" : resume.mode}` : resume.mode === "drill" ? "quick drill" : resume.mode;
+    return (
+      <SkyCard>
+        <span className="text-[15px] font-bold">Unfinished</span>
+        <strong className="font-display text-[36px] leading-[1.06]">{resume.courseCode}, {what}</strong>
+        <span className="text-[18px]">{resume.answered} of {resume.total} answered{left != null ? `, ${fmtClock(left)} left` : ""}</span>
+        <span className="block h-2.5 overflow-hidden rounded-full bg-white/70" role="progressbar" aria-valuenow={resume.answered} aria-valuemin={0} aria-valuemax={resume.total}>
+          <span className="block h-full rounded-full bg-navy" style={{ width: `${(resume.answered / Math.max(1, resume.total)) * 100}%` }} />
+        </span>
+        <NavyButton href={`/session?id=${resume.id}`}>Resume</NavyButton>
+      </SkyCard>
+    );
+  }
+
+  if (atRisk) {
+    const end = s.endsAt ? Date.parse(s.endsAt) : new Date().setHours(24, 0, 0, 0);
+    const left = Math.max(0, (end - now) / 1000);
+    const h = Math.floor(left / 3600);
+    const m = Math.floor((left % 3600) / 60);
+    return (
+      <SkyCard>
+        <strong className="font-display text-[38px] leading-[1.04]">{s.current}-day streak ends at midnight</strong>
+        <WeekDots current={s.current} practisedToday={false} />
+        <span className="text-[18px] leading-snug">
+          {h ? `${plural(h, "hour")} ` : ""}{plural(m, "minute")} left. One 10-question drill keeps it alive.
+        </span>
+        {first && <NavyButton busy={starting} onClick={() => onQuick(first.id)}>Quick 10</NavyButton>}
+        <span className="flex items-center gap-2.5 text-[15px]">
+          <Icon name="snow" size={20} />
+          {s.freezes > 0 ? `You have ${plural(s.freezes, "freeze")} saved` : "No freeze saved. Seven days in a row earns one."}
+        </span>
+      </SkyCard>
+    );
+  }
+
+  if (path === "jamb" || path === "professional") {
+    const n = data.courses.length;
+    const word = coursesWord(path);
+    const cd = more?.countdown ?? null;
+    if (cd) {
+      const weeks = Math.round(cd.days / 7);
+      // A rough "how close is it" bar over a semester-length run-up; the number is what matters.
+      const pct = Math.max(4, Math.min(100, 100 - (cd.days / 182) * 100));
+      return (
+        <SkyCard>
+          <span className="text-[15px] font-bold">{cd.label}</span>
+          <strong className="font-display text-[44px] leading-none">{cd.days < 14 ? plural(cd.days, "day") : plural(weeks, "week")}</strong>
+          <span className="text-[18px] leading-snug">
+            {plural(n, word.slice(0, -1))}.{s.current > 0 ? ` You are on a ${s.current}-day streak.` : " Practise today to start a streak."}
+          </span>
+          <span className="block h-2.5 overflow-hidden rounded-full bg-white/70" aria-hidden>
+            <span className="block h-full rounded-full bg-navy" style={{ width: `${pct}%` }} />
+          </span>
+        </SkyCard>
+      );
+    }
+    const year = new Date().getFullYear() + (new Date().getMonth() >= 5 ? 1 : 0);
+    return (
+      <SkyCard>
+        <span className="text-[15px] font-bold">{path === "jamb" ? `UTME ${year}` : more?.stage ?? "Your exams"}</span>
+        <strong className="font-display text-[44px] leading-none">{plural(n, word.slice(0, -1))}</strong>
+        <span className="text-[18px] leading-snug">{path === "jamb" ? "Add your exam day to start the countdown." : "Pick your exam diet to start the countdown."}</span>
+        {!offline && <NavyButton href="/me/settings?path=1">{path === "jamb" ? "Add exam day" : "Pick your diet"}</NavyButton>}
+      </SkyCard>
+    );
+  }
+
   return (
-    <Link href="/me/notifications" aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"} className="relative flex h-10 w-10 items-center justify-center">
-      <Icon name="bell" size={22} />
-      {unread > 0 && <span className="absolute top-2 right-2 h-2.5 w-2.5 rounded-full border-2 border-bg bg-bad" />}
+    <SkyCard>
+      <strong className="font-display text-[38px] leading-[1.04]">{s.current > 0 ? `${s.current}-day streak` : "Start a streak today"}</strong>
+      <WeekDots current={s.current} practisedToday={s.practisedToday} />
+    </SkyCard>
+  );
+}
+
+function SkyCard({ children }: { children: ReactNode }) {
+  return <section className="flex flex-col gap-5 rounded-[28px] bg-sky p-6 text-navy lg:px-6 lg:py-6">{children}</section>;
+}
+
+/** "Today's challenge": Start, Done, or needs data. */
+function Challenge({ data, path, offline }: { data: Home; path: Path; offline: boolean }) {
+  const d = data.daily;
+  if (!d) return null;
+  const course = data.courses.find((c) => c.id === d.courseId);
+  const name = course ? courseName(course, path) : d.courseCode;
+  const done = d.mine && d.mine.score != null;
+  const started = d.mine && d.mine.score == null;
+  const href = started ? `/session?id=${d.mine!.attemptId}` : `/daily?course=${d.courseId}`;
+  return (
+    <section className="flex items-center gap-4 border-b border-line pb-5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <h2 className="text-[21px] font-bold tracking-[-0.01em] lg:text-[19px]">Today&apos;s challenge</h2>
+        <span className="text-[15px] text-ink3">
+          {offline
+            ? "Needs data, so everyone gets the same set"
+            : done
+              ? `Done, ${d.mine!.score} out of 10 in ${fmtClock(d.mine!.timeTakenSec ?? 0)}`
+              : started
+                ? `${name}, started. Finish before midnight`
+                : `${name}, 10 questions`}
+          {!offline && !done && !started && <span className="hidden lg:inline">, 8 minutes</span>}
+        </span>
+      </div>
+      {offline ? (
+        <Icon name="offline" size={24} color="var(--ink2)" label="Needs data" />
+      ) : done ? (
+        <Link href={href} aria-label="See today's result"><Tag tone="ok">Done</Tag></Link>
+      ) : (
+        <ButtonLink href={href} size="md" className="h-[52px] px-6 text-[17px]">{started ? "Resume" : "Start"}</ButtonLink>
+      )}
+    </section>
+  );
+}
+
+/** "Your courses": rank on the right; offline, what's saved and what isn't (C5). */
+function CourseList({ data, path, offline, downloads }: { data: Home; path: Path; offline: boolean; downloads: ReturnType<typeof useDownloads> }) {
+  const word = coursesWord(path);
+  const list = offline ? [...data.courses].sort((a, b) => Number(downloads.has(b.id)) - Number(downloads.has(a.id))) : data.courses;
+  const saved = (id: string) => downloads.courses?.find((b) => b.courseId === id)?.data.papers.length ?? 0;
+  const test = path === "professional" ? "mock" : "test";
+  return (
+    <section className="flex flex-col">
+      <SectionHead title={`Your ${word}`} link={offline ? undefined : { label: "Add or remove", href: "/practise/courses" }} />
+      {list.length === 0 ? (
+        <p className="py-4 text-[15px] text-ink3">No {word} yet. Add them with Add or remove.</p>
+      ) : (
+        <div className="divide-y divide-line">
+          {list.map((c: Course) => {
+            const isSaved = downloads.has(c.id);
+            const name = courseName(c, path);
+            if (offline) {
+              return (
+                <CourseRow
+                  key={c.id}
+                  code={c.code}
+                  title={name}
+                  sub={isSaved ? `Saved, ${plural(saved(c.id), "paper")}` : "Not downloaded"}
+                  muted={!isSaved}
+                  href={isSaved ? `/course?id=${c.id}` : undefined}
+                  right={isSaved ? <Icon name="download" size={24} label="Saved on this phone" /> : undefined}
+                />
+              );
+            }
+            const left = Math.max(1, MIN_RANKED_ATTEMPTS - c.rankedAttempts);
+            const sub = !contentLine(c)
+              ? "Nothing here yet"
+              : c.weakest
+                ? `Weakest: ${c.weakest}`
+                : c.rank
+                  ? `${ordinal(c.rank.rank)} of ${c.rank.total.toLocaleString()}${c.moved ? `, ${c.moved > 0 ? "up" : "down"} ${Math.abs(c.moved)} this week` : ""}`
+                  : `${plural(left, `more ${test}`, `more ${test}s`)} to get ranked`;
+            return (
+              <CourseRow
+                key={c.id}
+                code={c.code}
+                title={name}
+                sub={sub}
+                href={`/course?id=${c.id}`}
+                right={c.rank ? ordinal(c.rank.rank) : undefined}
+              />
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Desktop: the level dial and how far to the next one. */
+function LevelCard({ level }: { level: Home["xp"]["level"] }) {
+  const span = level.next ? level.next.xp - level.xp : 1;
+  const progress = level.next ? 1 - level.toNext / span : 1;
+  return (
+    <Link href="/me" className="flex items-center gap-5 rounded-[24px] bg-navy px-6 py-5 text-white">
+      <LevelRing level={level.n} progress={progress} size={64} />
+      <span className="flex flex-col gap-0.5">
+        <strong className="text-[17px]">{level.name}</strong>
+        <span className="text-[14px] text-white/80">{level.next ? `${level.toNext.toLocaleString()} XP to ${level.next.name}` : "Top level"}</span>
+      </span>
     </Link>
   );
 }
 
-/** A21: our own sheet first; the browser prompt only appears after "Turn on", so a no here doesn't block us for good. */
+/** C11: our own sheet first; the browser prompt only appears after "Turn on", so a no here doesn't block us for good. */
 function PushAsk() {
   const [open, setOpen] = useState(() => shouldAskForPush());
   const [busy, setBusy] = useState(false);
+  const close = () => {
+    markAsked();
+    setOpen(false);
+  };
   return (
-    <Sheet open={open} onClose={() => { markAsked(); setOpen(false); }} label="Notifications">
-      <span className="flex h-[60px] w-[60px] items-center justify-center rounded-[18px] bg-accent-tint"><Icon name="bell" size={30} color="var(--accent-text)" /></span>
-      <strong className="font-display text-2xl leading-tight">Want a nudge before your streak ends?</strong>
-      <span className="text-[15px] leading-relaxed text-ink2">We&apos;ll only message you about your streak, new past papers for your courses, and corrected scores. At most once a day.</span>
-      <Button full loading={busy} onClick={async () => { setBusy(true); await enablePush().catch(() => {}); setBusy(false); setOpen(false); }}>Turn on reminders</Button>
-      <Button full kind="ghost" onClick={() => { markAsked(); setOpen(false); }}>Not now</Button>
-    </Sheet>
+    <Modal open={open} onClose={close} label="Reminders">
+      <IconTile glyph="bell" tone="sky" />
+      <ModalTitle>Want a reminder?</ModalTitle>
+      <ModalText>We only message you about your streak, new past papers for your courses, and corrected scores. At most once a day.</ModalText>
+      <div className="flex flex-col gap-2">
+        <Button full loading={busy} working="Turning on" onClick={async () => { setBusy(true); await enablePush().catch(() => {}); setBusy(false); setOpen(false); }}>Turn on reminders</Button>
+        <QuietButton onClick={close}>Not now</QuietButton>
+      </div>
+    </Modal>
   );
 }
 
-/** D16 (a freeze saved the streak) and D17 (the streak ended). Each is shown once. */
-function Moments({ moment }: { moment: Home["moment"] }) {
+/** C9 (a freeze saved the streak) and C10 (the streak ended). Each is shown once. */
+function Moments({ moment, onRestart }: { moment: Home["moment"]; onRestart: () => void }) {
   const key = moment ? `iq-moment-${moment.kind}-${moment.on}` : "";
   const [seen, setSeen] = useState(() => {
     try {
@@ -309,7 +422,6 @@ function Moments({ moment }: { moment: Home["moment"] }) {
       return true;
     }
   });
-  const router = useRouter();
   if (!moment || seen) return null;
   const close = () => {
     try {
@@ -317,42 +429,64 @@ function Moments({ moment }: { moment: Home["moment"] }) {
     } catch {}
     setSeen(true);
   };
-  return (
-    <Dialog open onClose={close} label={moment.kind === "freeze" ? "Streak freeze used" : "Streak ended"}>
-      <div className="flex flex-col items-center gap-5 text-center">
-        <span className={`flex h-[72px] w-[72px] items-center justify-center rounded-[22px] ${moment.kind === "freeze" ? "bg-accent-tint" : "bg-raised"}`}>
-          <Icon name={moment.kind === "freeze" ? "snow" : "flame"} size={36} color={moment.kind === "freeze" ? "var(--accent-text)" : "var(--ink3)"} />
+  if (moment.kind === "freeze") {
+    return (
+      <Modal open onClose={close} label="Streak freeze used">
+        <span className="flex h-[96px] w-[96px] items-center justify-center rounded-full bg-sun text-navy" aria-hidden>
+          <FlameDot size={44} />
         </span>
-        {moment.kind === "freeze" ? (
-          <>
-            <strong className="font-display text-2xl">Your freeze saved a {moment.days}-day streak</strong>
-            <span className="text-[15px] leading-relaxed text-ink2">You didn&apos;t practise yesterday, so we used your freeze. Practise today to keep it going. You have {moment.freezesLeft} freeze{moment.freezesLeft === 1 ? "" : "s"} left.</span>
-            <Button full onClick={close}>Keep it going</Button>
-          </>
-        ) : (
-          <>
-            <strong className="font-display text-2xl">Your {moment.days}-day streak ended</strong>
-            <span className="text-[15px] leading-relaxed text-ink2">It happens. Your best is still {moment.best} days. Do one drill today to start again.</span>
-            <Button full onClick={() => { close(); router.push("/practise"); }}>Start day 1</Button>
-            <Button full kind="ghost" onClick={close}>Not now</Button>
-          </>
-        )}
+        <ModalTitle>A freeze saved your {moment.days}-day streak</ModalTitle>
+        <ModalText>
+          You missed yesterday, so we used one. You have {moment.freezesLeft} left. Seven days in a row earns another.
+        </ModalText>
+        <Button full onClick={close}>Keep going</Button>
+      </Modal>
+    );
+  }
+  return (
+    <Modal open onClose={close} label="Streak ended">
+      <span className="flex h-[52px] w-[52px] items-center justify-center rounded-[16px] bg-raised text-ink" aria-hidden>
+        <Icon name="flame" size={22} />
+      </span>
+      <ModalTitle>Your {moment.days}-day streak ended</ModalTitle>
+      <ModalText>Ten questions today starts a new one.</ModalText>
+      <div className="flex flex-col gap-2">
+        <Button full onClick={() => { close(); onRestart(); }}>Start a new streak</Button>
+        <QuietButton onClick={close}>Not now</QuietButton>
       </div>
-    </Dialog>
+    </Modal>
   );
 }
 
+/** C2 loading: grey blocks where the streak, challenge and lists will be. */
 function HomeSkeleton() {
-  return (
-    <div className="flex flex-col gap-5 px-5 pt-3" aria-busy="true" aria-label="Loading">
-      <div className="flex items-center justify-between">
-        <div className="flex flex-col gap-3"><Skeleton className="h-[11px] w-[90px]" /><Skeleton className="h-[18px] w-[70px]" /></div>
-        <div className="flex gap-1.5"><Skeleton className="h-[30px] w-[52px] rounded-full" /><Skeleton className="h-[30px] w-[76px] rounded-full" /></div>
-      </div>
-      <Skeleton className="mt-1 h-[142px] rounded-[20px]" />
-      <Skeleton className="h-[76px] rounded-[20px]" />
-      <Skeleton className="mt-1.5 h-2.5 w-[100px]" />
-      <Skeleton className="h-[190px] rounded-[20px]" />
+  const row = (k: number) => (
+    <div key={k} className="flex items-center gap-4 py-3.5">
+      <Skeleton className="h-[52px] w-[52px] rounded-[16px]" />
+      <div className="flex flex-1 flex-col gap-2.5"><Skeleton className="h-4 w-[45%]" /><Skeleton className="h-3 w-[65%]" /></div>
     </div>
+  );
+  return (
+    <>
+      <div className="flex h-[72px] items-center justify-between px-6 lg:hidden">
+        <Logo size={30} />
+        <Icon name="bell" size={24} />
+      </div>
+      <div className="flex flex-col gap-5 px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12 lg:px-0" aria-busy="true" aria-label="Loading">
+        <div className="flex flex-col gap-5">
+          <Skeleton className="h-[190px] rounded-[28px]" />
+          <div className="flex items-center justify-between border-b border-line pb-5">
+            <div className="flex flex-col gap-2.5"><Skeleton className="h-5 w-[190px]" /><Skeleton className="h-3.5 w-[140px]" /></div>
+            <Skeleton className="h-[56px] w-[96px] rounded-[16px]" />
+          </div>
+          <Skeleton className="h-5 w-[150px]" />
+          <div className="divide-y divide-line">{[0, 1, 2].map(row)}</div>
+        </div>
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-5 w-[140px]" />
+          <div className="divide-y divide-line">{[0, 1].map(row)}</div>
+        </div>
+      </div>
+    </>
   );
 }

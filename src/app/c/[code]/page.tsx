@@ -6,10 +6,10 @@ import { useAuth } from "@/lib/auth";
 import { setNext } from "@/lib/next-url";
 import { startOnline } from "@/lib/start";
 import { isPremiumError } from "@/lib/premium";
-import { Avatar, Card, EmptyState, Screen, fmtClock } from "@/components/ui/kit";
+import { Skeleton, fmtClock } from "@/components/ui/kit";
 import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/ui/logo";
-import { Spinner } from "@/components/ui/icon";
+import { BackButton, Empty } from "@/components/account/ui";
+import { Coral, NAVY_BTN } from "@/components/account/coral";
 
 type Challenge = {
   code: string;
@@ -23,52 +23,28 @@ type Challenge = {
 type Side = { score: number; maxScore: number; percent: number; timeTakenSec: number } | null;
 type Compare = { you: Side; them: { name: string } & Partial<NonNullable<Side>>; topics: { name: string; you: { correct: number; total: number } | null; them: { correct: number; total: number } | null }[]; paperId: string };
 
-/** D10 (landing, no account needed) and D11 (both results side by side). */
+const clock = (sec: number) => fmtClock(sec).replace(/^0(\d)/, "$1");
+const first = (n: string) => n.split(/\s+/)[0];
+
+/** H10 (works signed out), H11 (both results side by side) and H12 (ended). */
 function ChallengePage() {
   const { code } = useParams<{ code: string }>();
   const { status, me } = useAuth();
   const router = useRouter();
   const [ch, setCh] = useState<Challenge | null>(null);
   const [cmp, setCmp] = useState<Compare | null>(null);
-  const [err, setErr] = useState<string | null>(null);
+  const [err, setErr] = useState<{ message: string; missing: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     fetch(`/api/public/challenges/${code}`)
-      .then(async (r) => (r.ok ? setCh(await r.json()) : setErr((await r.json()).error)))
-      .catch(() => setErr("No connection. Open the link again when you have data."));
-  }, [code]);
+      .then(async (r) => (r.ok ? setCh(await r.json()) : setErr({ message: (await r.json().catch(() => ({}))).error ?? "This challenge doesn't exist", missing: r.status === 404 })))
+      .catch(() => setErr({ message: "No connection. Open the link again when you have data.", missing: false }));
+  }, [code, tick]);
   useEffect(() => {
     if (status === "signedIn" && me?.onboarded) api<Compare>(`/challenges/${code}/compare`).then(setCmp).catch(() => {});
   }, [status, me, code]);
-
-  if (err) {
-    return (
-      <Screen>
-        <div className="px-[22px] pt-3.5"><Logo size={22} /></div>
-        <EmptyState glyph="link" title="This challenge doesn't exist">{err}</EmptyState>
-      </Screen>
-    );
-  }
-  if (!ch) return <Screen className="items-center justify-center"><Spinner size={32} color="var(--accent)" /></Screen>;
-
-  // E15: expired link still points somewhere useful.
-  if (ch.expired && !cmp?.you) {
-    return (
-      <Screen>
-        <div className="px-[22px] pt-3.5"><Logo size={22} /></div>
-        <div className="flex flex-1 flex-col items-center gap-3.5 px-7 pt-[70px] text-center">
-          <span className="font-display text-[72px] leading-none font-extrabold text-accent">404</span>
-          <strong className="font-display text-2xl">This challenge has ended</strong>
-          <p className="text-[15px] leading-relaxed text-ink2">Challenge links last 7 days. You can still sit the same paper, {ch.course.code} {ch.paper.session}, on your own.</p>
-        </div>
-        <div className="flex flex-col gap-2 px-[22px] pb-5">
-          <Button full onClick={() => router.push(`/course?id=${ch.course.id}`)}>Sit the paper</Button>
-          <Button full kind="ghost" onClick={() => router.push("/home")}>Go home</Button>
-        </div>
-      </Screen>
-    );
-  }
 
   async function accept() {
     if (status !== "signedIn" || !me?.onboarded) {
@@ -80,83 +56,149 @@ function ChallengePage() {
     try {
       router.push(await startOnline({ mode: "challenge", challengeCode: code }));
     } catch (e) {
-      if (!isPremiumError(e)) setErr((e as ApiError).message);
+      if (!isPremiumError(e)) setErr({ message: (e as ApiError).message, missing: false });
       setBusy(false);
     }
   }
 
-  // D11
-  if (cmp?.you) {
-    const won = (cmp.you.score ?? 0) > (cmp.them.score ?? -1) || ((cmp.you.score ?? 0) === (cmp.them.score ?? -1) && cmp.you.timeTakenSec < (cmp.them.timeTakenSec ?? Infinity));
+  if (err) {
     return (
-      <Screen>
-        <div className="flex h-14 items-center px-5"><strong className="font-display text-lg">You vs {cmp.them.name?.split(" ")[0]}</strong><span className="ml-2 font-mono text-[11px] text-ink3">{ch.course.code} · {ch.paper.session}</span></div>
-        <main className="flex flex-1 flex-col gap-3 px-5">
-          <div className="flex gap-2">
-            <Side name="You" initialsOf={me?.displayName ?? "You"} score={cmp.you.score} max={cmp.you.maxScore} win={won} highlight />
-            <Side name={cmp.them.name ?? ""} initialsOf={cmp.them.name ?? ""} score={cmp.them.score ?? 0} max={cmp.them.maxScore ?? ch.paper.questions} win={!won} />
-          </div>
-          <Card className="flex flex-col rounded-[18px]">
-            <CmpRow left={fmtClock(cmp.you.timeTakenSec)} label="Time" right={fmtClock(cmp.them.timeTakenSec ?? 0)} leftWins={cmp.you.timeTakenSec <= (cmp.them.timeTakenSec ?? Infinity)} />
-            {cmp.topics.map((t) => (
-              <CmpRow key={t.name} left={t.you ? `${t.you.correct}/${t.you.total}` : "—"} label={t.name} right={t.them ? `${t.them.correct}/${t.them.total}` : "—"} leftWins={(t.you?.correct ?? 0) >= (t.them?.correct ?? 0)} />
-            ))}
-          </Card>
-        </main>
-        <div className="flex gap-2 px-5 pt-3 pb-4">
-          <Button kind="outline" icon="share" full onClick={() => { const t = `I got ${cmp.you!.score}/${cmp.you!.maxScore} on ${ch.course.code} ${ch.paper.session}. ${window.location.href}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else window.open(`https://wa.me/?text=${encodeURIComponent(t)}`); }}>Share result</Button>
-          <Button full loading={busy} onClick={accept}>Rematch</Button>
-        </div>
-      </Screen>
+      <Plain>
+        <Empty
+          glyph="report"
+          tone={err.missing ? "raised" : "bad"}
+          title={err.missing ? "This challenge does not exist" : "The challenge did not open"}
+          action={err.missing ? <Button full className="lg:w-[168px] lg:flex-none" onClick={() => router.push("/home")}>Go home</Button> : <Button full className="lg:w-[168px] lg:flex-none" onClick={() => { setErr(null); setTick((t) => t + 1); }}>Try again</Button>}
+        >
+          {err.missing ? "Check the link with whoever sent it." : err.message}
+        </Empty>
+      </Plain>
     );
   }
 
-  return (
-    <Screen>
-      <div className="px-[22px] pt-3.5"><Logo size={22} /></div>
-      <main className="flex flex-1 flex-col gap-5 px-[22px] pt-[30px]">
-        <div className="flex items-center gap-3">
-          <Avatar name={ch.creator.name} size={56} me />
-          <div className="flex flex-col"><strong className="text-base">{ch.creator.name}</strong><span className="text-[13px] text-ink2">{ch.creator.department ?? ""}</span></div>
+  if (!ch) {
+    return (
+      <Coral label="Loading challenge">
+        <div className="flex flex-col gap-4 pt-16" aria-busy="true">
+          <Skeleton className="h-5 w-48 !bg-white/30" />
+          <Skeleton className="h-32 w-4/5 rounded-[18px] !bg-white/30" />
         </div>
-        <strong className="font-display text-[34px] leading-[1.05] font-extrabold">challenged you to {ch.course.code}</strong>
-        {ch.target && (
-          <div className="flex flex-col gap-3 rounded-[22px] bg-chip p-[18px] text-on-chip">
-            <span className="font-mono text-[11px] tracking-wide text-highlighter">SCORE TO BEAT</span>
-            <div className="flex items-baseline gap-2.5">
-              <strong className="font-display text-[52px] leading-none font-extrabold">{ch.target.score}/{ch.target.maxScore}</strong>
-              <span className="font-mono text-sm">in {fmtClock(ch.target.timeTakenSec)}</span>
-            </div>
-            <span className="text-sm opacity-85">{ch.paper.session} {ch.paper.examType} · {ch.paper.questions} questions · {ch.paper.timeLimitMin} minutes</span>
-          </div>
+      </Coral>
+    );
+  }
+
+  // H11
+  if (cmp?.you) {
+    const you = cmp.you;
+    const them = cmp.them;
+    const ts = them.score ?? -1;
+    const tie = you.score === ts;
+    const won = you.score > ts || (tie && you.timeTakenSec < (them.timeTakenSec ?? Infinity));
+    const name = first(them.name ?? ch.creator.name);
+    return (
+      <Plain>
+        <h1 className="pt-6 font-display text-[44px] text-ink lg:pt-4 lg:text-[30px]">{won ? `You beat ${name}` : tie && you.timeTakenSec === them.timeTakenSec ? `You drew with ${name}` : `${name} beat you`}</h1>
+        <div className="grid grid-cols-2 gap-3 pt-6">
+          <ScoreCard who="You" score={you.score} max={you.maxScore} sec={you.timeTakenSec} win={won} mine />
+          <ScoreCard who={name} score={them.score ?? 0} max={them.maxScore ?? ch.paper.questions} sec={them.timeTakenSec ?? 0} win={!won && !(tie && you.timeTakenSec === them.timeTakenSec)} />
+        </div>
+        {tie && <p className="pt-4 text-[15px] text-ink2 lg:text-[13px]">Same score, so the faster time wins.</p>}
+        {cmp.topics.length > 0 && (
+          <section className="flex flex-col pt-6">
+            <h2 className="pb-2 text-[21px] font-bold text-ink lg:text-[17px]">By topic</h2>
+            {cmp.topics.map((t, i) => (
+              <div key={t.name} className={`flex items-center gap-4 py-3.5 text-[18px] lg:text-[15px] ${i < cmp.topics.length - 1 ? "border-b border-line" : ""}`}>
+                <span className="min-w-0 flex-1 truncate text-ink">{t.name}</span>
+                <strong className="w-[72px] text-right font-bold text-ink tabular">{t.you ? `${t.you.correct} of ${t.you.total}` : "None"}</strong>
+                <strong className="w-[72px] text-right font-bold text-ink2 tabular">{t.them ? `${t.them.correct} of ${t.them.total}` : "None"}</strong>
+              </div>
+            ))}
+          </section>
         )}
-        <span className="text-[13px] text-ink3">Challenge open until {new Date(ch.expiresAt).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>
-      </main>
-      <div className="flex flex-col gap-2 px-[22px] pt-3 pb-5">
-        <Button full loading={busy} onClick={accept}>Accept challenge</Button>
-        <Button full kind="ghost" onClick={() => router.push("/welcome")}>What is IntelQA?</Button>
+        <div className="flex flex-col gap-2 pt-8 max-lg:mt-auto lg:flex-row-reverse lg:justify-end lg:gap-4">
+          <Button full className="lg:w-[168px] lg:flex-none" loading={busy} working="Starting" onClick={accept}>Rematch</Button>
+          <Button
+            kind="quiet"
+            icon="share"
+            full
+            className="lg:w-auto lg:flex-none"
+            onClick={() => {
+              const text = `I got ${you.score} of ${you.maxScore} on ${ch.course.code} ${ch.paper.session}. ${window.location.href}`;
+              if (navigator.share) navigator.share({ text }).catch(() => {});
+              else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+            }}
+          >
+            Share
+          </Button>
+        </div>
+      </Plain>
+    );
+  }
+
+  // H12: an ended link still points somewhere useful.
+  if (ch.expired) {
+    return (
+      <Plain>
+        <Empty glyph="stopwatch" tone="raised" title="This challenge has ended" action={<Button full className="lg:w-[168px] lg:flex-none" onClick={() => router.push(`/course?id=${ch.course.id}`)}>Sit the paper</Button>}>
+          Links last 7 days. You can still sit the paper and send your own.
+        </Empty>
+      </Plain>
+    );
+  }
+
+  // H10
+  const t = ch.target;
+  const sender = first(ch.creator.name);
+  return (
+    <Coral label="Challenge">
+      <div className="flex flex-1 flex-col pt-12 lg:grid lg:flex-none lg:grid-cols-2 lg:items-center lg:gap-16 lg:pt-0">
+        <div className="flex flex-col">
+          <span className="text-[19px] font-bold lg:text-[13px]">{sender} sent you a challenge</span>
+          <h1 className="pt-3 font-display text-[76px] leading-[0.98] lg:text-[72px]">{t ? `Beat my ${t.score} out of ${t.maxScore}` : `Beat ${sender} on ${ch.course.code}`}</h1>
+          <p className="hidden pt-6 text-[15px] lg:block">{ch.course.code}. Same {ch.paper.questions} questions, {ch.paper.timeLimitMin} minutes.</p>
+          <div className="hidden pt-6 lg:block">
+            <Button full className={NAVY_BTN} loading={busy} working="Starting" onClick={accept}>Take the challenge</Button>
+          </div>
+        </div>
+        <div className="flex flex-col">
+          {t && t.maxScore <= 20 && (
+            <div className="grid grid-cols-5 gap-4 pt-10 lg:gap-x-8 lg:gap-y-3 lg:pt-0" aria-label={`${t.score} right out of ${t.maxScore}`} role="img">
+              {Array.from({ length: t.maxScore }, (_, i) => (
+                <span key={i} className={`aspect-square w-full rounded-full lg:w-11 ${i < t.score ? "bg-navy" : "border-[5px] border-navy"}`} />
+              ))}
+            </div>
+          )}
+          <p className="pt-6 text-[19px] lg:hidden">{ch.course.code}. Same {ch.paper.questions} questions, {ch.paper.timeLimitMin} minutes.</p>
+        </div>
       </div>
-    </Screen>
+      <div className="pt-8 lg:hidden">
+        <Button full className={NAVY_BTN} loading={busy} working="Starting" onClick={accept}>Take the challenge</Button>
+      </div>
+    </Coral>
   );
 }
 
-function Side({ name, initialsOf, score, max, win, highlight }: { name: string; initialsOf: string; score: number; max: number; win: boolean; highlight?: boolean }) {
+function ScoreCard({ who, score, max, sec, win, mine }: { who: string; score: number; max: number; sec: number; win: boolean; mine?: boolean }) {
   return (
-    <div className={`flex flex-1 flex-col items-center gap-1.5 rounded-[20px] p-4 ${highlight ? "bg-accent text-on-accent" : "border border-line bg-surface"}`}>
-      <Avatar name={initialsOf} size={44} me={highlight} />
-      <span className="text-[13px]">{name}</span>
-      <strong className="font-display text-[34px]">{score}</strong>
-      {win ? <span className="rounded-md bg-highlighter px-1.5 py-0.5 font-mono text-[11px] font-bold text-exam-ink">WINNER</span> : <span className="py-0.5 font-mono text-[11px] text-ink3">OUT OF {max}</span>}
+    <div className={`flex flex-col gap-1 rounded-[24px] p-5 lg:rounded-[20px] ${mine ? "bg-sky text-navy" : "bg-raised text-ink"}`}>
+      <div className="flex items-center justify-between gap-2">
+        <strong className="text-[18px] font-bold lg:text-[15px]">{who}</strong>
+        {win && <span className="rounded-[8px] bg-navy px-2 py-1 text-[14px] font-bold text-white lg:text-[12px]">Winner</span>}
+      </div>
+      <strong className="font-display text-[46px] leading-none tabular lg:text-[34px]">{score} of {max}</strong>
+      <span className="pt-1 text-[18px] tabular lg:text-[14px]">{clock(sec)}</span>
     </div>
   );
 }
 
-function CmpRow({ left, label, right, leftWins }: { left: string; label: string; right: string; leftWins: boolean }) {
+/** White screens in this flow: close at the top-left, phone column, 550px on desktop. */
+function Plain({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex border-b border-line2 px-3.5 py-3 text-sm last:border-0">
-      <span className={`flex-1 font-mono ${leftWins ? "font-bold" : ""}`}>{left}</span>
-      <span className="text-ink3">{label}</span>
-      <span className={`flex-1 text-right font-mono ${!leftWins ? "font-bold" : ""}`}>{right}</span>
+    <div className="flex min-h-dvh flex-col bg-bg" style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col px-6 pt-3 pb-5 lg:max-w-[550px] lg:flex-none lg:px-0 lg:pt-16">
+        <BackButton close href="/home" />
+        {children}
+      </div>
     </div>
   );
 }

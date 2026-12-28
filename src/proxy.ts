@@ -12,7 +12,7 @@ import { NextResponse, type NextRequest } from "next/server";
  */
 
 /** Paths the site serves itself. Anything else asked of www goes on to the app. */
-const SITE_PATHS = /^\/(|centres|privacy|terms)$/;
+const SITE_PATHS = /^\/(|about|team|book|pricing|faq|contact|features|how-it-works|centres|schools|privacy|terms)$/;
 
 function siteHost(host: string) {
   const h = host.toLowerCase();

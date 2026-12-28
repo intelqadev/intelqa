@@ -11,13 +11,15 @@ import { publicImageUrl } from "../lib/storage";
 import { BADGES, MAX_ADDED_COURSES, levelFor, streakMultiplier } from "@/shared/game";
 import type { AppEnv, User } from "../types";
 import { studentQuizzes } from "./quizzes";
+import { initials, nameChange } from "../lib/names";
+import { PathBody, countdownFor, dietOf, placementFor, savePlacement } from "../services/paths";
+import { attachPartner, membershipOf, partnerByCode } from "../services/partners";
+import { attemptDetail, scorecard } from "../services/scorecard";
 
 const { users, userCourses, courses, institutions, departments, faculties, userStreaks, badgesEarned, userCourseStats, bookmarks, questions, attempts, friendships, dailyChallenges, notifications, pushSubscriptions, rankSnapshots, xpEvents, waitlist } = schema;
 
 export const meRoutes = new Hono<AppEnv>();
 
-const initials = (name: string | null) =>
-  (name ?? "?").split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
 async function streakOf(userId: string) {
   const [s] = await db.select().from(userStreaks).where(eq(userStreaks.userId, userId));
@@ -59,6 +61,8 @@ async function profile(user: User) {
         .innerJoin(courses, eq(courses.id, attempts.courseId))
         .where(and(eq(attempts.userId, user.id), inArray(attempts.reviewStatus, ["pending", "rejected"])))).map((r) => r.code)
     : [];
+  const [partner] = user.partnerId ? await db.select().from(schema.partners).where(eq(schema.partners.id, user.partnerId)) : [];
+  const membership = await membershipOf(user.id);
   return {
     heldIn,
     id: user.id,
@@ -86,6 +90,15 @@ async function profile(user: User) {
     premium: await premiumSummary(user),
     notify: { streak: user.notifyStreak, papers: user.notifyPapers, daily: user.notifyDaily },
     unread,
+    // Students from before paths had a school, so they're on the university path.
+    path: user.path ?? (user.institutionId ? "university" : null),
+    stage: user.stage,
+    diet: await dietOf(user),
+    examDate: user.examDate,
+    countdown: await countdownFor(user),
+    partner: partner ? { kind: partner.kind, name: partner.name, initials: initials(partner.name), area: partner.area, shareScores: user.shareScores } : null,
+    ambassador: membership?.partner.kind === "ambassador" ? { partnerId: membership.partner.id, code: membership.partner.code, status: membership.partner.status } : null,
+    centreRole: membership?.partner.kind === "centre" ? { partnerId: membership.partner.id, role: membership.member.role } : null,
   };
 }
 
@@ -114,9 +127,6 @@ const ProfileBody = z.object({
   notifyDaily: z.boolean().optional(),
 });
 
-const NAME_RE = /^[\p{L}][\p{L}'\-. ]*$/u;
-const BLOCKED = /(goat|king|queen|boss|admin|official|xxx|fuck|shit|bitch)/i;
-
 /**
  * PATCH /me/profile — onboarding and later edits. The first name is approved straight away
  * if it passes the word filter; later changes wait for moderation, at most once every 30 days.
@@ -142,21 +152,7 @@ meRoutes.patch("/profile", async (c) => {
   if (body.notifyPapers !== undefined) patch.notifyPapers = body.notifyPapers;
   if (body.notifyDaily !== undefined) patch.notifyDaily = body.notifyDaily;
 
-  if (body.firstName || body.surname) {
-    const first = body.firstName ?? user.firstName ?? "";
-    const last = body.surname ?? user.surname ?? "";
-    const full = `${first} ${last}`.trim();
-    if (!NAME_RE.test(first) || !NAME_RE.test(last)) fail(422, "Use letters only, as your name appears on your school ID");
-    if (!user.displayName) {
-      if (BLOCKED.test(full)) fail(422, "Use your real name. Nicknames aren't allowed on leaderboards.");
-      Object.assign(patch, { firstName: first, surname: last, displayName: full });
-    } else if (full !== user.displayName) {
-      if (user.nameChangedAt && Date.now() - user.nameChangedAt.getTime() < 30 * 864e5) {
-        fail(429, "You can change your name once every 30 days");
-      }
-      Object.assign(patch, { pendingDisplayName: full, nameChangedAt: new Date() });
-    }
-  }
+  Object.assign(patch, nameChange(user, body.firstName, body.surname));
 
   if (body.courseIds && user.onboarded) {
     // After setup the list can only shrink here; new courses go through POST /me/courses, which holds the limit.
@@ -173,13 +169,72 @@ meRoutes.patch("/profile", async (c) => {
   }
 
   const merged = { ...user, ...patch };
-  if (merged.institutionId && merged.departmentId && merged.displayName && (body.courseIds?.length ?? 1) > 0) patch.onboarded = true;
+  if (merged.institutionId && merged.departmentId && merged.displayName && (body.courseIds?.length ?? 1) > 0) {
+    patch.onboarded = true;
+    // The old university-only setup comes through here.
+    if (!user.path) patch.path = "university";
+  }
 
   const [updated] = Object.keys(patch).length
     ? await db.update(users).set(patch).where(eq(users.id, user.id)).returning()
     : [user];
   return c.json(await profile(updated));
 });
+
+/**
+ * POST /me/setup — the whole setup in one go, on any of the three paths: where they study, their
+ * courses, their name, and optionally a partner code and whether their centre may see their scores.
+ */
+meRoutes.post("/setup", async (c) => {
+  const user = c.get("user");
+  const body = parse(PathBody, await c.req.json());
+  const placement = await placementFor(body);
+  const names = nameChange(user, body.firstName, body.surname);
+  if (!user.displayName && !names.displayName) fail(422, "Add your first name and surname");
+  // A typed code is checked before anything is saved, so a wrong one doesn't leave setup half done.
+  // A remembered link that has gone stale (the partner paused) mustn't block setup, so it's skipped.
+  if (body.partnerCode && !user.partnerId) {
+    const source = body.partnerSource ?? "code";
+    const p = await partnerByCode(body.partnerCode);
+    if (source === "code" && (!p || p.status !== "live")) fail(404, "We couldn't find that code. Check it with your centre.");
+    if (p?.status === "live") await attachPartner(user, body.partnerCode, source).catch((e) => (source === "code" ? Promise.reject(e) : null));
+  }
+  const share = body.shareScores === undefined ? {} : { shareScores: body.shareScores, shareDecidedAt: new Date() };
+  const updated = await savePlacement(user.id, placement, { ...names, ...share, onboarded: true });
+  return c.json(await profile(updated));
+});
+
+/** POST /me/path — Settings › What I'm preparing for. Same as setup without the name. Courses are replaced. */
+meRoutes.post("/path", async (c) => {
+  const user = c.get("user");
+  const body = parse(PathBody, await c.req.json());
+  if (!user.onboarded) fail(409, "Finish setup first");
+  const updated = await savePlacement(user.id, await placementFor(body), {});
+  return c.json(await profile(updated));
+});
+
+/** POST /me/partner — join a centre or ambassador by link or code. Once, and only before the first payment. */
+meRoutes.post("/partner", async (c) => {
+  const body = parse(z.object({ code: z.string().trim().min(2).max(30), source: z.enum(["link", "code"]).default("code") }), await c.req.json());
+  const p = await attachPartner(c.get("user"), body.code, body.source);
+  return c.json({ partner: { name: p.name, area: p.area, kind: p.kind, initials: initials(p.name) } }, 201);
+});
+
+/** POST /me/share-scores — may the centre see this student's scores? Can be switched off any time. */
+meRoutes.post("/share-scores", async (c) => {
+  const { share } = parse(z.object({ share: z.boolean() }), await c.req.json());
+  const [u] = await db.update(users).set({ shareScores: share, shareDecidedAt: new Date() }).where(eq(users.id, c.get("user").id)).returning({ shareScores: users.shareScores });
+  return c.json({ shareScores: u.shareScores });
+});
+
+/** GET /me/scorecard?course= — the student's own record, the same one their centre and IntelQA see. */
+meRoutes.get("/scorecard", async (c) => {
+  const course = c.req.query("course");
+  return c.json(await scorecard(c.get("user").id, { courseId: course && z.string().uuid().safeParse(course).success ? course : undefined }));
+});
+
+/** GET /me/attempts/:attemptId — one test, question by question. */
+meRoutes.get("/attempts/:attemptId", async (c) => c.json(await attemptDetail(c.get("user").id, c.req.param("attemptId"))));
 
 /** POST /me/courses — add a course after setup. At most MAX_ADDED_COURSES added courses at a time. */
 meRoutes.post("/courses", async (c) => {

@@ -8,12 +8,11 @@ import { signedUrl } from "../../lib/storage";
 import { checkFiles, formFiles, store } from "../../lib/upload-files";
 import { adminCourseIds, assertCourseAccess } from "../../middleware/admin";
 import { startCardMaking } from "../../services/card-maker";
-import { notify } from "../../services/notify";
-import { withFullAccess } from "../../services/premium";
+import { publishDeck } from "../../services/decks";
 import { hasCloze } from "@/shared/cards";
 import type { AppEnv, User } from "../../types";
 
-const { cardDecks, cards, courses, users, userCourses } = schema;
+const { cardDecks, cards, courses, users } = schema;
 
 export const adminCardRoutes = new Hono<AppEnv>();
 
@@ -86,8 +85,24 @@ adminCardRoutes.get("/:id", async (c) => {
     .orderBy(asc(cards.position), asc(cards.createdAt));
   const files = await Promise.all(d.files.map(async (f) => ({ name: f.name, url: await signedUrl(env.STORAGE_BUCKET_UPLOADS, f.path).catch(() => null) })));
   const stuck = stalled(d);
+  const [partner] = d.partnerId ? await db.select({ name: schema.partners.name }).from(schema.partners).where(eq(schema.partners.id, d.partnerId)) : [];
+  const [uploader] = await db.select({ name: users.displayName }).from(users).where(eq(users.id, d.createdBy));
   return c.json({
-    deck: { id: d.id, title: d.title, status: stuck ? "failed" : d.status, progress: d.progress, log: d.log, error: stuck ? "This stopped before it finished. Try again." : d.error, publishedAt: d.publishedAt },
+    deck: {
+      id: d.id,
+      title: d.title,
+      status: stuck ? "failed" : d.status,
+      progress: d.progress,
+      log: d.log,
+      error: stuck ? "This stopped before it finished. Try again." : d.error,
+      publishedAt: d.publishedAt,
+      source: d.source,
+      reviewStatus: d.reviewStatus,
+      adminComment: d.adminComment,
+      dupesRemoved: d.dupesRemoved,
+      partnerName: partner?.name ?? null,
+      uploader: uploader?.name ?? null,
+    },
     course,
     files,
     cards: list,
@@ -104,18 +119,8 @@ adminCardRoutes.patch("/:id", async (c) => {
 /** POST /admin/cards/:id/publish — the admin has read the cards. Students hear about a deck once. */
 adminCardRoutes.post("/:id/publish", async (c) => {
   const d = await deckFor(c.get("user"), c.req.param("id"));
-  if (d.status === "processing") fail(409, "The cards are still being made");
-  if (d.status === "published") return c.json({ ok: true, told: 0 });
-  const n = await db.$count(cards, eq(cards.deckId, d.id));
-  if (!n) fail(422, "Add at least one card first");
-  await db.update(cardDecks).set({ status: "published", error: null, publishedAt: d.publishedAt ?? new Date(), updatedAt: new Date() }).where(eq(cardDecks.id, d.id));
-  if (d.publishedAt) return c.json({ ok: true, told: 0 });
-
-  const [course] = await db.select({ code: courses.code }).from(courses).where(eq(courses.id, d.courseId));
-  const enrolled = (await db.select({ id: userCourses.userId }).from(userCourses).where(eq(userCourses.courseId, d.courseId))).map((r) => r.id);
-  const told = await withFullAccess(enrolled);
-  await notify(told, { kind: "paper", title: `New flashcards: ${course.code}`, body: `${d.title} · ${n} card${n === 1 ? "" : "s"} to revise.`, url: `/study?course=${d.courseId}` });
-  return c.json({ ok: true, told: told.length });
+  const { told } = await publishDeck(d);
+  return c.json({ ok: true, told });
 });
 
 /** POST /admin/cards/:id/unpublish — hides the deck. Students' progress is kept for when it returns. */

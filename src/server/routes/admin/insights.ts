@@ -65,12 +65,16 @@ adminInsightRoutes.get("/dashboard", async (c) => {
   const week = lagosWeekStart();
   const lastWeek = new Date(week.getTime() - 7 * 864e5);
 
-  const [counts] = await db.execute<{ in_review: number; failed: number; reports: number; live: number }>(sql`
+  const [counts] = await db.execute<{ in_review: number; failed: number; reports: number; live: number; notes: number; moderation: number }>(sql`
     select
       (select count(*)::int from uploads where status = 'in_review' and course_id in ${courses}) as in_review,
       (select count(*)::int from uploads where status = 'failed' and course_id in ${courses}) as failed,
       (select count(distinct r.question_id)::int from question_reports r join questions q on q.id = r.question_id where r.status = 'open' and q.course_id in ${courses}) as reports,
-      (select count(*)::int from questions where status = 'approved' and not auto_hidden and course_id in ${courses}) as live
+      (select count(*)::int from questions where status = 'approved' and not auto_hidden and course_id in ${courses}) as live,
+      (select count(*)::int from card_decks where status = 'in_review' and coalesce(review_status, 'in_review') = 'in_review' and course_id in ${courses}) as notes,
+      ${user.role === "super_admin"
+        ? sql`(select count(*)::int from attempts where flagged and review_status = 'pending') + (select count(*)::int from users where pending_display_name is not null)`
+        : sql`0`} as moderation
   `);
 
   const [stats] = await db.execute<Record<string, number>>(sql`
@@ -83,14 +87,17 @@ adminInsightRoutes.get("/dashboard", async (c) => {
       (select round(avg(greatest(score,0) / nullif(max_score,0) * 100)) from attempts where submitted_at >= ${lastWeek.toISOString()}::timestamptz and submitted_at < ${week.toISOString()}::timestamptz and course_id in ${courses}) as avg_score_prev
   `);
 
-  const recent = await db.execute<{ id: string; code: string; session: string; status: string; created_at: Date; pages: number; error: string | null }>(sql`
-    select u.id, c.code, u.session, u.status, u.created_at, jsonb_array_length(u.files) as pages, u.error
-    from uploads u join courses c on c.id = u.course_id
+  const recent = await db.execute<{ id: string; code: string; session: string; status: string; created_at: Date; pages: number; error: string | null; uploaded_by: string | null; exam_type: string; questions: number; flagged: number }>(sql`
+    select u.id, c.code, u.session, u.status, u.created_at, jsonb_array_length(u.files) as pages, u.error,
+      us.display_name as uploaded_by, u.exam_type,
+      (select count(*)::int from questions q where q.source_upload_id = u.id) as questions,
+      (select count(*)::int from questions q where q.source_upload_id = u.id and jsonb_array_length(q.flags) > 0) as flagged
+    from uploads u join courses c on c.id = u.course_id left join users us on us.id = u.uploaded_by
     where u.course_id in ${courses} order by u.created_at desc limit 5
   `);
 
   return c.json({
-    waiting: { inReview: num(counts.in_review), failed: num(counts.failed), reports: num(counts.reports), liveQuestions: num(counts.live) },
+    waiting: { inReview: num(counts.in_review), failed: num(counts.failed), reports: num(counts.reports), liveQuestions: num(counts.live), notes: num(counts.notes), moderation: num(counts.moderation) },
     week: Object.fromEntries(Object.entries(stats).map(([k, v]) => [k, num(v)])),
     recentUploads: Array.from(recent),
     suspectKeys: await suspectKeys(courses, 3),

@@ -1,53 +1,102 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
-import { Header, ago } from "@/components/admin/kit";
-import { Button } from "@/components/ui/button";
+import { ErrorLine, Filters, Header, Hero, LoadError, Page, errText } from "@/components/admin/kit";
+import { Skeleton, Tag } from "@/components/ui/kit";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { MathText } from "@/components/ui/math-text";
 
-type Report = { questionId: string; n: number; reasons: string[]; notes: string[]; latest: string; text: string; autoHidden: boolean; courseCode: string };
-const REASON: Record<string, string> = { wrong_key: "Wrong answer key", unclear_explanation: "Explanation unclear", typo: "Typo", other: "Something else" };
+type Report = {
+  questionId: string;
+  n: number;
+  reasons: string[];
+  /** Per-reason counts, when the server sends them. */
+  reasonCounts?: Record<string, number>;
+  notes: string[];
+  latest: string;
+  text: string;
+  autoHidden: boolean;
+  courseCode: string;
+  number?: number | null;
+};
+const REASON: Record<string, string> = { wrong_key: "The answer is wrong", unclear_explanation: "Explanation", typo: "A typo or missing option", other: "Something else" };
+type Tab = "open" | "resolved" | "dismissed";
 
-/** F17: grouped by question, most-reported first. */
+/** K22: reported questions, most-reported first. */
 export default function Reports() {
-  const [status, setStatus] = useState<"open" | "resolved" | "dismissed">("open");
-  const { data, reload } = useApi<{ reports: Report[] }>(`/admin/questions/reports/queue?status=${status}`);
+  const [status, setStatus] = useState<Tab>("open");
+  const { data, error, reload } = useApi<{ reports: Report[] }>(`/admin/questions/reports/queue?status=${status}`);
+  const open = useApi<{ reports: Report[] }>("/admin/questions/reports/queue?status=open");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const openCount = open.data?.reports.length;
+
+  async function dismiss(id: string) {
+    setBusy(id);
+    setErr(null);
+    try {
+      await api(`/admin/questions/${id}/reports/dismiss`, { method: "POST" });
+      reload();
+      open.reload();
+    } catch (e) {
+      setErr(errText(e));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const reasonLine = (r: Report) => {
+    const parts = r.reasons.map((x) => `${REASON[x] ?? x}${r.reasonCounts?.[x] != null ? `, ${r.reasonCounts[x]}` : ""}`);
+    return `${r.n} report${r.n === 1 ? "" : "s"}. ${parts.join(". ")}${parts.length ? "." : ""}`;
+  };
+
   return (
     <>
-      <Header title="Reports">
-        <div className="flex rounded-[10px] bg-raised p-[3px]" role="tablist">
-          {(["open", "resolved", "dismissed"] as const).map((s) => (
-            <button key={s} role="tab" aria-selected={status === s} onClick={() => setStatus(s)} className={`rounded-lg px-3 py-1.5 text-[13px] capitalize ${status === s ? "bg-surface font-semibold shadow-card" : "text-ink2"}`}>{s}</button>
-          ))}
-        </div>
-      </Header>
-      <main className="flex flex-col gap-4 px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
-        {data?.reports.map((r) => {
-          const heavy = r.n >= 3;
-          return (
-            <div key={r.questionId} className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-line bg-surface px-4 py-5 md:flex-nowrap md:px-7">
-              <span className={`flex h-[52px] w-[52px] flex-none flex-col items-center justify-center rounded-[14px] ${heavy ? "bg-bad text-white" : r.n === 2 ? "bg-flag-tint text-flag-text" : "bg-raised"}`}>
-                <strong className="font-display text-xl leading-none">{r.n}</strong>
-                <span className="font-mono text-[9.5px]">REPORT{r.n === 1 ? "" : "S"}</span>
-              </span>
-              <div className="flex min-w-0 flex-1 basis-[200px] flex-col gap-1 md:basis-auto">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-mono text-xs text-ink3">{r.courseCode}</span>
-                  {r.autoHidden && <span className="rounded-md bg-bad-tint px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-bad-text">AUTO-HIDDEN</span>}
-                  <span className="text-xs text-ink3">{r.reasons.map((x) => REASON[x] ?? x).join(" · ")} · {ago(r.latest)}</span>
+      <Header title="Reports" />
+      <Page>
+        <Filters
+          value={status}
+          onChange={setStatus}
+          options={[
+            { value: "open", label: openCount != null ? `Open, ${openCount}` : "Open" },
+            { value: "resolved", label: "Fixed" },
+            { value: "dismissed", label: "Dismissed" },
+          ]}
+        />
+        {err && <ErrorLine>{err}</ErrorLine>}
+        {error && !data ? (
+          <LoadError onRetry={reload} />
+        ) : !data ? (
+          <div className="flex flex-col gap-4">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-[112px] w-full rounded-[20px]" />)}</div>
+        ) : !data.reports.length ? (
+          <Hero glyph="check" title={status === "open" ? "No open reports" : status === "resolved" ? "Nothing fixed yet" : "Nothing dismissed"}>
+            When a student reports a question, it shows up here with their reasons.
+          </Hero>
+        ) : (
+          <ul className="flex flex-col gap-4">
+            {data.reports.map((r) => (
+              <li key={r.questionId} className="flex flex-col gap-4 rounded-[20px] border-[1.5px] border-line bg-surface px-5 py-5 md:flex-row md:items-center lg:px-6">
+                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[14px] font-bold">{r.courseCode}{r.number ? `, question ${r.number}` : ""}</span>
+                    {r.autoHidden && <Tag tone="bad">Hidden by reports</Tag>}
+                  </div>
+                  <strong className="text-[18px] leading-snug lg:text-[19px]"><MathText text={r.text} /></strong>
+                  <span className="text-[14px] text-ink2">{reasonLine(r)}</span>
+                  {r.notes[0] && <span className="truncate text-[14px] text-ink3">“{r.notes[0]}”{r.notes.length > 1 ? ` and ${r.notes.length - 1} more` : ""}</span>}
                 </div>
-                <span className="truncate text-sm font-semibold"><MathText text={r.text} /></span>
-                {r.notes[0] && <span className="truncate text-[13px] text-ink2">“{r.notes[0]}”{r.notes.length > 1 ? ` and ${r.notes.length - 1} more` : ""}</span>}
-              </div>
-              {status === "open" && <Button kind="ghost" size="sm" onClick={async () => { await api(`/admin/questions/${r.questionId}/reports/dismiss`, { method: "POST" }); reload(); }}>Dismiss</Button>}
-              <Link href={`/admin/bank/question?id=${r.questionId}`} className="flex h-9 items-center rounded-[10px] border-[1.5px] border-line px-3 text-sm font-semibold">Open &amp; fix</Link>
-            </div>
-          );
-        })}
-        {data && !data.reports.length && <span className="p-6 text-sm text-ink2">No {status} reports.</span>}
-      </main>
+                <div className="flex flex-none gap-2.5">
+                  {status === "open" && (
+                    <Button kind="secondary" size="md" className="h-12" loading={busy === r.questionId} working="Dismissing" onClick={() => dismiss(r.questionId)}>Dismiss</Button>
+                  )}
+                  <ButtonLink href={`/admin/bank/question?id=${r.questionId}`} size="md" className="h-12">Open and fix</ButtonLink>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Page>
     </>
   );
 }

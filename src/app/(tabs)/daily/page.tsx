@@ -3,12 +3,16 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useApi } from "@/lib/use-api";
 import { useAuth } from "@/lib/auth";
+import { useOnline } from "@/lib/use-online";
 import { startOnline } from "@/lib/start";
 import type { ApiError } from "@/lib/api";
-import type { Board } from "@/lib/types";
-import { AppBar, Banner, Card, fmtClock } from "@/components/ui/kit";
+import { isPremiumError } from "@/lib/premium";
+import type { Board, Home } from "@/lib/types";
+import { Banner, Skeleton } from "@/components/ui/kit";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { BackBar, StatBox, StatePage, courseName, type MeMore } from "@/components/practice/ui";
+import { DailyResult } from "@/components/practice/daily";
 
 export default function DailyPage() {
   return (
@@ -18,76 +22,104 @@ export default function DailyPage() {
   );
 }
 
-/** B21 before playing, A29 after. */
+/** D10 before playing, D11 after. */
 function Daily() {
   const courseId = useSearchParams().get("course") ?? "";
   const { me } = useAuth();
+  const online = useOnline();
   const router = useRouter();
-  const { data } = useApi<Board>(courseId ? `/leaderboard?board=daily&course=${courseId}` : null);
+  const board = useApi<Board>(courseId && online ? `/leaderboard?board=daily&course=${courseId}` : null);
+  const { data: home } = useApi<Home>("/me/home");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [now] = useState(() => Date.now());
-  const code = me?.courses.find((c) => c.id === courseId)?.code ?? "";
-  const date = new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).toUpperCase();
-  const left = data?.resetsAt ? (Date.parse(data.resetsAt) - now) / 1000 : 0;
+  const course = me?.courses.find((c) => c.id === courseId);
+  const name = course ? courseName(course, (me as MeMore | null)?.path) : "";
+  const mine = home?.daily?.courseId === courseId ? home.daily.mine : null;
 
-  if (data?.me) {
+  if (!online) {
     return (
-      <>
-        <AppBar title="Daily challenge" sub={`${code} · ${date}`} />
-        <main className="flex flex-1 flex-col gap-5 px-5">
-          <div className="flex flex-col gap-1.5 rounded-[22px] bg-accent p-7 text-on-accent">
-            <span className="font-mono text-[11px] font-bold tracking-wide opacity-85">TODAY&apos;S RESULT</span>
-            <div className="flex items-baseline gap-2.5">
-              <strong className="font-display text-[56px] leading-none font-extrabold">{data.me.value}/10</strong>
-              <span className="font-mono text-sm">in {fmtClock(data.me.extra ?? 0)}</span>
-            </div>
-            <span className="text-[15px]">#{data.me.rank} of {data.total.toLocaleString()} so far today</span>
-          </div>
-          <Card className="flex items-center gap-3 rounded-[18px] p-5">
-            <Icon name="clock" size={22} color="var(--ink2)" />
-            <span className="flex-1 text-sm text-ink2">Next challenge in <strong className="font-mono text-ink">{fmtClock(left)}</strong></span>
-          </Card>
-          <ButtonLink href="/ranks" kind="secondary" size="md" full>See the board</ButtonLink>
-        </main>
-      </>
+      <div className="px-6 lg:mx-auto lg:w-full lg:max-w-[720px] lg:px-0">
+        <StatePage head={<BackBar />} glyph="offline" title="No network" actions={<ButtonLink href="/practise" full className="lg:w-auto lg:flex-none">Practise saved papers</ButtonLink>}>
+          Today&apos;s challenge needs data, so everyone gets the same set.
+        </StatePage>
+      </div>
+    );
+  }
+  if (!board.data && board.loading) {
+    return (
+      <div className="flex flex-col gap-5 px-6 lg:mx-auto lg:w-full lg:max-w-[720px] lg:px-0" aria-busy="true" aria-label="Loading">
+        <BackBar />
+        <Skeleton className="h-4 w-1/3" />
+        <Skeleton className="h-28 w-4/5" />
+        <div className="flex gap-2.5"><Skeleton className="h-[84px] flex-1 rounded-[18px]" /><Skeleton className="h-[84px] flex-1 rounded-[18px]" /><Skeleton className="h-[84px] flex-1 rounded-[18px]" /></div>
+      </div>
+    );
+  }
+  if (!board.data) {
+    return (
+      <div className="px-6 lg:mx-auto lg:w-full lg:max-w-[720px] lg:px-0">
+        <StatePage head={<BackBar />} glyph="alert" title="This page did not load" actions={<Button full className="lg:w-auto lg:flex-none" onClick={board.reload}>Try again</Button>}>
+          Your streak is safe. Check your connection and try again.
+        </StatePage>
+      </div>
     );
   }
 
+  const data = board.data;
+  if (data.me) {
+    return (
+      <DailyResult
+        score={data.me.value}
+        rank={data.me.rank}
+        players={data.total}
+        seconds={data.me.extra ?? null}
+        resetsAt={data.resetsAt ?? home?.daily?.resetsAt ?? null}
+        reviewHref={mine?.attemptId ? `/review?id=${mine.attemptId}&filter=all` : null}
+      />
+    );
+  }
+
+  const started = mine && mine.score == null;
   return (
-    <>
-      <AppBar title="Daily challenge" sub={`${code} · ${date}`} lead="close" />
-      <main className="flex flex-1 flex-col gap-8 px-[22px] pt-2.5">
-        <div className="flex flex-col gap-4 rounded-3xl bg-highlighter p-8 text-exam-ink">
-          <Icon name="calendar" size={32} color="#15132B" />
-          <strong className="font-display text-[30px] leading-[1.05] font-extrabold">10 questions.<br />Same for everyone.</strong>
-          <span className="text-[15px] leading-snug">Ranked by score, then by time taken. You get one go today.</span>
-        </div>
-        <ul className="flex flex-col gap-4 text-sm text-ink2">
-          <li className="flex items-center gap-2.5"><Icon name="users" size={18} />{(data?.total ?? 0).toLocaleString()} played so far{data?.top[0] ? ` · best ${data.top[0].value}/10 in ${fmtClock(data.top[0].extra ?? 0)}` : ""}</li>
-          <li className="flex items-center gap-2.5"><Icon name="timer" size={18} />8 minutes max</li>
-          <li className="flex items-center gap-2.5"><Icon name="bolt" size={18} />Counts toward your streak</li>
-        </ul>
-        {err && <Banner tone="bad" icon="alert">{err}</Banner>}
-      </main>
-      <div className="px-[22px] pt-3 pb-5">
-        <Button
-          full
-          loading={busy}
-          onClick={async () => {
-            setBusy(true);
-            setErr(null);
-            try {
-              router.push(await startOnline({ mode: "daily", courseId }));
-            } catch (e) {
-              setErr((e as ApiError).message);
-              setBusy(false);
-            }
-          }}
-        >
-          Start challenge
-        </Button>
+    <div className="flex flex-1 flex-col px-6 lg:mx-auto lg:w-full lg:max-w-[720px] lg:px-0">
+      <BackBar />
+      <span className="text-[15px] font-bold">Today&apos;s challenge</span>
+      <h1 className="pt-3 font-display text-[44px] leading-[1.02]">10 questions. Same for everyone.</h1>
+      <p className="pt-4 pb-6 text-[18px] leading-snug">{name ? `${name}. ` : ""}Ranked by score, then by time. You get one go today.</p>
+      <div className="flex gap-2.5">
+        <StatBox value={data.total.toLocaleString()} label="played so far" />
+        <StatBox value={data.top[0]?.value ?? "–"} label="best score" />
+        <StatBox value="8 min" label="at most" />
       </div>
-    </>
+      <div className="flex items-center gap-4 py-6">
+        <Icon name="flame" size={24} />
+        <strong className="text-[18px]">Counts toward your streak</strong>
+      </div>
+      {err && <Banner tone="bad" icon="alert">{err}</Banner>}
+      <div className="mt-auto pt-6 pb-6 lg:mt-0 lg:pb-0">
+        {started ? (
+          <ButtonLink href={`/session?id=${mine!.attemptId}`} full className="lg:w-[220px] lg:flex-none">Finish challenge</ButtonLink>
+        ) : (
+          <Button
+            full
+            loading={busy}
+            working="Opening"
+            className="lg:w-[220px] lg:flex-none"
+            onClick={async () => {
+              setBusy(true);
+              setErr(null);
+              try {
+                router.push(await startOnline({ mode: "daily", courseId }));
+              } catch (e) {
+                if (!isPremiumError(e)) setErr((e as ApiError).message);
+                setBusy(false);
+              }
+            }}
+          >
+            Start challenge
+          </Button>
+        )}
+      </div>
+    </div>
   );
 }

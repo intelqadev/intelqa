@@ -1,24 +1,11 @@
 "use client";
 import { useState } from "react";
-import { api, ApiError } from "@/lib/api";
-import { useApi } from "@/lib/use-api";
-import { longDate, naira } from "@/lib/premium";
-import { FREE, PREMIUM_PRICE_NAIRA } from "@/shared/game";
+import { api } from "@/lib/api";
 import { Gate } from "@/components/gate";
-import { Field, Header, Panel, Status, ago, inputCls } from "@/components/admin/kit";
-import { Banner, Dialog, Skeleton, useToast } from "@/components/ui/kit";
+import { Action, Cell, ErrorLine, Field, Header, Hero, LoadError, Page, Panel, Row, Select, Status, Table, TableSkeleton, dayMonth, errText, inputCls, naira } from "@/components/admin/kit";
+import { PATHS, planName, usePremium, type Grant, type Plan } from "@/components/admin/premium-bits";
+import { Banner, Dialog, useToast } from "@/components/ui/kit";
 import { Button } from "@/components/ui/button";
-
-type Plan = { id: string; name: string; priceNaira: number; endsOn: string; onSale: boolean; ended: boolean; paid: number; naira: number };
-type Data = {
-  limitsOn: boolean;
-  paymentsReady: boolean;
-  students: number;
-  plans: Plan[];
-  payments: { id: string; reference: string; amountNaira: number; status: "pending" | "paid" | "failed"; channel: string | null; note: string | null; createdAt: string; plan: string; student: string | null; contact: string | null }[];
-  grants: { id: string; source: "paystack" | "admin"; until: string; note: string | null; revokedAt: string | null; createdAt: string; student: string | null; contact: string | null }[];
-};
-type Run = (key: string, method: string, path: string, body?: unknown, ok?: string) => Promise<boolean>;
 
 export default function AdminPremiumPage() {
   return (
@@ -28,198 +15,272 @@ export default function AdminPremiumPage() {
   );
 }
 
-/** Semesters, the launch switch, payments and who has Premium. Super admins only. */
+/** K37 plans per path, K38 start charging, K40 give Premium by hand. Super admins only. */
 function AdminPremium() {
-  const { data, error, reload } = useApi<Data>("/admin/premium");
+  const { data, error, reload } = usePremium();
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [launch, setLaunch] = useState(false);
-  const [end, setEnd] = useState<Data["grants"][number] | null>(null);
+  const [give, setGive] = useState(false);
+  const [edit, setEdit] = useState<Plan | null>(null);
+  const [end, setEnd] = useState<Grant | null>(null);
   const toast = useToast();
 
-  const run: Run = async (key, method, path, body, ok) => {
+  /** Runs a change against /admin/premium; returns false (and shows why) when it fails. */
+  async function run(key: string, method: string, path: string, body?: unknown, ok?: string) {
     setBusy(key);
     setErr(null);
-    setLaunch(false);
-    setEnd(null);
     try {
       await api(`/admin/premium${path}`, { method, body });
       if (ok) toast.show(ok);
       reload();
       return true;
     } catch (e) {
-      setErr((e as ApiError).message);
+      setErr(errText(e));
       return false;
     } finally {
       setBusy(null);
     }
-  };
+  }
 
-  if (!data) return <><Header title="Premium" /><main className="px-5 sm:px-8 lg:px-12">{error ? <Banner tone="bad" icon="alert">{error.message}</Banner> : <Skeleton className="h-60 rounded-2xl" />}</main></>;
-  const onSale = data.plans.find((p) => p.onSale);
+  async function checkAll() {
+    const open = (data?.payments ?? []).filter((p) => p.status !== "paid");
+    setBusy("check");
+    setErr(null);
+    try {
+      for (const p of open) await api(`/admin/premium/payments/${p.reference}/check`, { method: "POST" });
+      toast.show("Checked with Paystack");
+      reload();
+    } catch (e) {
+      setErr(errText(e));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const header = (
+    <Header title="Premium">
+      <Button kind="secondary" size="md" className="h-12" disabled={!data} onClick={() => setGive(true)}>Give Premium</Button>
+      <Action href="/admin/premium/new" icon="plus">Add a plan</Action>
+    </Header>
+  );
+
+  if (!data) {
+    return (
+      <>
+        {header}
+        <Page>{error ? <LoadError onRetry={reload} /> : <TableSkeleton rows={4} />}</Page>
+      </>
+    );
+  }
+
+  const onSale = data.plans.some((p) => p.onSale);
+  const live = data.grants.filter((g) => !g.revokedAt && new Date(g.until) >= new Date());
+  const toFree = data.totalStudents != null ? Math.max(0, data.totalStudents - data.students) : null;
 
   return (
     <>
-      <Header title="Premium" />
-      <main className="flex flex-col gap-10 px-5 py-8 sm:px-8 lg:px-12">
-        {err && <Banner tone="bad" icon="alert">{err}</Banner>}
-
-        <Panel className="flex flex-col gap-5 p-6 lg:p-8">
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="flex min-w-[260px] flex-1 flex-col gap-1.5">
-              <strong className="font-display text-2xl">{data.limitsOn ? "Free limits are on" : "Free limits are off"}</strong>
-              <span className="text-[15px] leading-relaxed text-ink2">
-                {data.limitsOn
-                  ? `Free students get the daily quiz, the first quiz in each course and ${FREE.drillsPerDay} drills a day. ${data.students} ${data.students === 1 ? "person has" : "people have"} Premium.`
-                  : "Every student has every feature, and nobody is asked to pay."}
-              </span>
-            </div>
-            {data.limitsOn ? (
-              <Button kind="outline" size="md" loading={busy === "limits"} onClick={() => run("limits", "PATCH", "", { limitsOn: false }, "Everything is open to everyone")}>Turn limits off</Button>
-            ) : (
-              <Button size="md" disabled={!onSale} loading={busy === "limits"} onClick={() => setLaunch(true)}>Turn limits on</Button>
-            )}
+      {header}
+      <Page>
+        {err && <ErrorLine>{err}</ErrorLine>}
+        <div className="flex flex-wrap items-center gap-4 rounded-[20px] bg-raised px-5 py-4">
+          <div className="flex min-w-[220px] flex-1 flex-col gap-0.5">
+            <strong className="text-[18px]">{data.limitsOn ? "Free limits are on" : "Free limits are off"}</strong>
+            <span className="text-[15px] text-ink2">
+              {data.limitsOn ? `Students without Premium are on the free plan. ${data.students.toLocaleString()} ${data.students === 1 ? "person has" : "people have"} Premium.` : "Everyone has everything for now."}
+            </span>
           </div>
-          {!onSale && <Banner icon="info">Add a semester below and put it on sale first.</Banner>}
-          {!data.paymentsReady && <Banner tone="warn" icon="alert">Payments aren&apos;t connected: PAYSTACK_SECRET_KEY isn&apos;t set. Until it is, Premium can only be given by hand.</Banner>}
-        </Panel>
+          {data.limitsOn ? (
+            <Button kind="secondary" size="md" className="h-12" loading={busy === "limits"} onClick={() => run("limits", "PATCH", "", { limitsOn: false }, "Everything is open to everyone")}>Turn off</Button>
+          ) : (
+            <Button size="md" className="h-12" disabled={!onSale} onClick={() => setLaunch(true)}>Turn on</Button>
+          )}
+        </div>
+        {!onSale && !data.limitsOn && <Banner icon="info">Put a plan on sale before you turn the limits on.</Banner>}
+        {!data.paymentsReady && <Banner tone="warn" icon="report" title="Payments aren't connected">PAYSTACK_SECRET_KEY isn&apos;t set. Until it is, Premium can only be given by hand.</Banner>}
 
-        <section className="flex flex-col gap-4">
-          <span className="label">Semesters</span>
-          {data.plans.map((p) => <PlanRow key={p.id} p={p} busy={busy} run={run} />)}
-          <NewPlan busy={busy === "plan"} run={run} />
-        </section>
-
-        <section className="flex flex-col gap-4">
-          <span className="label">Give Premium by hand</span>
-          <Give plans={data.plans.filter((p) => !p.ended)} busy={busy === "give"} run={run} />
-        </section>
-
-        <section className="flex flex-col gap-4">
-          <span className="label">Who has Premium</span>
-          <Panel>
-            {data.grants.map((g) => {
-              const over = !!g.revokedAt || new Date(g.until) < new Date();
-              return (
-                <div key={g.id} className={`flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line2 px-5 py-4 text-sm last:border-0 ${over ? "opacity-60" : ""}`}>
-                  <span className="flex min-w-[200px] flex-1 flex-col"><strong>{g.student}</strong><span className="text-xs text-ink3">{g.contact}</span></span>
-                  <span className="text-ink2">{g.source === "paystack" ? "Paid" : `Given${g.note ? ` · ${g.note}` : ""}`}</span>
-                  <span className="text-ink2">{g.revokedAt ? "Ended early" : `Until ${longDate(g.until)}`}</span>
-                  {!over && <Button kind="dangerGhost" size="sm" disabled={!!busy} onClick={() => setEnd(g)}>End now</Button>}
-                </div>
-              );
-            })}
-            {!data.grants.length && <span className="block p-6 text-sm text-ink2">Nobody yet.</span>}
-          </Panel>
-        </section>
-
-        <section className="flex flex-col gap-4">
-          <span className="label">Latest payments</span>
-          <Panel>
-            {data.payments.map((p) => (
-              <div key={p.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line2 px-5 py-4 text-sm last:border-0">
-                <span className="flex min-w-[200px] flex-1 flex-col"><strong>{p.student}</strong><span className="font-mono text-xs break-all text-ink3">{p.reference}</span></span>
-                <span>{naira(p.amountNaira)}</span>
-                <span className="text-ink2">{ago(p.createdAt)}</span>
-                <Status s={p.status === "paid" ? "approved" : p.status === "failed" ? "failed" : "draft"}>{p.status.toUpperCase()}</Status>
-                {p.status !== "paid" && <Button kind="outline" size="sm" loading={busy === p.id} disabled={!data.paymentsReady} onClick={() => run(p.id, "POST", `/payments/${p.reference}/check`, undefined, "Checked with Paystack")}>Check again</Button>}
-                {p.note && <span className="w-full text-xs text-ink3">{p.note}</span>}
-              </div>
+        {!data.plans.length ? (
+          <Hero glyph="gem" title="Add your first plan" action={<Action href="/admin/premium/new">Add a plan</Action>}>
+            One plan is on sale per path: a semester, a UTME year or an exam diet.
+          </Hero>
+        ) : (
+          <Table cols={[{ label: "Plan" }, { label: "Path" }, { label: "Price", align: "right" }, { label: "Ends" }, { label: "Paid", align: "right" }, { label: "Total", align: "right" }, { label: "Status" }]} minWidth={820}>
+            {data.plans.map((p) => (
+              <Row key={p.id} onClick={() => setEdit(p)} label={`Edit ${planName(p)}`}>
+                <Cell strong>{planName(p)}</Cell>
+                <Cell>{PATHS[p.path ?? "university"].label}</Cell>
+                <Cell align="right">{naira(p.priceNaira)}</Cell>
+                <Cell>{dayMonth(p.endsOn)}</Cell>
+                <Cell align="right">{p.paid.toLocaleString()}</Cell>
+                <Cell align="right">{naira(p.naira)}</Cell>
+                <Cell><Status s={p.ended ? "ended" : p.onSale ? "on" : "draft"}>{p.ended ? "Ended" : p.onSale ? "On sale" : "Draft"}</Status></Cell>
+              </Row>
             ))}
-            {!data.payments.length && <span className="block p-6 text-sm text-ink2">No payments yet.</span>}
-          </Panel>
-        </section>
-      </main>
+          </Table>
+        )}
 
-      <Dialog open={launch} onClose={() => setLaunch(false)} label="Turn limits on?">
-        <strong className="font-display text-2xl leading-tight">Start charging for Premium?</strong>
-        <span className="text-[15px] leading-relaxed text-ink2">
-          Every student without Premium moves to the free plan straight away. {onSale && `They can buy ${onSale.name} for ${naira(onSale.priceNaira)}.`} They aren&apos;t sent a message about it.
-        </span>
-        {!data.paymentsReady && <Banner tone="bad" icon="alert">Payments aren&apos;t connected, so nobody can buy it yet.</Banner>}
-        <Button full onClick={() => run("limits", "PATCH", "", { limitsOn: true }, "Free limits are on")}>Turn limits on</Button>
-        <Button kind="ghost" full onClick={() => setLaunch(false)}>Not yet</Button>
+        <div className="grid items-start gap-5 lg:grid-cols-2 lg:gap-6">
+          <Panel title="Latest payments">
+            {!data.payments.length ? (
+              <p className="text-[15px] text-ink2">No payments yet.</p>
+            ) : (
+              <>
+                <Table cols={[{ label: "Student" }, { label: "Amount", align: "right" }, { label: <span className="sr-only">Status</span> }]} minWidth={360}>
+                  {data.payments.slice(0, 8).map((p) => (
+                    <Row key={p.id}>
+                      <Cell strong>
+                        {p.student}
+                        {p.note && <span className="block text-[13px] font-normal text-ink3">{p.note}</span>}
+                      </Cell>
+                      <Cell align="right">{naira(p.amountNaira)}</Cell>
+                      <Cell><Status s={p.status === "paid" ? "paid" : p.status === "failed" ? "failed" : "unverified"}>{p.status === "paid" ? "Paid" : p.status === "failed" ? "Failed" : "Checking"}</Status></Cell>
+                    </Row>
+                  ))}
+                </Table>
+                {data.payments.some((p) => p.status !== "paid") && (
+                  <Button kind="secondary" full size="md" className="h-12" loading={busy === "check"} working="Checking" disabled={!data.paymentsReady} onClick={checkAll}>Check again</Button>
+                )}
+              </>
+            )}
+          </Panel>
+          <Panel title="Who has Premium">
+            {!live.length ? (
+              <p className="text-[15px] text-ink2">Nobody yet.</p>
+            ) : (
+              <Table cols={[{ label: "Student" }, { label: "Until" }, { label: <span className="sr-only">End</span> }]} minWidth={360}>
+                {live.slice(0, 12).map((g) => (
+                  <Row key={g.id}>
+                    <Cell strong>{g.student}</Cell>
+                    <Cell>{dayMonth(g.until)}{g.source === "admin" ? ", given" : ""}</Cell>
+                    <Cell align="right">
+                      <button type="button" onClick={() => setEnd(g)} className="h-11 rounded-[10px] px-2 text-[14px] font-bold whitespace-nowrap hover:bg-raised">End now</button>
+                    </Cell>
+                  </Row>
+                ))}
+              </Table>
+            )}
+          </Panel>
+        </div>
+      </Page>
+
+      <Dialog open={launch} onClose={() => setLaunch(false)} label="Start charging for Premium?">
+        <h2 className="font-display text-[26px] leading-tight font-extrabold tracking-[-0.02em]">Start charging for Premium?</h2>
+        <p className="text-[16px] leading-relaxed">
+          Every student without Premium moves to the free plan straight away.{toFree != null ? ` That is ${toFree.toLocaleString()} ${toFree === 1 ? "person" : "people"} today.` : ""}
+        </p>
+        {!data.paymentsReady && <Banner tone="bad" icon="report">Payments aren&apos;t connected, so nobody can buy it yet.</Banner>}
+        <div className="flex items-center gap-2">
+          <Button size="md" className="h-12" loading={busy === "limits"} onClick={async () => { if (await run("limits", "PATCH", "", { limitsOn: true }, "Free limits are on")) setLaunch(false); }}>Start charging</Button>
+          <Button kind="quiet" size="md" className="h-12" onClick={() => setLaunch(false)}>Not yet</Button>
+        </div>
       </Dialog>
+
+      {give && <GiveDialog plans={data.plans.filter((p) => !p.ended)} onClose={() => setGive(false)} onDone={(name) => { setGive(false); toast.show("Premium given", name ? `${name} gets a message that Premium is on.` : undefined); reload(); }} />}
+      {edit && <EditPlan plan={edit} onClose={() => setEdit(null)} onDone={(msg) => { setEdit(null); toast.show(msg); reload(); }} />}
+
       <Dialog open={!!end} onClose={() => setEnd(null)} label="End Premium?">
-        <strong className="font-display text-2xl leading-tight">End {end?.student}&apos;s Premium?</strong>
-        <span className="text-[15px] leading-relaxed text-ink2">They go back to the free plan now.{end?.source === "paystack" ? " This doesn't refund them: do that in Paystack." : ""}</span>
-        <Button kind="danger" full onClick={() => end && run("end", "DELETE", `/grants/${end.id}`, undefined, "Premium ended")}>End Premium</Button>
-        <Button kind="ghost" full onClick={() => setEnd(null)}>Cancel</Button>
+        <h2 className="font-display text-[26px] leading-tight font-extrabold tracking-[-0.02em]">End {end?.student}&apos;s Premium?</h2>
+        <p className="text-[16px] leading-relaxed text-ink2">They go back to the free plan now.{end?.source === "paystack" ? " This doesn't refund them: do that in Paystack." : ""}</p>
+        <div className="flex items-center gap-2">
+          <Button kind="danger" size="md" className="h-12" loading={busy === "end"} onClick={async () => { if (end && (await run("end", "DELETE", `/grants/${end.id}`, undefined, "Premium ended"))) setEnd(null); }}>End Premium</Button>
+          <Button kind="quiet" size="md" className="h-12" onClick={() => setEnd(null)}>Cancel</Button>
+        </div>
       </Dialog>
       {toast.node}
     </>
   );
 }
 
-function PlanRow({ p, busy, run }: { p: Plan; busy: string | null; run: Run }) {
-  const [editing, setEditing] = useState(false);
-  const [price, setPrice] = useState(String(p.priceNaira));
-  const [endsOn, setEndsOn] = useState(p.endsOn);
-  return (
-    <Panel className={`flex flex-col gap-5 p-5 ${p.ended ? "opacity-60" : ""}`}>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-        <span className="flex min-w-[220px] flex-1 flex-col gap-0.5"><strong className="text-[15px]">{p.name}</strong><span className="text-ink2">{naira(p.priceNaira)} · {p.ended ? "ended" : "until"} {longDate(p.endsOn)}</span></span>
-        <span className="text-ink2">{p.paid} paid · {naira(p.naira)}</span>
-        {p.onSale && <Status s="live">ON SALE</Status>}
-        {!p.ended && <Button kind="ghost" size="sm" onClick={() => setEditing(!editing)}>{editing ? "Close" : "Edit"}</Button>}
-        {!p.ended && <Button kind={p.onSale ? "outline" : "primary"} size="sm" loading={busy === p.id} onClick={() => run(p.id, "PATCH", `/plans/${p.id}`, { onSale: !p.onSale })}>{p.onSale ? "Take off sale" : "Put on sale"}</Button>}
-      </div>
-      {editing && (
-        <form className="flex flex-wrap items-end gap-4" onSubmit={async (e) => { e.preventDefault(); if (await run(`edit-${p.id}`, "PATCH", `/plans/${p.id}`, { priceNaira: Number(price), endsOn }, "Semester updated")) setEditing(false); }}>
-          <Field label="Price (₦)"><input type="number" min={100} max={50000} required value={price} onChange={(e) => setPrice(e.target.value)} className={`${inputCls} w-36`} /></Field>
-          <Field label="Last day"><input type="date" required value={endsOn} onChange={(e) => setEndsOn(e.target.value)} className={inputCls} /></Field>
-          <Button type="submit" size="md" loading={busy === `edit-${p.id}`}>Save</Button>
-          <span className="w-full text-xs text-ink3">A new price only affects new payments. A later last day extends everyone who already has this semester.</span>
-        </form>
-      )}
-    </Panel>
-  );
-}
-
-function NewPlan({ busy, run }: { busy: boolean; run: Run }) {
-  const [name, setName] = useState("");
-  const [price, setPrice] = useState(String(PREMIUM_PRICE_NAIRA));
-  const [endsOn, setEndsOn] = useState("");
-  return (
-    <form
-      className="flex flex-wrap items-end gap-4 rounded-[18px] border border-dashed border-line p-5"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (await run("plan", "POST", "/plans", { name, priceNaira: Number(price), endsOn }, "Semester added")) {
-          setName("");
-          setEndsOn("");
-        }
-      }}
-    >
-      <div className="min-w-[240px] flex-1"><Field label="Semester"><input required minLength={3} maxLength={80} placeholder="2026/2027 first semester" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} /></Field></div>
-      <Field label="Price (₦)"><input type="number" min={100} max={50000} required value={price} onChange={(e) => setPrice(e.target.value)} className={`${inputCls} w-36`} /></Field>
-      <Field label="Last day"><input type="date" required value={endsOn} onChange={(e) => setEndsOn(e.target.value)} className={inputCls} /></Field>
-      <Button type="submit" size="md" kind="outline" icon="plus" loading={busy}>Add semester</Button>
-    </form>
-  );
-}
-
-function Give({ plans, busy, run }: { plans: Plan[]; busy: boolean; run: Run }) {
+/** K40 */
+function GiveDialog({ plans, onClose, onDone }: { plans: Plan[]; onClose: () => void; onDone: (name: string | null) => void }) {
   const [contact, setContact] = useState("");
   const [picked, setPicked] = useState("");
   const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
   const planId = picked || (plans.find((p) => p.onSale) ?? plans[0])?.id || "";
-  if (!plans.length) return <span className="text-sm text-ink2">Add a semester first.</span>;
+
+  async function go() {
+    setBusy(true);
+    setErr(null);
+    try {
+      const r = await api<{ name: string | null }>("/admin/premium/grants", { method: "POST", body: { contact: contact.trim(), planId, note: note.trim() || undefined } });
+      onDone(r?.name ?? null);
+    } catch (e) {
+      setErr(errText(e));
+      setBusy(false);
+    }
+  }
+
   return (
-    <form
-      className="flex flex-wrap items-end gap-4 rounded-[18px] border border-line bg-surface p-5"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (await run("give", "POST", "/grants", { contact, planId, note: note || undefined }, "Premium given")) {
-          setContact("");
-          setNote("");
-        }
-      }}
-    >
-      <div className="min-w-[220px] flex-1"><Field label="Student's email or phone"><input required minLength={5} value={contact} onChange={(e) => setContact(e.target.value)} className={inputCls} /></Field></div>
-      <Field label="Semester"><select value={planId} onChange={(e) => setPicked(e.target.value)} className={inputCls}>{plans.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></Field>
-      <div className="min-w-[180px] flex-1"><Field label="Why (optional)"><input maxLength={200} placeholder="Bank transfer, course rep…" value={note} onChange={(e) => setNote(e.target.value)} className={inputCls} /></Field></div>
-      <Button type="submit" size="md" loading={busy}>Give Premium</Button>
-    </form>
+    <Dialog open onClose={onClose} label="Give Premium">
+      <h2 className="font-display text-[26px] leading-tight font-extrabold tracking-[-0.02em]">Give Premium</h2>
+      {!plans.length ? (
+        <p className="text-[16px] text-ink2">Add a plan first.</p>
+      ) : (
+        <>
+          <Field label="Email or phone"><input value={contact} onChange={(e) => setContact(e.target.value)} className={inputCls} autoFocus autoComplete="off" /></Field>
+          <Field label="Plan">
+            <Select value={planId} onChange={(e) => setPicked(e.target.value)}>
+              {plans.map((p) => <option key={p.id} value={p.id}>{planName(p)}</option>)}
+            </Select>
+          </Field>
+          <Field label="Reason"><input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder="Course rep" className={inputCls} /></Field>
+          <p className="text-[14px] text-ink2">They get a message that Premium is on.</p>
+        </>
+      )}
+      {err && <span className="text-[14px] font-semibold text-bad-text" role="alert">{err}</span>}
+      <div className="flex items-center gap-2">
+        <Button size="md" className="h-12" loading={busy} working="Giving" disabled={!plans.length || contact.trim().length < 5} onClick={go}>Give Premium</Button>
+        <Button kind="quiet" size="md" className="h-12" onClick={onClose}>Cancel</Button>
+      </div>
+    </Dialog>
+  );
+}
+
+/** Change a plan's price or last day, or put it on (or off) sale. */
+function EditPlan({ plan, onClose, onDone }: { plan: Plan; onClose: () => void; onDone: (msg: string) => void }) {
+  const [price, setPrice] = useState(String(plan.priceNaira));
+  const [endsOn, setEndsOn] = useState(plan.endsOn.slice(0, 10));
+  const [busy, setBusy] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+
+  async function patch(key: string, body: unknown, msg: string) {
+    setBusy(key);
+    setErr(null);
+    try {
+      await api(`/admin/premium/plans/${plan.id}`, { method: "PATCH", body });
+      onDone(msg);
+    } catch (e) {
+      setErr(errText(e));
+      setBusy(null);
+    }
+  }
+
+  return (
+    <Dialog open onClose={onClose} label={`Edit ${planName(plan)}`}>
+      <h2 className="font-display text-[26px] leading-tight font-extrabold tracking-[-0.02em]">{planName(plan)}</h2>
+      {plan.ended ? (
+        <p className="text-[16px] text-ink2">This plan has ended. {plan.paid.toLocaleString()} paid, {naira(plan.naira)} in all.</p>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Price" hint="₦100 to ₦50,000"><input type="number" inputMode="numeric" min={100} max={50000} value={price} onChange={(e) => setPrice(e.target.value)} className={inputCls} /></Field>
+            <Field label="Last day"><input type="date" value={endsOn} onChange={(e) => setEndsOn(e.target.value)} className={inputCls} /></Field>
+          </div>
+          <p className="text-[14px] text-ink2">A new price only affects new payments. A later last day extends everyone who already has this plan.</p>
+        </>
+      )}
+      {err && <span className="text-[14px] font-semibold text-bad-text" role="alert">{err}</span>}
+      <div className="flex flex-wrap items-center gap-2">
+        {!plan.ended && (
+          <>
+            <Button size="md" className="h-12" loading={busy === "save"} working="Saving" onClick={() => patch("save", { priceNaira: Number(price), endsOn }, "Plan saved")}>Save</Button>
+            <Button kind="secondary" size="md" className="h-12" loading={busy === "sale"} onClick={() => patch("sale", { onSale: !plan.onSale }, plan.onSale ? "Taken off sale" : "On sale")}>{plan.onSale ? "Take off sale" : "Put on sale"}</Button>
+          </>
+        )}
+        <Button kind="quiet" size="md" className="h-12" onClick={onClose}>{plan.ended ? "Close" : "Cancel"}</Button>
+      </div>
+    </Dialog>
   );
 }

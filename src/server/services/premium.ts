@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gt, gte, inArray, isNull, max, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, gte, inArray, isNull, max, ne, or, sql } from "drizzle-orm";
 import { db, schema } from "../db/client";
 import { env } from "../env";
 import { fail } from "../lib/http";
@@ -75,17 +75,26 @@ export async function explanationsOpen(user: User, a: { mode: string; quizId: st
   return !!a.quizId && (await freeQuizIds([a.courseId])).has(a.quizId);
 }
 
-/** The Premium part of GET /me. */
+/** The Premium part of GET /me, with the plan on sale to this student. */
 export async function premiumSummary(user: User) {
-  const a = await accessOf(user);
-  return { full: a.full, until: a.until, limitsOn: a.limitsOn, drillsLeft: a.full ? null : await drillsLeftToday(user.id) };
+  const [a, plan] = await Promise.all([accessOf(user), planFor(user)]);
+  return {
+    full: a.full,
+    until: a.until,
+    limitsOn: a.limitsOn,
+    drillsLeft: a.full ? null : await drillsLeftToday(user.id),
+    plan: plan ? { id: plan.id, label: planLabel(plan), priceNaira: plan.priceNaira, endsOn: plan.endsOn } : null,
+  };
 }
+
+export const planLabel = (p: { label: string | null; name: string }) => p.label || p.name;
 
 /* ── Semesters on sale ── */
 
 /** Access runs to the end of the semester's last day in Lagos. */
 export const planEnd = (p: { endsOn: string }) => new Date(`${p.endsOn}T23:59:59+01:00`);
 
+/** Any plan on sale. The launch switch needs one, or students would hit limits with nothing to buy. */
 export async function planOnSale() {
   const [p] = await db
     .select()
@@ -96,10 +105,50 @@ export async function planOnSale() {
   return p ?? null;
 }
 
+type PlanScope = { path: "university" | "jamb" | "professional"; institutionId: string | null };
+
+/** Which plans a student is shown: their path, and on the professional path their exam body. Students from before paths are university students. */
+export const planScopeOf = (user: Pick<User, "path" | "institutionId">): PlanScope => ({ path: user.path ?? "university", institutionId: user.institutionId });
+
+const inScope = (scope: PlanScope) =>
+  and(
+    eq(premiumPlans.path, scope.path),
+    scope.institutionId ? or(isNull(premiumPlans.institutionId), eq(premiumPlans.institutionId, scope.institutionId)) : isNull(premiumPlans.institutionId),
+  );
+
+/** The plan on sale to this student. A plan for their own exam body beats a path-wide one. */
+export async function planFor(user: Pick<User, "path" | "institutionId">) {
+  const scope = planScopeOf(user);
+  const [p] = await db
+    .select()
+    .from(premiumPlans)
+    .where(and(eq(premiumPlans.onSale, true), gte(premiumPlans.endsOn, lagosDate()), inScope(scope)))
+    .orderBy(sql`${premiumPlans.institutionId} is null`, desc(premiumPlans.createdAt))
+    .limit(1);
+  return p ?? null;
+}
+
+/** Plans on the student's path that run past a date: what they can renew into. */
+export async function plansAfter(user: Pick<User, "path" | "institutionId">, after: Date) {
+  const rows = await db
+    .select()
+    .from(premiumPlans)
+    .where(and(eq(premiumPlans.onSale, true), gte(premiumPlans.endsOn, lagosDate()), inScope(planScopeOf(user))))
+    .orderBy(asc(premiumPlans.endsOn));
+  return rows.filter((p) => planEnd(p) > after);
+}
+
 /** Payments need a Paystack key; a semester on sale isn't enough. */
 export const paymentsReady = () => !!env.PAYSTACK_SECRET_KEY;
 
-/** Takes every other semester off sale, so there's only ever one price in the app. */
+/** Takes the other plans for the same students off sale, so each student only ever sees one price. */
 export async function putOnSale(planId: string, onSale: boolean) {
-  await db.update(premiumPlans).set({ onSale: onSale ? sql`${premiumPlans.id} = ${planId}` : false }).where(onSale ? undefined : eq(premiumPlans.id, planId));
+  if (!onSale) {
+    await db.update(premiumPlans).set({ onSale: false }).where(eq(premiumPlans.id, planId));
+    return;
+  }
+  const [plan] = await db.select().from(premiumPlans).where(eq(premiumPlans.id, planId));
+  if (!plan) return;
+  const same = and(eq(premiumPlans.path, plan.path), plan.institutionId ? eq(premiumPlans.institutionId, plan.institutionId) : isNull(premiumPlans.institutionId));
+  await db.update(premiumPlans).set({ onSale: sql`${premiumPlans.id} = ${planId}` }).where(same);
 }
