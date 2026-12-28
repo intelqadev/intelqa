@@ -1,14 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Onest } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-// Display: condensed, heavy, set big and tight (Monument-style headlines).
-const shoulders = Big_Shoulders({ variable: "--font-shoulders", subsets: ["latin"], weight: "variable", axes: ["opsz"] });
-// Editorial serif for statements and pull quotes.
-const serif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
-const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["500", "700"] });
+// One family for everything, as in the redesign: Onest from heavy headlines down to table text.
+const onest = Onest({ variable: "--font-onest", subsets: ["latin"], weight: "variable" });
 
 export const metadata: Metadata = {
   title: { default: "IntelQA CBT", template: "%s · IntelQA" },
@@ -21,8 +17,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F3ECDF" },
-    { media: "(prefers-color-scheme: dark)", color: "#120B2E" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A2946" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -34,7 +30,7 @@ const themeScript = `try{var t=localStorage.getItem("iq-theme");if(t==="light"||
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${shoulders.variable} ${serif.variable} ${instrument.variable} ${jetbrains.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${onest.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

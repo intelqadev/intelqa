@@ -1,69 +1,65 @@
-/** The mark and wordmark (brand guide §03–§05). Geometry matches IntelQAMark/IntelQALogo. */
+"use client";
+import { useId } from "react";
 
-const RING = "M47 9a38 38 0 1 0 0.01 0zM47 26a21 21 0 1 1 -0.01 0z";
+/**
+ * The IntelQA mark and wordmark from the redesign: a heavy "QA" monogram whose A carries a coral
+ * wedge in its counter. The wordmark sets "Intel" in Onest ExtraBold in front of the monogram.
+ * Geometry is drawn on a 260 × 144 box traced from the splash screen.
+ */
 
-type Variant = "theme" | "color" | "violet" | "dark" | "white";
+type Variant = "theme" | "navy" | "white" | "color" | "violet" | "dark";
 
-const COLORS: Record<Variant, { ink: string; ring: string; dot: string }> = {
-  theme: { ink: "var(--logo-ink)", ring: "var(--logo-ring)", dot: "var(--logo-dot)" },
-  color: { ink: "#15132B", ring: "#5B3DF5", dot: "#5B3DF5" },
-  violet: { ink: "#FFFFFF", ring: "#FFFFFF", dot: "#FFD43B" },
-  dark: { ink: "#FFFFFF", ring: "#FFFFFF", dot: "#FFD43B" },
-  white: { ink: "#FFFFFF", ring: "#FFFFFF", dot: "#FFFFFF" },
+const COLORS: Record<Variant, { ink: string; dot: string }> = {
+  theme: { ink: "var(--logo-ink)", dot: "var(--logo-dot)" },
+  navy: { ink: "#0C2947", dot: "#FF6945" },
+  color: { ink: "#0C2947", dot: "#FF6945" },
+  white: { ink: "#FFFFFF", dot: "#FF6945" },
+  violet: { ink: "#FFFFFF", dot: "#FF6945" },
+  dark: { ink: "#FFFFFF", dot: "#FF6945" },
 };
 
-function MarkPaths({ ring, dot }: { ring: string; dot: string }) {
+/** Q ring, clipped where the A's left leg passes, plus its tail; the A with its coral counter. */
+function QaPaths({ ink, dot, id }: { ink: string; dot: string; id: string }) {
   return (
     <>
-      <path d={RING} style={{ fill: ring }} fillRule="evenodd" />
-      <rect x="61.3" y="66.3" width="28" height="18" rx="3" transform="rotate(45 75.3 75.3)" style={{ fill: ring }} />
-      <circle cx="47" cy="47" r="10" style={{ fill: dot }} />
+      <defs>
+        <clipPath id={id}>
+          <path d="M-4 -12H162L96 156H-4Z" />
+        </clipPath>
+      </defs>
+      <path clipPath={`url(#${id})`} fillRule="evenodd" style={{ fill: ink }} d="M72 0a72 72 0 1 0 0.01 0ZM72 36a36 36 0 1 1-0.01 0Z" />
+      <path style={{ fill: ink }} d="M64 84 78 70 104 96 90 110Z" />
+      <path style={{ fill: ink }} d="M110 144 167 2H207L260 144H222L213 118H158L149 144Z" />
+      <path style={{ fill: dot }} d="M167 95H204L213 118H158Z" />
     </>
   );
 }
 
+/** The QA monogram on its own (app icon, splash, favicons). `size` is its height. */
 export function Mark({ size = 48, variant = "theme" }: { size?: number; variant?: Variant }) {
   const c = COLORS[variant];
+  const id = "iq" + useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "block", overflow: "visible" }} aria-hidden>
-      <MarkPaths ring={c.ring} dot={c.dot} />
+    <svg viewBox="0 0 260 144" height={size} width={(size * 260) / 144} style={{ display: "block", overflow: "visible" }} aria-hidden>
+      <QaPaths ink={c.ink} dot={c.dot} id={id} />
     </svg>
   );
 }
 
-/** Wordmark with the symbol set in as the Q, plus the CBT tag (dropped below 112px wide). */
-export function Logo({ size = 24, variant = "theme", tag = true }: { size?: number; variant?: Variant; tag?: boolean }) {
+/** "IntelQA" wordmark. `size` is the font size; the monogram matches the cap height of "Intel". */
+export function Logo({ size = 24, variant = "theme" }: { size?: number; variant?: Variant; tag?: boolean }) {
   const c = COLORS[variant];
+  const id = "iq" + useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
-    <span role="img" aria-label="IntelQA CBT" style={{ display: "inline-flex", alignItems: "center", gap: "0.2em", fontSize: size, lineHeight: 1, whiteSpace: "nowrap" }}>
-      <span
-        style={{ fontFamily: "var(--font-display)", fontWeight: 800, letterSpacing: "-0.045em", color: c.ink, display: "inline-flex", alignItems: "baseline" }}
-      >
-        Intel
-        <svg viewBox="0 0 100 100" style={{ width: "0.87em", height: "0.87em", margin: "0 -0.075em 0 0.01em", position: "relative", top: "0.118em", overflow: "visible", flex: "none" }}>
-          <MarkPaths ring={c.ring} dot={c.dot} />
-        </svg>
-        A
-      </span>
-      {tag && (
-        <span
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontWeight: 700,
-            fontSize: "0.34em",
-            letterSpacing: "0.06em",
-            padding: "0.2em 0.34em 0.16em",
-            borderRadius: "0.16em",
-            border: `0.11em solid ${variant === "white" ? "#FFFFFF" : "#FFD43B"}`,
-            background: variant === "white" ? "transparent" : "#FFD43B",
-            color: variant === "white" ? "#FFFFFF" : "#15132B",
-            alignSelf: "center",
-            marginTop: "0.1em",
-          }}
-        >
-          CBT
-        </span>
-      )}
+    <span
+      role="img"
+      aria-label="IntelQA"
+      style={{ display: "inline-flex", alignItems: "baseline", fontSize: size, lineHeight: 1, whiteSpace: "nowrap", color: c.ink }}
+    >
+      <span style={{ fontFamily: "var(--font-sans)", fontWeight: 800, letterSpacing: "-0.04em" }}>Intel</span>
+      <svg viewBox="0 0 260 144" style={{ height: "0.72em", width: `${(0.72 * 260) / 144}em`, marginLeft: "0.02em", overflow: "visible", flex: "none" }} aria-hidden>
+        <QaPaths ink={c.ink} dot={c.dot} id={id} />
+      </svg>
     </span>
   );
 }
