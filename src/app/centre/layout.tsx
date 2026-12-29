@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
 import { setNext } from "@/lib/next-url";
@@ -32,6 +32,14 @@ const NAV: { href: string; name: string; glyph: Glyph; match: RegExp; owner?: bo
  * Only members of a centre get in; anyone else sees a plain "this page is for tutorial centres".
  */
 export default function CentreLayout({ children }: { children: ReactNode }) {
+  return (
+    <Suspense fallback={<ShellSkeleton />}>
+      <CentreLayoutContent>{children}</CentreLayoutContent>
+    </Suspense>
+  );
+}
+
+function CentreLayoutContent({ children }: { children: ReactNode }) {
   const { status, me } = useAuth();
   const router = useRouter();
   const path = usePathname();

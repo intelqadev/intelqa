@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { authMessage, useAuth, type Contact } from "@/lib/auth";
-import { supabase } from "@/lib/supabase";
+import { isSupabaseConfigured } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { CodeBoxes, Field, OTP_LENGTH } from "@/components/ui/form";
 import { Banner } from "@/components/ui/kit";
@@ -56,11 +56,16 @@ function mmss(ms: number) {
 
 /** Ticks once a second while `on`, so countdowns redraw. */
 function useNow(on: boolean) {
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(0);
   useEffect(() => {
     if (!on) return;
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
+    const tick = () => setNow(Date.now());
+    const initialTick = setTimeout(tick, 0);
+    const interval = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(initialTick);
+      clearInterval(interval);
+    };
   }, [on]);
   return now;
 }
@@ -107,7 +112,7 @@ export function AuthForm({
   const email = raw.trim().toLowerCase();
   const valid = EMAIL_RE.test(email);
   const contact: Contact = { email };
-  const configured = typeof window === "undefined" || !!supabase();
+  const configured = isSupabaseConfigured();
   const now = useNow((step === "code" && sentAt > 0) || (step === "password" && !!lock?.until));
   const locked = step === "password" && !!lock?.until && lock.until > now;
   const resendIn = Math.min(RESEND_SEC * 1000, Math.max(0, RESEND_SEC * 1000 - (now - sentAt)));
