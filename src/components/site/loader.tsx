@@ -3,7 +3,7 @@ import { QA } from "./brand";
 import { LOADER_MS } from "./loader-config";
 
 /*
- * The 4-second opening on www.intelqa.com's home page.
+ * The 4-second opening on the marketing site's home page.
  *
  * Rendered on the server and driven only by CSS (site.css, "Loader"), so the page never shows before it
  * and it still leaves on time if JavaScript fails. The inline script runs before first paint: when the

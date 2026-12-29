@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { Logo, Mark } from "@/components/ui/logo";
+import { siteUrl } from "@/lib/hosts";
 
 export const TAGLINE = "Past questions, real exam conditions.";
 export const SUPPORT_EMAIL = "support@intelqa.app";
@@ -25,6 +26,7 @@ export function AuthShell({ top, children, actions }: { top?: ReactNode; childre
             <div className="flex flex-col">{children}</div>
             {actions && <div className="mt-auto flex flex-col gap-3 pt-6 lg:mt-6 lg:pt-0" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>{actions}</div>}
           </div>
+          <a href={siteUrl("/")} className="mt-4 inline-flex min-h-10 items-center justify-center text-[14px] font-semibold text-ink2 hover:text-ink">IntelQA website</a>
         </div>
       </div>
       <aside className="sticky top-0 hidden h-dvh w-1/2 flex-none flex-col items-center bg-sky text-navy lg:flex" aria-hidden>

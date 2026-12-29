@@ -3,11 +3,11 @@ import { Icon, type Glyph } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
 
 /*
- * A2–A4: the welcome page. The same markup serves www.intelqa.com (a server component, no client JS
- * of its own) and the app's /welcome (where a partner strip may sit above the headline).
+ * A2–A4: the app's /welcome page. This server component has no client JS of its own; a partner
+ * strip may sit above the headline when a student arrives through a referral link.
  */
 
-export type LandingLinks = { home: string; start: string; signIn: string; admin: string; centres: string; help: string; privacy: string; terms: string };
+export type LandingLinks = { home: string; website: string; start: string; signIn: string; admin: string; centres: string; help: string; privacy: string; terms: string };
 export type LandingPartner = { kind: "centre" | "ambassador"; name: string; initials: string; area?: string | null; stage?: string | null };
 
 const STEPS_PHONE = [
@@ -137,9 +137,13 @@ export function Landing({ links, partner, notice, intro }: { links: LandingLinks
           <a href="#features" className={navLink}>Features</a>
           <a href={links.centres} className={navLink}>For tutorial centres</a>
           <a href={links.admin} className={navLink}>For admins</a>
+          {links.home !== links.website && <a href={links.website} className={navLink}>IntelQA website</a>}
           <a href={links.signIn} className="ml-3 inline-flex h-12 items-center rounded-[12px] border-[1.5px] border-line px-5 text-[16px] font-bold hover:bg-raised focus-visible:ring-2 focus-visible:ring-ink">Log in</a>
         </nav>
-        <a href={links.signIn} className="-mr-2 flex h-11 items-center rounded-lg px-2 text-[17px] font-bold lg:hidden">Log in</a>
+        <div className="-mr-2 flex h-11 items-center gap-1 lg:hidden">
+          {links.home !== links.website && <a href={links.website} className="rounded-lg px-2 py-2 text-[14px] font-semibold">Website</a>}
+          <a href={links.signIn} className="rounded-lg px-2 py-2 text-[17px] font-bold">Log in</a>
+        </div>
       </header>
 
       <main>

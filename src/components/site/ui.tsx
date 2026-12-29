@@ -3,7 +3,7 @@ import { Icon, type Glyph } from "@/components/ui/icon";
 import { QaMark } from "./brand";
 
 /*
- * Building blocks for www.intelqa.com. Server components only: plain HTML and CSS. Motion comes from
+ * Building blocks for the IntelQA marketing site. Server components only: plain HTML and CSS. Motion comes from
  * site.css and the data-reveal attributes that SiteMotion (motion.tsx) watches.
  */
 

@@ -10,7 +10,7 @@ import { Arrow, Wrap } from "./ui";
 import "./site.css";
 
 /*
- * The frame of every www page: a floating pill header, the footer with its huge wordmark, and the
+ * The frame of every marketing page: a floating pill header, the footer with its huge wordmark, and the
  * site's motion. Server-rendered; the phone menu and SiteMotion are the only client JavaScript.
  */
 
@@ -26,10 +26,10 @@ function Header({ current }: { current?: string }) {
         <SiteNav current={current} />
         <div className="flex flex-none items-center gap-1.5">
           <a href={LINKS.signIn} className={`flex h-10 items-center rounded-full px-3 text-[14.5px] font-bold text-ink2 transition-colors duration-300 hover:text-ink ${focus}`}>
-            Log in
+            Sign in
           </a>
-          <a href={LINKS.book} className={`s-btn hidden h-11 items-center gap-1.5 rounded-full bg-accent pr-4 pl-5 text-[14.5px] font-bold whitespace-nowrap text-on-accent hover:bg-accent-hover sm:inline-flex ${focus}`}>
-            Book a session <Arrow size={16} />
+          <a href={LINKS.start} className={`s-btn hidden h-11 items-center gap-1.5 rounded-full bg-accent pr-4 pl-5 text-[14.5px] font-bold whitespace-nowrap text-on-accent hover:bg-accent-hover sm:inline-flex ${focus}`}>
+            Get started <Arrow size={16} />
           </a>
           <span className="lg:hidden">
             <SiteMenu current={current} />
@@ -71,7 +71,7 @@ const FOOT: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Sign in",
     links: [
-      { label: "Log in", href: LINKS.signIn },
+      { label: "Sign in", href: LINKS.signIn },
       { label: "For admins", href: LINKS.admin },
     ],
   },
@@ -134,7 +134,7 @@ function Footer() {
 }
 
 /**
- * Wrap a www page. `current` is the page's path ("/", "/about") so its tab is marked.
+ * Wrap a marketing page. `current` is the page's path ("/", "/about") so its tab is marked.
  * `loader` puts the 4-second opening in front of the page (the home page only).
  */
 export function SiteShell({ current, loader, children }: { current?: string; loader?: boolean; children: ReactNode }) {

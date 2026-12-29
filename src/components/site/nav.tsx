@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { NAV, navActive, type NavEntry } from "./content";
 
 /*
- * The desktop header's four entries. Menus open on hover (after a short intent delay so passing the
+ * The desktop header's five entries. Menus open on hover (after a short intent delay so passing the
  * pointer over them does nothing), on click, and from the keyboard: Enter/Space or ↓ opens and moves
  * into the menu, ↑/↓ move between links, Escape closes and returns focus to the button, Tab out closes.
  */

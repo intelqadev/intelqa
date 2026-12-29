@@ -8,6 +8,7 @@ import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 import { CodeBoxes, Field, OTP_LENGTH } from "@/components/ui/form";
 import { Icon } from "@/components/ui/icon";
+import { siteUrl } from "@/lib/hosts";
 
 const STEPS = ["Upload", "Read", "Review", "Publish"];
 
@@ -17,6 +18,7 @@ export function Door({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh bg-bg text-ink">
       <div className="flex w-full flex-col px-6 pt-8 pb-10 sm:px-12 lg:w-[44.5%] lg:max-w-[640px] lg:px-[88px] lg:pt-10">
         <Logo size={32} />
+        <a href={siteUrl("/")} className="mt-2 w-fit rounded-md py-1 text-[14px] font-semibold text-ink2 hover:text-ink">IntelQA website</a>
         <div className="flex flex-1 flex-col justify-center py-12">
           <div className="flex w-full max-w-[460px] flex-col gap-5">{children}</div>
         </div>

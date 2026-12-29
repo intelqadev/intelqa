@@ -1,5 +1,7 @@
 import { FAQ, LINKS } from "@/components/site/content";
 import { Bento, HomeHero, Marquee, Partners, Paths, Statement, Story } from "@/components/site/home";
+import { GamifiedLearning } from "@/components/site/gamified-learning";
+import { LearningDnaAssessment } from "@/components/site/learning-dna-assessment";
 import { pageMeta } from "@/components/site/meta";
 import { Plans } from "@/components/site/plans";
 import { SiteShell } from "@/components/site/shell";
@@ -20,6 +22,8 @@ export default function Home() {
       <Statement />
       <Bento />
       <Story />
+      <GamifiedLearning />
+      <LearningDnaAssessment startHref={LINKS.start} />
       <Paths />
 
       <Section id="how" label="How it works" title="Three steps to ready">

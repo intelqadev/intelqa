@@ -12,6 +12,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { CentreProvider } from "@/components/partner/centre";
 import { LoadError } from "@/components/partner/bits";
 import type { Overview } from "@/components/partner/types";
+import { siteUrl } from "@/lib/hosts";
 
 const NAV: { href: string; name: string; glyph: Glyph; match: RegExp; owner?: boolean }[] = [
   { href: "/centre", name: "Overview", glyph: "grid", match: /^\/centre\/?$/ },
@@ -26,7 +27,7 @@ const NAV: { href: string; name: string; glyph: Glyph; match: RegExp; owner?: bo
 ];
 
 /**
- * The tutorial centre dashboard on app.intelqa.com/centre (T10–T22). Desktop: a white sidebar
+ * The tutorial centre dashboard at /centre (T10–T22). Desktop: a white sidebar
  * with the sections and who is signed in. Phones: the logo and a menu button (T22).
  * Only members of a centre get in; anyone else sees a plain "this page is for tutorial centres".
  */
@@ -107,6 +108,7 @@ function Shell({ overview, owner, name, initials, children }: { overview: Overvi
           </Link>
         );
       })}
+      <a href={siteUrl("/")} className="mt-3 flex h-11 items-center gap-3 rounded-[12px] px-3 text-[14px] font-semibold text-ink2 hover:bg-raised">IntelQA website</a>
     </nav>
   );
 

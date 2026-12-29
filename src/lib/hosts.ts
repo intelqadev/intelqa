@@ -1,9 +1,9 @@
 /**
- * Where the two front doors live. www.intelqa.com is the marketing site; app.intelqa.com is the app.
- * Locally the site is http://www.localhost:3000 and the app is http://localhost:3000.
+ * Public URLs share one origin. The application is routed by path, not by hostname.
  */
-export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://www.localhost:3000").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+/** Kept as an alias for existing callers that generate public application links. */
+export const APP_URL = SITE_URL;
 
 /** Absolute link into the app, e.g. appUrl("/sign-in"). */
 export const appUrl = (path = "/") => `${APP_URL}${path.startsWith("/") ? path : `/${path}`}`;

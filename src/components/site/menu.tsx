@@ -3,11 +3,12 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon } from "@/components/ui/icon";
 import { LINKS, NAV, navActive } from "./content";
 
-/** The phone (and small laptop) menu: a sheet from the top with every tab, Book a session and Log in. */
+/** The phone (and small laptop) menu: a sheet from the top with every tab and app entry points. */
 export function SiteMenu({ current }: { current?: string }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  const first = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const [group, setGroup] = useState<number | null>(() => {
     const i = NAV.findIndex((e) => e.items && navActive(e, current));
     return i >= 0 ? i : null;
@@ -17,11 +18,25 @@ export function SiteMenu({ current }: { current?: string }) {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    first.current?.focus();
+    closeButton.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         button.current?.focus();
+      } else if (e.key === "Tab") {
+        const focusable = Array.from(panel.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []).filter(
+          (element) => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden",
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        if (e.shiftKey && (document.activeElement === first || !panel.current?.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !panel.current?.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKey);
@@ -45,8 +60,17 @@ export function SiteMenu({ current }: { current?: string }) {
         <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden style={{ fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round" }}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
       {open && (
-        <div className="s-menu fixed inset-0 z-[60] bg-scrim backdrop-blur-[2px]" onClick={() => setOpen(false)} role="presentation" data-lenis-prevent>
+        <div
+          className="s-menu fixed inset-0 z-[60] bg-scrim backdrop-blur-[2px]"
+          onClick={() => {
+            setOpen(false);
+            button.current?.focus();
+          }}
+          role="presentation"
+          data-lenis-prevent
+        >
           <div
+            ref={panel}
             id="site-menu"
             role="dialog"
             aria-modal="true"
@@ -58,6 +82,7 @@ export function SiteMenu({ current }: { current?: string }) {
             <div className="flex h-14 items-center justify-between pl-3">
               <span className="text-[15px] font-bold text-ink3">Menu</span>
               <button
+                ref={closeButton}
                 type="button"
                 onClick={() => {
                   setOpen(false);
@@ -89,7 +114,6 @@ export function SiteMenu({ current }: { current?: string }) {
                   return (
                     <li key={e.label} style={{ "--i": i } as CSSProperties}>
                       <button
-                        ref={i === 0 ? first : undefined}
                         type="button"
                         aria-expanded={isOpen}
                         aria-controls={pid}
@@ -135,10 +159,10 @@ export function SiteMenu({ current }: { current?: string }) {
             </nav>
             <div className="grid grid-cols-2 gap-3 pt-4">
               <a href={LINKS.signIn} className="inline-flex h-[52px] items-center justify-center rounded-full border-[1.5px] border-line text-[16px] font-bold text-ink hover:bg-raised">
-                Log in
+                Sign in
               </a>
-              <a href={LINKS.book} className="inline-flex h-[52px] items-center justify-center rounded-full bg-accent text-[16px] font-bold text-on-accent hover:bg-accent-hover">
-                Book a session
+              <a href={LINKS.start} className="inline-flex h-[52px] items-center justify-center rounded-full bg-accent text-[16px] font-bold text-on-accent hover:bg-accent-hover">
+                Get started
               </a>
             </div>
           </div>

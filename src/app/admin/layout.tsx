@@ -9,6 +9,7 @@ import { NoAccess } from "@/components/admin/door";
 import { Logo } from "@/components/ui/logo";
 import { Avatar } from "@/components/ui/kit";
 import { Icon, type Glyph } from "@/components/ui/icon";
+import { siteUrl } from "@/lib/hosts";
 
 /** Counts for the sidebar badges. `notes` and `moderation` are newer and may be missing. */
 type Dash = { waiting: { inReview: number; failed: number; reports: number; notes?: number; moderation?: number }; bookings?: number };
@@ -114,6 +115,7 @@ function Shell({ children }: { children: ReactNode }) {
             <ul className="flex flex-col gap-0.5">{SUPER.map(link)}</ul>
           </>
         )}
+        <a href={siteUrl("/")} className="mt-4 flex h-11 items-center rounded-[12px] px-3 text-[14px] font-semibold text-ink2 hover:bg-raised">IntelQA website</a>
       </nav>
       <div className="mt-4 flex items-center gap-3 px-2">
         <Avatar name={name || "?"} size={40} me />

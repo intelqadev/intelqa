@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 
 /*
- * A phone frame and the IntelQA screens shown inside it on www.intelqa.com. Drawn with the app's own
+ * A phone frame and the IntelQA screens shown inside it on the marketing site. Drawn with the app's own
  * colours and type (not screenshots). Screens always use the light theme, like a phone held up to you.
  * Names and scores on them are examples; each phone carries an accessible label saying what it shows.
  */

@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Icon, type Glyph } from "./icon";
 import { Logo } from "./logo";
+import { siteUrl } from "@/lib/hosts";
 
 /** Phone-width column, centred on larger screens. `wide` opens up to a reading column on desktop. */
 export function Screen({ children, className = "", bg, wide }: { children: ReactNode; className?: string; bg?: string; wide?: boolean }) {
@@ -55,10 +56,10 @@ export function AppBar({
 }
 
 export const TABS: { href: string; name: string; glyph: Glyph; match: RegExp }[] = [
-  { href: "/home", name: "Home", glyph: "home", match: /^\/(home|daily)/ },
-  { href: "/practise", name: "Practise", glyph: "paper", match: /^\/(practise|course|quiz|cards)/ },
+  { href: "/home", name: "Home", glyph: "home", match: /^\/(home|daily|app\/dashboard)/ },
+  { href: "/practise", name: "Practise", glyph: "paper", match: /^\/(practise|course|quiz|cards|app\/practice|app\/past-questions)/ },
   { href: "/ranks", name: "Ranks", glyph: "board", match: /^\/ranks/ },
-  { href: "/me", name: "Me", glyph: "profile", match: /^\/me/ },
+  { href: "/me", name: "Me", glyph: "profile", match: /^\/(me|app\/profile)/ },
 ];
 
 /** Bottom tabs on phones: white bar with a hairline on top; the current tab is navy and bold. */
@@ -88,34 +89,40 @@ export function TabBar() {
 export function TopNav({ xp, initials: ini, unread }: { xp?: number; initials?: string; unread?: boolean }) {
   const path = usePathname();
   return (
-    <div className="sticky top-0 z-30 hidden border-b border-line bg-bg lg:block">
-      <div className="mx-auto flex h-[76px] max-w-[1200px] items-center gap-10 px-12">
-        <Link href="/home" aria-label="Home">
-          <Logo size={30} />
-        </Link>
-        <nav aria-label="Main" className="flex items-center gap-2">
-          {TABS.map((t) => {
-            const on = t.match.test(path);
-            return (
-              <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={`rounded-[12px] px-4 py-2.5 text-[15px] font-bold ${on ? "bg-sky text-navy" : "text-ink hover:bg-raised"}`}>
-                {t.name}
-              </Link>
-            );
-          })}
-        </nav>
-        <span className="flex-1" />
-        {xp != null && <span className="text-[14px] font-bold tabular">{xp.toLocaleString()} XP</span>}
-        <Link href="/me/notifications" aria-label="Notifications" className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-raised">
-          <Icon name="bell" size={22} />
-          {unread && <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-coral" />}
-        </Link>
-        {ini && (
-          <Link href="/me" aria-label="Me" className="flex h-11 w-11 items-center justify-center rounded-full bg-sky text-[14px] font-bold text-navy">
-            {ini}
+    <>
+      <div className="sticky top-0 z-30 hidden border-b border-line bg-bg lg:block">
+        <div className="mx-auto flex h-[76px] max-w-[1200px] items-center gap-10 px-12">
+          <Link href="/home" aria-label="Home">
+            <Logo size={30} />
           </Link>
-        )}
+          <nav aria-label="Main" className="flex items-center gap-2">
+            {TABS.map((t) => {
+              const on = t.match.test(path);
+              return (
+                <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={`rounded-[12px] px-4 py-2.5 text-[15px] font-bold ${on ? "bg-sky text-navy" : "text-ink hover:bg-raised"}`}>
+                  {t.name}
+                </Link>
+              );
+            })}
+          </nav>
+          <a href={siteUrl("/")} className="rounded-[12px] px-3 py-2.5 text-[14px] font-bold text-ink2 hover:bg-raised">Website</a>
+          <span className="flex-1" />
+          {xp != null && <span className="text-[14px] font-bold tabular">{xp.toLocaleString()} XP</span>}
+          <Link href="/me/notifications" aria-label="Notifications" className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-raised">
+            <Icon name="bell" size={22} />
+            {unread && <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-coral" />}
+          </Link>
+          {ini && (
+            <Link href="/me" aria-label="Me" className="flex h-11 w-11 items-center justify-center rounded-full bg-sky text-[14px] font-bold text-navy">
+              {ini}
+            </Link>
+          )}
+        </div>
       </div>
-    </div>
+      <div className="flex h-9 items-center justify-end px-4 lg:hidden">
+        <a href={siteUrl("/")} className="rounded-md px-2 py-1 text-[13px] font-semibold text-ink2 hover:bg-raised">IntelQA website</a>
+      </div>
+    </>
   );
 }
 

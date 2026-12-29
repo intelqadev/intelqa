@@ -1,5 +1,5 @@
 /*
- * www.intelqa.com only. Imported by SiteShell, so it never loads in the student app or admin.
+ * Marketing site only. Imported by SiteShell, so it never loads in the student app or admin.
  * Every rule hangs off .site (the shell's root) or an attribute the site sets on <html>.
  *
  * Motion vocabulary: entrances use expo-out, exits expo-in, curtains expo-in-out. Overshoot (--s-back)

@@ -1,5 +1,5 @@
 /**
- * Words and settings for www.intelqa.com that the owner is expected to change.
+ * Words and settings for the IntelQA marketing site that the owner is expected to change.
  * Edit this file to update the team, contact emails and social links; the pages read from here.
  */
 import { appUrl, siteUrl } from "@/lib/hosts";
@@ -66,6 +66,7 @@ export const LINKS = {
   home: siteUrl("/"),
   features: siteUrl("/features"),
   how: siteUrl("/how-it-works"),
+  resources: siteUrl("/resources"),
   pricing: siteUrl("/pricing"),
   centres: siteUrl("/centres"),
   schools: siteUrl("/schools"),
@@ -76,8 +77,8 @@ export const LINKS = {
   contact: siteUrl("/contact"),
   privacy: siteUrl("/privacy"),
   terms: siteUrl("/terms"),
-  start: appUrl("/sign-in"),
-  signIn: appUrl("/sign-in"),
+  start: appUrl("/register"),
+  signIn: appUrl("/login"),
   admin: appUrl("/admin/sign-in"),
 } as const;
 
@@ -87,35 +88,31 @@ export type NavItem = { path: string; label: string; href: string; desc: string;
 export type NavEntry = { label: string; path?: string; href?: string; items?: NavItem[] };
 
 /**
- * The header, left to right (four entries; the footer still lists every page). A page inside a menu
- * lights up its parent. Descriptions are one line each.
+ * The header has direct links and grouped menus. Active pages highlight their parent.
  */
 export const NAV: NavEntry[] = [
+  { label: "Product", path: "/", href: LINKS.home },
+  { label: "Features", path: "/features", href: LINKS.features },
   {
-    label: "Product",
+    label: "Solutions",
     items: [
-      { path: "/features", label: "Features", href: LINKS.features, desc: "Every way to practise, and why you'll come back", glyph: "zap" },
+      { path: "/sign-in", label: "For students", href: LINKS.start, desc: "Practise real past questions on a CBT clock", glyph: "profile" },
+      { path: "/centres", label: "For tutorial centres", href: LINKS.centres, desc: "See where your students need more practice", glyph: "building" },
+      { path: "/schools", label: "For schools", href: LINKS.schools, desc: "Turn past papers into checked practice", glyph: "file" },
+      { path: "/how-it-works#ambassadors", label: "Campus ambassadors", href: `${LINKS.how}#ambassadors`, desc: "Bring your coursemates and support IntelQA on campus", glyph: "users" },
+    ],
+  },
+  {
+    label: "Resources",
+    items: [
+      { path: "/resources", label: "Resource hub", href: LINKS.resources, desc: "Guides, features and answers to common questions", glyph: "book" },
       { path: "/how-it-works", label: "How it works", href: LINKS.how, desc: "From sign-up to exam-ready, step by step", glyph: "list" },
-      { path: "/faq", label: "FAQ", href: LINKS.faq, desc: "Paying, offline practice, privacy and more", glyph: "info" },
+      { path: "/pricing", label: "Pricing", href: LINKS.pricing, desc: "Compare free practice and Premium", glyph: "gem" },
+      { path: "/faq", label: "Frequently asked questions", href: LINKS.faq, desc: "Answers about practice, payment and privacy", glyph: "info" },
+      { path: "/book", label: "Book a session", href: LINKS.book, desc: "Talk to a person at IntelQA", glyph: "calendar" },
     ],
   },
-  { label: "Pricing", path: "/pricing", href: LINKS.pricing },
-  {
-    label: "Centres & schools",
-    items: [
-      { path: "/centres", label: "For centres", href: LINKS.centres, desc: "See where your students are weak, earn on renewals", glyph: "building" },
-      { path: "/schools", label: "For schools", href: LINKS.schools, desc: "Turn your past papers into checked practice", glyph: "file" },
-      { path: "/how-it-works#ambassadors", label: "Ambassadors", href: `${LINKS.how}#ambassadors`, desc: "Bring your coursemates and earn as they pay", glyph: "users" },
-    ],
-  },
-  {
-    label: "Company",
-    items: [
-      { path: "/about", label: "About us", href: LINKS.about, desc: "Why IntelQA exists and where we are now", glyph: "bulb" },
-      { path: "/team", label: "The team", href: LINKS.team, desc: "The people who build it and check every question", glyph: "profile" },
-      { path: "/contact", label: "Contact", href: LINKS.contact, desc: "Write to a person, any working day", glyph: "mail" },
-    ],
-  },
+  { label: "About", path: "/about", href: LINKS.about },
 ];
 
 /** True when `current` is this entry's page or one of its menu's pages. */
