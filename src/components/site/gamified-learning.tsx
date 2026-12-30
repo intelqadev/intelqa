@@ -18,12 +18,12 @@ function Metric({ label, value, note, icon }: { label: string; value: string; no
   );
 }
 
-export function GamifiedLearning() {
+export function GamifiedLearning({ title = "Learning should feel like progress, not pressure." }: { title?: string }) {
   return (
     <Section
       id="gamified-learning"
       label="Progress that feels good"
-      title="Learning should feel like progress, not pressure."
+      title={title}
       intro="Turn your study sessions into exciting milestones. Earn rewards, build consistency, challenge yourself and celebrate every improvement with IntelQA."
     >
       <div className="grid gap-8 xl:grid-cols-[0.85fr_1.15fr] xl:items-center">

@@ -22,7 +22,7 @@ export default function Home() {
       <Statement />
       <Bento />
       <Story />
-      <GamifiedLearning />
+      <GamifiedLearning title="Gamified Learning with Levels" />
       <LearningDnaAssessment startHref={LINKS.start} />
       <Paths />
 

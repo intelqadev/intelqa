@@ -1,4 +1,6 @@
 import { LINKS } from "@/components/site/content";
+import { GamifiedLearning } from "@/components/site/gamified-learning";
+import { LearningDnaAssessment } from "@/components/site/learning-dna-assessment";
 import { pageMeta } from "@/components/site/meta";
 import { SiteShell } from "@/components/site/shell";
 import { Phone, ScreenExplain } from "@/components/site/phone";
@@ -9,7 +11,7 @@ import { Icon, type Glyph } from "@/components/ui/icon";
 export const metadata = pageMeta(
   "/features",
   "Features · IntelQA",
-  "Exam simulation, quick drills, topic practice, daily challenges, explanations checked by a person, flashcards, fair leaderboards, streaks and offline practice.",
+  "Exam simulation, quick drills, topic practice, daily challenges, checked explanations, flashcards, fair leaderboards, streaks and offline practice, plus gamified XP and levels and a personalised Learning DNA assessment.",
 );
 
 const MODES: { glyph: Glyph; title: string; body: string }[] = [
@@ -54,6 +56,9 @@ export default function Features() {
         </TileGrid>
       </Section>
 
+      <LearningDnaAssessment startHref={LINKS.start} />
+      <GamifiedLearning title="Gamified Learning with Levels" />
+
       <Section id="motivation" label="Motivation" title="Reasons to come back tomorrow">
         <div className="grid gap-4 lg:grid-cols-2" data-reveal="stagger">
           <div className="s-tile flex flex-col gap-4 p-7 lg:p-9">
@@ -75,7 +80,7 @@ export default function Features() {
 
         <div className="grid gap-4 pt-4 lg:grid-cols-2" data-reveal="stagger">
           <div className="s-tile flex flex-col gap-5 p-7 lg:p-9">
-            <h3 className="text-[22px] font-bold">XP and levels</h3>
+            <h3 className="text-[22px] font-bold">Gamified learning and levels</h3>
             <p className="text-[16px] leading-relaxed text-ink2">Every answer earns XP, right answers earn more, and finishing an exam adds a bonus. Ten levels, named the way students talk:</p>
             <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {LEVELS.map((l) => (
