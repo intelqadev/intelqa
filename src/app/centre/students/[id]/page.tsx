@@ -1,4 +1,5 @@
 "use client";
+import { Suspense } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useApi } from "@/lib/use-api";
@@ -13,7 +14,7 @@ import type { Scorecard } from "@/components/partner/types";
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 
 /** T12: one student's scorecard, only when they agreed to share. */
-export default function StudentScorecard() {
+function StudentScorecard() {
   const { id } = useParams<{ id: string }>();
   const { data: s, error, loading, reload } = useApi<Scorecard>(`/partner/students/${id}/scorecard`);
   const back = { href: "/centre/students", label: "Students" };
@@ -123,5 +124,13 @@ export default function StudentScorecard() {
         </div>
       )}
     </>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense>
+      <StudentScorecard />
+    </Suspense>
   );
 }

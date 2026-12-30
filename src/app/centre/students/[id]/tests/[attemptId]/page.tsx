@@ -1,4 +1,5 @@
 "use client";
+import { Suspense } from "react";
 import { useParams } from "next/navigation";
 import { useApi } from "@/lib/use-api";
 import { Skeleton, Tag } from "@/components/ui/kit";
@@ -10,7 +11,7 @@ import type { AttemptDetail, Scorecard } from "@/components/partner/types";
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 
 /** T13: one test from a student's scorecard, the score and how each topic went. */
-export default function OneTest() {
+function OneTest() {
   const { id, attemptId } = useParams<{ id: string; attemptId: string }>();
   const { data, error, loading, reload } = useApi<AttemptDetail>(`/partner/students/${id}/attempts/${attemptId}`);
   // Only for the student's name in the crumb; the scorecard is usually cached already.
@@ -59,5 +60,13 @@ export default function OneTest() {
         )}
       </div>
     </>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense>
+      <OneTest />
+    </Suspense>
   );
 }

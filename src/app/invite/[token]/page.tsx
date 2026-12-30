@@ -1,6 +1,6 @@
 "use client";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, Suspense } from "react";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 import { useAuth } from "@/lib/auth";
@@ -29,7 +29,7 @@ const AMB_PANEL = "for every payment from someone you bring, every semester.";
  * One page walks the steps; the server says where to start after Accept, so a half-finished
  * setup picks up where it stopped.
  */
-export default function InvitePage() {
+function InvitePage() {
   const { token } = useParams<{ token: string }>();
   const router = useRouter();
   const { status, me } = useAuth();
@@ -572,5 +572,13 @@ function SubBar({ title, onBack }: { title: string; onBack: () => void }) {
       </button>
       <span className="text-[18px] font-bold lg:text-[15px]">{title}</span>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense>
+      <InvitePage />
+    </Suspense>
   );
 }

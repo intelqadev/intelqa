@@ -1,11 +1,11 @@
 "use client";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, Suspense } from "react";
 import { setDiscount } from "@/lib/referral";
 import { SplashScreen } from "@/components/onboarding/shell";
 
 /** An admin's discount link, /d/CODE: remember it for the Premium page, then show Welcome. */
-export default function DiscountLink() {
+function DiscountLink() {
   const { code } = useParams<{ code: string }>();
   const router = useRouter();
   useEffect(() => {
@@ -13,4 +13,12 @@ export default function DiscountLink() {
     router.replace("/welcome");
   }, [code, router]);
   return <SplashScreen />;
+}
+
+export default function Page() {
+  return (
+    <Suspense>
+      <DiscountLink />
+    </Suspense>
+  );
 }
