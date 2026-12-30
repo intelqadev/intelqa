@@ -123,7 +123,7 @@ export function AdminSignIn() {
         </p>
         <CodeBoxes value={code} onChange={(v) => { setCode(v); setError(null); }} error={!!error} autoFocus />
         {error && <span className="text-[14px] font-semibold text-bad-text" role="alert">{error}</span>}
-        <Button full loading={busy} working="Checking" disabled={code.length < OTP_LENGTH}>{reset ? "Continue" : "Sign in"}</Button>
+        <Button full type="submit" loading={busy} working="Checking" disabled={code.length < OTP_LENGTH}>{reset ? "Continue" : "Sign in"}</Button>
         {resendIn > 0 ? (
           <span className="text-center text-[14px] text-ink3">No email? Check spam, or send a new code in {resendIn}s</span>
         ) : (
@@ -143,7 +143,7 @@ export function AdminSignIn() {
       <Field ref={pwRef} label="Password" password autoComplete="current-password" value={password} onChange={(e) => { setPassword(e.target.value); setError(null); }} />
       {error && <span className="text-[14px] font-semibold text-bad-text" role="alert">{error}</span>}
       {!configured && <span className="text-[14px] text-flag-text">Sign-in isn&apos;t set up yet: add the Supabase keys to .env.local.</span>}
-      <Button full loading={busy} working="Signing in" disabled={!configured}>Sign in</Button>
+      <Button full type="submit" loading={busy} working="Signing in" disabled={!configured}>Sign in</Button>
       <button
         type="button"
         disabled={busy || !contact}

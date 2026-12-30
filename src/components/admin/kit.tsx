@@ -250,7 +250,11 @@ export function Status({ s, children }: { s: string; children?: ReactNode }) {
 
 /* ---------- Fields ---------- */
 
-export type AdminCourse = { id: string; code: string; title: string; status: string; optionCount: number; negativeMark: number; institution: string; topics: number };
+export type AdminCourse = {
+  id: string; code: string; title: string; status: string; optionCount: number; negativeMark: number; institution: string; topics: number;
+  /** Newer fields: older servers leave them out, and a missing kind means a university course. */
+  institutionName?: string; kind?: "university" | "jamb" | "professional"; stage?: string | null; level?: number; compulsory?: boolean;
+};
 
 export function useMyCourses() {
   return useApi<{ courses: AdminCourse[] }>("/admin/my-courses");

@@ -127,7 +127,7 @@ export async function toInputs(files: { path: string; mime: string; name: string
 
 /* ───────────── Model calls ───────────── */
 
-const EXTRACT_SYSTEM = `You transcribe Nigerian university past-question papers (CBT multiple choice) into structured data.
+const EXTRACT_SYSTEM = `You transcribe Nigerian past-question papers (CBT multiple choice) into structured data: university course papers, JAMB UTME subject papers, and professional exams such as ICAN and CIPM.
 Copy question stems and options exactly as printed: keep the wording, fix nothing, invent nothing.
 If a word or option can't be read, give your best reading and say so in "issues"; never silently guess.
 Lecturers mark options in many ways: A–E, (a)–(e), i–iv, 1–4, bullets, dashes, or no marker at all (one option per line).
@@ -383,12 +383,19 @@ export async function runExtraction(uploadId: string) {
   // 5. Pass 2: explanations, topics, proposed answers
   await progress(uploadId, 4, "Drafting explanations and topic tags");
   const [course] = await db.select().from(courses).where(eq(courses.id, upload.courseId));
+  const [inst] = await db.select({ kind: schema.institutions.kind, body: schema.institutions.shortCode }).from(schema.institutions).where(eq(schema.institutions.id, course.institutionId));
+  const audience =
+    inst?.kind === "jamb"
+      ? `JAMB UTME candidates preparing for ${course.title}`
+      : inst?.kind === "professional"
+        ? `${inst.body} ${course.stage ? `${course.stage} ` : ""}candidates preparing for ${course.code} (${course.title})`
+        : `first-year students preparing for ${course.code} (${course.title})`;
   const courseTopics = await db.select().from(topics).where(eq(topics.courseId, upload.courseId));
   const enrichByNumber = new Map<number, z.infer<typeof Enrichment>["items"][number]>();
   const batches: ExtractedQuestion[][] = [];
   for (let i = 0; i < extracted.length; i += 10) batches.push(extracted.slice(i, i + 10));
 
-  const enrichSystem = `You are a patient tutor writing answer explanations for first-year students preparing for ${course.code} (${course.title}).
+  const enrichSystem = `You are a patient tutor writing answer explanations for ${audience}.
 Write plainly and calmly, no jokes, no filler. Explanations are 3 to 6 sentences.
 For calculation questions give short numbered working steps. Answer with the option letter.
 Known topics for this course: ${courseTopics.map((t) => t.name).join("; ") || "(none yet: propose short topic names)"}.`;

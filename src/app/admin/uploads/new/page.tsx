@@ -9,6 +9,7 @@ import { DropZone, mb } from "@/components/admin/uploads-bits";
 import { Banner, Tag } from "@/components/ui/kit";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { MONTHS, type PaperKind } from "@/lib/paper-label";
 
 type Page = { id: string; file: File; url: string | null; hash: string; blur: number | null };
 
@@ -24,7 +25,26 @@ function sessions(extra?: string) {
   return extra && !list.includes(extra) ? [...list, extra].sort().reverse() : list;
 }
 
-type Detected = { courseCodes: string[]; session: string | null; semester: 1 | 2 | null; examType: "exam" | "test" | "post_utme" | null };
+type Detected = {
+  courseCodes: string[]; session: string | null; semester: 1 | 2 | null; examType: "exam" | "test" | "post_utme" | null;
+  /** Newer servers: the body ("JAMB", "ICAN"), UTME year, diet ("May 2024") and the header text. */
+  body?: string | null; year?: string | null; diet?: string | null; header?: string;
+};
+
+const PATHS: { id: PaperKind; label: string }[] = [
+  { id: "university", label: "University" },
+  { id: "jamb", label: "JAMB" },
+  { id: "professional", label: "Professional" },
+];
+
+const years = () => Array.from({ length: 16 }, (_, i) => String(new Date().getFullYear() - i));
+
+/** The catalogue entry this header names: a code as a whole word, or the full title ("Financial Accounting"). */
+function matchByHeader<T extends { code: string; title: string }>(list: T[], header: string): T | undefined {
+  const h = ` ${header.toUpperCase().replace(/[^A-Z0-9]+/g, " ")} `;
+  const byTitle = list.filter((c) => h.includes(` ${c.title.toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim()} `)).sort((a, b) => b.title.length - a.title.length);
+  return byTitle[0] ?? list.find((c) => c.code.length >= 3 && h.includes(` ${c.code.toUpperCase()} `));
+}
 const code = (s: string) => s.replace(/\s+/g, "").toUpperCase();
 
 async function sha(file: File) {
@@ -68,8 +88,13 @@ export default function NewUpload() {
   const aiOff = config?.extractor === "local";
   const [pages, setPages] = useState<Page[]>([]);
   const [key, setKey] = useState<File | null>(null);
+  const [path, setPath] = useState<PaperKind>("university");
+  const [body, setBody] = useState("");
   const [courseId, setCourseId] = useState("");
   const [session, setSession] = useState("");
+  const [utmeYear, setUtmeYear] = useState("");
+  const [dietMonth, setDietMonth] = useState("May");
+  const [dietYear, setDietYear] = useState("");
   const [semester, setSemester] = useState("1");
   const [examType, setExamType] = useState("exam");
   const [timeLimit, setTimeLimit] = useState("60");
@@ -92,7 +117,32 @@ export default function NewUpload() {
     const d = await api<Detected>("/admin/uploads/detect", { method: "POST", body: fd }).catch(() => null);
     if (!d) return;
     const got: string[] = [];
-    const course = mine?.courses.find((c) => d.courseCodes.some((k) => code(k) === code(c.code)));
+    const all = mine?.courses ?? [];
+    if (d.body === "JAMB") {
+      setPath("jamb");
+      const subject = matchByHeader(all.filter((c) => c.kind === "jamb"), d.header ?? "");
+      if (subject && !courseId) { pickCourse(subject.id); got.push(`subject ${subject.title}`); }
+      if (d.year && !utmeYear) { setUtmeYear(d.year); got.push(`UTME ${d.year}`); }
+      setNotFound(subject ? null : "a JAMB subject");
+      setFilled(got);
+      return;
+    }
+    if (d.body) {
+      setPath("professional");
+      setBody(d.body);
+      const paper = matchByHeader(all.filter((c) => c.kind === "professional" && c.institution === d.body), d.header ?? "");
+      if (paper && !courseId) { pickCourse(paper.id); got.push(`paper ${paper.code}`); }
+      if (d.diet && !dietYear) {
+        const [m, y] = d.diet.split(" ");
+        setDietMonth(m);
+        setDietYear(y);
+        got.push(`${d.diet} diet`);
+      }
+      setNotFound(paper ? null : `a ${d.body} paper`);
+      setFilled(got);
+      return;
+    }
+    const course = all.find((c) => (c.kind ?? "university") === "university" && d.courseCodes.some((k) => code(k) === code(c.code)));
     if (course && !courseId) {
       pickCourse(course.id);
       got.push(`course ${course.code}`);
@@ -119,8 +169,24 @@ export default function NewUpload() {
     if (c) {
       setOptionCount(c.optionCount);
       setPenalty(String(c.negativeMark));
+      setPath(c.kind ?? "university");
+      if (c.kind === "professional") setBody(c.institution);
     }
   }
+
+  /** Switching path clears the course, since each path has its own catalogue. */
+  function pickPath(p: PaperKind) {
+    if (p === path) return;
+    setPath(p);
+    setCourseId("");
+    setNotFound(null);
+    if (p === "jamb") { setOptionCount(4); setPenalty("0"); }
+  }
+
+  const ofPath = (mine?.courses ?? []).filter((c) => (c.kind ?? "university") === path);
+  const bodies = [...new Set((mine?.courses ?? []).filter((c) => c.kind === "professional").map((c) => c.institution))];
+  const shownBody = body || bodies[0] || "";
+  const paperSession = path === "jamb" ? utmeYear : path === "professional" ? (dietYear ? `${dietMonth} ${dietYear}` : "") : session;
 
   useEffect(() => () => pages.forEach((p) => p.url && URL.revokeObjectURL(p.url)), [pages]);
 
@@ -154,7 +220,11 @@ export default function NewUpload() {
     if (aiOff && key && isImage(key)) out.push("The answer key is a photo. Add it as a typed file, or put the answers in the paper.");
     return out;
   }, [pages, key, aiOff]);
-  const missing = [!courseId && "course", !session && "session", !(Number(timeLimit) > 0) && "time limit"].filter(Boolean) as string[];
+  const missing = [
+    !courseId && (path === "jamb" ? "subject" : path === "professional" ? "paper" : "course"),
+    !paperSession && (path === "jamb" ? "UTME year" : path === "professional" ? "diet" : "session"),
+    !(Number(timeLimit) > 0) && "time limit",
+  ].filter(Boolean) as string[];
   const ready = pages.length > 0 && !pageProblems.size && !general.length && !missing.length;
   const duplicate = err && /already uploaded/i.test(err);
 
@@ -164,7 +234,8 @@ export default function NewUpload() {
     const fd = new FormData();
     pages.forEach((p) => fd.append("files", p.file));
     if (key) fd.append("answerKey", key);
-    Object.entries({ courseId, session, semester, examType, timeLimitMin: timeLimit, optionCount: String(optionCount), negativeMark: penalty }).forEach(([k, v]) => fd.append(k, v));
+    const uni = path === "university";
+    Object.entries({ courseId, session: paperSession, semester: uni ? semester : "1", examType: uni ? examType : "exam", timeLimitMin: timeLimit, optionCount: String(optionCount), negativeMark: penalty }).forEach(([k, v]) => fd.append(k, v));
     try {
       const r = await api<{ id: string }>("/admin/uploads", { method: "POST", body: fd });
       router.push(`/admin/uploads/view?id=${r.id}`);
@@ -308,28 +379,116 @@ export default function NewUpload() {
               </Banner>
             )}
             {notFound && !courseId && (
-              <Banner tone="warn" icon="info">The paper says {notFound}, which isn&apos;t one of your courses. Pick the course, or ask a super admin to add it.</Banner>
+              <Banner tone="warn" icon="info">
+                {path === "university"
+                  ? <>The paper says {notFound}, which isn&apos;t one of your courses. Pick the course, or ask a super admin to add it.</>
+                  : <>This looks like {notFound}, but we couldn&apos;t tell which one. Pick it below, or ask a super admin to add it in Catalogue.</>}
+              </Banner>
             )}
             {general.map((g) => <Banner key={g} tone="bad" icon="report">{g}</Banner>)}
+            <div role="radiogroup" aria-label="Paper for" className="grid grid-cols-3 gap-1 rounded-[14px] bg-raised p-1">
+              {PATHS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={path === p.id}
+                  onClick={() => pickPath(p.id)}
+                  className={`h-11 rounded-[11px] text-[15px] font-bold ${path === p.id ? "bg-surface text-ink shadow-[0_1px_3px_rgba(12,41,71,0.12)]" : "text-ink2 hover:text-ink"}`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+            {mine && !ofPath.length && (
+              <Banner tone="info" icon="info" title={path === "jamb" ? "No JAMB subjects yet" : path === "professional" ? "No professional papers yet" : "No courses yet"}>
+                {path === "university"
+                  ? "You don't manage any university courses. A super admin can give you some in Admins."
+                  : `A super admin adds ${path === "jamb" ? "JAMB subjects" : "exam bodies and their papers"} in Catalogue, then they show up here.`}
+              </Banner>
+            )}
             <div className="grid grid-cols-2 gap-x-3 gap-y-4">
-              <Field label="Course" error={pages.length && !courseId ? "Choose the course" : null}>
-                <Select id="f-course" value={courseId} onChange={(e) => pickCourse(e.target.value)}>
-                  <option value="">Choose</option>
-                  {mine?.courses.map((c) => <option key={c.id} value={c.id}>{c.code}</option>)}
-                </Select>
-              </Field>
-              <Field label="Session" error={pages.length && !session ? "Choose the session" : null}>
-                <Select id="f-session" value={session} onChange={(e) => setSession(e.target.value)}>
-                  <option value="">Choose</option>
-                  {sessions(session).map((s) => <option key={s}>{s}</option>)}
-                </Select>
-              </Field>
-              <Field label="Semester">
-                <Select value={semester} onChange={(e) => setSemester(e.target.value)}><option value="1">First</option><option value="2">Second</option></Select>
-              </Field>
-              <Field label="Exam type">
-                <Select value={examType} onChange={(e) => setExamType(e.target.value)}><option value="exam">Exam</option><option value="test">Test (CA)</option><option value="post_utme">Post-UTME</option></Select>
-              </Field>
+              {path === "university" && (
+                <>
+                  <Field label="Course" error={pages.length && !courseId ? "Choose the course" : null}>
+                    <Select id="f-course" value={courseId} onChange={(e) => pickCourse(e.target.value)}>
+                      <option value="">Choose</option>
+                      {[...new Set(ofPath.map((c) => c.institution))].map((inst, _, list) =>
+                        list.length > 1 ? (
+                          <optgroup key={inst} label={inst}>
+                            {ofPath.filter((c) => c.institution === inst).map((c) => <option key={c.id} value={c.id}>{c.code}</option>)}
+                          </optgroup>
+                        ) : (
+                          ofPath.map((c) => <option key={c.id} value={c.id}>{c.code}</option>)
+                        ),
+                      )}
+                    </Select>
+                  </Field>
+                  <Field label="Session" error={pages.length && !session ? "Choose the session" : null}>
+                    <Select id="f-session" value={session} onChange={(e) => setSession(e.target.value)}>
+                      <option value="">Choose</option>
+                      {sessions(session).map((s) => <option key={s}>{s}</option>)}
+                    </Select>
+                  </Field>
+                  <Field label="Semester">
+                    <Select value={semester} onChange={(e) => setSemester(e.target.value)}><option value="1">First</option><option value="2">Second</option></Select>
+                  </Field>
+                  <Field label="Exam type">
+                    <Select value={examType} onChange={(e) => setExamType(e.target.value)}><option value="exam">Exam</option><option value="test">Test (CA)</option><option value="post_utme">Post-UTME</option></Select>
+                  </Field>
+                </>
+              )}
+              {path === "jamb" && (
+                <>
+                  <Field label="Subject" error={pages.length && !courseId ? "Choose the subject" : null}>
+                    <Select id="f-course" value={courseId} onChange={(e) => pickCourse(e.target.value)}>
+                      <option value="">Choose</option>
+                      {[...ofPath].sort((a, b) => Number(!!b.compulsory) - Number(!!a.compulsory) || a.title.localeCompare(b.title)).map((c) => (
+                        <option key={c.id} value={c.id}>{c.title}</option>
+                      ))}
+                    </Select>
+                  </Field>
+                  <Field label="UTME year" error={pages.length && !utmeYear ? "Choose the year" : null}>
+                    <Select id="f-session" value={utmeYear} onChange={(e) => setUtmeYear(e.target.value)}>
+                      <option value="">Choose</option>
+                      {years().map((y) => <option key={y}>{y}</option>)}
+                    </Select>
+                  </Field>
+                </>
+              )}
+              {path === "professional" && (
+                <>
+                  <Field label="Exam body">
+                    <Select value={shownBody} onChange={(e) => { setBody(e.target.value); setCourseId(""); }} disabled={bodies.length < 2}>
+                      {!bodies.length && <option value="">None yet</option>}
+                      {bodies.map((b) => <option key={b}>{b}</option>)}
+                    </Select>
+                  </Field>
+                  <Field label="Paper" error={pages.length && !courseId ? "Choose the paper" : null}>
+                    <Select id="f-course" value={courseId} onChange={(e) => pickCourse(e.target.value)}>
+                      <option value="">Choose</option>
+                      {[...new Set(ofPath.filter((c) => c.institution === shownBody).map((c) => c.stage ?? "Other"))].map((stage) => (
+                        <optgroup key={stage} label={stage}>
+                          {ofPath.filter((c) => c.institution === shownBody && (c.stage ?? "Other") === stage).map((c) => (
+                            <option key={c.id} value={c.id}>{c.code}: {c.title}</option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </Select>
+                  </Field>
+                  <Field label="Diet month">
+                    <Select value={dietMonth} onChange={(e) => setDietMonth(e.target.value)}>
+                      {MONTHS.map((m) => <option key={m}>{m}</option>)}
+                    </Select>
+                  </Field>
+                  <Field label="Diet year" error={pages.length && !dietYear ? "Choose the year" : null}>
+                    <Select id="f-session" value={dietYear} onChange={(e) => setDietYear(e.target.value)}>
+                      <option value="">Choose</option>
+                      {years().map((y) => <option key={y}>{y}</option>)}
+                    </Select>
+                  </Field>
+                </>
+              )}
               <Field label="Time limit, minutes">
                 <input id="f-time" type="number" inputMode="numeric" min={1} max={300} value={timeLimit} onChange={(e) => setTimeLimit(e.target.value)} className={inputCls} />
               </Field>

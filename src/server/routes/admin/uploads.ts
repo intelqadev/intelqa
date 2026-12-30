@@ -11,14 +11,27 @@ import { checkFiles, formFiles, store } from "../../lib/upload-files";
 import { startExtraction } from "../../services/extraction";
 import { adminCourseIds, assertCourseAccess } from "../../middleware/admin";
 import type { AppEnv } from "../../types";
+import { SESSION_FORMAT, type PaperKind } from "@/lib/paper-label";
 
-const { uploads, courses, papers, users } = schema;
+const { uploads, courses, papers, users, institutions } = schema;
+
+/** The course's path (university, JAMB or a professional body), its title and the body's short code. */
+async function courseKind(courseId: string) {
+  const [r] = await db
+    .select({ kind: institutions.kind, title: courses.title, body: institutions.shortCode })
+    .from(courses)
+    .innerJoin(institutions, eq(institutions.id, courses.institutionId))
+    .where(eq(courses.id, courseId));
+  if (!r) fail(404, "Course not found");
+  return { ...r, kind: r.kind as PaperKind };
+}
 
 export const adminUploadRoutes = new Hono<AppEnv>();
 
 const Fields = z.object({
   courseId: z.string().uuid(),
-  session: z.string().regex(/^\d{4}\/\d{4}$/, "Use the form 2023/2024"),
+  // University: 2023/2024. JAMB: the UTME year. Professional: the diet, "May 2024". Checked per path below.
+  session: z.string().trim().min(4).max(20),
   semester: z.coerce.number().int().min(1).max(3).default(1),
   examType: z.enum(["exam", "test", "post_utme"]).default("exam"),
   timeLimitMin: z.coerce.number().int().min(1).max(300),
@@ -32,6 +45,10 @@ adminUploadRoutes.post("/", async (c) => {
   const body = await c.req.parseBody({ all: true });
   const fields = parse(Fields, body);
   await assertCourseAccess(user, fields.courseId);
+  const { kind } = await courseKind(fields.courseId);
+  if (!SESSION_FORMAT[kind].re.test(fields.session)) fail(422, SESSION_FORMAT[kind].hint);
+  // JAMB and professional papers have no semesters, CAs or Post-UTME: one sitting, one paper.
+  if (kind !== "university") Object.assign(fields, { semester: 1, examType: "exam" as const });
 
   const files = formFiles(body);
   checkFiles(files);
@@ -66,9 +83,10 @@ adminUploadRoutes.get("/", async (c) => {
   const scope = await adminCourseIds(user);
   const status = c.req.query("status");
   const rows = await db
-    .select({ u: uploads, code: courses.code, by: users.displayName, paperId: papers.id, questions: sql<number>`(select count(*)::int from questions q where q.source_upload_id = ${uploads.id})` })
+    .select({ u: uploads, code: courses.code, title: courses.title, kind: institutions.kind, body: institutions.shortCode, by: users.displayName, paperId: papers.id, questions: sql<number>`(select count(*)::int from questions q where q.source_upload_id = ${uploads.id})` })
     .from(uploads)
     .innerJoin(courses, eq(courses.id, uploads.courseId))
+    .innerJoin(institutions, eq(institutions.id, courses.institutionId))
     .innerJoin(users, eq(users.id, uploads.uploadedBy))
     .leftJoin(papers, eq(papers.uploadId, uploads.id))
     .where(scope === "all" ? undefined : inArray(uploads.courseId, scope.length ? scope : ["00000000-0000-0000-0000-000000000000"]))
@@ -79,6 +97,9 @@ adminUploadRoutes.get("/", async (c) => {
     .map((r) => ({
       id: r.u.id,
       courseCode: r.code,
+      courseTitle: r.title,
+      kind: r.kind,
+      body: r.body,
       session: r.u.session,
       semester: r.u.semester,
       examType: r.u.examType,
@@ -122,7 +143,12 @@ adminUploadRoutes.get("/:id", async (c) => {
   await assertCourseAccess(c.get("user"), u.courseId);
   const [paper] = await db.select({ id: papers.id, status: papers.status }).from(papers).where(eq(papers.uploadId, u.id));
   const pages = await Promise.all(u.files.map(async (f) => ({ name: f.name, mime: f.mime, url: await signedUrl(env.STORAGE_BUCKET_UPLOADS, f.path).catch(() => null) })));
-  return c.json({ upload: { ...u, files: undefined }, pages, paper: paper ?? null });
+  const [course] = await db
+    .select({ code: courses.code, title: courses.title, kind: institutions.kind, body: institutions.shortCode })
+    .from(courses)
+    .innerJoin(institutions, eq(institutions.id, courses.institutionId))
+    .where(eq(courses.id, u.courseId));
+  return c.json({ upload: { ...u, files: undefined }, pages, paper: paper ?? null, course: course ?? null });
 });
 
 /** GET /admin/uploads/:id/text/:n — plain text of file n (DOCX/TXT), for the side-by-side review. */

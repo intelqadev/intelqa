@@ -7,7 +7,7 @@ import { eq, sql } from "drizzle-orm";
 import type { DB } from "./client";
 import * as s from "./schema";
 
-const JAMB_SUBJECTS: [code: string, title: string, compulsory?: boolean][] = [
+export const JAMB_SUBJECTS: [code: string, title: string, compulsory?: boolean][] = [
   ["ENG", "Use of English", true],
   ["MTH", "Mathematics"],
   ["PHY", "Physics"],
@@ -23,14 +23,14 @@ const JAMB_SUBJECTS: [code: string, title: string, compulsory?: boolean][] = [
 ];
 
 /** ICAN's syllabus, by level. level orders the levels in lists. */
-const ICAN: [stage: string, level: number, papers: [code: string, title: string][]][] = [
+export const ICAN: [stage: string, level: number, papers: [code: string, title: string][]][] = [
   ["Foundation", 100, [["BMF", "Business, Management and Finance"], ["FA", "Financial Accounting"], ["MI", "Management Information"], ["BL", "Business Law"]]],
   ["Skills", 200, [["FR", "Financial Reporting"], ["AAF", "Audit, Assurance and Forensics"], ["TAX", "Taxation"], ["PM", "Performance Management"], ["PSAF", "Public Sector Accounting and Finance"], ["CSME", "Corporate Strategic Management and Ethics"]]],
   ["Professional", 300, [["CR", "Corporate Reporting"], ["SFM", "Strategic Financial Management"], ["AAAF", "Advanced Audit, Assurance and Forensics"], ["ATX", "Advanced Taxation"], ["CS", "Case Study"]]],
 ];
 
 /** CIPM paper names are placeholders an admin should check against the current syllabus. */
-const CIPM: typeof ICAN = [
+export const CIPM: typeof ICAN = [
   ["Foundation", 100, [["IHRM", "Introduction to Human Resource Management"], ["BCOM", "Business Communication"], ["POM", "Principles of Management"], ["ECON", "Economics for HR Practitioners"]]],
   ["Intermediate", 200, [["ER", "Employee Resourcing"], ["LD", "Learning and Development"], ["OB", "Organisational Behaviour"], ["EREL", "Employee Relations"]]],
   ["Final", 300, [["SHRM", "Strategic Human Resource Management"], ["RM", "Reward Management"], ["LLER", "Labour Law and Employment Relations"], ["RES", "Research Methods in HR"]]],

@@ -1,4 +1,5 @@
 "use client";
+import { paperLabel, type PaperKind } from "@/lib/paper-label";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "@/lib/api";
@@ -11,6 +12,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 
 type View = {
+  course?: { code: string; title: string; kind?: PaperKind; body?: string | null } | null;
   upload: { id: string; courseId: string; status: string; session: string; examType: string; progress: { step: number; total: number; label: string } | null; log: string[]; error: string | null; createdAt: string; updatedAt: string };
   pages: { name: string; mime: string; url: string | null }[];
   paper: { id: string; status: string } | null;
@@ -62,8 +64,9 @@ function UploadView() {
   }
 
   const u = data.upload;
-  const code = mine?.courses.find((c) => c.id === u.courseId)?.code;
-  const title = `${code ? `${code}, ` : ""}${u.session} ${EXAM(u.examType)}`;
+  const mc = mine?.courses.find((c) => c.id === u.courseId);
+  const course = data.course ?? (mc ? { code: mc.code, title: mc.title, kind: mc.kind, body: mc.institution } : null);
+  const title = course ? paperLabel({ ...course, session: u.session, examType: u.examType }) : `${u.session} ${EXAM(u.examType)}`;
   const back = { href: "/admin/uploads", label: "Uploads" };
 
   async function act(name: string, fn: () => Promise<unknown>) {
@@ -221,11 +224,11 @@ function UploadView() {
             action={
               <>
                 <Action href="/admin/uploads/new">Upload another</Action>
-                {code && <a href={appUrl("/practise")} className="flex h-12 items-center rounded-[12px] px-4 text-[15px] font-bold text-navy hover:bg-white/40">See it as a student</a>}
+                {course && <a href={appUrl("/practise")} className="flex h-12 items-center rounded-[12px] px-4 text-[15px] font-bold text-navy hover:bg-white/40">See it as a student</a>}
               </>
             }
           >
-            Every student taking {code ?? "this course"} can practise it now.
+            Every student taking {course ? (course.kind === "jamb" ? `JAMB ${course.title}` : course.code) : "this course"} can practise it now.
           </Hero>
         </Page>
       </>

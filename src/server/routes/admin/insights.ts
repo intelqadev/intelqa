@@ -46,15 +46,16 @@ async function suspectKeys(courses: ReturnType<typeof sql>, limit = 5) {
 /** GET /admin/my-courses — courses this admin can manage (every course for super admins). */
 adminInsightRoutes.get("/my-courses", async (c) => {
   const courses = await scopeSql(c.get("user"));
-  const rows = await db.execute<{ id: string; code: string; title: string; status: string; option_count: number; negative_mark: number; institution: string; topics: number }>(sql`
+  const rows = await db.execute<{ id: string; code: string; title: string; status: string; option_count: number; negative_mark: number; institution: string; institution_name: string; kind: string; stage: string | null; level: number; compulsory: boolean; topics: number }>(sql`
     select c.id, c.code, c.title, c.status, c.option_count, c.negative_mark, i.short_code as institution,
+           i.name as institution_name, i.kind, c.stage, c.level, c.compulsory,
            (select count(*)::int from topics t where t.course_id = c.id) as topics
     from courses c join institutions i on i.id = c.institution_id
     where c.id in ${courses}
-    order by i.short_code, c.code
+    order by i.short_code, c.level, c.code
   `);
   return c.json({
-    courses: Array.from(rows).map((r) => ({ id: r.id, code: r.code, title: r.title, status: r.status, optionCount: Number(r.option_count), negativeMark: Number(r.negative_mark), institution: r.institution, topics: Number(r.topics) })),
+    courses: Array.from(rows).map((r) => ({ id: r.id, code: r.code, title: r.title, status: r.status, optionCount: Number(r.option_count), negativeMark: Number(r.negative_mark), institution: r.institution, institutionName: r.institution_name, kind: r.kind, stage: r.stage, level: Number(r.level), compulsory: !!r.compulsory, topics: Number(r.topics) })),
   });
 });
 

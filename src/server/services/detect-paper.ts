@@ -11,7 +11,25 @@ export type Detected = {
   session: string | null;
   semester: 1 | 2 | null;
   examType: "exam" | "test" | "post_utme" | null;
+  /** "JAMB", "ICAN", "CIPM" when the header names the body; null for university papers. */
+  body: string | null;
+  /** JAMB: the UTME year, "2019". */
+  year: string | null;
+  /** Professional: the diet, "May 2024". */
+  diet: string | null;
+  /** The top of the paper, so the form can match subjects and papers by name ("Financial Accounting"). */
+  header: string;
 };
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "May 2024", "MAY, 2024", "Nov 2023" → "May 2024" / "November 2023". */
+function findDiet(s: string): string | null {
+  const m = s.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+((?:19|20)\d{2})\b/i);
+  if (!m) return null;
+  const month = MONTHS.find((x) => x.toLowerCase().startsWith(m[1].toLowerCase()))!;
+  return `${month} ${m[2]}`;
+}
 
 async function headerText(bytes: Buffer, mime: string, name: string): Promise<string> {
   try {
@@ -58,7 +76,16 @@ export function detectFromText(name: string, text: string): Detected {
       : /\bexam(?:ination)?\b/i.test(top)
         ? "exam"
         : null;
-  return { courseCodes, session: findSession(top), semester, examType };
+  const body = /\b(jamb|u\.?t\.?m\.?e)\b/i.test(top) && !/\bpost[\s-]?utme\b/i.test(top)
+    ? "JAMB"
+    : /\bICAN\b|chartered\s+accountants\s+of\s+nigeria/i.test(top)
+      ? "ICAN"
+      : /\bCIPM\b|personnel\s+management\s+of\s+nigeria/i.test(top)
+        ? "CIPM"
+        : null;
+  const year = body === "JAMB" ? (top.match(/\b((?:19|20)\d{2})\b/)?.[1] ?? null) : null;
+  const diet = body && body !== "JAMB" ? findDiet(top) : null;
+  return { courseCodes, session: body ? null : findSession(top), semester: body ? null : semester, examType: body ? null : examType, body, year, diet, header: top.slice(0, 1200) };
 }
 
 export async function detectPaper(file: File): Promise<Detected> {

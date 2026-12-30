@@ -5,7 +5,7 @@ import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 import { Action, ErrorLine, Facts, Filters, Header, Hero, LoadError, Page, Stat, Stats } from "@/components/admin/kit";
 import { ReviewQueue } from "@/components/admin/review-queue";
-import { EXAM } from "@/components/admin/uploads-bits";
+import { paperLabel, type PaperKind } from "@/lib/paper-label";
 import { appUrl } from "@/lib/hosts";
 import { QuestionEditor, type AdminQuestion } from "@/components/admin/question-editor";
 import { CropModal } from "@/components/admin/crop";
@@ -16,7 +16,7 @@ import { Icon } from "@/components/ui/icon";
 type RQ = AdminQuestion & { position: number; topicName: string | null; state: "flagged" | "unreviewed" | "approved" };
 type ReviewData = {
   paper: { id: string; courseId: string; session: string; examType: string; timeLimitMin: number; optionCount: number; negativeMark: number; status: string; uploadId: string | null };
-  course: { id: string; code: string; title: string };
+  course: { id: string; code: string; title: string; kind?: PaperKind; body?: string | null };
   upload: { id: string; status: string; error: string | null; createdAt: string } | null;
   counts: { total: number; flagged: number; unreviewed: number; approved: number; verified: number; repeats: number };
   topics: { id: string; name: string }[];
@@ -113,7 +113,7 @@ function PaperReview({ paperId }: { paperId: string }) {
   }
   const pageFile = src?.pages[page];
   const allApproved = data.counts.approved === data.counts.total && data.counts.total > 0;
-  const title = `${data.course.code}, ${data.paper.session} ${EXAM(data.paper.examType)}`;
+  const title = paperLabel({ ...data.course, session: data.paper.session, examType: data.paper.examType });
   const at = list.findIndex((x) => x.id === selected);
   const step = (d: 1 | -1) => {
     const next = list[at + d];

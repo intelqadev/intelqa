@@ -6,8 +6,15 @@ import { publicImageUrl } from "../../lib/storage";
 import { assertCourseAccess } from "../../middleware/admin";
 import { notify } from "../../services/notify";
 import type { AppEnv } from "../../types";
+import { paperLabel, type PaperKind } from "@/lib/paper-label";
 
-const { papers, paperQuestions, questions, uploads, courses, topics, userCourses } = schema;
+const { papers, paperQuestions, questions, uploads, courses, topics, userCourses, institutions } = schema;
+
+/** The course's path and its body's short code ("ICAN"), for naming papers. */
+async function kindOf(institutionId: string) {
+  const [i] = await db.select({ kind: institutions.kind, body: institutions.shortCode }).from(institutions).where(eq(institutions.id, institutionId));
+  return { kind: (i?.kind ?? "university") as PaperKind, body: i?.body ?? null };
+}
 
 export const adminPaperRoutes = new Hono<AppEnv>();
 
@@ -57,7 +64,7 @@ adminPaperRoutes.get("/:id", async (c) => {
   const topicRows = await db.select().from(topics).where(eq(topics.courseId, paper.courseId)).orderBy(asc(topics.position));
   return c.json({
     paper,
-    course: { id: course.id, code: course.code, title: course.title },
+    course: { id: course.id, code: course.code, title: course.title, ...(await kindOf(course.institutionId)) },
     upload: upload ? { id: upload.id, status: upload.status, error: upload.error, createdAt: upload.createdAt } : null,
     counts,
     topics: topicRows,
@@ -102,7 +109,7 @@ adminPaperRoutes.post("/:id/publish", async (c) => {
   const studentIds = (await db.select({ id: userCourses.userId }).from(userCourses).where(eq(userCourses.courseId, paper.courseId))).map((r) => r.id);
   await notify(studentIds, {
     kind: "paper",
-    title: `New paper: ${course.code} ${paper.session} ${paper.examType === "test" ? "test" : "exam"}`,
+    title: `New paper: ${paperLabel({ ...(await kindOf(course.institutionId)), code: course.code, title: course.title, session: paper.session, examType: paper.examType }).replace(/ CA$/, " test")}`,
     body: `${rows.length} questions, answers checked. Sit it under exam conditions, or download it for offline.`,
     url: `/course?id=${course.id}`,
   });

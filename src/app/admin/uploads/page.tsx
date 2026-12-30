@@ -1,8 +1,8 @@
 "use client";
+import { paperLabel, type PaperKind } from "@/lib/paper-label";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useApi } from "@/lib/use-api";
-import { EXAM } from "@/components/admin/uploads-bits";
 import { Action, Cell, Filters, Header, Hero, LoadError, Page, Row, Status, Table, TableSkeleton, when } from "@/components/admin/kit";
 
 type Upload = {
@@ -11,6 +11,9 @@ type Upload = {
   session: string;
   semester: number;
   examType: string;
+  courseTitle?: string;
+  kind?: PaperKind;
+  body?: string;
   status: string;
   progress: { step: number; total: number; label: string } | null;
   error: string | null;
@@ -79,9 +82,9 @@ function Uploads() {
                   <Row
                     key={u.id}
                     href={u.status === "in_review" && u.paperId ? `/admin/review?paper=${u.paperId}` : `/admin/uploads/view?id=${u.id}`}
-                    label={`${u.courseCode}, ${u.session} ${EXAM(u.examType)}`}
+                    label={paperLabel({ ...u, code: u.courseCode, title: u.courseTitle })}
                   >
-                    <Cell strong>{u.courseCode}, {u.session} {EXAM(u.examType)}</Cell>
+                    <Cell strong>{paperLabel({ ...u, code: u.courseCode, title: u.courseTitle })}</Cell>
                     <Cell>{SOURCE(u.source, u.pages)}</Cell>
                     <Cell align="right">{u.questions ?? "–"}</Cell>
                     <Cell>{when(u.createdAt)}</Cell>
