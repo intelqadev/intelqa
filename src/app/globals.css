@@ -477,3 +477,22 @@ html[data-iq-skip-loader] .iq-loader {
     animation: none;
   }
 }
+
+/* The website's circle wipe, when Sign in / Start practising opens the app (see layout.tsx). */
+@view-transition {
+  navigation: auto;
+}
+html.iq-wipe::view-transition-old(root) {
+  animation: none;
+}
+html.iq-wipe::view-transition-new(root) {
+  animation: iq-wipe 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+@keyframes iq-wipe {
+  from {
+    clip-path: circle(0 at var(--vx, 50%) var(--vy, 0%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 0%));
+  }
+}

@@ -145,6 +145,21 @@ html.loading{overflow:hidden}
 #sw .sw-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #sw .ind{border-radius:26px}}
 </style>
+<style>@view-transition{navigation:auto}</style>
+<script>
+/* Sign in / Start practising open the app with the same circle wipe as the tabs. The app draws the
+   wipe (it owns the new page); this side only says where the circle starts. */
+(function(){
+ addEventListener('pagereveal',function(e){e.viewTransition&&e.viewTransition.skipTransition()});
+ addEventListener('pageswap',function(e){var s=document.getElementById('sw');if(e.viewTransition&&s)s.style.viewTransitionName='none'});
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href="/sign-in"],a[href="/register"]');
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var r=a.getBoundingClientRect();
+  try{sessionStorage.setItem('iq-wipe',JSON.stringify({x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),t:Date.now()}))}catch(x){}
+ },true);
+})();
+</script>
 </head><body>
 <div id="ld" aria-hidden="true">
  <svg class="ld-m" viewBox="-2 -2 188 104"><path class="s" pathLength="1" fill-rule="evenodd" d="M96.314 28.646A51 51 0 1 0 69.629 97.071ZM53.719 76.743A27 27 0 1 1 67.827 70.278L53.789 53.232L42.211 62.768Z"/><path class="s" pathLength="1" d="M76 100L115 0H145L184 100H156L130 28L104 100Z"/><path class="b" fill="#FF5136" d="M121.594 66H138.406L144.545 83H115.455Z"/></svg>

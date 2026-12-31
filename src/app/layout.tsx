@@ -28,11 +28,18 @@ export const viewport: Viewport = {
 /** Applies the saved theme before first paint so there's no flash. */
 const themeScript = `try{var t=localStorage.getItem("iq-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
+/**
+ * Arriving from the website's Sign in or Start practising: the page opens with the website's circle
+ * wipe, from the button that was tapped (the website saves where). Any other full-page arrival skips it.
+ */
+const wipeScript = `addEventListener("pagereveal",function(e){var v=e.viewTransition;if(!v)return;var s=null;try{s=JSON.parse(sessionStorage.getItem("iq-wipe")||"null");sessionStorage.removeItem("iq-wipe")}catch(x){}if(!s||Date.now()-s.t>8000||matchMedia("(prefers-reduced-motion: reduce)").matches){v.skipTransition();return}var d=document.documentElement;d.style.setProperty("--vx",s.x+"px");d.style.setProperty("--vy",s.y+"px");d.classList.add("iq-wipe");v.finished.finally(function(){d.classList.remove("iq-wipe")})})`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${onest.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: wipeScript }} />
       </head>
       <body className="min-h-full">
         <Providers>{children}</Providers>
