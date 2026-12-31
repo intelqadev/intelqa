@@ -42,7 +42,7 @@ function AddPartner() {
   const [check, setCheck] = useState<Check | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [made, setMade] = useState<{ id: string; link: string } | null>(null);
+  const [made, setMade] = useState<{ id: string; link: string; emailed: boolean } | null>(null);
 
   // Suggest a code from the name until the admin types their own.
   const suggested = tidy(name.trim().split(/\s+/)[0] ?? "");
@@ -86,7 +86,7 @@ function AddPartner() {
     setErr(null);
     try {
       const chosen = bodyOptions.filter((b) => bodies.includes(b.id));
-      const r = await api<{ partner: { id: string }; setupLink: string }>("/admin/partners", {
+      const r = await api<{ partner: { id: string }; setupLink: string; emailed?: boolean }>("/admin/partners", {
         method: "POST",
         body: {
           kind,
@@ -99,7 +99,7 @@ function AddPartner() {
           contactEmail: email.trim(),
         },
       });
-      setMade({ id: r.partner.id, link: r.setupLink });
+      setMade({ id: r.partner.id, link: r.setupLink, emailed: !!r.emailed });
     } catch (e) {
       setErr(errText(e));
     } finally {
@@ -184,7 +184,7 @@ function AddPartner() {
 
           {err && <div className="sm:col-span-2"><ErrorLine>{err}</ErrorLine></div>}
           <div className="sm:col-span-2">
-            <Button type="submit" size="md" className="h-12" disabled={!ready} loading={busy} working="Creating">Create setup link</Button>
+            <Button type="submit" size="md" className="h-12" disabled={!ready} loading={busy} working="Creating">Create and email invite</Button>
           </div>
         </form>
       </Page>
@@ -197,6 +197,7 @@ function AddPartner() {
           firstName={contact.trim().split(/\s+/)[0]}
           email={email.trim()}
           partnerName={name.trim()}
+          emailed={made.emailed}
         />
       )}
     </>

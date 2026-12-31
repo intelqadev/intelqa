@@ -5,7 +5,8 @@ import { db, schema } from "../../db/client";
 import { fail, parse } from "../../lib/http";
 import { firstNameOf, initials } from "../../lib/names";
 import { bankName, upsertSubaccount } from "../../services/paystack";
-import { CODE_RE, checkCode, createInvite, institutionsById, inviteLink, normaliseCode, partnerById, partnerLink, stageLabel } from "../../services/partners";
+import { CODE_RE, INVITE_DAYS, checkCode, createInvite, institutionsById, inviteLink, normaliseCode, partnerById, partnerLink, stageLabel } from "../../services/partners";
+import { partnerInviteMail, sendMail } from "../../services/mail";
 import type { AppEnv } from "../../types";
 
 const { partners, partnerMembers, partnerBankChanges, commissions, payments, users, institutions } = schema;
@@ -18,6 +19,16 @@ const counts = {
   paying: sql<number>`(select count(*)::int from users u where u.partner_id = "partners"."id" and exists (select 1 from premium_grants g where g.user_id = u.id and g.revoked_at is null and g.until > now()))`,
   paidOutNaira: sql<number>`(select coalesce(sum(k.amount_naira), 0)::int from commissions k where k.partner_id = "partners"."id" and k.status = 'paid')`,
 };
+
+/** Emails the owner their setup link. Never throws: the admin still gets the link to send by hand. */
+async function mailOwner(p: { kind: "centre" | "ambassador"; name: string; contactName: string | null; commissionNaira: number }, to: string | null, url: string, adminId: string) {
+  if (!to) return false;
+  const [me] = await db.select({ first: users.firstName, surname: users.surname }).from(users).where(eq(users.id, adminId));
+  const inviter = [me?.first, me?.surname].filter(Boolean).join(" ") || "The IntelQA team";
+  return sendMail(
+    partnerInviteMail({ to, inviter, kind: p.kind, role: "owner", partnerName: p.name, firstName: p.contactName?.split(/\s+/)[0], commissionNaira: p.commissionNaira, url, days: INVITE_DAYS }),
+  ).catch(() => false);
+}
 
 /** GET /admin/partners?kind=&status= */
 adminPartnerRoutes.get("/", async (c) => {
@@ -65,7 +76,8 @@ adminPartnerRoutes.post("/", async (c) => {
     .values({ ...body, code, institutionId: body.institutionId ?? null, contactEmail: body.contactEmail.toLowerCase(), status: "invited", createdBy: c.get("user").id })
     .returning();
   const token = await createInvite({ partnerId: p.id, email: p.contactEmail, role: "owner", createdBy: c.get("user").id });
-  return c.json({ partner: { ...p, link: partnerLink(p.code) }, setupLink: inviteLink(token) }, 201);
+  const emailed = await mailOwner(p, p.contactEmail, inviteLink(token), c.get("user").id);
+  return c.json({ partner: { ...p, link: partnerLink(p.code) }, setupLink: inviteLink(token), emailed }, 201);
 });
 
 async function partnerOr404(id: string) {
@@ -167,8 +179,10 @@ adminPartnerRoutes.patch("/:id", async (c) => {
 adminPartnerRoutes.post("/:id/setup-link", async (c) => {
   const p = await partnerOr404(c.req.param("id"));
   const body = parse(z.object({ email: z.string().trim().email().optional() }), await c.req.json().catch(() => ({})));
-  const token = await createInvite({ partnerId: p.id, email: body.email ?? p.contactEmail, role: "owner", createdBy: c.get("user").id });
-  return c.json({ setupLink: inviteLink(token) }, 201);
+  const to = body.email ?? p.contactEmail;
+  const token = await createInvite({ partnerId: p.id, email: to, role: "owner", createdBy: c.get("user").id });
+  const emailed = await mailOwner(p, to, inviteLink(token), c.get("user").id);
+  return c.json({ setupLink: inviteLink(token), emailed }, 201);
 });
 
 /**

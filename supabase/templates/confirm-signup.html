@@ -4,36 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
 <title>Welcome to IntelQA</title>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@450;700;750&display=swap" rel="stylesheet">
 </head>
-<body style="margin:0;padding:0;background:#f2f5f8;-webkit-text-size-adjust:100%;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f2f5f8;">Your code to finish signing up is inside.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f2f5f8;">
-<tr><td align="center" style="padding:40px 16px;">
+<body style="margin:0;padding:0;background:#F0F4F7;-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F0F4F7;">Your code to finish signing up is inside.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F0F4F7;">
+<tr><td align="center" style="padding:40px 16px 48px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
-    <tr><td style="padding:0 4px 20px;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-        <td style="vertical-align:middle;"><img src="{{ .SiteURL }}/icons/icon-192.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:10px;"></td>
-        <td style="vertical-align:middle;padding-left:10px;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:20px;font-weight:800;color:#0c2947;letter-spacing:-0.02em;">IntelQA</td>
-      </tr></table>
+    <tr><td style="padding:0 6px 24px;">
+      <img src="{{ .SiteURL }}/email/wordmark.png" width="132" height="30" alt="IntelQA" style="display:block;border:0;width:132px;height:30px;color:#0C1E36;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:22px;font-weight:750;">
     </td></tr>
-    <tr><td style="background:#ffffff;border:1px solid #dde3ea;border-radius:20px;padding:36px 32px 32px;">
-      <h1 style="margin:0 0 12px;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:26px;line-height:1.2;font-weight:800;color:#0c2947;letter-spacing:-0.02em;">Welcome to IntelQA</h1>
-      <p style="margin:0 0 24px;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;color:#3d5066;">You're one step away. Type this code to confirm your email, and we'll set up your account.</p>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eaf6ff;border-radius:14px;">
-        <tr><td align="center" style="padding:20px 16px 22px;">
-          <div style="font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;font-weight:600;color:#627181;text-transform:uppercase;letter-spacing:0.08em;padding-bottom:8px;">Your code</div>
-          <div style="font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:34px;font-weight:700;color:#0c2947;letter-spacing:0.22em;padding-left:0.22em;">{{ .Token }}</div>
+    <tr><td style="background:#ffffff;border-radius:32px;padding:40px 32px 32px;">
+      <div style="width:28px;height:6px;line-height:6px;font-size:0;background:#FF5136;border-radius:3px;margin:0 0 22px;">&nbsp;</div>
+      <h1 style="margin:0 0 14px;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:32px;line-height:1.05;font-weight:750;color:#0C1E36;letter-spacing:-0.036em;">Welcome to IntelQA</h1>
+      <p style="margin:0 0 28px;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5;color:#505D6E;">You're one step away. Type this code to confirm your email, and we'll set up your account.</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#8CD2FF;border-radius:24px;">
+        <tr><td align="center" style="padding:22px 16px 26px;">
+          <div style="font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;color:#0C1E36;opacity:0.7;padding-bottom:8px;">Your code</div>
+          <div style="font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:38px;line-height:1;font-weight:750;color:#0C1E36;letter-spacing:0.16em;padding-left:0.16em;font-variant-numeric:tabular-nums;">{{ .Token }}</div>
         </td></tr>
       </table>
-      <p style="margin:24px 0 16px;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.6;color:#3d5066;">Or skip the typing:</p>
+      <p style="margin:24px 0 14px;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#505D6E;">Or skip the typing:</p>
       <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-        <td style="border-radius:12px;background:#0c2947;"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:12px;">Confirm my email</a></td>
+        <td style="border-radius:28px;background:#0C1E36;"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:16px 28px;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:28px;">Confirm my email</a></td>
       </tr></table>
-      <p style="margin:28px 0 0;padding-top:20px;border-top:1px solid #dde3ea;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.6;color:#627181;">The code works for one hour and only once. If you didn't sign up for IntelQA, you can ignore this email and no account will be made.</p>
+      <p style="margin:28px 0 0;padding-top:20px;border-top:1px solid #D8DBDF;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.55;color:#505D6E;">The code works for one hour and only once. If you didn't sign up for IntelQA, you can ignore this email and no account will be made.</p>
     </td></tr>
-    <tr><td style="padding:20px 4px 0;word-break:break-word;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;line-height:1.6;color:#627181;">You're getting this because someone entered {{ .Email }} on IntelQA.</td></tr>
+    <tr><td style="padding:22px 6px 0;word-break:break-word;font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.6;color:#505D6E;">You're getting this because someone entered {{ .Email }} on IntelQA.<br>Past questions, real exam conditions.</td></tr>
   </table>
 </td></tr>
 </table>

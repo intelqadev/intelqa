@@ -11,10 +11,11 @@ import { checkFiles, formFiles, store } from "../lib/upload-files";
 import { requirePartner } from "../middleware/partner";
 import { startCardMaking } from "../services/card-maker";
 import { bankName, listBanks, resolveAccount, upsertSubaccount } from "../services/paystack";
-import { createInvite, institutionsById, inviteLink, membershipOf, partnerLink, stageLabel } from "../services/partners";
+import { INVITE_DAYS, createInvite, institutionsById, inviteLink, membershipOf, partnerLink, stageLabel } from "../services/partners";
 import { attemptDetail, scorecard, scorecardSummaries } from "../services/scorecard";
 import { upcomingDiets } from "../services/paths";
 import { planLabel } from "../services/premium";
+import { partnerInviteMail, sendMail } from "../services/mail";
 import { lagosWeekStart } from "../lib/time";
 import type { AppEnv, PartnerMember, PartnerRow } from "../types";
 
@@ -519,13 +520,18 @@ partnerRoutes.get("/staff", owner, async (c) => {
   });
 });
 
-/** POST /partner/staff/invite { email, stages } — a tutor setup link. Sending it is up to the owner. */
+/** POST /partner/staff/invite { email, stages } — emails the tutor their setup link, and returns it in case the email doesn't arrive. */
 partnerRoutes.post("/staff/invite", owner, async (c) => {
   const p = c.get("partner");
   if (p.kind !== "centre") fail(403, "Only centres have tutors.");
   const body = parse(z.object({ email: z.string().trim().email(), stages: z.array(z.string().trim().min(2).max(60)).max(12).default([]) }), await c.req.json());
   const token = await createInvite({ partnerId: p.id, email: body.email, role: "tutor", stages: body.stages, createdBy: c.get("user").id });
-  return c.json({ link: inviteLink(token) }, 201);
+  const [me] = await db.select({ first: users.firstName, surname: users.surname }).from(users).where(eq(users.id, c.get("user").id));
+  const inviter = [me?.first, me?.surname].filter(Boolean).join(" ") || p.name;
+  const emailed = await sendMail(
+    partnerInviteMail({ to: body.email, inviter, kind: "centre", role: "tutor", partnerName: p.name, url: inviteLink(token), days: INVITE_DAYS }),
+  ).catch(() => false);
+  return c.json({ link: inviteLink(token), emailed }, 201);
 });
 
 partnerRoutes.delete("/staff/invites/:id", owner, async (c) => {

@@ -323,7 +323,7 @@ export function AuthForm({
                 <>The code we sent to <span className="break-all">{email}</span> has run out.</>
               ) : (
                 reset ? (
-                <>We sent a reset code to <span className="break-all">{email}</span>. Type it here, or tap the button in the email. You&apos;ll choose a new password next.</>
+                <>We sent a reset code to <span className="break-all">{email}</span>. Type it here, then choose a new password.</>
               ) : (
                 <>Type the code we sent to <span className="break-all">{email}</span>, or tap the link in it.</>
               )

@@ -51,6 +51,7 @@ function PartnerView() {
   const [reason, setReason] = useState("");
   const [reversing, setReversing] = useState<Detail["commissions"][number] | null>(null);
   const [link, setLink] = useState<string | null>(null);
+  const [emailed, setEmailed] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const toast = useToast();
@@ -98,8 +99,9 @@ function PartnerView() {
 
   const newLink = () =>
     run("link", async () => {
-      const r = await api<{ setupLink: string }>(`/admin/partners/${p.id}/setup-link`, { method: "POST" });
+      const r = await api<{ setupLink: string; emailed?: boolean }>(`/admin/partners/${p.id}/setup-link`, { method: "POST" });
       setLink(r.setupLink);
+      setEmailed(!!r.emailed);
     });
 
   return (
@@ -220,7 +222,7 @@ function PartnerView() {
         </div>
       </Dialog>
 
-      {link && <SetupLinkDialog open onClose={() => setLink(null)} link={link} firstName={p.contactName?.split(/\s+/)[0] ?? p.name} email={p.contactEmail} partnerName={p.name} />}
+      {link && <SetupLinkDialog open onClose={() => setLink(null)} link={link} firstName={p.contactName?.split(/\s+/)[0] ?? p.name} email={p.contactEmail} partnerName={p.name} emailed={emailed} />}
     </>
   );
 }

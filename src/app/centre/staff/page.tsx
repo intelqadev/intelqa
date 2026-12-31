@@ -133,8 +133,12 @@ function TutorForm({ edit, levels, counts, onClose, onDone }: { edit: Edit; leve
     setError(null);
     try {
       if (edit.kind === "invite") {
-        await api("/partner/staff/invite", { method: "POST", body: { email: email.trim().toLowerCase(), stages } });
-        onDone(`Invite sent to ${email.trim()}`);
+        const r = await api<{ link: string; emailed?: boolean }>("/partner/staff/invite", { method: "POST", body: { email: email.trim().toLowerCase(), stages } });
+        if (r.emailed) onDone(`Invite emailed to ${email.trim()}`);
+        else {
+          const copied = await navigator.clipboard.writeText(r.link).then(() => true, () => false);
+          onDone(copied ? `The email didn't go out. Their link is copied, so send it to ${email.trim()} yourself.` : `The email didn't go out. Send ${email.trim()} this link: ${r.link}`);
+        }
       } else if (what === "remove") {
         await api(`/partner/staff/${edit.id}`, { method: "DELETE" });
         onDone(`${edit.name} removed`);
