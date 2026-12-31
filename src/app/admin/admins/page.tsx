@@ -164,8 +164,8 @@ function InviteDialog({ onClose, onDone }: { onClose: () => void; onDone: (r: { 
     <Dialog open onClose={onClose} label="Invite an admin">
       <h2 className="font-display text-[26px] leading-tight font-extrabold tracking-[-0.02em]">Invite an admin</h2>
       <label className="flex flex-col gap-2">
-        <span className="text-[14px] font-bold">Email or phone</span>
-        <input value={contact} onChange={(e) => setContact(e.target.value)} className={inputCls} autoFocus autoComplete="off" />
+        <span className="text-[14px] font-bold">Email</span>
+        <input value={contact} onChange={(e) => setContact(e.target.value)} className={inputCls} type="email" inputMode="email" placeholder="name@example.com" autoFocus autoComplete="off" />
       </label>
       <div className="flex flex-col gap-2">
         <span className="text-[14px] font-bold">Role</span>
@@ -188,7 +188,7 @@ function InviteDialog({ onClose, onDone }: { onClose: () => void; onDone: (r: { 
       )}
       {err && <span className="text-[14px] font-semibold text-bad-text" role="alert">{err}</span>}
       <div className="flex items-center gap-2">
-        <Button size="md" className="h-12" loading={busy} working="Sending" disabled={contact.trim().length < 5 || none} onClick={send}>Send invite</Button>
+        <Button size="md" className="h-12" loading={busy} working="Sending" disabled={!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact.trim()) || none} onClick={send}>Send invite</Button>
         <Button kind="quiet" size="md" className="h-12" onClick={onClose}>Cancel</Button>
       </div>
     </Dialog>

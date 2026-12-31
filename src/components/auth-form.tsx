@@ -8,7 +8,7 @@ import { Banner } from "@/components/ui/kit";
 import { Icon } from "@/components/ui/icon";
 import { AuthShell, BackButton, Heading } from "@/components/onboarding/shell";
 
-type Step = "contact" | "phone" | "password" | "code";
+type Step = "contact" | "password" | "code";
 
 const RESEND_SEC = 60;
 /** Supabase email codes last an hour; past that a "wrong code" is really an expired one. */
@@ -72,7 +72,7 @@ function useNow(on: boolean) {
 
 /**
  * Sign-in for students (A5–A9, A12), one flow for new and returning accounts:
- *  1. Email. (A7 phone sign-in is shown but texts aren't switched on yet.)
+ *  1. Email. (Phone sign-in is off for now.)
  *  2. Accounts with a password type it. "Forgot password?" emails a code.
  *     New accounts get an 8-digit code (or tap the link in the same email).
  *  3. After a code, PasswordGate asks for a password (A10/A11), then the app opens.
@@ -225,27 +225,6 @@ export function AuthForm({
 
   const top = (fn?: () => void) => (fn ? <BackButton onClick={fn} /> : <span />);
 
-  /* A7: phone sign-in. The screen is here so students can find it; texts aren't switched on yet. */
-  if (step === "phone") {
-    return (
-      <AuthShell
-        top={top(() => setStep("contact"))}
-        actions={
-          <>
-            <Button full disabled>Text me a code</Button>
-            <Button full kind="quiet" onClick={() => setStep("contact")}>Use email instead</Button>
-          </>
-        }
-      >
-        <Heading title="Use your phone number" sub="We will text you a code." />
-        <div className="flex flex-col gap-5">
-          <Field label="Phone number" inputMode="tel" autoComplete="tel" placeholder="0803 000 0000" disabled />
-          <Banner icon="bell">Texts are not switched on yet. Use your email for now.</Banner>
-        </div>
-      </AuthShell>
-    );
-  }
-
   /* A6, with its wrong-password, signing-in and too-many-tries states. */
   if (step === "password") {
     const until = lock?.until ?? 0;
@@ -374,7 +353,6 @@ export function AuthForm({
             error={emailError ?? error}
           />
           {!configured && <Banner tone="warn">Sign-in isn&apos;t set up yet: add the Supabase keys to .env.local.</Banner>}
-          <Button kind="quiet" onClick={() => { setStep("phone"); setError(null); }}>Use a phone number instead</Button>
         </div>
       </AuthShell>
     </form>

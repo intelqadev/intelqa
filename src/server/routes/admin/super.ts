@@ -144,7 +144,7 @@ superRoutes.get("/admins", async (c) => {
 superRoutes.post("/admins/invite", async (c) => {
   const body = parse(
     z.object({
-      contact: z.string().min(5),
+      contact: z.string().trim().email("Use an email address. Admins sign in with email."),
       role: z.enum(["content_admin", "super_admin"]),
       courseIds: z.array(z.string().uuid()).default([]),
       /** Whole professional levels, e.g. "ICAN Foundation": every paper in them, now. */
