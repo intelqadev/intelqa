@@ -5,6 +5,8 @@ import { db, schema } from "../../db/client";
 import { fail, parse } from "../../lib/http";
 import { recomputeCourseScore } from "../../services/scoring";
 import { notify } from "../../services/notify";
+import { adminInviteMail, sendMail } from "../../services/mail";
+import { env } from "../../env";
 import { normaliseContact } from "../../middleware/auth";
 import type { AppEnv } from "../../types";
 
@@ -160,19 +162,27 @@ superRoutes.post("/admins/invite", async (c) => {
   }
   if (body.role === "content_admin" && !body.courseIds.length) fail(422, "Pick at least one course for a content admin");
   const contact = normaliseContact(body.contact);
+  const me = c.get("user");
+  const [inviter] = await db.select({ first: users.firstName, surname: users.surname, email: users.email }).from(users).where(eq(users.id, me.id));
+  const mail = (granted: boolean) =>
+    contact.includes("@")
+      ? sendMail(adminInviteMail({ to: contact, inviter: [inviter?.first, inviter?.surname].filter(Boolean).join(" ") || inviter?.email || "An IntelQA admin", role: body.role, url: `${env.APP_URL ?? new URL(c.req.url).origin}/admin`, granted }))
+      : Promise.resolve(false);
 
   // Already has an account: grant straight away.
   const [existing] = await db.select().from(users).where(contact.includes("@") ? eq(users.email, contact) : sql`regexp_replace(${users.phone}, '\\D', '', 'g') = ${contact}`);
   if (existing) {
     await db.update(users).set({ role: body.role }).where(eq(users.id, existing.id));
     if (body.courseIds.length) await db.insert(adminCourses).values(body.courseIds.map((courseId) => ({ userId: existing.id, courseId }))).onConflictDoNothing();
-    return c.json({ granted: true, userId: existing.id }, 201);
+    const emailed = await mail(true);
+    return c.json({ granted: true, userId: existing.id, emailed }, 201);
   }
   await db
     .insert(adminInvites)
-    .values({ contact, role: body.role, courseIds: body.courseIds, stages: body.stages, invitedBy: c.get("user").id })
+    .values({ contact, role: body.role, courseIds: body.courseIds, stages: body.stages, invitedBy: me.id })
     .onConflictDoUpdate({ target: adminInvites.contact, set: { role: body.role, courseIds: body.courseIds, stages: body.stages } });
-  return c.json({ invited: true }, 201);
+  const emailed = await mail(false);
+  return c.json({ invited: true, emailed }, 201);
 });
 
 superRoutes.patch("/admins/:id", async (c) => {

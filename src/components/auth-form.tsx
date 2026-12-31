@@ -130,7 +130,7 @@ export function AuthForm({
   }
 
   const goCode = async (isReset: boolean) => {
-    await sendCode(contact);
+    await sendCode(contact, { reset: isReset });
     setReset(isReset);
     setCode("");
     setCodeState("ok");
@@ -317,12 +317,16 @@ export function AuthForm({
           }
         >
           <Heading
-            title="Check your email"
+            title={reset ? "Reset your password" : "Check your email"}
             sub={
               expired ? (
                 <>The code we sent to <span className="break-all">{email}</span> has run out.</>
               ) : (
+                reset ? (
+                <>We sent a reset code to <span className="break-all">{email}</span>. Type it here, or tap the button in the email. You&apos;ll choose a new password next.</>
+              ) : (
                 <>Type the code we sent to <span className="break-all">{email}</span>, or tap the link in it.</>
+              )
               )
             }
           />

@@ -10,7 +10,7 @@ import { limitsOn, paymentsReady, planEnd, planLabel, planOnSale, putOnSale } fr
 import { settlePayment } from "../../services/paystack";
 import type { AppEnv } from "../../types";
 
-const { premiumSettings, premiumPlans, premiumGrants, payments, users } = schema;
+const { premiumSettings, premiumPlans, premiumGrants, payments, users, institutions } = schema;
 
 /** Super admins only (see index.ts): semesters, the launch switch, payments and who has Premium. */
 export const adminPremiumRoutes = new Hono<AppEnv>();
@@ -20,7 +20,7 @@ const who = { name: users.displayName, email: users.email, phone: users.phone };
 adminPremiumRoutes.get("/", async (c) => {
   const [on, plans, paid, recent, grants, [active]] = await Promise.all([
     limitsOn(),
-    db.select().from(premiumPlans).orderBy(desc(premiumPlans.endsOn), desc(premiumPlans.createdAt)),
+    db.select({ p: premiumPlans, institution: institutions.shortCode }).from(premiumPlans).leftJoin(institutions, eq(institutions.id, premiumPlans.institutionId)).orderBy(desc(premiumPlans.endsOn), desc(premiumPlans.createdAt)),
     db.select({ planId: payments.planId, n: sql<number>`count(*)::int`, naira: sql<number>`sum(${payments.amountNaira})::int` }).from(payments).where(eq(payments.status, "paid")).groupBy(payments.planId),
     db.select({ p: payments, plan: premiumPlans.name, ...who }).from(payments).innerJoin(users, eq(users.id, payments.userId)).innerJoin(premiumPlans, eq(premiumPlans.id, payments.planId)).orderBy(desc(payments.createdAt)).limit(50),
     db.select({ g: premiumGrants, ...who }).from(premiumGrants).innerJoin(users, eq(users.id, premiumGrants.userId)).orderBy(desc(premiumGrants.createdAt)).limit(100),
@@ -31,9 +31,9 @@ adminPremiumRoutes.get("/", async (c) => {
     paymentsReady: paymentsReady(),
     students: active.n,
     totalStudents: await db.$count(users, eq(users.role, "student")),
-    plans: plans.map((p) => {
+    plans: plans.map(({ p, institution }) => {
       const sold = paid.find((x) => x.planId === p.id);
-      return { id: p.id, name: p.name, label: planLabel(p), description: p.description, path: p.path, institutionId: p.institutionId, priceNaira: p.priceNaira, endsOn: p.endsOn, onSale: p.onSale && p.endsOn >= lagosDate(), ended: p.endsOn < lagosDate(), paid: sold?.n ?? 0, naira: sold?.naira ?? 0 };
+      return { id: p.id, name: p.name, label: planLabel(p), description: p.description, path: p.path, institutionId: p.institutionId, institution, priceNaira: p.priceNaira, startsOn: p.startsOn, endsOn: p.endsOn, onSale: p.onSale && p.endsOn >= lagosDate(), ended: p.endsOn < lagosDate(), paid: sold?.n ?? 0, naira: sold?.naira ?? 0 };
     }),
     payments: recent.map(({ p, plan, name, email, phone }) => ({ id: p.id, reference: p.reference, amountNaira: p.amountNaira, discountNaira: p.discountNaira, commissionNaira: p.commissionNaira, status: p.status, channel: p.channel, note: p.note, createdAt: p.createdAt, plan, student: name ?? email ?? phone, contact: email ?? phone })),
     grants: grants.map(({ g, name, email, phone }) => ({ id: g.id, source: g.source, until: g.until, note: g.note, revokedAt: g.revokedAt, createdAt: g.createdAt, student: name ?? email ?? phone, contact: email ?? phone })),
@@ -54,7 +54,8 @@ const PlanBody = z.object({
   // Paystack's minimum charge is ₦50; the top guards against an extra zero.
   priceNaira: z.number().int().min(100).max(50_000),
   endsOn: z.string().date(),
-  /** Who it's for. Professional plans name their exam body; a JAMB or university plan can leave it empty. */
+  startsOn: z.string().date().nullish(),
+  /** Who it's for. Professional plans name their exam body; a university plan can name one university, or leave it empty for the rest. */
   path: z.enum(["university", "jamb", "professional"]).optional(),
   institutionId: z.string().uuid().nullish(),
   label: z.string().trim().max(80).nullish(),
@@ -65,6 +66,7 @@ adminPremiumRoutes.post("/plans", async (c) => {
   const body = parse(PlanBody, await c.req.json());
   if (body.endsOn < lagosDate()) fail(422, "The last day has already passed");
   if (body.path === "professional" && !body.institutionId) fail(422, "Pick the exam body this plan is for");
+  if (body.startsOn && body.startsOn >= body.endsOn) fail(422, "The first day has to come before the last day");
   const [p] = await db.insert(premiumPlans).values(body).returning();
   return c.json({ id: p.id }, 201);
 });
@@ -76,6 +78,8 @@ adminPremiumRoutes.patch("/plans/:id", async (c) => {
   const [plan] = await db.select().from(premiumPlans).where(eq(premiumPlans.id, id));
   if (!plan) fail(404, "Semester not found");
   const endsOn = body.endsOn ?? plan.endsOn;
+  const startsOn = body.startsOn === undefined ? plan.startsOn : body.startsOn;
+  if (startsOn && startsOn >= endsOn) fail(422, "The first day has to come before the last day");
   if (endsOn < plan.endsOn && (await db.$count(premiumGrants, eq(premiumGrants.planId, id)))) {
     fail(409, "Students already have this semester, so its last day can only move later");
   }

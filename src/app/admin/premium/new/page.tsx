@@ -28,6 +28,8 @@ function NewPlan() {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("5000");
   const [endsPick, setEnds] = useState("");
+  const [startsOn, setStarts] = useState("");
+  const [uni, setUni] = useState("");
   const [busy, setBusy] = useState<"sale" | "draft" | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -35,21 +37,23 @@ function NewPlan() {
   const body = liveBodies.find((b) => b.id === bodyPick) ?? liveBodies[0];
   const diet = body?.diets.find((d) => d.id === dietPick) ?? body?.diets[0];
   const jamb = cat?.institutions.find((i) => kindOf(i) === "jamb");
+  const unis = (cat?.institutions ?? []).filter((i) => kindOf(i) === "university").sort((a, b) => a.name.localeCompare(b.name));
   // A professional plan's last day defaults to its diet's last day.
   const endsOn = endsPick || (path === "professional" ? (diet?.endsOn ?? "").slice(0, 10) : "");
   const label = path === "professional" ? (body && diet ? `${body.shortCode}, ${diet.name.replace(/ diet$/i, "")}` : "") : name.trim();
   const priceN = Number(price.replace(/[^\d]/g, ""));
   const priceBad = !!price && (priceN < 100 || priceN > 50000);
-  const ready = label.length >= 3 && !!endsOn && !priceBad && !!priceN && (path !== "professional" || !!body);
+  const datesBad = !!startsOn && !!endsOn && startsOn >= endsOn;
+  const ready = label.length >= 3 && !!endsOn && !datesBad && !priceBad && !!priceN && (path !== "professional" || !!body);
 
   async function save(sale: boolean) {
     setBusy(sale ? "sale" : "draft");
     setErr(null);
     try {
-      const institutionId = path === "professional" ? body?.id : path === "jamb" ? jamb?.id : undefined;
+      const institutionId = path === "professional" ? body?.id : path === "jamb" ? jamb?.id : uni || undefined;
       const r = await api<{ id: string }>("/admin/premium/plans", {
         method: "POST",
-        body: { name: label, label, path, institutionId, dietId: path === "professional" ? diet?.id : undefined, priceNaira: priceN, endsOn },
+        body: { name: label, label, path, institutionId, dietId: path === "professional" ? diet?.id : undefined, priceNaira: priceN, startsOn: startsOn || undefined, endsOn },
       });
       if (sale) await api(`/admin/premium/plans/${r.id}`, { method: "PATCH", body: { onSale: true } });
       router.push("/admin/premium");
@@ -92,9 +96,19 @@ function NewPlan() {
               </div>
             )
           ) : (
+            <>
+            {path === "university" && (
+              <Field label="University" hint="Each university can have its own plan and dates. Students at a university without one get the All universities plan.">
+                <Select value={uni} onChange={(e) => setUni(e.target.value)}>
+                  <option value="">All universities</option>
+                  {unis.map((u) => <option key={u.id} value={u.id}>{u.name} ({u.shortCode}){u.status === "live" ? "" : ", draft"}</option>)}
+                </Select>
+              </Field>
+            )}
             <Field label="Name students see" hint={path === "jamb" ? "For example, UTME 2027" : "For example, First semester 2026/2027"}>
               <input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} className={inputCls} />
             </Field>
+            </>
           )}
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -104,12 +118,17 @@ function NewPlan() {
                 <input inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value.replace(/[^\d]/g, ""))} aria-invalid={priceBad || undefined} className={`${inputCls} pl-8`} />
               </span>
             </Field>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="First day" hint="When the semester starts. Optional" error={datesBad ? "The first day has to come before the last day." : null}>
+              <input type="date" value={startsOn} onChange={(e) => setStarts(e.target.value)} className={inputCls} />
+            </Field>
             <Field label="Last day" hint="You can move it later, not earlier, once people pay">
               <input type="date" value={endsOn} onChange={(e) => setEnds(e.target.value)} className={inputCls} />
             </Field>
           </div>
 
-          <Banner icon="report">One plan per path is on sale at a time, or one per body for professional exams.</Banner>
+          <Banner icon="report">One plan is on sale at a time for each university, for all other universities, for JAMB, and for each professional body.</Banner>
           {err && <span className="text-[14px] font-semibold text-bad-text" role="alert">{err}</span>}
           <div className="flex flex-wrap gap-2.5">
             <Button type="submit" size="md" className="h-12" loading={busy === "sale"} working="Saving" disabled={!ready || !!busy}>Put on sale</Button>

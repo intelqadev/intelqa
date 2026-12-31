@@ -135,7 +135,10 @@ export async function plansAfter(user: Pick<User, "path" | "institutionId">, aft
     .from(premiumPlans)
     .where(and(eq(premiumPlans.onSale, true), gte(premiumPlans.endsOn, lagosDate()), inScope(planScopeOf(user))))
     .orderBy(asc(premiumPlans.endsOn));
-  return rows.filter((p) => planEnd(p) > after);
+  // A student whose university (or body) has its own plans renews into those, not the general ones.
+  const later = rows.filter((p) => planEnd(p) > after);
+  const own = later.some((p) => p.institutionId);
+  return later.filter((p) => !own || p.institutionId);
 }
 
 /** Payments need a Paystack key; a semester on sale isn't enough. */

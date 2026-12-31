@@ -94,7 +94,7 @@ export function AdminSignIn() {
   }
 
   const toCode = async (isReset: boolean) => {
-    await sendCode(contact!);
+    await sendCode(contact!, { reset: isReset });
     setReset(isReset);
     setCode("");
     setStep("code");

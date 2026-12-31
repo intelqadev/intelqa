@@ -54,7 +54,7 @@ premiumRoutes.get("/", async (c) => {
   return c.json({
     ...access,
     active: access.until ? await activeLabel(user.id, access.until) : null,
-    plan: plan ? { id: plan.id, name: plan.name, label: planLabel(plan), description: plan.description, priceNaira: plan.priceNaira, endsOn: plan.endsOn } : null,
+    plan: plan ? { id: plan.id, name: plan.name, label: planLabel(plan), description: plan.description, priceNaira: plan.priceNaira, startsOn: plan.startsOn, endsOn: plan.endsOn } : null,
     notOnSale: !plan,
     ...(await partnerBit(user)),
     discount:
@@ -62,7 +62,7 @@ premiumRoutes.get("/", async (c) => {
         ? { code: q.discount.code, label: q.discount.label, percentOff: q.discount.percentOff, nairaOff: q.discount.nairaOff, priceNaira: q.priceNaira, endsAt: q.discount.endsAt }
         : null,
     discountError: q?.discountError ?? null,
-    renew: { due, nextPlans: next.map((p) => ({ id: p.id, label: planLabel(p), priceNaira: p.priceNaira, endsOn: p.endsOn })) },
+    renew: { due, nextPlans: next.map((p) => ({ id: p.id, label: planLabel(p), priceNaira: p.priceNaira, startsOn: p.startsOn, endsOn: p.endsOn })) },
     // Admins can pay before launch, to try the whole flow with real money.
     canPay: !!plan && !covered && paymentsReady() && (access.limitsOn || user.role !== "student"),
     needsEmail: !user.email,

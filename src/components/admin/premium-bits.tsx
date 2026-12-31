@@ -6,6 +6,7 @@ export type Plan = {
   id: string;
   name: string;
   priceNaira: number;
+  startsOn?: string | null;
   endsOn: string;
   onSale: boolean;
   ended: boolean;

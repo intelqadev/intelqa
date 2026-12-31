@@ -572,11 +572,13 @@ export const premiumPlans = pgTable("premium_plans", {
   id: id(),
   name: text("name").notNull(), // 2026/2027 first semester
   priceNaira: integer("price_naira").notNull(),
+  /** First day of the semester. Shown to students; paying earlier is fine. Null on older plans. */
+  startsOn: date("starts_on"),
   endsOn: date("ends_on").notNull(),
   onSale: boolean("on_sale").notNull().default(false),
   /** Who it's sold to. One plan is on sale per path, and per exam body on the professional path. */
   path: pathEnum("path").notNull().default("university"),
-  /** The exam body (or JAMB) the plan is for. Null = every student on the path. */
+  /** The university, exam body or JAMB the plan is for. Null = every student on the path without one of their own. */
   institutionId: uuid("institution_id").references(() => institutions.id, { onDelete: "cascade" }),
   /** Shown on the card: "First semester 2026/2027", "UTME 2027", "ICAN, May 2027 diet". */
   label: text("label"),

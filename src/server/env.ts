@@ -54,6 +54,11 @@ const schema = z.object({
   /** Public address of the app, where Paystack sends students back. Defaults to the address they came from. */
   APP_URL: z.string().optional().transform((v) => v?.replace(/\/+$/, "") || undefined),
 
+  /** Resend API key for the emails the app sends itself (admin invites). Supabase sends sign-in codes. */
+  RESEND_API_KEY: z.string().optional().transform((v) => v || undefined),
+  /** Sender for those emails. The domain must be verified in Resend. */
+  MAIL_FROM: z.string().default("IntelQA <hello@intelqa.com>"),
+
   ASK_DAILY_LIMIT: z.coerce.number().int().positive().default(5),
 });
 

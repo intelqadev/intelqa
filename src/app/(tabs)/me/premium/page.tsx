@@ -93,10 +93,12 @@ function PremiumScreen() {
 
   const { plan, active, discount } = data;
   const price = discount?.priceNaira ?? plan?.priceNaira ?? 0;
-  const canBuy = data.limitsOn && !active && !!plan && data.canPay;
+  // Before launch the server still lets admins pay, so they can try the real flow.
+  const selling = data.limitsOn || data.canPay;
+  const canBuy = selling && !active && !!plan && data.canPay;
 
   let hero: ReactNode;
-  if (!data.limitsOn) {
+  if (!selling) {
     hero = (
       <Card tone="sky">
         <strong className="font-display text-[52px] leading-[1.02] lg:text-[34px]">Everything is free for now</strong>

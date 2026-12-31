@@ -1,0 +1,1 @@
+ALTER TABLE "premium_plans" ADD COLUMN "starts_on" date;

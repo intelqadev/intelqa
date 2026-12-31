@@ -104,13 +104,13 @@ function AdminPremium() {
             One plan is on sale per path: a semester, a UTME year or an exam diet.
           </Hero>
         ) : (
-          <Table cols={[{ label: "Plan" }, { label: "Path" }, { label: "Price", align: "right" }, { label: "Ends" }, { label: "Paid", align: "right" }, { label: "Total", align: "right" }, { label: "Status" }]} minWidth={820}>
+          <Table cols={[{ label: "Plan" }, { label: "Path" }, { label: "Price", align: "right" }, { label: "Runs" }, { label: "Paid", align: "right" }, { label: "Total", align: "right" }, { label: "Status" }]} minWidth={820}>
             {data.plans.map((p) => (
               <Row key={p.id} onClick={() => setEdit(p)} label={`Edit ${planName(p)}`}>
                 <Cell strong>{planName(p)}</Cell>
-                <Cell>{PATHS[p.path ?? "university"].label}</Cell>
+                <Cell>{PATHS[p.path ?? "university"].label}{p.path !== "professional" && p.path !== "jamb" && <span className="block text-[13px] text-ink3">{p.institution ?? "All universities"}</span>}</Cell>
                 <Cell align="right">{naira(p.priceNaira)}</Cell>
-                <Cell>{dayMonth(p.endsOn)}</Cell>
+                <Cell>{p.startsOn ? `${dayMonth(p.startsOn)} to ` : ""}{dayMonth(p.endsOn)}</Cell>
                 <Cell align="right">{p.paid.toLocaleString()}</Cell>
                 <Cell align="right">{naira(p.naira)}</Cell>
                 <Cell><Status s={p.ended ? "ended" : p.onSale ? "on" : "draft"}>{p.ended ? "Ended" : p.onSale ? "On sale" : "Draft"}</Status></Cell>
@@ -242,6 +242,7 @@ function GiveDialog({ plans, onClose, onDone }: { plans: Plan[]; onClose: () => 
 function EditPlan({ plan, onClose, onDone }: { plan: Plan; onClose: () => void; onDone: (msg: string) => void }) {
   const [price, setPrice] = useState(String(plan.priceNaira));
   const [endsOn, setEndsOn] = useState(plan.endsOn.slice(0, 10));
+  const [startsOn, setStartsOn] = useState(plan.startsOn?.slice(0, 10) ?? "");
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -264,8 +265,9 @@ function EditPlan({ plan, onClose, onDone }: { plan: Plan; onClose: () => void; 
         <p className="text-[16px] text-ink2">This plan has ended. {plan.paid.toLocaleString()} paid, {naira(plan.naira)} in all.</p>
       ) : (
         <>
+          <Field label="Price" hint="₦100 to ₦50,000"><input type="number" inputMode="numeric" min={100} max={50000} value={price} onChange={(e) => setPrice(e.target.value)} className={inputCls} /></Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Price" hint="₦100 to ₦50,000"><input type="number" inputMode="numeric" min={100} max={50000} value={price} onChange={(e) => setPrice(e.target.value)} className={inputCls} /></Field>
+            <Field label="First day"><input type="date" value={startsOn} onChange={(e) => setStartsOn(e.target.value)} className={inputCls} /></Field>
             <Field label="Last day"><input type="date" value={endsOn} onChange={(e) => setEndsOn(e.target.value)} className={inputCls} /></Field>
           </div>
           <p className="text-[14px] text-ink2">A new price only affects new payments. A later last day extends everyone who already has this plan.</p>
@@ -275,7 +277,7 @@ function EditPlan({ plan, onClose, onDone }: { plan: Plan; onClose: () => void; 
       <div className="flex flex-wrap items-center gap-2">
         {!plan.ended && (
           <>
-            <Button size="md" className="h-12" loading={busy === "save"} working="Saving" onClick={() => patch("save", { priceNaira: Number(price), endsOn }, "Plan saved")}>Save</Button>
+            <Button size="md" className="h-12" loading={busy === "save"} working="Saving" onClick={() => patch("save", { priceNaira: Number(price), endsOn, startsOn: startsOn || null }, "Plan saved")}>Save</Button>
             <Button kind="secondary" size="md" className="h-12" loading={busy === "sale"} onClick={() => patch("sale", { onSale: !plan.onSale }, plan.onSale ? "Taken off sale" : "On sale")}>{plan.onSale ? "Take off sale" : "Put on sale"}</Button>
           </>
         )}

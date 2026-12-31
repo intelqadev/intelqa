@@ -18,8 +18,8 @@ type AuthCtx = {
   setMe: (me: Me) => void;
   /** Which step follows the email: a password, or a one-time code (new accounts). */
   lookup: (contact: Contact) => Promise<"password" | "code">;
-  /** Emails (or texts) a one-time code. Also carries a link that signs in the same way. */
-  sendCode: (contact: Contact) => Promise<void>;
+  /** Emails (or texts) a one-time code. Also carries a link that signs in the same way. With `reset`, email gets the password reset email instead. */
+  sendCode: (contact: Contact, opts?: { reset?: boolean }) => Promise<void>;
   /** Checks the code. With `reset`, the account is then asked for a new password. */
   verifyCode: (contact: Contact, code: string, opts?: { reset?: boolean }) => Promise<void>;
   signInWithPassword: (contact: Contact, password: string) => Promise<void>;
@@ -102,13 +102,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const sb = supabase();
     if (!sb) return;
+    // A password reset link lands with ?reset=1 (and Supabase fires PASSWORD_RECOVERY). Clearing the
+    // password flag makes the app ask for a new password before anything else.
+    let resetLink = new URLSearchParams(window.location.search).get("reset") === "1";
+    const forgetPassword = async () => {
+      resetLink = false;
+      const url = new URL(window.location.href);
+      url.searchParams.delete("reset");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      const m = await api<Me>("/me/password", { method: "POST", body: { set: false } }).catch(() => null);
+      if (m) {
+        setMe(m);
+        setStatus("signedIn");
+      } else await refresh();
+    };
     // getSession also picks up a session from an email link (the tokens in the URL).
     sb.auth.getSession().then(({ data }) => {
-      if (data.session) refresh();
+      if (data.session) void (resetLink ? forgetPassword() : refresh());
       else setStatus("signedOut");
     });
     const { data: sub } = sb.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_IN") {
+      if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && resetLink)) {
+        setTimeout(() => forgetPassword(), 0);
+      } else if (event === "SIGNED_IN") {
         // A session that arrived later (an email link opened in this tab). Supabase asks for no
         // awaited auth calls inside this callback, so the profile loads on the next tick.
         setTimeout(() => refresh(), 0);
@@ -133,12 +149,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return r.method;
   }, []);
 
-  const sendCode = useCallback(async (contact: Contact) => {
+  const sendCode = useCallback(async (contact: Contact, opts: { reset?: boolean } = {}) => {
     const sb = client();
     const { error } =
       "phone" in contact
         ? await sb.auth.signInWithOtp({ phone: contact.phone })
-        : await sb.auth.signInWithOtp({ email: contact.email, options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/sign-in` } });
+        : opts.reset
+          ? // Supabase's "Reset password" email: a code to type, and a link that lands back here with ?reset=1.
+            await sb.auth.resetPasswordForEmail(contact.email, { redirectTo: `${window.location.origin}${window.location.pathname}?reset=1` })
+          : await sb.auth.signInWithOtp({ email: contact.email, options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/sign-in` } });
     if (error) throw new Error(authMessage(error.message));
   }, []);
 
@@ -148,7 +167,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { error } =
         "phone" in contact
           ? await sb.auth.verifyOtp({ phone: contact.phone, token, type: "sms" })
-          : await sb.auth.verifyOtp({ email: contact.email, token, type: "email" });
+          : await sb.auth.verifyOtp({ email: contact.email, token, type: opts.reset ? "recovery" : "email" });
       if (error) throw new Error(authMessage(error.message));
       if (opts.reset) {
         // Signed in by the code: clear the flag so the app asks for the new password next.

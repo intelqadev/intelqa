@@ -112,7 +112,12 @@ function Admins() {
           </>
         )}
       </Page>
-      {open && <InviteDialog onClose={() => setOpen(false)} onDone={() => { setOpen(false); toast.show("Invite sent", "Their role starts when they first sign in."); reload(); }} />}
+      {open && <InviteDialog onClose={() => setOpen(false)} onDone={(r) => {
+            setOpen(false);
+            const how = r.emailed ? "We emailed them a link to /admin." : "No email went out, so send them the /admin link yourself.";
+            toast.show(r.granted ? "Role given" : "Invite saved", r.granted ? `They have it now. ${how}` : `Their role starts when they first sign in. ${how}`);
+            reload();
+          }} />}
       <Dialog open={!!remove} onClose={() => setRemove(null)} label="Remove admin">
         <h2 className="font-display text-[26px] leading-tight font-extrabold tracking-[-0.02em]">Remove {remove?.name ?? "this admin"}?</h2>
         <p className="text-[16px] leading-relaxed text-ink2">They go back to being a student. What they uploaded stays.</p>
@@ -127,7 +132,7 @@ function Admins() {
 }
 
 /** K45 */
-function InviteDialog({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
+function InviteDialog({ onClose, onDone }: { onClose: () => void; onDone: (r: { granted?: boolean; emailed?: boolean }) => void }) {
   const { data: courses } = useMyCourses();
   const { data: bodies } = useBodies();
   const [contact, setContact] = useState("");
@@ -147,8 +152,8 @@ function InviteDialog({ onClose, onDone }: { onClose: () => void; onDone: () => 
     setErr(null);
     try {
       const fromBodies = (bodies?.bodies ?? []).filter((b) => stages.includes(b.shortCode)).flatMap((b) => b.stages.flatMap((s) => s.papers.map((p) => p.id)));
-      await api("/admin/admins/invite", { method: "POST", body: { contact: contact.trim(), role, courseIds: role === "super_admin" ? [] : [...sel, ...fromBodies], stages: role === "super_admin" ? [] : stages } });
-      onDone();
+      const r = await api<{ granted?: boolean; emailed?: boolean }>("/admin/admins/invite", { method: "POST", body: { contact: contact.trim(), role, courseIds: role === "super_admin" ? [] : [...sel, ...fromBodies], stages: role === "super_admin" ? [] : stages } });
+      onDone(r);
     } catch (e) {
       setErr(errText(e));
       setBusy(false);
