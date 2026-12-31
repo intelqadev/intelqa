@@ -12,7 +12,7 @@ export const SITE_LINKS: LandingLinks = {
   start: appUrl("/register"),
   signIn: appUrl("/login"),
   admin: appUrl("/admin/sign-in"),
-  centres: siteUrl("/centres"),
+  centres: siteUrl("/#book-a-demo"),
   help: `mailto:${SUPPORT}?subject=${encodeURIComponent("Help with IntelQA")}`,
   privacy: siteUrl("/privacy"),
   terms: siteUrl("/terms"),
@@ -23,6 +23,6 @@ export const APP_LINKS: LandingLinks = {
   ...SITE_LINKS,
   home: "/welcome",
   start: "/register",
-  signIn: "/login",
+  signIn: "/sign-in",
   admin: "/admin/sign-in",
 };

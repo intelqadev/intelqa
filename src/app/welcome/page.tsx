@@ -1,5 +1,4 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -14,6 +13,7 @@ import {
   type PublicDiscount,
   type PublicPartner,
 } from "@/lib/referral";
+import { ApplicationEntry } from "@/components/application-entry";
 import { Landing, type LandingPartner } from "@/components/onboarding/landing";
 import { APP_LINKS } from "@/components/onboarding/site-links";
 import { Icon } from "@/components/ui/icon";
@@ -29,13 +29,8 @@ function toStrip(p: PublicPartner | undefined | null): LandingPartner | null {
  */
 export default function Welcome() {
   const { status } = useAuth();
-  const router = useRouter();
   const [partner, setPartner] = useState<LandingPartner | null>(null);
   const [discount, setDiscountInfo] = useState<PublicDiscount | null>(null);
-
-  useEffect(() => {
-    if (status === "signedIn") router.replace("/");
-  }, [status, router]);
 
   useEffect(() => {
     let off = false;
@@ -85,8 +80,8 @@ export default function Welcome() {
   }, []);
 
   const notice = discount ? (
-    <div className="flex items-center gap-3 rounded-[14px] bg-ok-tint px-4 py-3 text-ink lg:self-start lg:bg-white lg:text-navy">
-      <Icon name="tag" size={20} className="text-ok-text" />
+    <div className="inline-flex items-center gap-3 rounded-full bg-ok-tint py-2.5 pr-5 pl-4 text-ink">
+      <Icon name="tag" size={20} className="flex-none text-ok-text" />
       <span className="text-[15px] leading-snug">
         <strong className="font-bold">{discount.label}:</strong> {discountOffer(discount)} Premium
         {discount.endsAt ? `, until ${new Date(discount.endsAt).toLocaleDateString("en-NG", { day: "numeric", month: "long" })}` : ""}.
@@ -94,5 +89,7 @@ export default function Welcome() {
     </div>
   ) : null;
 
+  // Signed in already: send them to their app home (the same choice the app's entry route makes).
+  if (status === "signedIn") return <ApplicationEntry />;
   return <Landing links={APP_LINKS} partner={partner} notice={notice} />;
 }

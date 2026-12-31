@@ -1,0 +1,76 @@
+/* /welcome, in the style of the landing page at /: white ground, navy, one big QA mark, pill buttons. */
+.wl {
+  --wl-navy: #0c1e36;
+  --wl-sky: #8cd2ff;
+  --wl-signal: #ff5136;
+  --wl-mist: #f0f4f7;
+  --wl-muted: #505d6e;
+  --wl-pad: clamp(20px, 5vw, 80px);
+  background: #fff;
+  color: var(--wl-navy);
+  overflow-x: clip;
+}
+.wl h1 {
+  font-weight: 750;
+  letter-spacing: -0.036em;
+  line-height: 1;
+  text-wrap: balance;
+  font-size: clamp(44px, 5.9vw, 96px);
+  max-width: 6.6em;
+}
+.wl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 28px;
+  background: var(--wl-navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  transition: transform 0.12s, background 0.2s;
+}
+.wl-btn:hover { background: #1b3352; }
+.wl-btn:active { transform: scale(0.97); }
+.wl-btn.ghost { background: none; color: var(--wl-navy); padding: 0 18px; }
+.wl-btn.ghost:hover { background: var(--wl-mist); }
+.wl :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* the mark: Q and A part slightly as the page opens, the red wedge slides in */
+.wl-sym {
+  position: absolute;
+  right: -9vw;
+  top: 50%;
+  width: 58vw;
+  max-width: 980px;
+  transform: translateY(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+.wl-sym .q { animation: wl-q 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.wl-sym .a { animation: wl-a 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.wl-sym .b { animation: wl-b 0.9s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes wl-q { from { transform: translate(-10px, 24px); opacity: 0; } }
+@keyframes wl-a { from { transform: translate(8px, -30px); opacity: 0; } }
+@keyframes wl-b { from { transform: translateX(60px); opacity: 0; } }
+
+/* copy rises in turn */
+.wl-up { animation: wl-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes wl-up { from { transform: translateY(28px); opacity: 0; } }
+
+.wl-steps li { border-radius: 28px; padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 6px; }
+
+@media (max-width: 639px) {
+  .wl-btns { flex-direction: column; align-items: stretch; }
+  .wl-steps li { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; padding: 16px 20px; border-radius: 22px; }
+  .wl-steps li > span:first-child { min-width: 1.6em; }
+  .wl-steps li > span:last-child { flex-basis: 100%; padding-left: calc(1.6em + 12px); font-size: 15px; }
+  .wl-steps li strong { font-size: 19px; }
+}
+@media (max-width: 800px) {
+  .wl-sym { width: 104vw; right: -30vw; top: 72px; transform: none; opacity: 0.08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl *, .wl *::before, .wl *::after { animation: none !important; transition: none !important; }
+}
