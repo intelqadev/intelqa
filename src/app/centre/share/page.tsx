@@ -32,7 +32,7 @@ function ShareInner() {
     <>
       <PageHead title="Share link" />
       {error && !data && <LoadError error={error} onRetry={reload} what="your link's numbers" />}
-      <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_1fr] lg:items-start">
         <div className="flex flex-col gap-5">
           <Panel title="Your link">
             <CopyLink link={link} onCopy={() => copy("Link", link)} />

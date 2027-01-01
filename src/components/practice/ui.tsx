@@ -258,9 +258,9 @@ export function WeekDots({ current, practisedToday, dim }: { current: number; pr
         const done = current > 0 && i >= firstDone && i <= lastDone;
         const isToday = i === today;
         return (
-          <li key={i} className="flex flex-col items-center gap-2">
+          <li key={i} className="flex min-w-0 flex-1 flex-col items-center gap-2">
             <span
-              className={`block h-[44px] w-[44px] rounded-full lg:h-[52px] lg:w-[52px] ${done ? (isToday ? "bg-coral" : "bg-navy") : "border-[2px] border-navy/45"} ${dim ? "opacity-70" : ""}`}
+              className={`block aspect-square w-full max-w-[44px] rounded-full lg:max-w-[52px] ${done ? (isToday ? "bg-coral" : "bg-navy") : "border-[2px] border-navy/45"} ${dim ? "opacity-70" : ""}`}
               aria-hidden
             />
             <span className="text-[14px] font-bold text-navy" aria-hidden>{d}</span>

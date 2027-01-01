@@ -71,6 +71,13 @@
       "when": 1798650494127,
       "tag": "0009_plan_starts_on",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798835617869,
+      "tag": "0010_sleepy_moondragon",
+      "breakpoints": true
     }
   ]
 }

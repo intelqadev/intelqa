@@ -4,7 +4,7 @@ import { and, asc, eq, sql } from "drizzle-orm";
 import { db, schema } from "../db/client";
 import { fail, parse } from "../lib/http";
 import { lagosDate } from "../lib/time";
-import { accessOf, requirePremium } from "../services/premium";
+import { accessOf, freeTrialCourseIds, requirePremium } from "../services/premium";
 import { CARD_SESSION_MAX, GRADES, NEW_CARDS_PER_DAY, schedule } from "@/shared/cards";
 import type { AppEnv, User } from "../types";
 
@@ -43,9 +43,12 @@ cardRoutes.get("/", async (c) => {
     group by co.id, co.code, co.title
     order by co.code
   `);
+  const { full } = await accessOf(user);
+  const ft = full ? new Set<string>() : await freeTrialCourseIds(Array.from(rows).map((r) => r.id));
   return c.json({
-    locked: !(await accessOf(user)).full,
+    locked: !full,
     courses: Array.from(rows).map((r) => ({
+      ...{ freeTrial: ft.has(r.id) },
       id: r.id,
       code: r.code,
       title: r.title,
@@ -62,7 +65,7 @@ cardRoutes.get("/", async (c) => {
 cardRoutes.get("/session", async (c) => {
   const user = c.get("user");
   const courseId = parse(z.string().uuid(), c.req.query("course"));
-  await requirePremium(user, PREMIUM);
+  if (!(await freeTrialCourseIds([courseId])).has(courseId)) await requirePremium(user, PREMIUM);
   await assertMine(user, courseId);
   const [course] = await db.select({ id: courses.id, code: courses.code, title: courses.title }).from(courses).where(eq(courses.id, courseId));
   if (!course) fail(404, "Course not found");

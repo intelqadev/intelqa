@@ -104,6 +104,8 @@ export const courses = pgTable(
     compulsory: boolean("compulsory").notNull().default(false),
     /** Professional papers: the level they belong to, e.g. "Foundation". */
     stage: text("stage"),
+    /** Every mode is free for everyone — no Premium check, no drill limit. */
+    freeTrial: boolean("free_trial").notNull().default(false),
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("courses_inst_code_idx").on(t.institutionId, t.code)],

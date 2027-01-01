@@ -7,7 +7,7 @@ import { FREE } from "@/shared/game";
 import type { User } from "../types";
 import { effectiveStatus } from "./quizzes";
 
-const { premiumSettings, premiumPlans, premiumGrants, attempts, quizzes } = schema;
+const { premiumSettings, premiumPlans, premiumGrants, attempts, quizzes, courses } = schema;
 
 /**
  * Free and Premium. Every paid feature asks this file; nothing else decides who gets what.
@@ -55,17 +55,28 @@ export async function drillsLeftToday(userId: string) {
   return Math.max(0, FREE.drillsPerDay - used);
 }
 
-/** The free quiz in each course: the first one published that's still open. */
+/** Course IDs where every mode is free (no Premium check, no drill limit). */
+export async function freeTrialCourseIds(courseIds: string[]): Promise<Set<string>> {
+  if (!courseIds.length) return new Set();
+  const rows = await db.select({ id: courses.id }).from(courses).where(and(inArray(courses.id, courseIds), eq(courses.freeTrial, true)));
+  return new Set(rows.map((r) => r.id));
+}
+
+/** The free quiz in each course: the first one published that's still open, plus every quiz in free-trial courses. */
 export async function freeQuizIds(courseIds: string[]): Promise<Set<string>> {
   if (!courseIds.length) return new Set();
-  const rows = await db
-    .select()
-    .from(quizzes)
-    .where(and(inArray(quizzes.courseId, courseIds), ne(quizzes.status, "draft")))
-    .orderBy(asc(quizzes.publishedAt), asc(quizzes.title), asc(quizzes.id));
+  const [allQuizzes, ftSet] = await Promise.all([
+    db.select().from(quizzes).where(and(inArray(quizzes.courseId, courseIds), ne(quizzes.status, "draft"))).orderBy(asc(quizzes.publishedAt), asc(quizzes.title), asc(quizzes.id)),
+    freeTrialCourseIds(courseIds),
+  ]);
+  const ids = new Set<string>();
   const first = new Map<string, string>();
-  for (const q of rows) if (!first.has(q.courseId) && effectiveStatus(q) === "live") first.set(q.courseId, q.id);
-  return new Set(first.values());
+  for (const q of allQuizzes) {
+    if (ftSet.has(q.courseId)) ids.add(q.id);
+    else if (!first.has(q.courseId) && effectiveStatus(q) === "live") first.set(q.courseId, q.id);
+  }
+  for (const id of first.values()) ids.add(id);
+  return ids;
 }
 
 /** Whether a finished session's explanations are open: the daily quiz, the course's free quiz, or Premium. */

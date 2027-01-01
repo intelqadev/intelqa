@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { Icon, type Glyph } from "@/components/ui/icon";
 import { Logo, Mark } from "@/components/ui/logo";
 import { Banner, Skeleton, Tag } from "@/components/ui/kit";
 import { Button } from "@/components/ui/button";
 import type { ApiError } from "@/lib/api";
+import { labelCells, labelsOf } from "@/components/ui/table-labels";
 import { QrCode } from "./qr";
 import { daysAgo, displayLink } from "./util";
 import type { CentreStudent, Note } from "./types";
@@ -170,11 +171,18 @@ export function TopicBar({ name, value, pct }: { name: ReactNode; value: ReactNo
   );
 }
 
-/** Table frame: grey header strip, hairlines between rows, scrolls sideways on small screens. */
+/**
+ * Table frame: grey header strip, hairlines between rows. Tablets scroll it sideways; on phones each
+ * row is a card with the column names beside the values (.rtable in globals.css).
+ */
 export function Table({ head, children, align = [] }: { head: ReactNode[]; children: ReactNode; align?: ("l" | "r")[] }) {
+  const labels = labelsOf(head);
+  const rows = Children.toArray(children).map((r) =>
+    isValidElement(r) && r.type === "tr" ? cloneElement(r as ReactElement<{ children?: ReactNode }>, undefined, ...labelCells((r.props as { children?: ReactNode }).children, labels)) : r,
+  );
   return (
-    <div className="-mx-5 overflow-x-auto px-5 lg:mx-0 lg:px-0">
-      <table className="w-full min-w-[640px] border-separate border-spacing-0 text-[14px]">
+    <div className="rtable-wrap -mx-5 overflow-x-auto px-5 lg:mx-0 lg:px-0">
+      <table className="rtable w-full min-w-[640px] border-separate border-spacing-0 text-[14px]">
         <thead>
           <tr>
             {head.map((h, i) => (
@@ -188,7 +196,7 @@ export function Table({ head, children, align = [] }: { head: ReactNode[]; child
             ))}
           </tr>
         </thead>
-        <tbody className="[&_td]:h-[46px] [&_td]:border-b [&_td]:border-line [&_td]:px-3">{children}</tbody>
+        <tbody className="[&_td]:h-[46px] [&_td]:border-b [&_td]:border-line [&_td]:px-3">{rows}</tbody>
       </table>
     </div>
   );

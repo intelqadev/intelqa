@@ -73,8 +73,8 @@ export default function MePage() {
       </div>
 
       <Section className="pt-6 lg:pt-5" title="Badges" right={<Link href="/me/badges" className="min-h-11 content-center text-[15px] font-bold text-ink lg:text-[12px]">{earned} of {me.badges.length}</Link>} />
-      <Link href="/me/badges" className="flex justify-between gap-3 pt-3" aria-label="See all badges">
-        {preview.map((b) => <BadgeDot key={b.key} glyph={b.glyph} earned={b.earned} index={b.i} size={66} name={b.name} />)}
+      <Link href="/me/badges" className="flex justify-between gap-2 pt-3" aria-label="See all badges">
+        {preview.map((b) => <BadgeDot key={b.key} glyph={b.glyph} earned={b.earned} index={b.i} size={60} name={b.name} />)}
       </Link>
     </>
   );

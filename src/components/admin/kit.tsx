@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
+import { createContext, useContext, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
 import { useApi } from "@/lib/use-api";
 import { Banner, Skeleton, Tag } from "@/components/ui/kit";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon, type Glyph } from "@/components/ui/icon";
+import { labelCells, labelsOf } from "@/components/ui/table-labels";
 
 /*
  * Building blocks for the admin console (designs K1–K45, table states X7). Pages are a column of
@@ -125,12 +126,16 @@ export type Col = { label: ReactNode; align?: "left" | "right"; className?: stri
 
 /**
  * Grey rounded header row, then rows split by hairlines. Rows hover grey and show a navy ring on
- * keyboard focus. On narrow screens the table scrolls sideways.
+ * keyboard focus. Between a phone and a laptop the table scrolls sideways; on phones each row is a
+ * card with the column names beside the values (.rtable in globals.css).
  */
+const ColLabels = createContext<string[]>([]);
+
 export function Table({ cols, children, minWidth = 720, className = "" }: { cols: Col[]; children: ReactNode; minWidth?: number; className?: string }) {
   return (
-    <div className={`-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0 ${className}`}>
-      <table className="w-full border-separate border-spacing-0 text-left text-[14px] lg:text-[15px]" style={{ minWidth }}>
+    <div className={`rtable-wrap -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0 ${className}`}>
+      <ColLabels.Provider value={labelsOf(cols.map((c) => c.label))}>
+      <table className="rtable w-full border-separate border-spacing-0 text-left text-[14px] lg:text-[15px]" style={{ minWidth }}>
         <thead>
           <tr>
             {cols.map((c, i) => (
@@ -146,6 +151,7 @@ export function Table({ cols, children, minWidth = 720, className = "" }: { cols
         </thead>
         <tbody>{children}</tbody>
       </table>
+      </ColLabels.Provider>
     </div>
   );
 }
@@ -153,6 +159,7 @@ export function Table({ cols, children, minWidth = 720, className = "" }: { cols
 /** A table row; with `href` or `onClick` the whole row opens it (Enter works too). */
 export function Row({ href, onClick, children, label }: { href?: string; onClick?: () => void; children: ReactNode; label?: string }) {
   const router = useRouter();
+  const labels = useContext(ColLabels);
   const go = href ? () => router.push(href) : onClick;
   const key = (e: KeyboardEvent) => {
     if (go && (e.key === "Enter" || e.key === " ")) {
@@ -169,14 +176,14 @@ export function Row({ href, onClick, children, label }: { href?: string; onClick
       aria-label={label}
       className={`outline-none [&>td]:border-b [&>td]:border-line [&:last-child>td]:border-b-0 ${go ? "cursor-pointer [&>td]:transition-colors [&>td]:duration-[120ms] hover:[&>td]:bg-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink" : ""}`}
     >
-      {children}
+      {labelCells(children, labels, "colLabel")}
     </tr>
   );
 }
 
-export function Cell({ children, align, strong, muted, className = "" }: { children?: ReactNode; align?: "left" | "right"; strong?: boolean; muted?: boolean; className?: string }) {
+export function Cell({ children, align, strong, muted, className = "", colLabel }: { children?: ReactNode; align?: "left" | "right"; strong?: boolean; muted?: boolean; className?: string; colLabel?: string }) {
   return (
-    <td className={`px-3 py-3.5 align-middle lg:px-4 lg:py-4 ${align === "right" ? "text-right tabular" : ""} ${strong ? "font-bold text-ink" : muted ? "text-ink3" : "text-ink"} ${className}`}>
+    <td data-label={colLabel} className={`px-3 py-3.5 align-middle lg:px-4 lg:py-4 ${align === "right" ? "text-right tabular" : ""} ${strong ? "font-bold text-ink" : muted ? "text-ink3" : "text-ink"} ${className}`}>
       {children ?? "–"}
     </td>
   );

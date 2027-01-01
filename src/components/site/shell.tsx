@@ -105,10 +105,10 @@ function Footer() {
           {FOOT.map((g) => (
             <div key={g.title} className="flex flex-col gap-3">
               <h2 className="text-[14px] font-bold text-ink3">{g.title}</h2>
-              <ul className="flex flex-col gap-0.5">
+              <ul className="flex flex-col gap-1.5">
                 {g.links.map((l) => (
                   <li key={l.label}>
-                    <a href={l.href} className={`draw inline-flex min-h-9 items-center rounded-[6px] text-[15px] text-ink ${focus}`}>
+                    <a href={l.href} className={`draw inline-flex min-h-9 items-center rounded-[6px] py-1 text-[15px] leading-snug text-ink ${focus}`}>
                       {l.label}
                     </a>
                   </li>

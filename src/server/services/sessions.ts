@@ -7,7 +7,7 @@ import { publicImageUrl } from "../lib/storage";
 import { DAILY_SIZE, DAILY_TIME_SEC, DRILL_SIZES, FREE, type Mode } from "@/shared/game";
 import type { User } from "../types";
 import { effectiveStatus, liveQuizQuestionIds } from "./quizzes";
-import { accessOf, drillsLeftToday, freeQuizIds } from "./premium";
+import { accessOf, drillsLeftToday, freeQuizIds, freeTrialCourseIds } from "./premium";
 
 const { questions, papers, paperQuestions, attempts, attemptAnswers, dailyChallenges, challenges, courses } = schema;
 type Question = typeof questions.$inferSelect;
@@ -91,14 +91,12 @@ export async function startAttempt(user: User, input: StartInput) {
   switch (input.mode) {
     case "exam":
     case "challenge": {
-      if (input.mode === "exam" && !full) fail(402, "Full exam simulations are part of Premium.");
       let pid = input.paperId;
       if (input.mode === "challenge") {
         const [ch] = await db.select().from(challenges).where(eq(challenges.code, input.challengeCode ?? ""));
         if (!ch) fail(404, "This challenge doesn't exist");
         if (ch.expiresAt < new Date()) fail(410, "This challenge has ended");
         if (!full) {
-          // Free students get one go at a friend's challenge, or the link would be a full paper on repeat.
           if (ch.creatorId === user.id) fail(402, "Sitting your own challenge again is part of Premium.");
           if (await db.$count(attempts, and(eq(attempts.userId, user.id), eq(attempts.challengeId, ch.id)))) fail(402, "You've had your go at this challenge. Premium lets you sit the paper again.");
         }
@@ -107,6 +105,7 @@ export async function startAttempt(user: User, input: StartInput) {
       }
       const [paper] = await db.select().from(papers).where(eq(papers.id, pid ?? ""));
       if (!paper || paper.status !== "published") fail(404, "This paper isn't available");
+      if (input.mode === "exam" && !full && !(await freeTrialCourseIds([paper.courseId])).has(paper.courseId)) fail(402, "Full exam simulations are part of Premium.");
       courseId = paper.courseId;
       paperId = paper.id;
       questionIds = await paperQuestionIds(paper.id);
@@ -128,7 +127,7 @@ export async function startAttempt(user: User, input: StartInput) {
     }
     case "drill": {
       if (!courseId) fail(422, "courseId is required");
-      if (!full && !(await drillsLeftToday(user.id))) fail(402, `You've done today's ${FREE.drillsPerDay} free drills. Come back tomorrow, or go unlimited with Premium.`);
+      if (!full && !(await freeTrialCourseIds([courseId])).has(courseId) && !(await drillsLeftToday(user.id))) fail(402, `You've done today's ${FREE.drillsPerDay} free drills. Come back tomorrow, or go unlimited with Premium.`);
       const size = input.size ?? 10;
       let pool = (
         await db.select({ id: questions.id, topicId: questions.topicId }).from(questions)
@@ -148,13 +147,12 @@ export async function startAttempt(user: User, input: StartInput) {
       break;
     }
     case "topic": {
-      if (!full) fail(402, "Topic practice is part of Premium.");
       if (!input.topicId) fail(422, "topicId is required");
-      // Topic practice may include AI-suggested keys that aren't verified yet; they're labelled in review.
       const pool = await db.select({ id: questions.id, courseId: questions.courseId }).from(questions)
         .where(and(eq(questions.topicId, input.topicId), liveQuestion, isNotNull(questions.correctOption)));
       if (!pool.length) fail(404, "No questions in this topic yet");
       courseId = pool[0].courseId;
+      if (!full && !(await freeTrialCourseIds([courseId])).has(courseId)) fail(402, "Topic practice is part of Premium.");
       const seen = await seenIds(user.id, courseId);
       const ordered = [...shuffle(pool.filter((q) => !seen.has(q.id))), ...shuffle(pool.filter((q) => seen.has(q.id)))];
       questionIds = ordered.slice(0, 20).map((q) => q.id);
@@ -162,8 +160,8 @@ export async function startAttempt(user: User, input: StartInput) {
       break;
     }
     case "retry": {
-      if (!full) fail(402, "Retrying your mistakes is part of Premium.");
       if (!courseId) fail(422, "courseId is required");
+      if (!full && !(await freeTrialCourseIds([courseId])).has(courseId)) fail(402, "Retrying your mistakes is part of Premium.");
       questionIds = sample(await mistakeIds(user.id, courseId), 20);
       if (!questionIds.length) fail(404, "Nothing to retry yet");
       break;

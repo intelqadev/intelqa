@@ -496,3 +496,81 @@ html.iq-wipe::view-transition-new(root) {
     clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 0%));
   }
 }
+
+/*
+ * Tables on phones (.rtable, from the admin and centre Table components). A wide table squeezed into
+ * 360px cuts off its last columns, so below 640px each row becomes a card: the first cell is its
+ * title, and every other cell sits on its own line with the column name on the left.
+ */
+@media (max-width: 639.98px) {
+  .rtable-wrap {
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .rtable {
+    min-width: 0 !important;
+    display: block;
+  }
+  .rtable thead {
+    display: none;
+  }
+  .rtable tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rtable tr {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px 14px;
+  }
+  .rtable td {
+    display: block;
+    min-height: 0;
+    height: auto;
+    padding: 5px 0;
+    border: 0;
+    text-align: right;
+    background: transparent;
+    overflow-wrap: anywhere;
+  }
+  .rtable td::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+  .rtable td::before {
+    content: attr(data-label);
+    float: left;
+    max-width: 45%;
+    margin-right: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 500;
+    color: var(--ink3);
+    text-align: left;
+  }
+  .rtable td:first-child {
+    padding-bottom: 7px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .rtable td:first-child::before,
+  .rtable td[data-label=""]::before,
+  .rtable td:not([data-label])::before {
+    display: none;
+  }
+  .rtable td:empty {
+    display: none;
+  }
+  /* A full-width note row (colSpan) reads as part of the card above it. */
+  .rtable td[colspan] {
+    display: block;
+    text-align: left;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+}

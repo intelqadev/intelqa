@@ -1,0 +1,1 @@
+ALTER TABLE "courses" ADD COLUMN "free_trial" boolean DEFAULT false NOT NULL;
