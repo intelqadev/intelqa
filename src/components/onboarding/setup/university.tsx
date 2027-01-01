@@ -249,7 +249,7 @@ export function DeptStep({ nav, schoolId, value, onChange }: { nav: Nav; schoolI
   );
 }
 
-const LEVELS = [100, 200, 300, 400, 500];
+const LEVELS = [100, 200, 300, 400, 500, 600];
 
 /** B7 What level are you in? Levels with no live courses yet say "Coming soon" but can still be picked. */
 export function LevelStep({ nav, schoolId, deptId, value, onChange }: { nav: Nav; schoolId: string; deptId: string; value: number | null; onChange: (n: number) => void }) {
