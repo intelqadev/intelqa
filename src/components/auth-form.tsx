@@ -266,7 +266,10 @@ export function AuthForm({
                 error={error}
               />
               {!busy && (
-                <Button kind="quiet" onClick={() => run(() => goCode(true))}>Forgot password? Email me a code</Button>
+                <>
+                  <Button kind="quiet" onClick={() => run(() => goCode(false))}>Sign in with a code instead</Button>
+                  <Button kind="quiet" onClick={() => run(() => goCode(true))}>Forgot password?</Button>
+                </>
               )}
             </div>
           )}
